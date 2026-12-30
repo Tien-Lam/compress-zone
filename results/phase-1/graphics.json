@@ -1,0 +1,384 @@
+{
+ "measured": "2026-12-30T14:27:52.188Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 57.54,
+ "files": [
+  {
+   "name": "0839d93f8e77e21acd0ac40a80b14b7b.png",
+   "size": 527417,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1824,
+   "memory": 34764720,
+   "result": {
+    "output": 430716,
+    "badge": "Looks the same",
+    "score": 86.97495468412264,
+    "width": 350,
+    "height": 490,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 75,
+      "palette": 363,
+      "score": 108,
+      "pack": 364,
+      "exact": 594
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 89.29983004242604,
+       "size": 451664
+      },
+      {
+       "colours": 128,
+       "score": 86.97495468412264,
+       "size": 445663
+      },
+      {
+       "colours": 64,
+       "score": 82.22241792063608
+      },
+      {
+       "packed": 445663,
+       "oxipng": 430716
+      }
+     ],
+     "how": "128 colours"
+    },
+    "exactSize": 493802
+   }
+  },
+  {
+   "name": "18288f761922f9b9b00e927eaeb9e707.png",
+   "size": 522636,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 2603,
+   "memory": 31000832,
+   "failed": "`unwrap_throw` failed"
+  },
+  {
+   "name": "animated.png",
+   "size": 382035,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 427,
+   "memory": 17235968,
+   "result": {
+    "output": 371521,
+    "badge": "No change",
+    "reason": "Animated PNGs are only shrunk without change",
+    "exactSize": 371521,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": true,
+     "time": {
+      "decode": 0,
+      "exact": 409
+     }
+    }
+   }
+  },
+  {
+   "name": "BlazRobar-Thinking-Head-Icon-Set.png",
+   "size": 89983,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 3092,
+   "memory": 157432736,
+   "result": {
+    "output": 35501,
+    "badge": "No change",
+    "reason": "Already small: a smaller version would save too little to be worth any loss",
+    "exactSize": 35501,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 105,
+      "palette": 380,
+      "score": 395,
+      "pack": 972,
+      "exact": 809
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 100,
+       "size": 46420
+      },
+      {
+       "colours": 128,
+       "score": 100,
+       "size": 46420
+      },
+      {
+       "packed": 46420,
+       "oxipng": 35501
+      }
+     ],
+     "how": "256 colours"
+    }
+   }
+  },
+  {
+   "name": "Issue-195-dotnet.png",
+   "size": 4994802,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 34698,
+   "memory": 359227392,
+   "result": {
+    "output": 1955040,
+    "badge": "Looks the same",
+    "score": 86.61879247545501,
+    "width": 1400,
+    "height": 3328,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 568,
+      "palette": 1973,
+      "score": 6277,
+      "nudge": 4410,
+      "pack": 13495,
+      "exact": 6684
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 77.61984480532081
+      },
+      {
+       "step": 4,
+       "score": 92.34267844663825
+      },
+      {
+       "step": 6,
+       "score": 90.81589051862854
+      },
+      {
+       "step": 8,
+       "score": 87.31409406244629
+      },
+      {
+       "step": 12,
+       "score": 77.82830538856676
+      },
+      {
+       "step": 10,
+       "score": 82.85795399699764
+      },
+      {
+       "step": 8,
+       "whole": 77.90588074158731
+      },
+      {
+       "step": 7,
+       "whole": 77.99637545630733
+      },
+      {
+       "step": 6,
+       "whole": 86.61879247545501
+      },
+      {
+       "packed": 2289799,
+       "oxipng": 1955040
+      }
+     ],
+     "how": "step 6"
+    },
+    "exactSize": 4487591
+   }
+  },
+  {
+   "name": "Issue-280-dotnet.png",
+   "size": 824868,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 3862,
+   "memory": 52496896,
+   "result": {
+    "output": 346404,
+    "badge": "Looks the same",
+    "score": 87.7140281089907,
+    "width": 640,
+    "height": 513,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 91,
+      "palette": 567,
+      "score": 1218,
+      "nudge": 127,
+      "pack": 1250,
+      "exact": 394
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 82.10327809618033
+      },
+      {
+       "step": 4,
+       "score": 93.12670205418496
+      },
+      {
+       "step": 6,
+       "score": 90.63709811149685
+      },
+      {
+       "step": 8,
+       "score": 87.7140281089907
+      },
+      {
+       "step": 12,
+       "score": 80.640066131761
+      },
+      {
+       "step": 10,
+       "score": 84.77862139274232
+      },
+      {
+       "step": 8,
+       "whole": 87.7140281089907
+      },
+      {
+       "packed": 417897,
+       "oxipng": 346404
+      }
+     ],
+     "how": "step 8"
+    },
+    "exactSize": 688026
+   }
+  },
+  {
+   "name": "Issue-356-dotnet.png",
+   "size": 3461503,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 24323,
+   "memory": 231997392,
+   "result": {
+    "output": 1469847,
+    "badge": "Looks the same",
+    "score": 85.29650251178526,
+    "width": 1412,
+    "height": 2077,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 334,
+      "palette": 2192,
+      "score": 2669,
+      "nudge": 1021,
+      "pack": 11831,
+      "exact": 5544
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 68.81429874506067
+      },
+      {
+       "step": 4,
+       "score": 90.08942842059187
+      },
+      {
+       "step": 6,
+       "score": 85.53865297433856
+      },
+      {
+       "step": 8,
+       "score": 78.86553828086095
+      },
+      {
+       "step": 7,
+       "score": 75.90313195417146
+      },
+      {
+       "step": 6,
+       "whole": 85.29650251178526
+      },
+      {
+       "packed": 1761681,
+       "oxipng": 1469847
+      }
+     ],
+     "how": "step 6"
+    },
+    "exactSize": 3306688
+   }
+  },
+  {
+   "name": "Omni-Notes-4.png",
+   "size": 325200,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 2691,
+   "memory": 121541248,
+   "result": {
+    "output": 175501,
+    "badge": "Looks the same",
+    "score": 86.1917469850937,
+    "width": 998,
+    "height": 2160,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "decode": 114,
+      "search": 1434,
+      "encode": 564,
+      "check": 51
+     },
+     "tried": [
+      [
+       86,
+       86.22729206367576
+      ],
+      [
+       85,
+       85.6727310285811
+      ],
+      [
+       84,
+       85.34147260440238
+      ]
+     ],
+     "areas": 4,
+     "checked": [
+      86.1917469850937
+     ],
+     "quality": 84
+    }
+   }
+  }
+ ]
+}

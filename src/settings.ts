@@ -1,0 +1,36 @@
+/** Every target, floor and budget in one place. The plan (docs/plan.md, section 3 and 4) explains each value. */
+export const KB = 1000;
+export const MB = 1000 * KB;
+
+export const settings = {
+  /** SSIMULACRA2 pass marks for Recommended mode. */
+  target: { image: 85, strict: 90, pdfImage: 85, gif: 85, videoAverage: 80, videoP10: 70 },
+  /** At or above `high` a size-limit result is "High quality"; below it, "Visible quality loss". */
+  badge: { looksSame: 85, high: 70 },
+  /** Recommended must save this much more of the original than "No change" does, or "No change" wins. */
+  minExtraSaving: 0.05,
+  crops: { size: 512, count: 4, align: 16, wholeBelowPixels: 1_000_000 },
+  image: { maxSteps: 6, retryQualityStep: 4, minQuality: 30, maxQuality: 97, hardLimitMs: 30_000, memoryBudget: 300 * MB,
+    /** When Recommended saves more than this, the lossless route is not even tried. */
+    skipExactAbove: 0.3 },
+  /** When Recommended saves more than this, the lossless route is not even tried. */
+  png: { skipExactAbove: 0.4 },
+  /** The one filter used whenever pixels are reduced. */
+  shrinkFilter: 'lanczos3' as const,
+  pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB },
+  video: { sections: 3, sectionSeconds: 2, framesPerSection: 10, maxSteps: 4, startFactor: 0.6, limitGain: 1, stopAboveOriginal: 0.9, minSaving: 0.1 },
+  gif: { tolerances: [100, 200, 400, 800, 1600, 3200] },
+  sizeLimit: {
+    floorScore: 50,
+    minLongSide: 800,
+    minPdfDpi: 100,
+    minGifWidth: 240,
+    minVideoShortSide: 360,
+    oneTap: {
+      image: [20 * KB, 50 * KB, 100 * KB, 200 * KB, 1 * MB],
+      pdf: [100 * KB, 200 * KB, 500 * KB, 1 * MB, 2 * MB, 5 * MB],
+      gif: [1 * MB, 5 * MB, 10 * MB, 20 * MB],
+      video: [10 * MB, 20 * MB, 50 * MB, 100 * MB],
+    },
+  },
+};
