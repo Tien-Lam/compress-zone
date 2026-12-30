@@ -8,8 +8,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/copy-assets.mjs && vite",
+    "build": "tsc --noEmit && node scripts/copy-assets.mjs && vite build",
     "preview": "vite preview",
     "check": "tsc --noEmit",
     "test": "vitest run",

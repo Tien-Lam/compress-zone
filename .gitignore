@@ -3,3 +3,4 @@ dist/
 engines/pixels/target/
 testfiles/large/
 results/tmp/
+public/pdfjs/

@@ -8,6 +8,8 @@ export interface GifFrame {
   /** RGB triples. Undefined means the frame uses the shared palette. */
   palette?: Uint8Array;
   indices: Uint8Array;
+  /** The picture data exactly as the source stored it, and its starting code size. */
+  raw?: { min: number; data: Uint8Array };
 }
 export interface Gif {
   width: number; height: number; palette?: Uint8Array; background: number; aspect: number;
@@ -41,6 +43,7 @@ export function parseGif(b: Uint8Array): Gif {
       const min = b[at++], [from, to] = blocks();
       const raw = unlzw(b, from, to, min, f.width * f.height);
       f.indices = f.interlaced ? deinterlace(raw, f.width, f.height) : raw;
+      f.raw = { min, data: b.subarray(from, to) };
       gif.frames.push(f); control = { delay: 0, disposal: 0, transparent: undefined };
     } else if (kind !== 0) throw new Error('Damaged GIF');
   }
@@ -139,13 +142,30 @@ export function encodeGif(gif: Gif, tolerance = 0, onFrame?: (i: number) => void
       if (wanted[o + 3] === 0) return;
       if (shown[o + 3] && distance(wanted[o] - shown[o], wanted[o + 1] - shown[o + 1], wanted[o + 2] - shown[o + 2]) <= tolerance) skip[p] ||= 1;
     });
-    const chosen = new Uint8Array(f.indices.length);
-    const data = lzw(f.indices, skip, clear ?? -1, pal, Math.min(1 << bits, padded(base).length / 3), bits, tolerance, chosen);
+    // Drop edges that are already right on screen. Only safe when the frame leaves the screen as drawn.
+    let part = f, keep = skip;
+    if (clear !== undefined && f.disposal < 2) {
+      let x0 = f.width, y0 = f.height, x1 = -1, y1 = -1;
+      for (let y = 0, p = 0; y < f.height; y++) for (let x = 0; x < f.width; x++, p++) if (!skip[p]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; }
+      if (x1 < 0) x0 = y0 = x1 = y1 = 0;
+      const width = x1 - x0 + 1, height = y1 - y0 + 1;
+      if (width * height < f.width * f.height) {
+        const cut = (a: Uint8Array) => { const o = new Uint8Array(width * height); for (let y = 0; y < height; y++) o.set(a.subarray((y + y0) * f.width + x0, (y + y0) * f.width + x1 + 1), y * width); return o; };
+        part = { ...f, x: f.x + x0, y: f.y + y0, width, height, indices: cut(f.indices) }; keep = cut(skip);
+      }
+    }
+    // Skipping unchanged pixels usually helps, but can break up a repeating pattern. Try both and keep the smaller.
+    const limit = Math.min(1 << bits, padded(base).length / 3), pack = (k: Uint8Array) => { const chosen = new Uint8Array(k.length); return { chosen, data: lzw(part.indices, k, clear ?? -1, pal, limit, bits, tolerance, chosen) }; };
+    let { chosen, data }: { chosen: Uint8Array; data: Uint8Array } = pack(keep);
+    if (keep.includes(1)) { const other = pack(keep.map((v) => (v === 2 ? 2 : 0))); if (other.data.length < data.length) ({ chosen, data } = other); }
+    // Another program may already have packed this frame better than we can. Then its data goes in unchanged.
+    let codes = bits, woven = 0;
+    if (f.raw && f.raw.data.length <= data.length) { part = f; data = f.raw.data; codes = f.raw.min; woven = f.interlaced ? 0x40 : 0; chosen = f.indices; clear = f.transparent; }
     bytes(0x21, 0xf9, 4, (f.disposal << 2) | (clear !== undefined ? 1 : 0), ...w16(f.delay), clear ?? 0, 0);
-    bytes(0x2c, ...w16(f.x), ...w16(f.y), ...w16(f.width), ...w16(f.height), palette ? 0x80 | size(palette) : 0);
+    bytes(0x2c, ...w16(part.x), ...w16(part.y), ...w16(part.width), ...w16(part.height), (palette ? 0x80 | size(palette) : 0) | woven);
     if (palette) parts.push(padded(palette));
-    bytes(bits); parts.push(data);
-    draw(gif, { ...f, palette: base, indices: chosen, transparent: clear }, shown);
+    bytes(codes); parts.push(data);
+    draw(gif, { ...part, palette: base, indices: chosen, transparent: clear }, shown);
     dispose(gif, f, wanted, savedWanted); dispose(gif, f, shown, savedShown);
     onFrame?.(i);
   });

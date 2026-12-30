@@ -1,6 +1,6 @@
 export type Mode = 'exact' | 'recommended' | 'limit';
 export type Badge = 'No change' | 'Looks the same' | 'High quality' | 'Visible quality loss' | 'Original kept';
-export interface Options { mode: Mode; target?: number; limitBytes?: number; reducePdfImages?: boolean; progressive?: boolean }
+export interface Options { mode: Mode; target?: number; limitBytes?: number; reducePdfImages?: boolean; progressive?: boolean; password?: string }
 export interface Job { bytes: Uint8Array<ArrayBuffer>; file: File; options: Options; deadline: number; progress(text: string): void }
 export interface Result {
   output?: Uint8Array<ArrayBuffer> | Blob;

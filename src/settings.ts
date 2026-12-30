@@ -17,9 +17,12 @@ export const settings = {
   png: { skipExactAbove: 0.4 },
   /** The one filter used whenever pixels are reduced. */
   shrinkFilter: 'lanczos3' as const,
-  pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB },
+  pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB, minImageSaving: 0.05, maxRenderSide: 4096, limitMs: 120_000,
+    /** Steps for "Under a size limit", from gentlest to strongest. */
+    limitLevels: [[300, 85], [200, 80], [200, 65], [150, 65], [150, 45], [120, 45], [100, 40], [100, 25]] as [dpi: number, quality: number][] },
   video: { sections: 3, sectionSeconds: 2, framesPerSection: 10, maxSteps: 4, startFactor: 0.6, limitGain: 1, stopAboveOriginal: 0.9, minSaving: 0.1 },
-  gif: { tolerances: [100, 200, 400, 800, 1600, 3200] },
+  /** Colour tolerance is a weighted squared distance; see core/gif.ts. */
+  gif: { first: 150, maxSteps: 6 },
   sizeLimit: {
     floorScore: 50,
     minLongSide: 800,
