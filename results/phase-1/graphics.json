@@ -1,10 +1,10 @@
 {
- "measured": "2026-12-30T14:27:52.188Z",
+ "measured": "2026-12-30T15:34:23.139Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "recommended"
  },
- "medianSaving": 57.54,
+ "medianSaving": 57.77,
  "files": [
   {
    "name": "0839d93f8e77e21acd0ac40a80b14b7b.png",
@@ -12,7 +12,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 1824,
+   "ms": 1367,
    "memory": 34764720,
    "result": {
     "output": 430716,
@@ -25,11 +25,11 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 75,
-      "palette": 363,
-      "score": 108,
-      "pack": 364,
-      "exact": 594
+      "decode": 48,
+      "palette": 226,
+      "score": 69,
+      "pack": 307,
+      "exact": 485
      },
      "tried": [
       {
@@ -62,31 +62,65 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 2603,
+   "ms": 2049,
    "memory": 31000832,
-   "failed": "`unwrap_throw` failed"
-  },
-  {
-   "name": "animated.png",
-   "size": 382035,
-   "options": {
-    "mode": "recommended"
-   },
-   "ms": 427,
-   "memory": 17235968,
    "result": {
-    "output": 371521,
-    "badge": "No change",
-    "reason": "Animated PNGs are only shrunk without change",
-    "exactSize": 371521,
+    "output": 476343,
+    "badge": "Looks the same",
+    "score": 85.90143325431947,
+    "width": 748,
+    "height": 176,
     "detail": {
      "bits": 8,
-     "colour": 2,
-     "animated": true,
+     "colour": 6,
+     "animated": false,
      "time": {
-      "decode": 0,
-      "exact": 409
-     }
+      "decode": 69,
+      "palette": 713,
+      "score": 682,
+      "nudge": 36,
+      "pack": 447
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 55.861808193138614
+      },
+      {
+       "step": 4,
+       "score": 94.30950411815418
+      },
+      {
+       "step": 6,
+       "score": 93.34936886030559
+      },
+      {
+       "step": 8,
+       "score": 92.03664059084772
+      },
+      {
+       "step": 12,
+       "score": 88.81980713114496
+      },
+      {
+       "step": 20,
+       "score": 82.44579436429838
+      },
+      {
+       "step": 16,
+       "score": 85.90143325431947
+      },
+      {
+       "step": 16,
+       "whole": 85.90143325431947
+      },
+      {
+       "packed": 498821,
+       "oxipng": 476343
+      }
+     ],
+     "how": "step 16",
+     "exactFailed": "The packer refused this file"
     }
    }
   },
@@ -96,23 +130,23 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 3092,
+   "ms": 1490,
    "memory": 157432736,
    "result": {
     "output": 35501,
-    "badge": "No change",
-    "reason": "Already small: a smaller version would save too little to be worth any loss",
-    "exactSize": 35501,
+    "badge": "Looks the same",
+    "score": 100,
+    "width": 600,
+    "height": 1399,
     "detail": {
      "bits": 8,
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 105,
-      "palette": 380,
-      "score": 395,
-      "pack": 972,
-      "exact": 809
+      "decode": 87,
+      "palette": 225,
+      "score": 236,
+      "pack": 692
      },
      "tried": [
       {
@@ -140,7 +174,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 34698,
+   "ms": 19652,
    "memory": 359227392,
    "result": {
     "output": 1955040,
@@ -153,12 +187,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 568,
-      "palette": 1973,
-      "score": 6277,
-      "nudge": 4410,
-      "pack": 13495,
-      "exact": 6684
+      "decode": 391,
+      "palette": 1567,
+      "score": 4364,
+      "nudge": 3082,
+      "pack": 9805
      },
      "tried": [
       {
@@ -203,8 +236,7 @@
       }
      ],
      "how": "step 6"
-    },
-    "exactSize": 4487591
+    }
    }
   },
   {
@@ -213,7 +245,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 3862,
+   "ms": 2408,
    "memory": 52496896,
    "result": {
     "output": 346404,
@@ -226,12 +258,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 91,
-      "palette": 567,
-      "score": 1218,
-      "nudge": 127,
-      "pack": 1250,
-      "exact": 394
+      "decode": 74,
+      "palette": 448,
+      "score": 771,
+      "nudge": 84,
+      "pack": 944
      },
      "tried": [
       {
@@ -268,8 +299,7 @@
       }
      ],
      "how": "step 8"
-    },
-    "exactSize": 688026
+    }
    }
   },
   {
@@ -278,7 +308,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 24323,
+   "ms": 14314,
    "memory": 231997392,
    "result": {
     "output": 1469847,
@@ -291,12 +321,11 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 334,
-      "palette": 2192,
-      "score": 2669,
-      "nudge": 1021,
-      "pack": 11831,
-      "exact": 5544
+      "decode": 261,
+      "palette": 1792,
+      "score": 2121,
+      "nudge": 745,
+      "pack": 9141
      },
      "tried": [
       {
@@ -329,54 +358,6 @@
       }
      ],
      "how": "step 6"
-    },
-    "exactSize": 3306688
-   }
-  },
-  {
-   "name": "Omni-Notes-4.png",
-   "size": 325200,
-   "options": {
-    "mode": "recommended"
-   },
-   "ms": 2691,
-   "memory": 121541248,
-   "result": {
-    "output": 175501,
-    "badge": "Looks the same",
-    "score": 86.1917469850937,
-    "width": 998,
-    "height": 2160,
-    "detail": {
-     "sourceQuality": 96,
-     "trailing": 0,
-     "pictures": 1,
-     "motionPhoto": false,
-     "time": {
-      "decode": 114,
-      "search": 1434,
-      "encode": 564,
-      "check": 51
-     },
-     "tried": [
-      [
-       86,
-       86.22729206367576
-      ],
-      [
-       85,
-       85.6727310285811
-      ],
-      [
-       84,
-       85.34147260440238
-      ]
-     ],
-     "areas": 4,
-     "checked": [
-      86.1917469850937
-     ],
-     "quality": 84
     }
    }
   }

@@ -47,6 +47,7 @@ function findPictures(doc: Doc, skipped: Record<string, number>): Picture[] {
     if (masks.has(ref) || get(doc, d['/ImageMask']) === true) { skip('a mask'); continue; }
     if (d['/SMask'] || d['/Mask'] || d['/SMaskInData']) { skip('has a mask'); continue; }
     if (d['/Decode']) { skip('has its own colour mapping'); continue; }
+    if (width * height > settings.pdf.maxPicturePixels) { skip('too large to change safely'); continue; }
     if (!placed) { skip('not found drawn on a page'); continue; }
     if (get(doc, d['/BitsPerComponent']) !== 8 || !n) { skip('not 8-bit colour or grey'); continue; }
     let found: ReturnType<typeof imageData>; try { found = imageData(doc, ref); } catch { found = undefined; }
@@ -58,7 +59,8 @@ function findPictures(doc: Doc, skipped: Record<string, number>): Picture[] {
     out.push({ ref, dict: d, width, height, channels: n, kind: found.kind, size: found.size, dpi: shown, placed });
   }
   // The biggest pictures first, so a file that runs out of time still gets most of its saving.
-  return out.sort((a, b) => b.size - a.size);
+  let room = settings.pdf.maxPixels;
+  return out.sort((a, b) => b.size - a.size).filter((p) => { const fits = p.width * p.height <= room; if (fits) room -= p.width * p.height; else skip('over the limit for one PDF'); return fits; });
 }
 
 async function pixels(doc: Doc, p: Picture): Promise<{ pixels: Pixels; quality: number; subsample: number }> {
@@ -98,6 +100,7 @@ export async function compressPdf(job: Job): Promise<Result> {
   const { bytes, options, progress } = job, detail: Record<string, unknown> = {}, time: Record<string, number> = {}, late = () => performance.now() > job.deadline;
   detail.time = time;
   const timed = async <T>(name: string, f: () => Promise<T>) => { const t = performance.now(); try { return await f(); } finally { time[name] = Math.round(performance.now() - t + (time[name] ?? 0)); } };
+  if (bytes.length > settings.pdf.maxFileBytes) return { badge: 'Original kept', reason: 'This PDF is too large for this version', detail };
   progress('Reading the PDF');
   const source = await timed('read', () => openPdf(bytes, options.password)), { doc } = source, facts = summary(doc);
   detail.facts = facts; if (source.messages.length) detail.warnings = source.messages.length;

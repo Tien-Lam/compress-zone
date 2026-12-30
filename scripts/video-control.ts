@@ -1,9 +1,9 @@
 /**
  * What a good encoder reaches on the same clips: native x264, searched to the plan's marks. A ceiling, not a product result.
- * node scripts/video-control.ts preset average/p10 clips...
+ * [KEEP=folder] node scripts/video-control.ts preset average/p10 clips...   KEEP saves the smallest version that passes.
  */
 import { execFile } from 'node:child_process';
-import { mkdtempSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { promisify } from 'node:util';
 import { score } from './score.ts';
@@ -25,7 +25,7 @@ await Promise.all([0, 1].map(async () => {
       const crf = Math.round((low + high) / 2), out = join(tmp, `${basename(clip)}-${crf}.mp4`);
       await run('ffmpeg', ['-v', 'error', '-y', '-noautorotate', '-i', clip, '-map', '0:v:0', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-threads', '4', '-fps_mode', 'passthrough', out]);
       const s = (await frames(out, n)).map((b, i) => score(original[i], b, 512, 512)).sort((a, b) => a - b), average = s.reduce((a, b) => a + b) / s.length, p10 = s[Math.floor(s.length / 10)];
-      if (average >= wantAverage && p10 >= wantP10) { low = crf; best = `CRF ${crf}, ${(100 - (100 * (await sizeOf(out) + rest)) / (before + rest)).toFixed(0)}% smaller, ${average.toFixed(1)} / ${p10.toFixed(1)}`; if (high - low === 1) break; } else high = crf - (high - crf === 0 ? 1 : 0);
+      if (average >= wantAverage && p10 >= wantP10) { low = crf; if (process.env.KEEP) copyFileSync(out, join(process.env.KEEP, `${basename(clip).replace(/\.\w+$/, '')}-mark-${wantAverage}.mp4`)); best = `CRF ${crf}, ${(100 - (100 * (await sizeOf(out) + rest)) / (before + rest)).toFixed(0)}% smaller, ${average.toFixed(1)} / ${p10.toFixed(1)}`; if (high - low === 1) break; } else high = crf - (high - crf === 0 ? 1 : 0);
       if (high <= low) break;
     }
     console.log(`${basename(clip).padEnd(30)} ${best}`);

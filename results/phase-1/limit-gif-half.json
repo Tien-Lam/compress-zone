@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-30T15:16:07.928Z",
+ "measured": "2026-12-30T15:39:13.068Z",
  "device": "Linux, 4 cores, chrome, 2 at once",
  "options": {
   "mode": "limit",
@@ -14,7 +14,7 @@
     "mode": "limit",
     "limitBytes": 1517923
    },
-   "ms": 8791,
+   "ms": 8884,
    "memory": 127696544,
    "result": {
     "output": 1125339,
@@ -26,7 +26,7 @@
     "detail": {
      "frames": 30,
      "loops": 0,
-     "exactSeconds": 2.878699999999255,
+     "exactSeconds": 2.669200000000186,
      "tried": [
       {
        "w": 360,
@@ -46,7 +46,7 @@
     "mode": "limit",
     "limitBytes": 957252
    },
-   "ms": 24936,
+   "ms": 22931,
    "memory": 188568448,
    "result": {
     "output": 869300,
@@ -58,7 +58,7 @@
     "detail": {
      "frames": 30,
      "loops": 0,
-     "exactSeconds": 1.9142000000001862,
+     "exactSeconds": 1.392199999999255,
      "tried": [
       {
        "w": 480,
@@ -128,7 +128,7 @@
     "mode": "limit",
     "limitBytes": 1293794
    },
-   "ms": 33238,
+   "ms": 31159,
    "memory": 189346048,
    "result": {
     "output": 1183667,
@@ -140,7 +140,7 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 2.5375,
+     "exactSeconds": 2.8055,
      "tried": [
       {
        "w": 480,
@@ -210,7 +210,7 @@
     "mode": "limit",
     "limitBytes": 2079728
    },
-   "ms": 17024,
+   "ms": 16548,
    "memory": 183438080,
    "result": {
     "output": 1886678,
@@ -222,7 +222,7 @@
     "detail": {
      "frames": 38,
      "loops": 0,
-     "exactSeconds": 3.7710999999996275,
+     "exactSeconds": 3.7630999999996275,
      "tried": [
       {
        "w": 320,
@@ -249,7 +249,7 @@
     "mode": "limit",
     "limitBytes": 1515400
    },
-   "ms": 9717,
+   "ms": 8045,
    "memory": 122792064,
    "result": {
     "output": 1495282,
@@ -261,7 +261,7 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 3.152699999999255,
+     "exactSeconds": 2.8235,
      "tried": [
       {
        "w": 400,
@@ -281,7 +281,7 @@
     "mode": "limit",
     "limitBytes": 1962702
    },
-   "ms": 17735,
+   "ms": 16385,
    "memory": 171913472,
    "result": {
     "output": 1535721,
@@ -293,7 +293,7 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 3.6304000000003724,
+     "exactSeconds": 3.3160999999996275,
      "tried": [
       {
        "w": 270,
@@ -320,7 +320,7 @@
     "mode": "limit",
     "limitBytes": 814349
    },
-   "ms": 7154,
+   "ms": 6839,
    "memory": 102827014,
    "result": {
     "output": 565480,
@@ -332,7 +332,7 @@
     "detail": {
      "frames": 41,
      "loops": 0,
-     "exactSeconds": 1.648,
+     "exactSeconds": 1.6582999999998138,
      "tried": [
       {
        "w": 240,
@@ -359,7 +359,7 @@
     "mode": "limit",
     "limitBytes": 138758
    },
-   "ms": 1328,
+   "ms": 1032,
    "memory": 83974083,
    "result": {
     "output": 135216,
@@ -371,7 +371,7 @@
     "detail": {
      "frames": 42,
      "loops": 0,
-     "exactSeconds": 0.43620000000018627,
+     "exactSeconds": 0.3520999999996275,
      "tried": [
       {
        "w": 245,
@@ -391,25 +391,25 @@
     "mode": "limit",
     "limitBytes": 505245
    },
-   "ms": 65166,
-   "memory": 504019392,
+   "ms": 52552,
+   "memory": 407026112,
    "result": {
     "output": 272695,
     "badge": "High quality",
-    "score": 84.96996327855894,
+    "score": 85.34778038401119,
     "width": 1776,
     "height": 764,
     "exactSize": 1010491,
     "detail": {
      "frames": 55,
      "loops": 0,
-     "exactSeconds": 17.19010000000056,
+     "exactSeconds": 15.410200000000186,
      "tried": [
       {
        "w": 1776,
        "colours": 0,
        "tolerance": 400,
-       "score": 92.65304406371554,
+       "score": 92.6536126176045,
        "size": 846680
       },
       {
@@ -423,7 +423,7 @@
        "w": 1776,
        "colours": 0,
        "tolerance": 3000,
-       "score": 84.96996327855894,
+       "score": 85.34778038401119,
        "size": 272695
       }
      ]
@@ -437,25 +437,25 @@
     "mode": "limit",
     "limitBytes": 131839
    },
-   "ms": 2837,
-   "memory": 350184464,
+   "ms": 2356,
+   "memory": 223306768,
    "result": {
     "output": 99096,
     "badge": "High quality",
-    "score": 85.40054581418505,
+    "score": 85.1408818976127,
     "width": 824,
     "height": 334,
     "exactSize": 146233,
     "detail": {
      "frames": 17,
      "loops": 0,
-     "exactSeconds": 0.9680999999996275,
+     "exactSeconds": 0.8592000000001863,
      "tried": [
       {
        "w": 824,
        "colours": 0,
        "tolerance": 400,
-       "score": 85.40054581418505,
+       "score": 85.1408818976127,
        "size": 99096
       }
      ]
@@ -469,39 +469,39 @@
     "mode": "limit",
     "limitBytes": 117212
    },
-   "ms": 16150,
-   "memory": 600226208,
+   "ms": 13494,
+   "memory": 193378720,
    "result": {
     "output": 76793,
     "badge": "High quality",
-    "score": 74.90964814457885,
+    "score": 80.58687056267229,
     "width": 1776,
     "height": 270,
     "exactSize": 234425,
     "detail": {
      "frames": 37,
      "loops": 0,
-     "exactSeconds": 4.0900999999996275,
+     "exactSeconds": 3.9894000000003724,
      "tried": [
       {
        "w": 1776,
        "colours": 0,
        "tolerance": 400,
-       "score": 94.53283385255418,
+       "score": 94.16798832476569,
        "size": 212032
       },
       {
        "w": 1776,
        "colours": 0,
        "tolerance": 1200,
-       "score": 77.57756675064437,
+       "score": 89.15111174847341,
        "size": 123909
       },
       {
        "w": 1776,
        "colours": 0,
        "tolerance": 3000,
-       "score": 74.90964814457885,
+       "score": 80.58687056267229,
        "size": 76793
       }
      ]
@@ -515,7 +515,7 @@
     "mode": "limit",
     "limitBytes": 179917
    },
-   "ms": 3006,
+   "ms": 2442,
    "memory": 273208120,
    "result": {
     "output": 120898,
@@ -527,7 +527,7 @@
     "detail": {
      "frames": 17,
      "loops": 0,
-     "exactSeconds": 0.9585,
+     "exactSeconds": 0.7972999999998137,
      "tried": [
       {
        "w": 788,

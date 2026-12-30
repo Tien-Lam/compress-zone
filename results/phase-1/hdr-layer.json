@@ -1,0 +1,206 @@
+{
+ "measured": "2026-12-30T15:41:29.418Z",
+ "device": "Linux, 4 cores, chrome, 1 at once",
+ "options": {
+  "mode": "recommended",
+  "target": 70
+ },
+ "medianSaving": 59.38,
+ "files": [
+  {
+   "name": "apple_gainmap_new.jpg",
+   "size": 50824,
+   "options": {
+    "mode": "recommended",
+    "target": 70
+   },
+   "ms": 448,
+   "memory": 65732608,
+   "result": {
+    "output": 20670,
+    "badge": "Looks the same",
+    "score": 70.77896127815775,
+    "width": 384,
+    "height": 512,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 6003,
+     "pictures": 2,
+     "motionPhoto": false,
+     "time": {
+      "decode": 31,
+      "search": 259,
+      "encode": 24,
+      "check": 3
+     },
+     "tried": [
+      [
+       86,
+       83.65090032514556
+      ],
+      [
+       65,
+       72.86377374217852
+      ],
+      [
+       61,
+       70.77896127815775
+      ],
+      [
+       60,
+       69.69407626177494
+      ]
+     ],
+     "areas": 1,
+     "checked": [
+      70.77896127815775
+     ],
+     "quality": 61
+    }
+   }
+  },
+  {
+   "name": "apple_gainmap_old.jpg",
+   "size": 50742,
+   "options": {
+    "mode": "recommended",
+    "target": 70
+   },
+   "ms": 542,
+   "memory": 65732608,
+   "result": {
+    "output": 20588,
+    "badge": "Looks the same",
+    "score": 70.77896127815775,
+    "width": 384,
+    "height": 512,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 5921,
+     "pictures": 2,
+     "motionPhoto": false,
+     "time": {
+      "decode": 24,
+      "search": 341,
+      "encode": 31,
+      "check": 5
+     },
+     "tried": [
+      [
+       86,
+       83.65090032514556
+      ],
+      [
+       65,
+       72.86377374217852
+      ],
+      [
+       61,
+       70.77896127815775
+      ],
+      [
+       60,
+       69.69407626177494
+      ]
+     ],
+     "areas": 1,
+     "checked": [
+      70.77896127815775
+     ],
+     "quality": 61
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-N950F-Note-8.jpg",
+   "size": 7380416,
+   "options": {
+    "mode": "recommended",
+    "target": 70
+   },
+   "ms": 7622,
+   "memory": 268447744,
+   "result": {
+    "output": 4767189,
+    "badge": "Looks the same",
+    "score": 71.28437739957428,
+    "width": 4032,
+    "height": 3024,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 4152360,
+     "pictures": 1,
+     "motionPhoto": true,
+     "time": {
+      "decode": 642,
+      "search": 855,
+      "encode": 4478,
+      "check": 687
+     },
+     "tried": [
+      [
+       86,
+       83.86397113003048
+      ],
+      [
+       64,
+       70.14003367845439
+      ]
+     ],
+     "areas": 4,
+     "checked": [
+      67.89863718717999,
+      71.28437739957428
+     ],
+     "quality": 68
+    }
+   }
+  },
+  {
+   "name": "ultra-hdr-style.jpg",
+   "size": 4163368,
+   "options": {
+    "mode": "recommended",
+    "target": 70
+   },
+   "ms": 8541,
+   "memory": 268447744,
+   "result": {
+    "output": 1548213,
+    "badge": "Looks the same",
+    "score": 71.62375707955252,
+    "width": 3024,
+    "height": 4032,
+    "detail": {
+     "sourceQuality": 93,
+     "trailing": 265424,
+     "pictures": 2,
+     "hdr": "gain map",
+     "motionPhoto": false,
+     "time": {
+      "decode": 582,
+      "search": 1079,
+      "encode": 5446,
+      "check": 647
+     },
+     "tried": [
+      [
+       86,
+       81.60561502396823
+      ],
+      [
+       68,
+       70.14924296883788
+      ]
+     ],
+     "areas": 4,
+     "checked": [
+      65.86315902322148,
+      71.62375707955252
+     ],
+     "quality": 74
+    }
+   }
+  }
+ ]
+}

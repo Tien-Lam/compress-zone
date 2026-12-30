@@ -1,0 +1,1437 @@
+{
+ "measured": "2026-12-30T15:27:50.098Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "limit",
+  "limitBytes": 200000
+ },
+ "medianSaving": 94.43,
+ "files": [
+  {
+   "name": "Apple-iPhone-4S.jpg",
+   "size": 4030142,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 14526,
+   "memory": 223119040,
+   "result": {
+    "output": 177129,
+    "badge": "Visible quality loss",
+    "score": 55.78984459625027,
+    "width": 1304,
+    "height": 978,
+    "exactSize": 3532834,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2018,
+      "decode": 202
+     },
+     "overhead": 12270,
+     "sizes": [
+      3264,
+      2038,
+      1630,
+      1304
+     ],
+     "smallest": 209818,
+     "quality": 51,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Apple-iPhone-5.jpg",
+   "size": 2366947,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 7770,
+   "memory": 312719432,
+   "result": {
+    "output": 193607,
+    "badge": "Visible quality loss",
+    "score": 53.02429150443321,
+    "width": 2611,
+    "height": 1958,
+    "exactSize": 2174571,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1337,
+      "decode": 162
+     },
+     "overhead": 16366,
+     "sizes": [
+      3264,
+      2611
+     ],
+     "quality": 32,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Apple-iPhone-6-plus.jpg",
+   "size": 3676072,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10948,
+   "memory": 287949040,
+   "result": {
+    "output": 199810,
+    "badge": "Visible quality loss",
+    "score": 52.22396994442324,
+    "width": 1420,
+    "height": 1893,
+    "exactSize": 3271047,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1872,
+      "decode": 202
+     },
+     "overhead": 9285,
+     "sizes": [
+      2448,
+      1775,
+      1420
+     ],
+     "smallest": 273304,
+     "quality": 27,
+     "reducedFrom": "2448 x 3264"
+    }
+   }
+  },
+  {
+   "name": "Apple-iPhone-6.jpg",
+   "size": 2590700,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 16612,
+   "memory": 294465748,
+   "result": {
+    "output": 171749,
+    "badge": "Visible quality loss",
+    "score": 60.26962538314343,
+    "width": 1575,
+    "height": 1181,
+    "exactSize": 2356424,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2011,
+      "decode": 231
+     },
+     "overhead": 1046,
+     "leftOut": [
+      "previews and private camera data (19434 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2461,
+      1969,
+      1575
+     ],
+     "smallest": 246484,
+     "belowFloor": 48.59964790386819,
+     "quality": 56,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Blackberry-Z10.jpg",
+   "size": 1477436,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 6117,
+   "memory": 278519452,
+   "result": {
+    "output": 188239,
+    "badge": "Visible quality loss",
+    "score": 52.47738056474258,
+    "width": 2611,
+    "height": 1469,
+    "exactSize": 1364917,
+    "detail": {
+     "sourceQuality": 92,
+     "trailing": 36864,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1086,
+      "decode": 156
+     },
+     "overhead": 448,
+     "leftOut": [
+      "previews and private camera data (36904 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2611
+     ],
+     "quality": 43,
+     "reducedFrom": "3264 x 1836"
+    }
+   }
+  },
+  {
+   "name": "Google-Pixel-2.jpg",
+   "size": 4360452,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 13380,
+   "memory": 277471232,
+   "result": {
+    "output": 184000,
+    "badge": "Visible quality loss",
+    "score": 50.80401521363943,
+    "width": 1392,
+    "height": 1856,
+    "exactSize": 4018407,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2567,
+      "decode": 267
+     },
+     "overhead": 1682,
+     "leftOut": [
+      "previews and private camera data (38216 bytes)"
+     ],
+     "sizes": [
+      3024,
+      1740,
+      1392
+     ],
+     "quality": 43,
+     "reducedFrom": "3024 x 4032"
+    }
+   }
+  },
+  {
+   "name": "HMD_Nokia_8.3_5G_hdr.jpg",
+   "size": 5168013,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 13111,
+   "memory": 291039312,
+   "result": {
+    "output": 197046,
+    "badge": "Visible quality loss",
+    "score": 51.13343964340715,
+    "width": 1822,
+    "height": 1366,
+    "exactSize": 4739296,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 3093,
+      "decode": 276
+     },
+     "overhead": 564,
+     "sizes": [
+      4608,
+      2277,
+      1822
+     ],
+     "quality": 43,
+     "reducedFrom": "4608 x 3456"
+    }
+   }
+  },
+  {
+   "name": "HMD_Nokia_8.3_5G.jpg",
+   "size": 2190194,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 13495,
+   "memory": 323449044,
+   "result": {
+    "output": 189604,
+    "badge": "Visible quality loss",
+    "score": 59.57609094029057,
+    "width": 2949,
+    "height": 1265,
+    "exactSize": 2041310,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2004,
+      "decode": 243
+     },
+     "overhead": 564,
+     "sizes": [
+      4608,
+      3686,
+      2949
+     ],
+     "smallest": 225350,
+     "quality": 49,
+     "reducedFrom": "4608 x 1976"
+    }
+   }
+  },
+  {
+   "name": "HTC-One-M8.jpg",
+   "size": 2978932,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 3676,
+   "memory": 259678208,
+   "result": {
+    "output": 198929,
+    "badge": "Visible quality loss",
+    "score": 50.70402545183666,
+    "width": 2688,
+    "height": 1520,
+    "exactSize": 2857936,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 1525700,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 815,
+      "decode": 86
+     },
+     "overhead": 700,
+     "leftOut": [
+      "previews and private camera data (1564223 bytes)"
+     ],
+     "sizes": [
+      2688
+     ],
+     "quality": 43
+    }
+   }
+  },
+  {
+   "name": "HTC-One.jpg",
+   "size": 1554290,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 7599,
+   "memory": 270135808,
+   "result": {
+    "output": 168721,
+    "badge": "Visible quality loss",
+    "score": 61.906254205774054,
+    "width": 2150,
+    "height": 1216,
+    "exactSize": 1419327,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1084,
+      "decode": 128
+     },
+     "overhead": 874,
+     "leftOut": [
+      "previews and private camera data (34631 bytes)"
+     ],
+     "sizes": [
+      2688,
+      2150
+     ],
+     "belowFloor": 48.76505692446521,
+     "quality": 54,
+     "reducedFrom": "2688 x 1520"
+    }
+   }
+  },
+  {
+   "name": "iphone_hdr_YES.jpg",
+   "size": 1976579,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 11189,
+   "memory": 305363932,
+   "result": {
+    "output": 180086,
+    "badge": "Visible quality loss",
+    "score": 54.179596813053045,
+    "width": 2089,
+    "height": 1567,
+    "exactSize": 1805601,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1543,
+      "decode": 202
+     },
+     "overhead": 1065,
+     "leftOut": [
+      "previews and private camera data (19415 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2611,
+      2089
+     ],
+     "smallest": 242876,
+     "quality": 38,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "iPhone-5s.jpg",
+   "size": 1247708,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 9702,
+   "memory": 360429640,
+   "result": {
+    "output": 193631,
+    "badge": "Visible quality loss",
+    "score": 67.60352139761993,
+    "width": 2611,
+    "height": 1958,
+    "exactSize": 1183848,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1002,
+      "decode": 133
+     },
+     "overhead": 14207,
+     "sizes": [
+      3264,
+      2611
+     ],
+     "belowFloor": 49.417935736305736,
+     "quality": 64,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "LG-G3.jpg",
+   "size": 5618721,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 13606,
+   "memory": 272634060,
+   "result": {
+    "output": 197569,
+    "badge": "Visible quality loss",
+    "score": 50.53255773647882,
+    "width": 1861,
+    "height": 1047,
+    "exactSize": 4843171,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 135561,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 3128,
+      "decode": 247
+     },
+     "overhead": 554,
+     "leftOut": [
+      "previews and private camera data (63990 bytes)"
+     ],
+     "sizes": [
+      4160,
+      2326,
+      1861
+     ],
+     "smallest": 280330,
+     "quality": 32,
+     "reducedFrom": "4160 x 2340"
+    }
+   }
+  },
+  {
+   "name": "Motorola-XT1068-Moto-G.jpg",
+   "size": 1914675,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 5143,
+   "memory": 339980288,
+   "result": {
+    "output": 196080,
+    "badge": "Visible quality loss",
+    "score": 55.432498501608265,
+    "width": 3264,
+    "height": 2448,
+    "exactSize": 1763986,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 44758,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1298,
+      "decode": 134
+     },
+     "overhead": 671,
+     "leftOut": [
+      "previews and private camera data (150590 bytes)"
+     ],
+     "sizes": [
+      3264
+     ],
+     "quality": 49
+    }
+   }
+  },
+  {
+   "name": "Nexus-4.jpg",
+   "size": 2822493,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10191,
+   "memory": 278432008,
+   "result": {
+    "output": 180509,
+    "badge": "Visible quality loss",
+    "score": 50.37230312602395,
+    "width": 1334,
+    "height": 1779,
+    "exactSize": 2576172,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1581,
+      "decode": 216
+     },
+     "overhead": 537,
+     "leftOut": [
+      "previews and private camera data (53383 bytes)"
+     ],
+     "sizes": [
+      2448,
+      1667,
+      1334
+     ],
+     "smallest": 269541,
+     "quality": 43,
+     "reducedFrom": "2448 x 3264"
+    }
+   }
+  },
+  {
+   "name": "Nokia-Lumia-1520.jpg",
+   "size": 4837421,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 17344,
+   "memory": 334017620,
+   "result": {
+    "output": 185989,
+    "badge": "Visible quality loss",
+    "score": 55.810027121284136,
+    "width": 1449,
+    "height": 1933,
+    "exactSize": 4510231,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 3826,
+      "decode": 312
+     },
+     "overhead": 526,
+     "leftOut": [
+      "previews and private camera data (26693 bytes)"
+     ],
+     "sizes": [
+      3744,
+      2265,
+      1812,
+      1449
+     ],
+     "smallest": 219670,
+     "quality": 60,
+     "reducedFrom": "3744 x 4992"
+    }
+   }
+  },
+  {
+   "name": "Nokia-Lumia-800.jpg",
+   "size": 1286767,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 6381,
+   "memory": 339980288,
+   "result": {
+    "output": 189358,
+    "badge": "Visible quality loss",
+    "score": 55.64056182636818,
+    "width": 2448,
+    "height": 3264,
+    "exactSize": 1179344,
+    "detail": {
+     "sourceQuality": 93,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1598,
+      "decode": 159
+     },
+     "overhead": 3714,
+     "leftOut": [
+      "previews and private camera data (20380 bytes)"
+     ],
+     "sizes": [
+      2448
+     ],
+     "quality": 67
+    }
+   }
+  },
+  {
+   "name": "OnePlus8.jpg",
+   "size": 5528597,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 15630,
+   "memory": 259203364,
+   "result": {
+    "output": 176234,
+    "badge": "Visible quality loss",
+    "score": 60.87129963868639,
+    "width": 1204,
+    "height": 903,
+    "exactSize": 4938423,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 262144,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2904,
+      "decode": 333
+     },
+     "overhead": 914,
+     "leftOut": [
+      "previews and private camera data (430898 bytes)"
+     ],
+     "sizes": [
+      4000,
+      1881,
+      1505,
+      1204
+     ],
+     "belowFloor": 46.48440400790374,
+     "quality": 69,
+     "reducedFrom": "4000 x 3000"
+    }
+   }
+  },
+  {
+   "name": "Oppo-R7-Plus.jpg",
+   "size": 1914693,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10094,
+   "memory": 270879928,
+   "result": {
+    "output": 185977,
+    "badge": "Visible quality loss",
+    "score": 54.929942820576116,
+    "width": 1274,
+    "height": 1699,
+    "exactSize": 1811694,
+    "detail": {
+     "sourceQuality": 78,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1446,
+      "decode": 240
+     },
+     "overhead": 17775,
+     "sizes": [
+      3120,
+      1593,
+      1274
+     ],
+     "quality": 48,
+     "reducedFrom": "3120 x 4160"
+    }
+   }
+  },
+  {
+   "name": "Samsung-GT-I9100-Galaxy-SII.jpg",
+   "size": 3308686,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 7683,
+   "memory": 312719432,
+   "result": {
+    "output": 194897,
+    "badge": "Visible quality loss",
+    "score": 53.32666758464035,
+    "width": 2611,
+    "height": 1958,
+    "exactSize": 2999458,
+    "detail": {
+     "sourceQuality": 98,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2358,
+      "decode": 179
+     },
+     "overhead": 643,
+     "leftOut": [
+      "previews and private camera data (51828 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2611
+     ],
+     "quality": 43,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Samsung-GT-I9300-Galaxy-SIII.jpg",
+   "size": 5211201,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10946,
+   "memory": 243236892,
+   "result": {
+    "output": 179827,
+    "badge": "High quality",
+    "score": 73.52288321856398,
+    "width": 1211,
+    "height": 908,
+    "exactSize": 4688123,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2825,
+      "decode": 205
+     },
+     "overhead": 13932,
+     "sizes": [
+      3264,
+      1513,
+      1211
+     ],
+     "belowFloor": 48.9848194130348,
+     "quality": 84,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Samsung-GT-I9505-Galaxy-S4.jpg",
+   "size": 1936020,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 4945,
+   "memory": 372836608,
+   "result": {
+    "output": 180657,
+    "badge": "Visible quality loss",
+    "score": 54.91548107822287,
+    "width": 4128,
+    "height": 2322,
+    "exactSize": 1776549,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1285,
+      "decode": 158
+     },
+     "overhead": 572,
+     "sizes": [
+      4128
+     ],
+     "quality": 47
+    }
+   }
+  },
+  {
+   "name": "Samsung-SC-02C.jpg",
+   "size": 3288225,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 11064,
+   "memory": 305363932,
+   "result": {
+    "output": 183259,
+    "badge": "Visible quality loss",
+    "score": 62.86188960922935,
+    "width": 2089,
+    "height": 1567,
+    "exactSize": 3012272,
+    "detail": {
+     "sourceQuality": 98,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2080,
+      "decode": 193
+     },
+     "overhead": 641,
+     "leftOut": [
+      "previews and private camera data (52474 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2611,
+      2089
+     ],
+     "smallest": 210850,
+     "quality": 59,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G850F-Galaxy-S5-Alpha.jpg",
+   "size": 4360630,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 12419,
+   "memory": 324380592,
+   "result": {
+    "output": 176337,
+    "badge": "Visible quality loss",
+    "score": 61.6116231453812,
+    "width": 2363,
+    "height": 1329,
+    "exactSize": 3978128,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2798,
+      "decode": 347
+     },
+     "overhead": 646,
+     "leftOut": [
+      "previews and private camera data (37516 bytes)"
+     ],
+     "sizes": [
+      4608,
+      2954,
+      2363
+     ],
+     "belowFloor": 48.09840687418023,
+     "quality": 56,
+     "reducedFrom": "4608 x 2592"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G900F-Galaxy-S5.jpg",
+   "size": 5013199,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 12475,
+   "memory": 341265064,
+   "result": {
+    "output": 191053,
+    "badge": "Visible quality loss",
+    "score": 52.20810163238142,
+    "width": 2465,
+    "height": 1386,
+    "exactSize": 4577469,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2712,
+      "decode": 373
+     },
+     "overhead": 705,
+     "leftOut": [
+      "previews and private camera data (20703 bytes)"
+     ],
+     "sizes": [
+      5312,
+      3081,
+      2465
+     ],
+     "smallest": 234899,
+     "quality": 38,
+     "reducedFrom": "5312 x 2988"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G935L-Galaxy-S7-Edge.jpg",
+   "size": 4167727,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 15427,
+   "memory": 305035688,
+   "result": {
+    "output": 169918,
+    "badge": "Visible quality loss",
+    "score": 59.732055844906675,
+    "width": 2286,
+    "height": 1715,
+    "exactSize": 3842287,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 67,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 3128,
+      "decode": 276
+     },
+     "overhead": 915,
+     "leftOut": [
+      "previews and private camera data (29440 bytes)"
+     ],
+     "sizes": [
+      4032,
+      2858,
+      2286
+     ],
+     "quality": 66,
+     "reducedFrom": "4032 x 3024"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G950F-Galaxy-S8.jpg",
+   "size": 22965268,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 16982,
+   "memory": 267394436,
+   "result": {
+    "output": 195382,
+    "badge": "High quality",
+    "score": 72.25792082050916,
+    "width": 1332,
+    "height": 999,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 18469861,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "decode": 408
+     },
+     "exactFailed": "jpegtran: Invalid SOS parameters for sequential JPEG",
+     "overhead": 549,
+     "leftOut": [
+      "previews and private camera data (18470008 bytes)"
+     ],
+     "sizes": [
+      4032,
+      2081,
+      1665,
+      1332
+     ],
+     "belowFloor": 49.77710711293747,
+     "quality": 70,
+     "reducedFrom": "4032 x 3024"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G960F-Galaxy-S9.jpg",
+   "size": 8950694,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 17407,
+   "memory": 217809600,
+   "result": {
+    "output": 176321,
+    "badge": "Visible quality loss",
+    "score": 59.16787991001486,
+    "width": 984,
+    "height": 738,
+    "exactSize": 7599116,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 98,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 4978,
+      "decode": 368
+     },
+     "overhead": 744,
+     "leftOut": [
+      "previews and private camera data (58766 bytes)"
+     ],
+     "sizes": [
+      4032,
+      1538,
+      1230,
+      984
+     ],
+     "smallest": 221989,
+     "quality": 66,
+     "reducedFrom": "4032 x 3024"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G965W-Galaxy-S9-plus.jpg",
+   "size": 1348982,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 12895,
+   "memory": 345166452,
+   "result": {
+    "output": 180562,
+    "badge": "Visible quality loss",
+    "score": 52.17820670456884,
+    "width": 2321,
+    "height": 1741,
+    "exactSize": 1219060,
+    "detail": {
+     "sourceQuality": 89,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2018,
+      "decode": 222
+     },
+     "overhead": 3990,
+     "leftOut": [
+      "previews and private camera data (17711 bytes)"
+     ],
+     "sizes": [
+      4032,
+      2901,
+      2321
+     ],
+     "smallest": 233381,
+     "quality": 43,
+     "reducedFrom": "4032 x 3024"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-J327T1.jpg",
+   "size": 945207,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 9884,
+   "memory": 261111048,
+   "result": {
+    "output": 167742,
+    "badge": "Visible quality loss",
+    "score": 61.41106648980609,
+    "width": 1649,
+    "height": 1236,
+    "exactSize": 915128,
+    "detail": {
+     "sourceQuality": 87,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 771,
+      "decode": 87
+     },
+     "overhead": 711,
+     "leftOut": [
+      "previews and private camera data (21083 bytes)"
+     ],
+     "sizes": [
+      2576,
+      2061,
+      1649
+     ],
+     "belowFloor": 49.81098386081015,
+     "quality": 56,
+     "reducedFrom": "2576 x 1932"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-N900A-Galaxy-Note-3.jpg",
+   "size": 3973471,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 13873,
+   "memory": 265893644,
+   "result": {
+    "output": 183092,
+    "badge": "Visible quality loss",
+    "score": 52.166181240828465,
+    "width": 1759,
+    "height": 989,
+    "exactSize": 3577916,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2364,
+      "decode": 188
+     },
+     "overhead": 901,
+     "leftOut": [
+      "previews and private camera data (28465 bytes)"
+     ],
+     "sizes": [
+      4128,
+      2749,
+      2199,
+      1759
+     ],
+     "smallest": 245889,
+     "quality": 48,
+     "reducedFrom": "4128 x 2322"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-N910F-Galaxy-Note-4.jpg",
+   "size": 6478926,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10213,
+   "memory": 312429728,
+   "result": {
+    "output": 178638,
+    "badge": "Visible quality loss",
+    "score": 50.5470807746024,
+    "width": 2517,
+    "height": 1416,
+    "exactSize": 5970373,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 4544,
+      "decode": 411
+     },
+     "overhead": 19967,
+     "sizes": [
+      5312,
+      2517
+     ],
+     "quality": 43,
+     "reducedFrom": "5312 x 2988"
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-N950F-Note-8.jpg",
+   "size": 7380416,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 13856,
+   "memory": 301203388,
+   "result": {
+    "output": 172051,
+    "badge": "Visible quality loss",
+    "score": 60.3547448069061,
+    "width": 2231,
+    "height": 1673,
+    "exactSize": 7095779,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 4152360,
+     "pictures": 1,
+     "motionPhoto": true,
+     "time": {
+      "exact": 2091,
+      "decode": 309
+     },
+     "overhead": 927,
+     "leftOut": [
+      "previews and private camera data (4202063 bytes)",
+      "the motion clip"
+     ],
+     "sizes": [
+      4032,
+      2788,
+      2231
+     ],
+     "quality": 51,
+     "reducedFrom": "4032 x 3024"
+    }
+   }
+  },
+  {
+   "name": "Sony-D5403-Xperia-Z2.jpg",
+   "size": 3723140,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10300,
+   "memory": 271730856,
+   "result": {
+    "output": 188414,
+    "badge": "Visible quality loss",
+    "score": 51.982778691311054,
+    "width": 2041,
+    "height": 1530,
+    "exactSize": 3400165,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2351,
+      "decode": 164
+     },
+     "overhead": 584,
+     "leftOut": [
+      "previews and private camera data (45078 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2551,
+      2041
+     ],
+     "quality": 44,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Sony-D6603-Xperia-Z3.jpg",
+   "size": 4946346,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 14337,
+   "memory": 225444840,
+   "result": {
+    "output": 173608,
+    "badge": "Visible quality loss",
+    "score": 58.771820162718065,
+    "width": 1069,
+    "height": 802,
+    "exactSize": 4229567,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2294,
+      "decode": 177
+     },
+     "overhead": 588,
+     "leftOut": [
+      "previews and private camera data (25688 bytes)"
+     ],
+     "sizes": [
+      3264,
+      1687,
+      1336,
+      1069
+     ],
+     "smallest": 221015,
+     "quality": 55,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Sony-Ericsson-C905c.jpg",
+   "size": 1625144,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 7509,
+   "memory": 360429640,
+   "result": {
+    "output": 196474,
+    "badge": "Visible quality loss",
+    "score": 58.21712386086587,
+    "width": 2611,
+    "height": 1958,
+    "exactSize": 1496827,
+    "detail": {
+     "sourceQuality": 93,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1528,
+      "decode": 148
+     },
+     "overhead": 562,
+     "leftOut": [
+      "previews and private camera data (23326 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2611
+     ],
+     "smallest": 209055,
+     "quality": 66,
+     "reducedFrom": "3264 x 2448"
+    }
+   }
+  },
+  {
+   "name": "Sony-Ericsson-U10i.jpg",
+   "size": 1522541,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 9852,
+   "memory": 272995516,
+   "result": {
+    "output": 177569,
+    "badge": "Visible quality loss",
+    "score": 53.420057648943036,
+    "width": 2089,
+    "height": 1175,
+    "exactSize": 1401691,
+    "detail": {
+     "sourceQuality": 90,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1295,
+      "decode": 156
+     },
+     "overhead": 574,
+     "leftOut": [
+      "previews and private camera data (178942 bytes)"
+     ],
+     "sizes": [
+      3264,
+      2611,
+      2089
+     ],
+     "smallest": 211965,
+     "quality": 48,
+     "reducedFrom": "3264 x 1836"
+    }
+   }
+  }
+ ]
+}

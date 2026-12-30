@@ -1,10 +1,10 @@
 {
- "measured": "2026-12-30T15:05:13.613Z",
- "device": "Linux, 4 cores, chrome, 2 at once",
+ "measured": "2026-12-30T15:28:16.244Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "recommended"
  },
- "medianSaving": 20.82,
+ "medianSaving": 20.61,
  "files": [
   {
    "name": "photos-150dpi-1.pdf",
@@ -12,7 +12,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 10672,
+   "ms": 7914,
    "memory": 231874704,
    "result": {
     "output": 918803,
@@ -20,12 +20,12 @@
     "score": 85.80432861504356,
     "detail": {
      "time": {
-      "read": 176,
-      "find": 4,
-      "write": 84,
-      "structure": 145,
-      "pictures": 9140,
-      "render": 999
+      "read": 144,
+      "find": 3,
+      "write": 83,
+      "structure": 112,
+      "pictures": 6809,
+      "render": 667
      },
      "facts": {
       "pages": 2,
@@ -47,6 +47,7 @@
      ],
      "changed": 2,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 2,
      "damage": 0.41560471433283114,
      "putBack": 0,
@@ -61,7 +62,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 8631,
+   "ms": 6768,
    "memory": 237299101,
    "result": {
     "output": 764288,
@@ -69,12 +70,12 @@
     "score": 85.60766219010104,
     "detail": {
      "time": {
-      "read": 182,
-      "find": 4,
-      "write": 90,
-      "structure": 138,
-      "pictures": 7390,
-      "render": 727
+      "read": 168,
+      "find": 5,
+      "write": 61,
+      "structure": 107,
+      "pictures": 5824,
+      "render": 511
      },
      "facts": {
       "pages": 1,
@@ -95,6 +96,7 @@
      ],
      "changed": 1,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 0.37969229032209706,
      "putBack": 0,
@@ -109,7 +111,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 11134,
+   "ms": 8746,
    "memory": 231808888,
    "result": {
     "output": 975641,
@@ -117,12 +119,12 @@
     "score": 85.31228600468539,
     "detail": {
      "time": {
-      "read": 126,
-      "find": 6,
-      "write": 80,
-      "structure": 118,
-      "pictures": 9964,
-      "render": 780
+      "read": 153,
+      "find": 3,
+      "write": 75,
+      "structure": 127,
+      "pictures": 7564,
+      "render": 726
      },
      "facts": {
       "pages": 2,
@@ -144,6 +146,7 @@
      ],
      "changed": 2,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 2,
      "damage": 0.48203370483110763,
      "putBack": 0,
@@ -158,7 +161,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6336,
+   "ms": 4315,
    "memory": 262123166,
    "result": {
     "output": 565825,
@@ -166,12 +169,12 @@
     "score": 85.89378641722122,
     "detail": {
      "time": {
-      "read": 124,
-      "find": 26,
-      "write": 71,
-      "structure": 148,
-      "pictures": 5001,
-      "render": 894
+      "read": 70,
+      "find": 2,
+      "write": 59,
+      "structure": 90,
+      "pictures": 3414,
+      "render": 626
      },
      "facts": {
       "pages": 2,
@@ -193,6 +196,7 @@
      ],
      "changed": 2,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 2,
      "damage": 0.27809234563203716,
      "putBack": 0,
@@ -207,7 +211,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 10392,
+   "ms": 7745,
    "memory": 279007338,
    "result": {
     "output": 1171189,
@@ -215,12 +219,12 @@
     "score": 86.80083593416475,
     "detail": {
      "time": {
-      "read": 95,
+      "read": 93,
       "find": 6,
-      "write": 87,
-      "structure": 165,
-      "pictures": 8794,
-      "render": 1185
+      "write": 80,
+      "structure": 129,
+      "pictures": 6651,
+      "render": 722
      },
      "facts": {
       "pages": 2,
@@ -242,6 +246,7 @@
      ],
      "changed": 2,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 2,
      "damage": 0.2522265358257731,
      "putBack": 0,
@@ -256,7 +261,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 9225,
+   "ms": 6277,
    "memory": 269565371,
    "result": {
     "output": 986911,
@@ -264,12 +269,12 @@
     "score": 85.35609222820746,
     "detail": {
      "time": {
-      "read": 84,
-      "find": 6,
-      "write": 73,
-      "structure": 179,
-      "pictures": 7704,
-      "render": 1088
+      "read": 57,
+      "find": 5,
+      "write": 65,
+      "structure": 90,
+      "pictures": 5094,
+      "render": 917
      },
      "facts": {
       "pages": 3,
@@ -292,6 +297,7 @@
      ],
      "changed": 3,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 3,
      "damage": 0.21606106494664834,
      "putBack": 0,
@@ -306,7 +312,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7608,
+   "ms": 5632,
    "memory": 279630949,
    "result": {
     "output": 797116,
@@ -314,12 +320,12 @@
     "score": 85.62199947663841,
     "detail": {
      "time": {
-      "read": 92,
-      "find": 4,
-      "write": 99,
-      "structure": 150,
-      "pictures": 6308,
-      "render": 884
+      "read": 44,
+      "find": 2,
+      "write": 62,
+      "structure": 92,
+      "pictures": 4826,
+      "render": 552
      },
      "facts": {
       "pages": 1,
@@ -340,6 +346,7 @@
      ],
      "changed": 1,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 0.17595977441213728,
      "putBack": 0,
@@ -354,7 +361,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6237,
+   "ms": 4276,
    "memory": 270833233,
    "result": {
     "output": 632543,
@@ -362,12 +369,12 @@
     "score": 87.06343181105777,
     "detail": {
      "time": {
-      "read": 100,
-      "find": 3,
-      "write": 80,
-      "structure": 160,
-      "pictures": 5082,
-      "render": 734
+      "read": 39,
+      "find": 2,
+      "write": 49,
+      "structure": 76,
+      "pictures": 3642,
+      "render": 405
      },
      "facts": {
       "pages": 1,
@@ -388,6 +395,7 @@
      ],
      "changed": 1,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 0.18276524450117831,
      "putBack": 0,
@@ -402,21 +410,20 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 15259,
-   "memory": 366498985,
+   "ms": 9494,
+   "memory": 368223261,
    "result": {
-    "output": 2056992,
+    "output": 2960937,
     "badge": "Looks the same",
     "score": 85.1079483511131,
-    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
     "detail": {
      "time": {
-      "read": 119,
-      "find": 11,
-      "write": 117,
-      "structure": 181,
-      "pictures": 13611,
-      "render": 1091
+      "read": 99,
+      "find": 12,
+      "write": 76,
+      "structure": 132,
+      "pictures": 8235,
+      "render": 875
      },
      "facts": {
       "pages": 2,
@@ -437,9 +444,10 @@
       300
      ],
      "changed": 2,
-     "reducedPictures": 1,
+     "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 1.0500393064082094,
+     "damage": 0.17049353669597547,
      "putBack": 0,
      "score": 85.1079483511131
     },
@@ -452,21 +460,20 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 10977,
-   "memory": 290682003,
+   "ms": 5854,
+   "memory": 364672147,
    "result": {
-    "output": 1198048,
+    "output": 1740330,
     "badge": "Looks the same",
-    "score": 86.15179483682033,
-    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "score": 85.89459992999316,
     "detail": {
      "time": {
-      "read": 106,
-      "find": 9,
-      "write": 112,
-      "structure": 147,
-      "pictures": 9805,
-      "render": 702
+      "read": 60,
+      "find": 6,
+      "write": 55,
+      "structure": 108,
+      "pictures": 5025,
+      "render": 540
      },
      "facts": {
       "pages": 1,
@@ -486,11 +493,12 @@
       300
      ],
      "changed": 1,
-     "reducedPictures": 1,
+     "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 0.5554181705232859,
+     "damage": 0.2083436401388233,
      "putBack": 0,
-     "score": 86.15179483682033
+     "score": 85.89459992999316
     },
     "exactSize": 2187237
    }

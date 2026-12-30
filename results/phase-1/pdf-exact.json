@@ -1,0 +1,844 @@
+{
+ "measured": "2026-12-30T15:34:01.192Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "exact"
+ },
+ "medianSaving": 8.3,
+ "files": [
+  {
+   "name": "photos-150dpi-1.pdf",
+   "size": 1159834,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1509,
+   "memory": 57203983,
+   "result": {
+    "output": 1055861,
+    "badge": "No change",
+    "exactSize": 1055861,
+    "detail": {
+     "time": {
+      "read": 158,
+      "find": 5,
+      "exact": 951,
+      "verify": 193,
+      "write": 45,
+      "structure": 42
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 3.2,
+     "dpi": [
+      150,
+      150
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-150dpi-5.pdf",
+   "size": 923567,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1022,
+   "memory": 56038366,
+   "result": {
+    "output": 825709,
+    "badge": "No change",
+    "exactSize": 825709,
+    "detail": {
+     "time": {
+      "read": 152,
+      "find": 5,
+      "exact": 550,
+      "verify": 154,
+      "write": 25,
+      "structure": 35
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 1.6,
+     "dpi": [
+      150
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-150dpi-9.pdf",
+   "size": 1126927,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1296,
+   "memory": 57066648,
+   "result": {
+    "output": 1032022,
+    "badge": "No change",
+    "exactSize": 1032022,
+    "detail": {
+     "time": {
+      "read": 153,
+      "find": 4,
+      "exact": 727,
+      "verify": 196,
+      "write": 35,
+      "structure": 54
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 3,
+     "dpi": [
+      150,
+      150
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-200dpi-10.pdf",
+   "size": 912084,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1233,
+   "memory": 56101759,
+   "result": {
+    "output": 853610,
+    "badge": "No change",
+    "exactSize": 853610,
+    "detail": {
+     "time": {
+      "read": 74,
+      "find": 4,
+      "exact": 778,
+      "verify": 242,
+      "write": 26,
+      "structure": 38
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 5.4,
+     "dpi": [
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-200dpi-2.pdf",
+   "size": 1391545,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1758,
+   "memory": 58391166,
+   "result": {
+    "output": 1297104,
+    "badge": "No change",
+    "exactSize": 1297104,
+    "detail": {
+     "time": {
+      "read": 73,
+      "find": 4,
+      "exact": 1136,
+      "verify": 351,
+      "write": 36,
+      "structure": 61
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 5.4,
+     "dpi": [
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-200dpi-6.pdf",
+   "size": 1322953,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1626,
+   "memory": 58100263,
+   "result": {
+    "output": 1244976,
+    "badge": "No change",
+    "exactSize": 1244976,
+    "detail": {
+     "time": {
+      "read": 66,
+      "find": 4,
+      "exact": 999,
+      "verify": 342,
+      "write": 45,
+      "structure": 58
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 3,
+     "megapixels": 8.2,
+     "dpi": [
+      200,
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-220dpi-3.pdf",
+   "size": 948246,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1089,
+   "memory": 56257471,
+   "result": {
+    "output": 882295,
+    "badge": "No change",
+    "exactSize": 882295,
+    "detail": {
+     "time": {
+      "read": 83,
+      "find": 4,
+      "exact": 648,
+      "verify": 202,
+      "write": 33,
+      "structure": 50
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 3.4,
+     "dpi": [
+      220
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-220dpi-7.pdf",
+   "size": 799335,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1121,
+   "memory": 55559319,
+   "result": {
+    "output": 748850,
+    "badge": "No change",
+    "exactSize": 748850,
+    "detail": {
+     "time": {
+      "read": 87,
+      "find": 6,
+      "exact": 691,
+      "verify": 182,
+      "write": 36,
+      "structure": 47
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 3.1,
+     "dpi": [
+      220
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-300dpi-4.pdf",
+   "size": 3798205,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3221,
+   "memory": 73792125,
+   "result": {
+    "output": 3522074,
+    "badge": "No change",
+    "exactSize": 3522074,
+    "detail": {
+     "time": {
+      "read": 102,
+      "find": 9,
+      "exact": 2248,
+      "verify": 639,
+      "write": 47,
+      "structure": 63
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 12.7,
+     "dpi": [
+      300,
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-300dpi-8.pdf",
+   "size": 2187156,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 2046,
+   "memory": 70372083,
+   "result": {
+    "output": 2008744,
+    "badge": "No change",
+    "exactSize": 2008744,
+    "detail": {
+     "time": {
+      "read": 71,
+      "find": 4,
+      "exact": 1404,
+      "verify": 389,
+      "write": 41,
+      "structure": 54
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 6.3,
+     "dpi": [
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-1.pdf",
+   "size": 6854204,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 5558,
+   "memory": 101530986,
+   "result": {
+    "output": 6110644,
+    "badge": "No change",
+    "exactSize": 6110644,
+    "detail": {
+     "time": {
+      "read": 110,
+      "find": 15,
+      "exact": 3916,
+      "verify": 1199,
+      "write": 76,
+      "structure": 102
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 16,
+     "dpi": [
+      337,
+      337
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-10.pdf",
+   "size": 4304549,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 4267,
+   "memory": 96955977,
+   "result": {
+    "output": 3952769,
+    "badge": "No change",
+    "exactSize": 3952769,
+    "detail": {
+     "time": {
+      "read": 89,
+      "find": 8,
+      "exact": 2966,
+      "verify": 928,
+      "write": 51,
+      "structure": 84
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 17.6,
+     "dpi": [
+      337,
+      386
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-2.pdf",
+   "size": 4146555,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3736,
+   "memory": 86416377,
+   "result": {
+    "output": 3777386,
+    "badge": "No change",
+    "exactSize": 3777386,
+    "detail": {
+     "time": {
+      "read": 81,
+      "find": 7,
+      "exact": 2547,
+      "verify": 831,
+      "write": 62,
+      "structure": 85
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 12.1,
+     "dpi": [
+      337,
+      251
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-3.pdf",
+   "size": 4361566,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3740,
+   "memory": 119613066,
+   "result": {
+    "output": 4019599,
+    "badge": "No change",
+    "exactSize": 4019599,
+    "detail": {
+     "time": {
+      "read": 105,
+      "find": 9,
+      "exact": 2790,
+      "verify": 619,
+      "write": 44,
+      "structure": 53
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 12.2,
+     "dpi": [
+      416
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-4.pdf",
+   "size": 7127482,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 6340,
+   "memory": 126194807,
+   "result": {
+    "output": 6501474,
+    "badge": "No change",
+    "exactSize": 6501474,
+    "detail": {
+     "time": {
+      "read": 123,
+      "find": 14,
+      "exact": 4692,
+      "verify": 1216,
+      "write": 55,
+      "structure": 63
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 21,
+     "dpi": [
+      337,
+      430
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-5.pdf",
+   "size": 4947466,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3818,
+   "memory": 114362344,
+   "result": {
+    "output": 4230766,
+    "badge": "No change",
+    "exactSize": 4230766,
+    "detail": {
+     "time": {
+      "read": 94,
+      "find": 11,
+      "exact": 2792,
+      "verify": 693,
+      "write": 47,
+      "structure": 69
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 8,
+     "dpi": [
+      337
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-6.pdf",
+   "size": 4013931,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 4803,
+   "memory": 107713800,
+   "result": {
+    "output": 3730186,
+    "badge": "No change",
+    "exactSize": 3730186,
+    "detail": {
+     "time": {
+      "read": 80,
+      "find": 7,
+      "exact": 3521,
+      "verify": 934,
+      "write": 50,
+      "structure": 59
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 3,
+     "megapixels": 22,
+     "dpi": [
+      305,
+      337,
+      337
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-7.pdf",
+   "size": 5014323,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3898,
+   "memory": 147919416,
+   "result": {
+    "output": 4578672,
+    "badge": "No change",
+    "exactSize": 4578672,
+    "detail": {
+     "time": {
+      "read": 105,
+      "find": 12,
+      "exact": 2700,
+      "verify": 814,
+      "write": 56,
+      "structure": 74
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 15.9,
+     "dpi": [
+      497
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-8.pdf",
+   "size": 5529705,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 4648,
+   "memory": 132369562,
+   "result": {
+    "output": 4939609,
+    "badge": "No change",
+    "exactSize": 4939609,
+    "detail": {
+     "time": {
+      "read": 110,
+      "find": 15,
+      "exact": 3481,
+      "verify": 825,
+      "write": 47,
+      "structure": 62
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 12,
+     "dpi": [
+      413
+     ]
+    }
+   }
+  },
+  {
+   "name": "photos-full-9.pdf",
+   "size": 6565488,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 4746,
+   "memory": 117992913,
+   "result": {
+    "output": 5759928,
+    "badge": "No change",
+    "exactSize": 5759928,
+    "detail": {
+     "time": {
+      "read": 97,
+      "find": 20,
+      "exact": 3616,
+      "verify": 772,
+      "write": 48,
+      "structure": 73
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 14.7,
+     "dpi": [
+      389,
+      266
+     ]
+    }
+   }
+  }
+ ]
+}

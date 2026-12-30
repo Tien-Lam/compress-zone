@@ -1,0 +1,110 @@
+# Phase 1 results
+
+30 December 2026. This answers the gates in [the plan](plan.md), section 8. Every measurement is in `results/phase-1/`, by file and device.
+
+**In short:** photos, screenshots, PDF and GIF pass their savings targets on a computer, by a wide margin. Video does not pass here, and could not: this computer has no hardware video encoder, and the plan counts Linux as information only. Nothing has been tried on a phone or in Safari yet, so no gate that names a phone is fully passed.
+
+## The gates
+
+| Type | Needed | Measured | Verdict |
+|---|---|---|---|
+| Photos | 15% median, 30 seconds and 300 MB on the Android phone | **37.6%** over 37 photos. Here it took 6 seconds typically and 18 at worst, with about 270 MB for 12 megapixels. Photos of 14 to 19 megapixels went over, to 345 to 402 MB | **Savings pass. Phone time and memory not tested** |
+| Phone screenshots | 30% median, 30 seconds and 300 MB on the Android phone | **50.9%** over 23 screenshots. Memory was 243 MB or less at normal phone sizes, but 392 MB for one of 2160 x 3840 | **Savings pass. Phone not tested**, and very tall or 4K screenshots are over the memory budget |
+| Ultra HDR and motion photos | HDR layer and motion clip intact | The HDR layer in 3 files, and the motion clip in 1, came out identical byte for byte in both modes. Two of the HDR files are small samples and one was made by us | **Pass on 4 files.** The plan wants more from real phones |
+| PDF, photos up to 300 DPI | 12% median, checks pass on all | **20.6%** over 10 files. Checks passed on all | **Pass** |
+| PDF, photos above 300 DPI | 40% median, checks pass on all | **75.2%** over 10 files. Checks passed on all | **Pass** |
+| Video, per device | Half the clips reach 80 and 70, with a 25% median among them | 0 of 13 clips here, with Chrome's software encoder | **Not tested** on any device that counts |
+| HDR and HEVC video | 15% | No work started, as the plan orders | **Not tested** |
+| GIF | 8% median, every frame decodes in three browsers | **34.5%** over 12 files. Every frame decodes in Chrome and Firefox | **Savings pass. Safari not tested** |
+| Under a size limit | 80% of files fit | See below. Every photo, screenshot, PDF and GIF fitted | **Pass** for images, PDF and GIF. The one video fitted too, at half the width and height and with clear loss |
+
+### Under a size limit
+
+| Files | Limit | Fitted | Labelled "Visible quality loss" |
+|---|---|---|---|
+| Phone photos | 100 KB | 37 of 37 | 37 |
+| Phone photos | 200 KB | 37 of 37 | 35 |
+| Phone screenshots | 100 KB | 23 of 23 | 16 |
+| Phone screenshots | 200 KB | 23 of 23 | 5 |
+| PDFs with photos | 200 KB | 20 of 20 | 20 |
+| PDFs with photos | 1 MB | 20 of 20 | 1 |
+| GIF | Half the original | 12 of 12 | 5 |
+| One-minute 1080p video | 10 MB | 1 of 1 | 1 |
+
+A limit of 100 KB nearly always shows on a 12-megapixel photo. That is honest for this mode, and the label says so.
+
+## What needs a decision or a device
+
+1. **The video marks look too strict for ordinary phone clips.** A good encoder (x264, "medium", not usable in the product) was searched to the same marks. At the plan's 80 and 70, it made 3 of 6 phone clips smaller and the others larger. At 75 and 65 it saved 25 to 70% on 4 of 7. At 70 and 60 it saved 21 to 78% on 7 of 8. The clips were already compressed once by the phone, and matching that noise exactly costs more than the first compression did. Screen recordings are different: 79 to 89% at 80 and 70. The plan asks the owner to judge by eye, so sample clips at each mark are part of the handover. Until then the marks stay as they are.
+2. **Phones.** One Android phone and one iPhone have to open the page. The page needs a private address first, which needs approval.
+3. **A Windows or Mac computer** for video, since a hardware encoder decides that gate.
+
+## Settings after phase 1
+
+All values live in `src/settings.ts`.
+
+| Setting | Value | Status |
+|---|---|---|
+| Photo, PDF photo and GIF score | 85 | Confirmed. Savings are well above the targets at this mark |
+| Video marks | 80 average, 70 for the weakest tenth | **Open**, see above |
+| Size-limit floor | Score of 50, and the smallest dimensions in the plan | Confirmed. Everything fitted without going lower |
+| PDF damage limit | 5 | **Confirmed.** Correct files gave 0.07 to 2.5. Files broken on purpose gave 33 to 123 |
+| Reduce PDF photos above | 300 DPI, to 200 DPI | Confirmed |
+| Extra saving needed over "No change" | 5% of the original | Kept |
+
+**Limits for a job.** These are starting values from this computer. Phones will lower them.
+
+| Limit | Value | Reason |
+|---|---|---|
+| Photo time | 30 seconds | Slowest here was 18 seconds |
+| PDF time | 120 seconds | About 1 to 2 seconds per megapixel of photos. Pages not checked in time keep their original pictures |
+| PDF file size | 100 MB | The file is held several times over while it is read, written and compared |
+| PDF decoded pixels | 100 megapixels in all, 25 in one picture | 100 megapixels is about 120 seconds of work here. One picture of 8 megapixels already peaks near 320 MB |
+| Time to look inside a PDF before starting (phase 3) | 3 seconds | Reading took under 0.7 seconds for all but the largest file |
+| Time to choose a video bitrate | 30 seconds | It took 5 to 24 seconds here for clips of 1 to 12 seconds, and does not grow with length, because only three short sections are tried |
+| Test clip before the first video (phase 4) | 2 seconds | Judgement, to be checked on phones |
+
+**"Typical effect" text for Recommended**
+
+| Type | Text |
+|---|---|
+| Photos | "Usually a third to a half smaller" |
+| Screenshots and graphics | "Usually about half the size" |
+| PDF | "PDFs with photos: usually 15 to 45% smaller, more if the photos are very sharp. Text-only PDFs: a few percent" |
+| GIF | "Usually 10 to 50% smaller" |
+| Video | "Depends on the clip and your device" |
+
+## What else was learned
+
+**PDF**
+- 42 output files were compared with an independent reader (Poppler). Text matched in all, every page looked the same, and `qpdf --check` was clean except for two files whose originals already had the same faults.
+- Forms, links, bookmarks, tags, attachments and language are compared object by object after every write. Signed files are refused. Files with a password work with 40, 128 and 256-bit protection, and keep it.
+- The check inside the picture's entry is needed. A grey photo written as colour passed the damage check, because pdf.js repairs it silently. The entry check caught it.
+- **Many real PDFs save little.** Of 21 unsigned, readable files from the pdf.js test collection, 8 hold pictures with transparency masks, which version 1 leaves alone. Handling pictures that have a mask is the most useful next step for PDF.
+- **The ready-made qpdf build cannot repair damaged files.** Three slightly damaged PDFs that desktop qpdf repairs were refused. Phase 3 should build qpdf itself, which also lets us measure its memory properly.
+
+**Photos and GIF**
+- Phone photos often carry more hidden data than a 100 KB limit allows: one had 18 MB of motion clip, another 151 KB of private camera data. Under a size limit only the camera, date, orientation, location and colour profile are kept when the rest would take over a tenth of the limit, and the result says what was left out.
+- The camera data that some Samsung S8 files hold breaks `jpegtran`, so "No change" returns those untouched.
+- GIFs above about 1 megapixel per frame are slow (over 60 seconds for 55 frames) and use up to about 400 MB. They need a size cap or a progress estimate.
+
+**Video**
+- Mediabunny lost the location and marked an "English" sound track as undetermined. Phase 4 should replace only the picture track and keep the rest of the file's own structure.
+
+**Everything**
+- The quality score was compared with a separate implementation on 12 pictures. From a score of 80 up they agree within 0.6 points. Below 65 ours reads up to 1.7 points higher.
+- Files stay on the device: 15 ways of sending data out were tried from inside the page, and the page's policy stopped all of them. Without the policy, 14 got through. A policy cannot stop a page from navigating to another address, so our own code still has to be reviewed for that.
+- The page ran in Firefox 162 for a photo, a screenshot, two PDFs, a video and GIFs.
+
+## Changes from the plan
+
+- PNG uses our own small colour adjustments and libimagequant. sqz saved about as much but took 36 to 55 seconds.
+- Raw pictures inside a PDF, not only JPEG ones, are turned into JPEG when they pass the same checks.
+- "No change" also repacks the JPEG photos inside a PDF without altering a pixel.
+
+## Not done, and why
+
+- **Comparison with compress1mb and a PDF site.** This work environment is not allowed to reach those sites. It needs that access, or someone to run ten files by hand.
+- **What an iPhone hands over, all phone timings, Safari, hardware video.** These wait for phones, a computer and a private address for the page.
+- **HDR.** Not started, as ordered.
+- **WebP.** Recognised but not compressed yet. It has no gate, and it is part of phase 2.

@@ -410,6 +410,8 @@ Accounts, cloud sync, payments, native apps, batch folders, video editing, OCR, 
 
 ## 12. How sure this is
 
+This section is as it stood before phase 1. What phase 1 measured since is in [phase-1-results.md](phase-1-results.md).
+
 - **Measured in review, in Node or desktop Chrome on Linux:** JPEG, PNG, PDF and GIF savings, the effect of resolution and resizing on scores, hidden video tracks, video with software encoders, scoring memory and time, the grey-photo PDF fault, one encrypted PDF, metadata loss in video, and the security policy. Samples were small and mostly not phone files.
 - **From cited pages:** search volumes, browser support, hosting limits, other tools.
 - **Untested:** every phone, Safari, Firefox, hardware video encoders, HDR, what an iPhone hands over, the `jpegtran` build, signed PDFs, real scans, and the displayed-size step for PDF images.
