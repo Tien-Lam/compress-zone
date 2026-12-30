@@ -140,8 +140,10 @@ export async function compressPdf(job: Job): Promise<Result> {
     /** Writes a set of new images, drops any that fail a check, and returns the file that is left. */
     const finish = async (made: Map<string, Made>): Promise<Uint8Array<ArrayBuffer> | undefined> => {
       if (!made.size) return undefined;
-      let out = await write(made); const first = await inspect(out, made); let dropped = first.wrong;
-      if (first.differences.length) { detail.structure = first.differences; return undefined; }
+      if (options.fault) for (const m of made.values()) Object.assign(m.dict, { 'colour setting': { '/DecodeParms': { '/ColorTransform': 0 } }, inverted: { '/Decode': [1, 0, 1, 0, 1, 0] }, 'grey as colour': { '/ColorSpace': '/DeviceGray' } }[options.fault]);
+      let out = await write(made); const first = await inspect(out, made); let dropped = options.fault ? [] : first.wrong;
+      detail.entryFaults = first.wrong.length;
+      if (first.differences.length && !options.fault) { detail.structure = first.differences; return undefined; }
       progress('Checking every changed page');
       const touched = new Map<number, Picture[]>(); for (const p of found) if (made.has(p.ref)) for (const n of new Set(p.placed.map((x) => x.page))) touched.set(n, [...(touched.get(n) ?? []), p]);
       const worst: number[] = [];
@@ -178,7 +180,7 @@ export async function compressPdf(job: Job): Promise<Result> {
           const s = await pixels(doc, p), size = s.pixels.data.length; hold(size);
           try {
             let m: Made | undefined;
-            if (options.reducePdfImages !== false && Number.isFinite(p.dpi) && p.dpi > settings.pdf.reduceAboveDpi) m = await remake(p, shrink(s.pixels, ...reduced(p, settings.pdf.reduceToDpi)), 86, s.subsample, target, stop);
+            if (options.reducePdfImages !== false && Number.isFinite(p.dpi) && Math.round(p.dpi) > settings.pdf.reduceAboveDpi) m = await remake(p, shrink(s.pixels, ...reduced(p, settings.pdf.reduceToDpi)), 86, s.subsample, target, stop);
             if (m) shrunk++; else m = await remake(p, s.pixels, s.quality, s.subsample, target, stop);
             if (m) made.set(p.ref, m);
           } finally { release(size); }

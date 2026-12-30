@@ -1,0 +1,156 @@
+{
+ "measured": "2026-12-30T15:08:37.580Z",
+ "device": "Linux, 4 cores, chrome, 1 at once",
+ "options": {
+  "mode": "recommended",
+  "fault": "inverted"
+ },
+ "medianSaving": 0,
+ "files": [
+  {
+   "name": "photos-200dpi-10.pdf",
+   "size": 912084,
+   "options": {
+    "mode": "recommended",
+    "fault": "inverted"
+   },
+   "ms": 6282,
+   "memory": 262123166,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 912151,
+    "detail": {
+     "time": {
+      "read": 176,
+      "find": 4,
+      "write": 78,
+      "structure": 119,
+      "pictures": 4383,
+      "render": 1421
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 5.4,
+     "dpi": [
+      200,
+      200
+     ],
+     "changed": 2,
+     "reducedPictures": 0,
+     "entryFaults": 0,
+     "pagesChecked": 2,
+     "damage": 122.69436035795529,
+     "putBack": 2
+    }
+   }
+  },
+  {
+   "name": "photos-220dpi-7.pdf",
+   "size": 799335,
+   "options": {
+    "mode": "recommended",
+    "fault": "inverted"
+   },
+   "ms": 5547,
+   "memory": 270833233,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 799413,
+    "detail": {
+     "time": {
+      "read": 80,
+      "find": 3,
+      "write": 56,
+      "structure": 112,
+      "pictures": 4225,
+      "render": 1011
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 3.1,
+     "dpi": [
+      220
+     ],
+     "changed": 1,
+     "reducedPictures": 0,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 89.62783954917026,
+     "putBack": 1
+    }
+   }
+  },
+  {
+   "name": "photos-full-7.pdf",
+   "size": 5014323,
+   "options": {
+    "mode": "recommended",
+    "fault": "inverted"
+   },
+   "ms": 7051,
+   "memory": 318232120,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 5014402,
+    "detail": {
+     "time": {
+      "read": 113,
+      "find": 7,
+      "write": 79,
+      "structure": 119,
+      "pictures": 5704,
+      "render": 961
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 15.9,
+     "dpi": [
+      497
+     ],
+     "changed": 1,
+     "reducedPictures": 1,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 89.45975624038525,
+     "putBack": 1
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "measured": "2026-12-30T15:07:43.650Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "recommended",
+  "password": "secret"
+ },
+ "medianSaving": 54.55,
+ "files": [
+  {
+   "name": "encrypted-128.pdf",
+   "size": 1431888,
+   "options": {
+    "mode": "recommended",
+    "password": "secret"
+   },
+   "ms": 8879,
+   "memory": 321137027,
+   "result": {
+    "output": 650770,
+    "badge": "Looks the same",
+    "score": 85.40165365598692,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 186,
+      "find": 5,
+      "write": 90,
+      "structure": 136,
+      "pictures": 7532,
+      "render": 790
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 11.6,
+     "dpi": [
+      353
+     ],
+     "changed": 1,
+     "reducedPictures": 1,
+     "pagesChecked": 1,
+     "damage": 0.26181809248141796,
+     "putBack": 0,
+     "score": 85.40165365598692
+    },
+    "exactSize": 1431956
+   }
+  },
+  {
+   "name": "encrypted-256.pdf",
+   "size": 1432351,
+   "options": {
+    "mode": "recommended",
+    "password": "secret"
+   },
+   "ms": 9846,
+   "memory": 321138164,
+   "result": {
+    "output": 651257,
+    "badge": "Looks the same",
+    "score": 85.40165365598692,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 322,
+      "find": 6,
+      "write": 238,
+      "structure": 369,
+      "pictures": 7636,
+      "render": 1149
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 11.6,
+     "dpi": [
+      353
+     ],
+     "changed": 1,
+     "reducedPictures": 1,
+     "pagesChecked": 1,
+     "damage": 0.26181809248141796,
+     "putBack": 0,
+     "score": 85.40165365598692
+    },
+    "exactSize": 1432443
+   }
+  },
+  {
+   "name": "encrypted-40.pdf",
+   "size": 1431887,
+   "options": {
+    "mode": "recommended",
+    "password": "secret"
+   },
+   "ms": 8863,
+   "memory": 321137025,
+   "result": {
+    "output": 650769,
+    "badge": "Looks the same",
+    "score": 85.40165365598692,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 191,
+      "find": 5,
+      "write": 94,
+      "structure": 143,
+      "pictures": 7682,
+      "render": 617
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 11.6,
+     "dpi": [
+      353
+     ],
+     "changed": 1,
+     "reducedPictures": 1,
+     "pagesChecked": 1,
+     "damage": 0.26181809248141796,
+     "putBack": 0,
+     "score": 85.40165365598692
+    },
+    "exactSize": 1431955
+   }
+  }
+ ]
+}

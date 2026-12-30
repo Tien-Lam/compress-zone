@@ -10,8 +10,8 @@ import { parseArgs } from 'node:util';
 
 const { values: v, positionals: [name, mode, ...files] } = parseArgs({ allowPositionals: true, options: { limit: { type: 'string' }, pages: { type: 'string', default: '3' }, keep: { type: 'string' }, engine: { type: 'string', default: 'chrome' }, ms: { type: 'string' }, extra: { type: 'string', default: '{}' }, port: { type: 'string', default: '4173' } } });
 const root = join(import.meta.dirname, '..'), pw = createRequire(import.meta.url)('playwright');
-const server = spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', v.port!, '--strictPort'], { cwd: root, stdio: 'ignore', detached: true });
-const base = `http://localhost:${v.port}/`;
+const base = `http://localhost:${v.port}/`, running = await fetch(base).then(() => true, () => false);
+const server = running ? undefined : spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', v.port!, '--strictPort'], { cwd: root, stdio: 'ignore', detached: true });
 for (let i = 0; ; i++) { try { await fetch(base); break; } catch { if (i > 150) throw new Error('No server: run npm run build first'); await new Promise((r) => setTimeout(r, 100)); } }
 const browser = await (v.engine === 'chrome' ? pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }) : pw[v.engine!].launch());
 const results: Record<string, unknown>[] = [], queue = [...files], options = { mode, ...(v.limit ? { limitBytes: Number(v.limit) } : {}), ...JSON.parse(v.extra!) };
@@ -35,7 +35,7 @@ try {
       console.log(`${basename(f).slice(0, 40).padEnd(40)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x.badge}${x.reason ? ` (${x.reason})` : ''}  score ${x.score?.toFixed(1) ?? '-'}${x.p10 !== undefined ? `/${x.p10.toFixed(1)}` : ''}  exact ${x.exactSize ? (100 - (100 * x.exactSize) / r.size).toFixed(1) : '-'}%`}  ${(r.ms / 1000).toFixed(1)} s  ${(r.memory / 1e6).toFixed(0)} MB`);
     }
   }));
-} finally { await browser.close(); process.kill(-server.pid!); }
+} finally { await browser.close(); if (server) process.kill(-server.pid!); }
 results.sort((a, b) => String(a.name).localeCompare(String(b.name)));
 const saving = results.filter((r) => !r.failed).map((r) => { const x = r.result as { output?: number }; return 100 - (100 * (x.output ?? Number(r.size))) / Number(r.size); }).sort((a, b) => a - b);
 const median = saving.length ? (saving[(saving.length - 1) >> 1] + saving[saving.length >> 1]) / 2 : NaN;

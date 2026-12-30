@@ -9,7 +9,10 @@ export interface Run { code: number; messages: string[]; read(name: string): Uin
 /** One program run in an engine of its own. Exit code 3 means it worked, with warnings about the file. */
 export async function qpdf(args: string[], files: Record<string, Uint8Array | string>): Promise<Run> {
   const messages: string[] = [], note = (t: string) => { messages.push(t); };
-  const engine = await (factory as unknown as (o: object) => Promise<Qpdf>)({ noInitialRun: true, locateFile: () => wasmUrl, print: note, printErr: note });
+  // This build prints only to the console it finds when it starts, so it is given ours for that moment.
+  const { log, error, warn } = console; let engine: Qpdf;
+  console.log = console.error = console.warn = note;
+  try { const starting = (factory as unknown as (o: object) => Promise<Qpdf>)({ noInitialRun: true, locateFile: () => wasmUrl }); Object.assign(console, { log, error, warn }); engine = await starting; } finally { Object.assign(console, { log, error, warn }); }
   let heap = 0; const stop = () => release(heap);
   engine.FS.mkdir('/w');
   for (const [k, v] of Object.entries(files)) engine.FS.writeFile(`/w/${k}`, v);
