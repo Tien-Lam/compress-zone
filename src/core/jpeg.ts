@@ -1,5 +1,5 @@
 import { ascii, concat, indexOf, u16, view } from './bytes.ts';
-import { readExif, type Exif } from './exif.ts';
+import { readExif, slimExif, type Exif } from './exif.ts';
 
 export interface Segment { marker: number; at: number; end: number }
 export interface JpegInfo {
@@ -131,4 +131,14 @@ export function withMetadata(source: Uint8Array, info: JpegInfo, encoded: Uint8A
   const keep = info.segments.filter((s) => isMetadata(s.marker)).map((s) => source.subarray(s.at, s.end));
   const body = own.segments.filter((s) => !isMetadata(s.marker) && s.marker !== 0xee).map((s) => encoded.subarray(s.at, s.end));
   return concat([encoded.subarray(0, 2), ...keep, ...body, new Uint8Array([0xff, 0xd9])]);
+}
+
+/** The same, keeping only a small Exif block and the colour profile. For size limits that the rest would not fit under. */
+export function withSmallMetadata(source: Uint8Array, info: JpegInfo, encoded: Uint8Array): Uint8Array<ArrayBuffer> {
+  const keep: Uint8Array[] = [], own = parseJpeg(encoded);
+  for (const s of info.segments) {
+    if (s.marker === 0xe1 && ascii(source, s.at + 4, 6) === 'Exif\0\0') { const slim = slimExif(source.subarray(s.at + 10, s.end)); if (slim) { const n = slim.length + 8; keep.push(new Uint8Array([0xff, 0xe1, n >> 8, n & 255, 0x45, 0x78, 0x69, 0x66, 0, 0]), slim); } }
+    if (s.marker === 0xe2 && ascii(source, s.at + 4, 11) === 'ICC_PROFILE') keep.push(source.subarray(s.at, s.end));
+  }
+  return concat([encoded.subarray(0, 2), ...keep, ...own.segments.filter((s) => !isMetadata(s.marker) && s.marker !== 0xee).map((s) => encoded.subarray(s.at, s.end)), new Uint8Array([0xff, 0xd9])]);
 }

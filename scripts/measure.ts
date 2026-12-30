@@ -1,20 +1,20 @@
 /**
  * Drives the built test page in Chrome and records what it reports.
- * node scripts/measure.ts <output name> <mode> [--limit bytes] [--pages n] [--keep dir] [--engine firefox] [--ms n] files...
+ * node scripts/measure.ts <output name> <mode> [--limit bytes | --share part-of-original] [--pages n] [--keep dir] [--engine firefox] [--ms n] files...
  */
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const { values: v, positionals: [name, mode, ...files] } = parseArgs({ allowPositionals: true, options: { limit: { type: 'string' }, pages: { type: 'string', default: '3' }, keep: { type: 'string' }, engine: { type: 'string', default: 'chrome' }, ms: { type: 'string' }, extra: { type: 'string', default: '{}' }, port: { type: 'string', default: '4173' } } });
+const { values: v, positionals: [name, mode, ...files] } = parseArgs({ allowPositionals: true, options: { limit: { type: 'string' }, share: { type: 'string' }, pages: { type: 'string', default: '3' }, keep: { type: 'string' }, engine: { type: 'string', default: 'chrome' }, ms: { type: 'string' }, extra: { type: 'string', default: '{}' }, port: { type: 'string', default: '4173' } } });
 const root = join(import.meta.dirname, '..'), pw = createRequire(import.meta.url)('playwright');
 const base = `http://localhost:${v.port}/`, running = await fetch(base).then(() => true, () => false);
 const server = running ? undefined : spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', v.port!, '--strictPort'], { cwd: root, stdio: 'ignore', detached: true });
 for (let i = 0; ; i++) { try { await fetch(base); break; } catch { if (i > 150) throw new Error('No server: run npm run build first'); await new Promise((r) => setTimeout(r, 100)); } }
 const browser = await (v.engine === 'chrome' ? pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }) : pw[v.engine!].launch());
-const results: Record<string, unknown>[] = [], queue = [...files], options = { mode, ...(v.limit ? { limitBytes: Number(v.limit) } : {}), ...JSON.parse(v.extra!) };
+const results: Record<string, unknown>[] = [], queue = [...files]; let options: Record<string, unknown> = { mode, ...(v.limit ? { limitBytes: Number(v.limit) } : {}), ...JSON.parse(v.extra!) };
 if (v.keep) mkdirSync(v.keep, { recursive: true });
 try {
   await Promise.all(Array.from({ length: Math.min(Number(v.pages), files.length) }, async () => {
@@ -22,6 +22,7 @@ try {
     await page.goto(base); await page.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.id = 'feed'; document.body.append(i); });
     for (let f = queue.shift(); f; f = queue.shift()) {
       await page.setInputFiles('#feed', f);
+      if (v.share) options = { ...options, limitBytes: Math.floor(statSync(f).size * Number(v.share)) };
       const r = await page.evaluate(async ([options, keep, ms]: [object, boolean, number | undefined]) => {
         const t = (self as unknown as { testpage: { runJob(f: File, o: object, p: () => void, ms?: number): Promise<{ result?: { output?: Blob | number } }> } }).testpage, file = (document.getElementById('feed') as HTMLInputElement).files![0];
         const o = await t.runJob(file, options, () => {}, ms), out = o.result?.output as Blob | undefined; let data = '';

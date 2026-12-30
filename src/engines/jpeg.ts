@@ -4,7 +4,7 @@ import encFactory from '@jsquash/jpeg/codec/enc/mozjpeg_enc.js';
 import encUrl from '@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm?url';
 import { defaultOptions } from '@jsquash/jpeg/meta.js';
 import { settings } from '../settings.ts';
-import { attachTrailer, parseJpeg, picturesResolve, withMetadata, type JpegInfo } from '../core/jpeg.ts';
+import { attachTrailer, parseJpeg, picturesResolve, withMetadata, withSmallMetadata, type JpegInfo } from '../core/jpeg.ts';
 import { chooseCrops, crop, shrink, type Pixels } from '../core/crops.ts';
 import { hold, release, start } from './meter.ts';
 import { fingerprint, Reference } from './pixels.ts';
@@ -130,13 +130,15 @@ async function limitJpeg(job: Job, info: JpegInfo, source: Pixels, exact: Uint8A
   const limit = job.options.limitBytes!, floor = settings.sizeLimit.floorScore, long = Math.max(source.width, source.height), smallest = Math.min(1, settings.sizeLimit.minLongSide / long);
   if (job.bytes.length <= limit) return { badge: 'Original kept', reason: 'Already under your limit', detail };
   if (exact && exact.length <= limit) return { output: exact, badge: 'No change', exactSize: exact.length, detail };
-  const overhead = info.segments.filter((s) => s.marker >= 0xe0 && s.marker <= 0xfe && s.marker !== 0xee).reduce((n, s) => n + s.end - s.at, 0) + (info.trailingIsPadding ? 0 : info.trailing);
-  detail.overhead = overhead;
-  if (overhead > limit * 0.8) return { badge: 'Original kept', reason: 'The extra data in this file alone is over the limit', detail };
-  const shape = { grey: info.components === 1, subsample: 2, progressive: job.options.progressive }, enc = await jpegEncoder(), scales: number[] = [];
-  for (let s = 1; s > smallest; s *= 0.8) scales.push(s);
-  scales.push(smallest);
-  for (const scale of scales) {
+  // Everything is kept if it takes at most a tenth of the limit. Otherwise previews, private camera data and attached pictures go.
+  const everything = info.segments.filter((s) => s.marker >= 0xe0 && s.marker <= 0xfe && s.marker !== 0xee).reduce((n, s) => n + s.end - s.at, 0) + (info.trailingIsPadding ? 0 : info.trailing), slim = everything > limit * 0.1;
+  const shape = { grey: info.components === 1, subsample: 2, progressive: job.options.progressive }, enc = await jpegEncoder();
+  const dress = (b: Uint8Array) => (slim ? withSmallMetadata(job.bytes, info, b) : attachTrailer(job.bytes, info, withMetadata(job.bytes, info, b)));
+  const sample = encodeWith(enc, { data: new Uint8ClampedArray(64 * 4).fill(255), width: 8, height: 8 }, { ...shape, quality: 50 }), overhead = dress(sample).length - sample.length;
+  detail.overhead = overhead; if (slim) detail.leftOut = [`previews and private camera data (${everything - overhead} bytes)`, ...(info.hdr ? ['the HDR layer'] : []), ...(info.motionPhoto ? ['the motion clip'] : [])];
+  if (overhead > limit * 0.8) { enc.stop(); return { badge: 'Original kept', reason: 'The extra data in this file alone is over the limit', detail }; }
+  const sizes: number[] = []; detail.sizes = sizes;
+  for (let scale = 1, next = 1; ; scale = next) {
     const w = Math.max(1, Math.round(source.width * scale)), h = Math.max(1, Math.round(source.height * scale));
     // A quick look at crops says whether this size can fit at all, before any full encode.
     const p = shrink(source, w, h); if (scale < 1) hold(p.data.length);
@@ -147,23 +149,28 @@ async function limitJpeg(job: Job, info: JpegInfo, source: Pixels, exact: Uint8A
     let low = 10, high = 95;
     for (let i = 0; i < 4; i++) { const q = Math.round((low + high) / 2); if ((await measure(q)).score >= floor) high = q; else low = q; }
     const base = high;
-    const atFloor = await measure(base);
+    const atFloor = await measure(base); sizes.push(w);
+    // Aim for the size that should just fit, instead of stepping down through every size.
+    next = Math.max(smallest, Math.min(scale * 0.8, scale * Math.sqrt(Math.max(0.01, (limit - overhead) / Math.max(1, atFloor.size - overhead))) * 1.1));
     if (atFloor.size * 0.7 <= limit || final) { // detailed crops overstate the size of the whole
       let lo = base, hi = 95, q = base, fits: { bytes: Uint8Array<ArrayBuffer>; q: number } | undefined;
       for (let i = 0; i < 4 && lo <= hi; i++) {
         job.progress(`Trying ${w} x ${h}`);
-        const out = withMetadata(job.bytes, info, encodeWith(enc, p, { ...shape, quality: q })), full = attachTrailer(job.bytes, info, out);
+        const full = dress(encodeWith(enc, p, { ...shape, quality: q }));
         if (full.length <= limit) { if (!fits || full.length > fits.bytes.length) fits = { bytes: full, q }; lo = q + 1; if (full.length > limit * 0.88) break; } else { hi = q - 1; if (q === base) { detail.smallest = full.length; break; } }
         q = fits && i === 0 ? Math.min(hi, Math.round(q + 25 * Math.min(1, Math.log2(limit / full.length)))) : Math.round((lo + hi) / 2);
       }
       if (fits) {
         const result = await decodeJpeg(fits.bytes), check = areas.check === areas.search ? ref : await Reference.of(p, areas.check), score = Math.min(check.score(result), ref.score(result));
+        if (check !== ref) check.free();
+        if (score < floor) { detail.belowFloor = score; ref.free(); if (scale < 1) release(p.data.length); if (final) break; continue; }
         enc.stop(); if (scale < 1) release(p.data.length);
         const reduced = scale < 1, badge = score < settings.badge.high ? 'Visible quality loss' : reduced || score < settings.badge.looksSame ? 'High quality' : 'Looks the same';
         return { output: fits.bytes, badge, score, width: w, height: h, exactSize: exact?.length, detail: { ...detail, quality: fits.q, reducedFrom: reduced ? `${source.width} x ${source.height}` : undefined } };
       }
     }
     ref.free(); if (scale < 1) release(p.data.length);
+    if (final) break;
   }
   enc.stop();
   return { badge: 'Original kept', reason: 'Could not get under your limit', exactSize: exact?.length, detail };
