@@ -7,8 +7,8 @@ export interface Pixels { data: Uint8Array | Uint8ClampedArray; width: number; h
  * Picks where to score: a spread of busy and smooth areas for the search, and different ones for the final check.
  * Positions are multiples of 16 so a crop falls on the same JPEG blocks as the full image.
  */
-export function chooseCrops(p: Pixels): { search: Rect[]; check: Rect[] } {
-  const { size, count, align, wholeBelowPixels } = settings.crops, w = p.width, h = p.height;
+export function chooseCrops(p: Pixels, wholeBelowPixels = settings.crops.wholeBelowPixels): { search: Rect[]; check: Rect[] } {
+  const { size, count, align } = settings.crops, w = p.width, h = p.height;
   if (w * h <= wholeBelowPixels || (w <= size && h <= size)) { const all = [{ x: 0, y: 0, width: w, height: h }]; return { search: all, check: all }; }
   const cw = Math.min(size, w), ch = Math.min(size, h), found: { rect: Rect; detail: number }[] = [];
   const spots = (length: number, crop: number) => {

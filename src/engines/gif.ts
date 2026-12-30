@@ -6,9 +6,8 @@ import { quantize, Reference } from './pixels.ts';
 import { settle } from './settle.ts';
 import type { Job, Result } from './types.ts';
 
-const SAMPLED = 8;
 /** Which frames to score: evenly spread, always including the last. */
-const sampled = (n: number) => [...new Set(Array.from({ length: Math.min(n, SAMPLED) }, (_, i) => Math.round((i * (n - 1)) / Math.max(1, Math.min(n, SAMPLED) - 1))))];
+const sampled = (n: number, most = settings.gif.frames) => [...new Set(Array.from({ length: Math.min(n, most) }, (_, i) => Math.round((i * (n - 1)) / Math.max(1, Math.min(n, most) - 1))))];
 /** The same moments as the reader sees them, limited to one scored area per frame. */
 function pictures(g: Gif, frames: number[]): Pixels[] {
   const out: Pixels[] = [];
@@ -24,8 +23,12 @@ function same(a: Gif, b: Gif): boolean {
 }
 
 /** Worst sampled frame. Small pictures are scored whole, larger ones on four areas. */
-async function judge(refs: Reference[], result: Gif, frames: number[]) { const p = pictures(result, frames); return Math.min(...refs.map((r, i) => r.score(p[i]))); }
-async function references(p: Pixels[]) { const out: Reference[] = []; for (const x of p) out.push(await Reference.of(x, chooseCrops(x).search.slice(0, 2))); return out; }
+async function judge(refs: Reference[], result: Gif, frames: number[]) {
+  let worst = 100; play(result, (c, i) => { const k = frames.indexOf(i); if (k >= 0) worst = Math.min(worst, refs[k].score({ data: c, width: result.width, height: result.height })); });
+  return worst;
+}
+/** Each frame is held as a scoring engine of its own, so large frames keep one area each: the busiest and the smoothest, in turn. */
+async function references(p: Pixels[]) { const out: Reference[] = []; for (const [i, x] of p.entries()) { const { search } = chooseCrops(x, settings.gif.wholeBelowPixels); out.push(await Reference.of(x, [search.at(i % 2 ? -1 : 0)!])); } return out; }
 
 export async function compressGif(job: Job): Promise<Result> {
   const { bytes, options, progress } = job, gif = parseGif(bytes), detail: Record<string, unknown> = { frames: gif.frames.length, loops: gif.loops }, late = () => performance.now() > job.deadline;

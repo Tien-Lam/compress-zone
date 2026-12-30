@@ -22,7 +22,7 @@ export const settings = {
     limitLevels: [[300, 85], [200, 80], [200, 65], [150, 65], [150, 45], [120, 45], [100, 40], [100, 25]] as [dpi: number, quality: number][] },
   video: { sections: 3, sectionSeconds: 2, framesPerSection: 10, maxSteps: 4, startFactor: 0.6, limitGain: 1, stopAboveOriginal: 0.9, minSaving: 0.1 },
   /** Colour tolerance is a weighted squared distance; see core/gif.ts. */
-  gif: { first: 150, maxSteps: 6 },
+  gif: { first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
   sizeLimit: {
     floorScore: 50,
     minLongSide: 800,
