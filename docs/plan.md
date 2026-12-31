@@ -148,7 +148,7 @@ Measured figures come from the review rounds. The samples were small: photos und
 | JPEG | MozJPEG `jpegtran`, **our own WebAssembly build** | [@jsquash/jpeg](https://github.com/jamsinclair/jSquash) (MozJPEG) | IJG, BSD-3-Clause; Apache-2.0 |
 | PNG | @jsquash/oxipng, `optimiseAlpha` off | [sqz](https://www.npmjs.com/package/@joseprio/sqz) true-colour lossy PNG, against libimagequant palette; smallest that passes wins | Apache-2.0; MIT; GPL-3.0-or-later |
 | WebP | @jsquash/webp lossless with `exact: 1`, only when the source is lossless | @jsquash/webp | Apache-2.0 |
-| PDF | [qpdf in WebAssembly](https://www.npmjs.com/package/@neslinesli93/qpdf-wasm) | Photos re-encoded with MozJPEG and put back by qpdf; pages rendered for checks by pdf.js | Apache-2.0, ISC; pdf.js Apache-2.0 |
+| PDF | [qpdf in WebAssembly](https://www.npmjs.com/package/@neslinesli93/qpdf-wasm), with our own packing of fonts, scans and repeated parts | The same, and photos re-encoded with MozJPEG and put back by qpdf; pages rendered for checks by pdf.js | Apache-2.0, ISC; pdf.js Apache-2.0 |
 | Video | Repackage only | [Mediabunny](https://mediabunny.dev/guide/introduction) with the device's own encoder | MPL-2.0 |
 | GIF | Our encoder in exact mode | **Our own lossy GIF encoder** (see below) | Ours |
 | HEIC (after launch) | Not offered | Decode with libheif, save as JPEG | LGPL-3.0 |
@@ -159,7 +159,7 @@ Measured figures come from the review rounds. The samples were small: photos und
 The first review checked the launch engines' licences and found them compatible with AGPL-3.0-or-later. libheif's comes from its npm listing. gifsicle is not: it is GPL version 2 only. Every compiled engine ships its own notice and records the exact source commit, since AGPL requires matching source.
 
 **Not used, and why:**
-- **Ghostscript.** It deleted form fields and accessibility tags in both reviewers' tests, and its download is about 11 MB. No option in this plan uses it.
+- **Ghostscript.** It deleted form fields and accessibility tags in both reviewers' tests, and its download is about 11 MB. No option in this plan uses it. Phase 3 tried it again on 120 real files: see [phase-3-results.md](phase-3-results.md).
 - **ffmpeg.wasm.** Its own docs call it [significantly slower than native](https://docsearch.algolia.com/mcp/docs/repo/ffmpegwasm/ffmpeg.wasm).
 - **sqz for GIF.** Five of six lossy runs failed. It remains a candidate for PNG.
 - **JPEG XL.** Too few apps and upload forms accept it.
@@ -194,7 +194,8 @@ The metric is [fast-ssim2](https://docs.rs/crate/fast-ssim2/0.8.2/source/README.
 - **Damage check, separate from the score:** render every page that contains a changed image at 200 DPI, before and after, and average both down in 8 by 8 blocks. The starting limit is an average difference of 5 out of 255 inside each changed image's area. Measured this way, correct reductions gave 0.5 to 0.9 and a leftover colour setting gave 42 to 82. If an image fails, put back its original data. Phase 1 must confirm the limit, and measure the time and memory of rendering at 200 DPI on the phone.
 - **Rendering in a worker:** pdf.js expects a page, so give it custom `CanvasFactory` and `FilterFactory` options. If the prototype shows that fails, let it draw from the page through its own workers, as a stated exception to section 6. Host its fonts, character maps and WebAssembly files ourselves, and include them in the offline download.
 - If time runs out, put the original images back on unchecked pages.
-- Handle 8-bit RGB and grey photos. Leave black-and-white scans, CMYK and JPEG 2000 alone in version 1. Also skip any image that has `/Mask` or `/SMask`, is itself used as a mask, or is not found drawn on a page.
+- Handle 8-bit RGB and grey photos. Black-and-white scans are packed as lossless JBIG2, and CMYK photos are only packed better. JPEG 2000 is left alone. A photo with a separate mask can change, unless its colours were mixed with a background (`/Matte`). Skip any image that is itself used as a mask, that a stamp or pattern also uses, or that is not found drawn on a page.
+- **Save what nobody sees, in every mode.** Leave out font tables that no PDF reader uses, except in fonts that a form offers for typing. Keep identical pictures, fonts and colour profiles once. Pack streams again.
 - **Find each image's displayed size from the page content.** Walk the drawing commands, track the transform, follow nested forms, and look the name up in the page's resources, which qpdf lists with object numbers. pdf.js uses its own labels, so it is used only for rendering. Use the largest placement. If one cannot be resolved, do not reduce that image.
 - Never turn pages into pictures.
 - If the file is marked PDF/A, keep its own object-stream setting, because the older PDF/A-1 standard does not allow them.
@@ -372,6 +373,8 @@ Linux results are information only for video. Where the targets come from: photo
 - Then a **quiet public version** goes online, with the source public and the owner's approval, to get real devices testing early. A "Report a problem" link offers technical details the user can read and copy, without file names.
 
 ### Phase 3: PDF
+
+**Built.** See [phase-3-results.md](phase-3-results.md). The Android phone part of the gate is untested.
 
 - All three modes, password prompt, signature refusal, structure check.
 - *Gate:* the phase 1 saving holds. The structure check passes on every file. In Recommended mode, every changed image scores 85 or more, measured as section 4 describes. In every mode, every changed image passes the entry check and no page fails the damage check. The 80% size-limit success rate holds. A 20 MB scan finishes on the Android phone without a crash, within a time set from phase 1 (starting point: 2 minutes).

@@ -24,7 +24,7 @@ export const text = {
     custom: { name: 'My settings', says: 'You choose the quality and size for each type' },
   } satisfies Record<Mode, { name: string; says: string }>,
   modeOrder: ['recommended', 'limit', 'exact', 'custom'] as Mode[],
-  effect: { photo: 'Photos: usually a third to a half smaller', png: 'Screenshots: usually about half the size', webp: 'WebP: depends on how it was saved', gif: 'GIFs: usually 10 to 50% smaller', pdf: 'PDFs: anywhere from a few percent to three quarters smaller' },
+  effect: { photo: 'Photos: usually a third to a half smaller', png: 'Screenshots: usually about half the size', webp: 'WebP: depends on how it was saved', gif: 'GIFs: usually 10 to 50% smaller', pdf: 'PDFs: usually 5 to 40% smaller, more with large photos' },
   limitFor: { picture: 'Largest size for each picture', gif: 'Largest size for each GIF', pdf: 'Largest size for each PDF' },
   otherSize: 'Other size', unit: 'Unit',
   badLimit: 'Type a size above zero',

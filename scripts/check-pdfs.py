@@ -7,11 +7,13 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 report, outputs, sources = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3:]
 def run(*a): return subprocess.run(a, capture_output=True, timeout=120)
-def draw(tool, path, page, password):
+# These programs skip pixels when they shrink a sharp photo, so busy ones differ at a low resolution for no fault of the file. A changed photo is drawn sharp and averaged down.
+def draw(tool, path, page, password, sharp):
+    dpi = '200' if sharp else '80'
     with tempfile.TemporaryDirectory() as d:
-        if tool == 'poppler': run('pdftoppm', '-r', '80', '-png', '-upw', password, '-f', str(page), '-l', str(page), path, d + '/p')
-        else: run('mutool', 'draw', '-q', '-r', '80', '-p', password, '-o', d + '/p.png', path, str(page))
-        f = os.listdir(d); return np.asarray(Image.open(d + '/' + f[0]).convert('RGB')).astype(int) if f else None
+        if tool == 'poppler': run('pdftoppm', '-r', dpi, '-png', '-upw', password, '-f', str(page), '-l', str(page), path, d + '/p')
+        else: run('mutool', 'draw', '-q', '-r', dpi, '-p', password, '-o', d + '/p.png', path, str(page))
+        f = os.listdir(d); x = Image.open(d + '/' + f[0]).convert('RGB') if f else None; return None if x is None else np.asarray(x.reduce(5) if sharp else x).astype(int)
 def structure(path, password):
     r = run('qpdf', '--password=' + password, '--json=2', '--json-key=qpdf', path); objects = json.loads(r.stdout)['qpdf'][1] if r.stdout else {}; n = dict.fromkeys(('pages', 'links', 'fields', 'tags', 'bookmarks', 'files'), 0)
     def walk(d):
@@ -42,7 +44,7 @@ def check(f):
     pages, worst = a['pages'], {}
     for tool in ('poppler', 'mupdf'):
         for page in sorted({1, 2, 3, pages // 2, pages} & set(range(1, pages + 1))):
-            x, y = draw(tool, src, page, pw), draw(tool, out, page, pw)
+            sharp = r['badge'] != 'No change'; x, y = draw(tool, src, page, pw, sharp), draw(tool, out, page, pw, sharp)
             if x is None: continue
             if y is None or x.shape != y.shape: bad.append(f'{tool} page {page} is gone'); continue
             d = np.abs(x - y); worst[tool] = max(worst.get(tool, 0), d.max() if r['badge'] == 'No change' else d.mean())

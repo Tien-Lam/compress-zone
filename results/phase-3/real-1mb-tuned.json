@@ -1,0 +1,1798 @@
+{
+ "measured": "2026-12-31T05:47:24.505Z",
+ "device": "Linux, 4 cores, chrome, 4 at once",
+ "options": {
+  "mode": "limit",
+  "limitBytes": 1000000
+ },
+ "medianSaving": 0,
+ "files": [
+  {
+   "name": "0000001.pdf",
+   "size": 673459,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 8098,
+   "memory": 50648292,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 469976,
+    "detail": {
+     "time": {
+      "read": 333,
+      "repack": 4948,
+      "find": 36,
+      "write": 130,
+      "structure": 115,
+      "draw scans": 2346
+     },
+     "facts": {
+      "pages": 13,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 13
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 13
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000014.pdf",
+   "size": 1295391,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 1795,
+   "memory": 40096940,
+   "result": {
+    "output": 808495,
+    "badge": "No change",
+    "exactSize": 808495,
+    "detail": {
+     "time": {
+      "read": 279,
+      "repack": 610,
+      "find": 51,
+      "write": 321,
+      "structure": 328
+     },
+     "facts": {
+      "pages": 19,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 4,
+      "fonts": 44,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000065.pdf",
+   "size": 731808,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 3306,
+   "memory": 50123091,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 635941,
+    "detail": {
+     "time": {
+      "read": 388,
+      "repack": 723,
+      "find": 122,
+      "write": 321,
+      "structure": 250,
+      "draw scans": 1289
+     },
+     "facts": {
+      "pages": 191,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 8,
+      "packed": 4,
+      "scans": 1
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 3,
+      "a mask": 1,
+      "too small to matter": 5
+     },
+     "pictures": 19,
+     "megapixels": 1.6,
+     "dpi": [
+      136,
+      198,
+      198,
+      197,
+      150,
+      198,
+      198,
+      198,
+      198,
+      150,
+      198,
+      198,
+      197,
+      198,
+      198,
+      198,
+      198,
+      197,
+      198
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000101.pdf",
+   "size": 1341348,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 23634,
+   "memory": 184835863,
+   "result": {
+    "output": 671748,
+    "score": 64.59358451491771,
+    "exactSize": 1340437,
+    "reason": "Photos reduced to 150 DPI",
+    "badge": "Visible quality loss",
+    "detail": {
+     "time": {
+      "read": 263,
+      "repack": 13,
+      "find": 16,
+      "write": 218,
+      "structure": 230,
+      "render": 3699
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 3,
+     "megapixels": 10.8,
+     "dpi": [
+      200,
+      200,
+      200
+     ],
+     "rest": 1471,
+     "entryFaults": 0,
+     "pagesChecked": 3,
+     "damage": 1.6222960069444445,
+     "putBack": 0,
+     "changedPages": [
+      1,
+      2,
+      3
+     ],
+     "level": [
+      150,
+      65
+     ],
+     "changed": 3
+    }
+   }
+  },
+  {
+   "name": "0000172.pdf",
+   "size": 343974,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 938,
+   "memory": 35735239,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 116409,
+    "detail": {
+     "time": {
+      "read": 106,
+      "repack": 354,
+      "find": 68,
+      "write": 162,
+      "structure": 127
+     },
+     "facts": {
+      "pages": 13,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 102,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 2,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000206.pdf",
+   "size": 4963297,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 10834,
+   "memory": 66822189,
+   "result": {
+    "output": 3729639,
+    "badge": "No change",
+    "reason": "Could not get under your limit",
+    "exactSize": 3729639,
+    "missed": true,
+    "detail": {
+     "time": {
+      "read": 185,
+      "repack": 2502,
+      "find": 390,
+      "write": 3576,
+      "structure": 494,
+      "draw scans": 3505
+     },
+     "facts": {
+      "pages": 8,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 50,
+      "scans": 7
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 41,
+      "a mask": 48
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": [],
+     "rest": 3729639
+    }
+   }
+  },
+  {
+   "name": "0000235.pdf",
+   "size": 1799945,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 22825,
+   "memory": 172517003,
+   "result": {
+    "output": 965157,
+    "score": 53.60171573558831,
+    "exactSize": 1791876,
+    "badge": "Visible quality loss",
+    "detail": {
+     "time": {
+      "read": 170,
+      "repack": 333,
+      "find": 40,
+      "write": 243,
+      "structure": 178,
+      "render": 7477
+     },
+     "facts": {
+      "pages": 16,
+      "formFields": 0,
+      "links": 5,
+      "otherAnnotations": 0,
+      "tags": 304,
+      "bookmarks": 16,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 1,
+      "fonts": 0,
+      "packed": 2,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 1,
+      "not 8-bit colour or grey": 2,
+      "too small to matter": 1
+     },
+     "pictures": 14,
+     "megapixels": 6.4,
+     "dpi": [
+      220,
+      220,
+      220,
+      145,
+      72,
+      220,
+      220,
+      120,
+      94,
+      192,
+      220,
+      164,
+      96,
+      118
+     ],
+     "rest": 94201,
+     "entryFaults": 0,
+     "pagesChecked": 16,
+     "damage": 1.3294296018697613,
+     "putBack": 0,
+     "changedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "level": [
+      300,
+      85
+     ],
+     "changed": 12
+    }
+   }
+  },
+  {
+   "name": "0000254.pdf",
+   "size": 1074201,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 3009,
+   "memory": 46846358,
+   "result": {
+    "output": 857051,
+    "badge": "No change",
+    "exactSize": 857051,
+    "detail": {
+     "time": {
+      "read": 97,
+      "repack": 10,
+      "find": 8,
+      "write": 135,
+      "structure": 115,
+      "exact": 1719,
+      "verify": 677
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 3,
+     "megapixels": 11.2,
+     "dpi": [
+      200,
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000265.pdf",
+   "size": 375801,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 771,
+   "memory": 36033723,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 215581,
+    "detail": {
+     "time": {
+      "read": 77,
+      "repack": 287,
+      "find": 78,
+      "write": 122,
+      "structure": 114
+     },
+     "facts": {
+      "pages": 9,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 16,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 2,
+      "packed": 10,
+      "scans": 0
+     },
+     "skipped": {
+      "too small to matter": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000290.pdf",
+   "size": 432014,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 261,
+   "memory": 36204701,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 431677,
+    "detail": {
+     "time": {
+      "read": 54,
+      "repack": 3,
+      "find": 6,
+      "write": 79,
+      "structure": 37
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 7.7,
+     "dpi": [
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000302.pdf",
+   "size": 1945980,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 1804,
+   "memory": 41796204,
+   "result": {
+    "output": 1290929,
+    "badge": "No change",
+    "reason": "Could not get under your limit",
+    "exactSize": 1290929,
+    "missed": true,
+    "detail": {
+     "time": {
+      "read": 118,
+      "repack": 965,
+      "find": 37,
+      "write": 207,
+      "structure": 370
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 12,
+      "fonts": 0,
+      "packed": 16,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 15,
+      "not 8-bit colour or grey": 22,
+      "not found drawn on a page": 3
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": [],
+     "rest": 1290929
+    }
+   }
+  },
+  {
+   "name": "0000317.pdf",
+   "size": 420478,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 771,
+   "memory": 36151578,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 265567,
+    "detail": {
+     "time": {
+      "read": 178,
+      "repack": 171,
+      "find": 33,
+      "write": 186,
+      "structure": 91
+     },
+     "facts": {
+      "pages": 14,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 270,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 4,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 3,
+     "megapixels": 4.4,
+     "dpi": [
+      200,
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000335.pdf",
+   "size": 3747181,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 63374,
+   "memory": 231238717,
+   "result": {
+    "output": 693984,
+    "score": 53.64421344372243,
+    "exactSize": 3701056,
+    "reason": "Photos reduced to 150 DPI",
+    "badge": "Visible quality loss",
+    "detail": {
+     "time": {
+      "read": 143,
+      "repack": 47,
+      "find": 80,
+      "write": 277,
+      "structure": 217,
+      "render": 5549
+     },
+     "facts": {
+      "pages": 5,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 9,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 5,
+     "megapixels": 43.5,
+     "dpi": [
+      300,
+      300,
+      300,
+      300,
+      300
+     ],
+     "rest": 23921,
+     "entryFaults": 0,
+     "pagesChecked": 5,
+     "damage": 1.0271329991798555,
+     "putBack": 0,
+     "changedPages": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": [
+      150,
+      65
+     ],
+     "changed": 5
+    }
+   }
+  },
+  {
+   "name": "0000345.pdf",
+   "size": 7064225,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 93139,
+   "memory": 200772600,
+   "result": {
+    "output": 1172663,
+    "score": 50.31079158986236,
+    "exactSize": 6256992,
+    "missed": true,
+    "reason": "Could not get under your limit",
+    "badge": "Visible quality loss",
+    "detail": {
+     "time": {
+      "read": 226,
+      "repack": 22824,
+      "find": 1098,
+      "write": 395,
+      "structure": 1995,
+      "render": 5762
+     },
+     "facts": {
+      "pages": 56,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 13,
+      "scans": 0
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 89,
+      "too small to matter": 1
+     },
+     "pictures": 33,
+     "megapixels": 22.9,
+     "dpi": [
+      300,
+      145,
+      146,
+      113,
+      112,
+      114,
+      157,
+      103,
+      141,
+      161,
+      76,
+      148,
+      99,
+      127,
+      119,
+      116,
+      115,
+      120,
+      125,
+      134
+     ],
+     "rest": 360355,
+     "entryFaults": 0,
+     "pagesChecked": 30,
+     "damage": 4.310901988636363,
+     "putBack": 0,
+     "changedPages": [
+      1,
+      7,
+      9,
+      10,
+      15,
+      18,
+      20,
+      21,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      43,
+      45,
+      47,
+      48,
+      49,
+      51,
+      52,
+      54
+     ],
+     "level": [
+      100,
+      25
+     ],
+     "changed": 33
+    }
+   }
+  },
+  {
+   "name": "0000389.pdf",
+   "size": 388227,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 1070,
+   "memory": 36074989,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 151916,
+    "detail": {
+     "time": {
+      "read": 174,
+      "repack": 267,
+      "find": 58,
+      "write": 284,
+      "structure": 193
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 2,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 51,
+      "fonts": 0,
+      "packed": 8,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 0.1,
+     "dpi": [
+      220,
+      149
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000433.pdf",
+   "size": 596637,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 866,
+   "memory": 36628169,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 164411,
+    "detail": {
+     "time": {
+      "read": 81,
+      "repack": 430,
+      "find": 14,
+      "write": 129,
+      "structure": 90
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 173,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 5,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 1,
+      "has a mask that is tied to its pixels": 1,
+      "a mask": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000475.pdf",
+   "size": 493638,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 5196,
+   "memory": 36677381,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 362661,
+    "detail": {
+     "time": {
+      "read": 30,
+      "repack": 2269,
+      "find": 1,
+      "write": 82,
+      "structure": 45,
+      "draw scans": 2690
+     },
+     "facts": {
+      "pages": 4,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 4
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 4
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000520.pdf",
+   "size": 3368713,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 27818,
+   "memory": 93303028,
+   "result": {
+    "output": 1777911,
+    "score": 50.12058068985246,
+    "exactSize": 3057263,
+    "missed": true,
+    "reason": "Could not get under your limit",
+    "badge": "Visible quality loss",
+    "detail": {
+     "time": {
+      "read": 93,
+      "repack": 10494,
+      "find": 218,
+      "write": 756,
+      "structure": 1782,
+      "render": 7721
+     },
+     "facts": {
+      "pages": 58,
+      "formFields": 0,
+      "links": 6,
+      "otherAnnotations": 0,
+      "tags": 1505,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 15,
+      "packed": 45,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 7,
+      "has a mask that is tied to its pixels": 7,
+      "too small to matter": 1
+     },
+     "pictures": 31,
+     "megapixels": 9.8,
+     "dpi": [
+      254,
+      254,
+      259,
+      253,
+      193,
+      217,
+      148,
+      174,
+      114,
+      220,
+      260,
+      220,
+      162,
+      220,
+      113,
+      119,
+      96,
+      113,
+      123,
+      86
+     ],
+     "rest": 1480370,
+     "entryFaults": 0,
+     "pagesChecked": 21,
+     "damage": 4.622991452991453,
+     "putBack": 0,
+     "changedPages": [
+      8,
+      9,
+      10,
+      19,
+      22,
+      26,
+      30,
+      36,
+      37,
+      38,
+      41,
+      44,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      55,
+      56,
+      57
+     ],
+     "level": [
+      100,
+      25
+     ],
+     "changed": 29
+    }
+   }
+  },
+  {
+   "name": "0000536.pdf",
+   "size": 711407,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 455,
+   "memory": 37370462,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 704700,
+    "detail": {
+     "time": {
+      "read": 45,
+      "repack": 119,
+      "find": 18,
+      "write": 95,
+      "structure": 69
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 1,
+      "otherAnnotations": 0,
+      "tags": 67,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 3,
+     "megapixels": 5.5,
+     "dpi": [
+      220,
+      220,
+      219
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000605.pdf",
+   "size": 1397553,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 9521,
+   "memory": 53306902,
+   "result": {
+    "output": 868857,
+    "badge": "No change",
+    "exactSize": 868857,
+    "detail": {
+     "time": {
+      "read": 59,
+      "repack": 7436,
+      "find": 6,
+      "write": 190,
+      "structure": 150,
+      "draw scans": 1541
+     },
+     "facts": {
+      "pages": 49,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 49
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 49
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000650.pdf",
+   "size": 2971179,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 59485,
+   "memory": 189239770,
+   "result": {
+    "output": 1329053,
+    "score": 50.137494633565595,
+    "exactSize": 2984750,
+    "missed": true,
+    "reason": "Could not get under your limit",
+    "badge": "Visible quality loss",
+    "detail": {
+     "time": {
+      "read": 507,
+      "repack": 7300,
+      "find": 167,
+      "write": 1311,
+      "structure": 1556,
+      "render": 6107
+     },
+     "facts": {
+      "pages": 36,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 1,
+      "fonts": 0,
+      "packed": 15,
+      "scans": 4
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 7,
+      "a mask": 4,
+      "too small to matter": 9
+     },
+     "pictures": 30,
+     "megapixels": 21.1,
+     "dpi": [
+      150,
+      180,
+      181,
+      150,
+      197,
+      150,
+      184,
+      150,
+      150,
+      150,
+      117,
+      150,
+      225,
+      150,
+      150,
+      150,
+      218,
+      150,
+      149,
+      200
+     ],
+     "rest": 931203,
+     "entryFaults": 0,
+     "pagesChecked": 22,
+     "damage": 3.5825420298879203,
+     "putBack": 0,
+     "changedPages": [
+      1,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      30,
+      31,
+      33
+     ],
+     "level": [
+      100,
+      25
+     ],
+     "changed": 30
+    }
+   }
+  },
+  {
+   "name": "0000669.pdf",
+   "size": 591783,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 623,
+   "memory": 36910999,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 588711,
+    "detail": {
+     "time": {
+      "read": 57,
+      "repack": 226,
+      "find": 20,
+      "write": 126,
+      "structure": 76
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 87,
+      "bookmarks": 8,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 7,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 1,
+      "too small to matter": 1
+     },
+     "pictures": 2,
+     "megapixels": 8.9,
+     "dpi": [
+      301,
+      216
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000693.pdf",
+   "size": 1244289,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 3679,
+   "memory": 63823958,
+   "result": {
+    "output": 1183416,
+    "score": 63.77618783499465,
+    "exactSize": 1241769,
+    "missed": true,
+    "reason": "Could not get under your limit",
+    "badge": "Visible quality loss",
+    "detail": {
+     "time": {
+      "read": 65,
+      "repack": 312,
+      "find": 17,
+      "write": 298,
+      "structure": 242,
+      "render": 2179
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 1,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 2,
+      "scans": 0
+     },
+     "skipped": {
+      "has its own colour mapping": 1
+     },
+     "pictures": 2,
+     "megapixels": 1,
+     "dpi": [
+      300,
+      300
+     ],
+     "rest": 1178701,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 2.1368930137844613,
+     "putBack": 0,
+     "changedPages": [
+      1
+     ],
+     "level": [
+      100,
+      25
+     ],
+     "changed": 2
+    }
+   }
+  },
+  {
+   "name": "0000742.pdf",
+   "size": 300283,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 736,
+   "memory": 35719175,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 232430,
+    "detail": {
+     "time": {
+      "read": 55,
+      "repack": 275,
+      "find": 102,
+      "write": 86,
+      "structure": 109
+     },
+     "facts": {
+      "pages": 13,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 182,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 1,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000764.pdf",
+   "size": 396008,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 851,
+   "memory": 36476498,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 194576,
+    "detail": {
+     "time": {
+      "read": 92,
+      "repack": 249,
+      "find": 76,
+      "write": 197,
+      "structure": 136
+     },
+     "facts": {
+      "pages": 15,
+      "formFields": 0,
+      "links": 53,
+      "otherAnnotations": 0,
+      "tags": 1500,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 5,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000775.pdf",
+   "size": 812099,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 1521,
+   "memory": 38209253,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 687801,
+    "detail": {
+     "time": {
+      "read": 97,
+      "repack": 895,
+      "find": 99,
+      "write": 130,
+      "structure": 171
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 400,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 11,
+      "scans": 0
+     },
+     "skipped": {
+      "has its own colour mapping": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000815.pdf",
+   "size": 844667,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 328,
+   "memory": 37894323,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 843369,
+    "detail": {
+     "time": {
+      "read": 44,
+      "repack": 33,
+      "find": 13,
+      "write": 80,
+      "structure": 66
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 12,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 16.8,
+     "dpi": [
+      300,
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000901.pdf",
+   "size": 408490,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 543,
+   "memory": 36184949,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 388162,
+    "detail": {
+     "time": {
+      "read": 42,
+      "repack": 208,
+      "find": 11,
+      "write": 87,
+      "structure": 81
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 1,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 1,
+      "packed": 6,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 1
+     },
+     "pictures": 5,
+     "megapixels": 2,
+     "dpi": [
+      101,
+      207,
+      198,
+      88,
+      80
+     ]
+    }
+   }
+  },
+  {
+   "name": "0000952.pdf",
+   "size": 471873,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 768,
+   "memory": 36205095,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 130374,
+    "detail": {
+     "time": {
+      "read": 85,
+      "repack": 263,
+      "find": 59,
+      "write": 94,
+      "structure": 63
+     },
+     "facts": {
+      "pages": 6,
+      "formFields": 0,
+      "links": 7,
+      "otherAnnotations": 0,
+      "tags": 313,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 2,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "0000989.pdf",
+   "size": 503952,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1000000
+   },
+   "ms": 858,
+   "memory": 36369538,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "exactSize": 166891,
+    "detail": {
+     "time": {
+      "read": 57,
+      "repack": 474,
+      "find": 44,
+      "write": 110,
+      "structure": 76
+     },
+     "facts": {
+      "pages": 5,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 277,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 4,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  }
+ ]
+}
