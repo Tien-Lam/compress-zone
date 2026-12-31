@@ -34,3 +34,14 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v5
+  try:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-save --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node scripts/live-test.ts https://tien-lam.github.io/compress-zone/ ${GITHUB_SHA::7}

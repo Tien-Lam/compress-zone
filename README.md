@@ -28,6 +28,7 @@ npm run check          types
 npm test               unit tests
 npm run app-test       uses the app the way a person would, offline included (add -- firefox or -- webkit)
 npm run page-test      uses the test page the way a person would (needs Playwright, after npm run build)
+node scripts/live-test.ts <url>  uses the published app, as the publish workflow does each time
 npm run knobs-test     tries settings chosen by hand on real files, and checks sizes and labels (needs npm run testfiles)
 npm run leak-test      tries to send files off the device, from the page and from its workers
 ```
