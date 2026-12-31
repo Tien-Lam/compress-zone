@@ -3,7 +3,7 @@ import { change, encodeGif, moments, mostChanged, parseGif, play, thinned, type 
 import { chooseCrops, crop, hasAlpha, shrink, type Pixels, type Rect } from '../core/crops.ts';
 import { hold } from './meter.ts';
 import { quantize, Reference } from './pixels.ts';
-import { fit, grade, settle } from './settle.ts';
+import { finishLimit, fit, grade, settle } from './settle.ts';
 import type { Job, Result } from './types.ts';
 
 /** Which frames to score: evenly spread, always including the last. */
@@ -168,7 +168,7 @@ async function limitGif(job: Job, gif: Gif, exact: Uint8Array<ArrayBuffer> | und
   if (exact && exact.length <= limit) return { output: exact, badge: 'No change', exactSize: exact.length, detail };
   const smallest = Math.min(1, settings.sizeLimit.minGifWidth / gif.width), original = pictures(gif, frames), scales: number[] = [];
   for (let s = 1; s > smallest; s *= 0.8) scales.push(s); scales.push(smallest);
-  let least = Infinity; const late = () => performance.now() > job.deadline;
+  let least = Infinity, closest: Result | undefined, closestFrom = gif; const late = () => performance.now() > job.deadline;
   for (const scale of scales) {
     const last = scale === scales.at(-1); if (late() && !last) continue;
     const w = Math.round(gif.width * scale), h = Math.round(gif.height * scale), refs = await references(original.map((p) => shrink(p, w, h)));
@@ -180,9 +180,11 @@ async function limitGif(job: Job, gif: Gif, exact: Uint8Array<ArrayBuffer> | und
         const file = encodeGif(g, tolerance), result = parseGif(file), sampledScore = await judge(refs, result, frames), score = Math.min(sampledScore, await judgeWorst(g, result, sampledScore < floor || file.length > limit)); tried.push({ w, colours, tolerance, score, size: file.length });
         least = Math.min(least, score >= floor ? file.length : Infinity);
         if (score < floor) break;
+        const made: Result = { output: file, badge: grade(score, true), score, width: w, height: h, exactSize: exact?.length, detail: { ...detail, reducedFrom: scale < 1 ? `${gif.width} x ${gif.height}` : undefined } };
+        if (!closest || file.length < (closest.output as Uint8Array).length) { closest = { ...made, missed: true }; closestFrom = g; }
         if (file.length <= limit) {
           for (const r of refs) r.free();
-          return { output: file, badge: score < settings.badge.high ? 'Visible quality loss' : 'High quality', score, width: w, height: h, exactSize: exact?.length, detail: { ...detail, reducedFrom: scale < 1 ? `${gif.width} x ${gif.height}` : undefined } };
+          return made;
         }
         over = file.length;
       }
@@ -190,5 +192,7 @@ async function limitGif(job: Job, gif: Gif, exact: Uint8Array<ArrayBuffer> | und
     }
     for (const r of refs) r.free();
   }
-  return { badge: 'Original kept', reason: 'Could not get under your limit', exactSize: exact?.length, detail: { ...detail, smallest: least } };
+  // While searching, versions over the limit get a quicker check. The one that is offered gets the full one.
+  if (closest) { closest.score = Math.min(closest.score!, await judgeWorst(closestFrom, parseGif(closest.output as Uint8Array), false)); closest.badge = grade(closest.score, true); }
+  return finishLimit(job.bytes.length, exact, closest, { ...detail, smallest: least });
 }

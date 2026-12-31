@@ -3,13 +3,13 @@ import type { Facts, Kind } from '../core/inspect.ts';
 import { startWorker } from '../engines/asset.ts';
 import type { Mode, Options } from '../engines/types.ts';
 import { groupOf, readKnobs, showKnobs, tellKnobs } from './knobs.ts';
-import { inspectFile, runJob, type Outcome } from './run.ts';
+import { inspectFile, runJob, type Outcome } from '../jobs/run.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 interface Row { file: File; via: string; facts: Facts; li: HTMLLIElement; outcomes: Outcome[] }
 const rows: Row[] = [];
 let running: AbortController | undefined;
-const supported = ['jpeg', 'png', 'gif', 'pdf', 'mp4', 'mov', 'webm'];
+const supported = ['jpeg', 'png', 'gif', 'webp', 'pdf', 'mp4', 'mov', 'webm'];
 
 const size = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n < 1e7 ? 2 : 1)} MB` : n >= 1000 ? `${(n / 1000).toFixed(n < 1e4 ? 1 : 0)} KB` : `${n} bytes`);
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') => { const e = document.createElement(tag); e.textContent = text; if (className) e.className = className; return e; };

@@ -1,0 +1,261 @@
+{
+ "measured": "2026-12-31T04:05:49.313Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "exact",
+  "removePrivate": true
+ },
+ "medianSaving": 0.65,
+ "files": [
+  {
+   "name": "clip-1440.gif",
+   "size": 3035847,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1970,
+   "memory": 2916000,
+   "result": {
+    "output": 3016695,
+    "badge": "No change",
+    "exactSize": 3016695,
+    "detail": {
+     "frames": 30,
+     "loops": 0,
+     "exactSeconds": 1.6235,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "clip-720p.gif",
+   "size": 1914505,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1746,
+   "memory": 3888000,
+   "result": {
+    "output": 1909931,
+    "badge": "No change",
+    "exactSize": 1909931,
+    "detail": {
+     "frames": 30,
+     "loops": 0,
+     "exactSeconds": 1.361399999999907,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "clip-iphone.gif",
+   "size": 2587589,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2138,
+   "memory": 4665600,
+   "result": {
+    "output": 2570780,
+    "badge": "No change",
+    "exactSize": 2570780,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 1.6005,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "clip-live.gif",
+   "size": 4159457,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3440,
+   "memory": 5180160,
+   "result": {
+    "output": 4132500,
+    "badge": "No change",
+    "exactSize": 4132500,
+    "detail": {
+     "frames": 38,
+     "loops": 0,
+     "exactSeconds": 2.977600000000093,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "clip-phone-a.gif",
+   "size": 3030800,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3261,
+   "memory": 3254400,
+   "result": {
+    "output": 2991873,
+    "badge": "No change",
+    "exactSize": 2991873,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 2.7599000000003726,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "clip-portrait.gif",
+   "size": 3925404,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3350,
+   "memory": 4665600,
+   "result": {
+    "output": 3892869,
+    "badge": "No change",
+    "exactSize": 3892869,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 2.8391999999997206,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "clip-thermal.gif",
+   "size": 1628699,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1615,
+   "memory": 2688006,
+   "result": {
+    "output": 1626052,
+    "badge": "No change",
+    "exactSize": 1626052,
+    "detail": {
+     "frames": 41,
+     "loops": 0,
+     "exactSeconds": 1.2853999999999068,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "iss634.gif",
+   "size": 277517,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 596,
+   "memory": 2185155,
+   "result": {
+    "output": 228111,
+    "badge": "No change",
+    "exactSize": 228111,
+    "detail": {
+     "frames": 42,
+     "loops": 0,
+     "exactSeconds": 0.463,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "terminalizer-demo.gif",
+   "size": 1010491,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 11637,
+   "memory": 74627520,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "exactSize": 1010491,
+    "detail": {
+     "frames": 55,
+     "loops": 0,
+     "exactSeconds": 9.013399999999907
+    }
+   }
+  },
+  {
+   "name": "terminalizer-floating.gif",
+   "size": 263679,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1281,
+   "memory": 4678672,
+   "result": {
+    "output": 146233,
+    "badge": "No change",
+    "exactSize": 146233,
+    "detail": {
+     "frames": 17,
+     "loops": 0,
+     "exactSeconds": 1.0200999999996274,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "terminalizer-install.gif",
+   "size": 234425,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2826,
+   "memory": 17742240,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "exactSize": 234425,
+    "detail": {
+     "frames": 37,
+     "loops": 0,
+     "exactSeconds": 2.0385999999996276
+    }
+   }
+  },
+  {
+   "name": "terminalizer-window.gif",
+   "size": 359835,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1256,
+   "memory": 3724088,
+   "result": {
+    "output": 233640,
+    "badge": "No change",
+    "exactSize": 233640,
+    "detail": {
+     "frames": 17,
+     "loops": 0,
+     "exactSeconds": 1.0236999999997205,
+     "leftOut": []
+    }
+   }
+  }
+ ]
+}

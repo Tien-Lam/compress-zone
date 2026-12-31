@@ -1,0 +1,1106 @@
+{
+ "measured": "2026-12-31T03:57:58.773Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "exact",
+  "removePrivate": true
+ },
+ "medianSaving": 9.93,
+ "files": [
+  {
+   "name": "apple_gainmap_new.jpg",
+   "size": 50824,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 95,
+   "memory": 16973824,
+   "result": {
+    "output": 45784,
+    "badge": "No change",
+    "exactSize": 45784,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 6003,
+     "pictures": 2,
+     "hdr": "gain map",
+     "motionPhoto": false,
+     "time": {
+      "exact": 51,
+      "verify": 24
+     },
+     "leftOut": [
+      "Apple’s brightness setting for HDR, so HDR may look a little different"
+     ]
+    }
+   }
+  },
+  {
+   "name": "apple_gainmap_old.jpg",
+   "size": 50742,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 103,
+   "memory": 16973824,
+   "result": {
+    "output": 45702,
+    "badge": "No change",
+    "exactSize": 45702,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 5921,
+     "pictures": 2,
+     "hdr": "gain map",
+     "motionPhoto": false,
+     "time": {
+      "exact": 53,
+      "verify": 29
+     },
+     "leftOut": [
+      "Apple’s brightness setting for HDR, so HDR may look a little different"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Apple-iPhone-4S.jpg",
+   "size": 4030142,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2279,
+   "memory": 70254592,
+   "result": {
+    "output": 3520752,
+    "badge": "No change",
+    "exactSize": 3520752,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1719,
+      "verify": 506
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Apple-iPhone-5.jpg",
+   "size": 2366947,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2123,
+   "memory": 60489728,
+   "result": {
+    "output": 2158393,
+    "badge": "No change",
+    "exactSize": 2158393,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1626,
+      "verify": 452
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Apple-iPhone-6-plus.jpg",
+   "size": 3676072,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2181,
+   "memory": 62652416,
+   "result": {
+    "output": 3264554,
+    "badge": "No change",
+    "exactSize": 3264554,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1675,
+      "verify": 445
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Apple-iPhone-6.jpg",
+   "size": 2590700,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2016,
+   "memory": 60817408,
+   "result": {
+    "output": 2336150,
+    "badge": "No change",
+    "exactSize": 2336150,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1525,
+      "verify": 439
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Blackberry-Z10.jpg",
+   "size": 1477436,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1248,
+   "memory": 50855936,
+   "result": {
+    "output": 1327715,
+    "badge": "No change",
+    "exactSize": 1327715,
+    "detail": {
+     "sourceQuality": 92,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 894,
+      "verify": 307
+     },
+     "leftOut": [
+      "extra pictures or data stored after the photo (37 KB)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Canon-EOS-450D.jpg",
+   "size": 2797589,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2225,
+   "memory": 102825984,
+   "result": {
+    "output": 2635267,
+    "badge": "No change",
+    "exactSize": 2635267,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1565,
+      "verify": 624
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "DJI-Phantom-4-1.jpg",
+   "size": 5040733,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3236,
+   "memory": 109838336,
+   "result": {
+    "output": 4575888,
+    "badge": "No change",
+    "exactSize": 4575888,
+    "detail": {
+     "sourceQuality": 91,
+     "trailing": 290109,
+     "pictures": 2,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2531,
+      "verify": 641
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Google-Pixel-2.jpg",
+   "size": 4360452,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3141,
+   "memory": 93519872,
+   "result": {
+    "output": 3979283,
+    "badge": "No change",
+    "exactSize": 3979283,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2326,
+      "verify": 772
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "HMD_Nokia_8.3_5G_hdr.jpg",
+   "size": 5168013,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3509,
+   "memory": 121241600,
+   "result": {
+    "output": 4738818,
+    "badge": "No change",
+    "exactSize": 4738818,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2676,
+      "verify": 788
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "HMD_Nokia_8.3_5G.jpg",
+   "size": 2190194,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1736,
+   "memory": 68222976,
+   "result": {
+    "output": 2040832,
+    "badge": "No change",
+    "exactSize": 2040832,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1270,
+      "verify": 435
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "HTC-One-M8.jpg",
+   "size": 2978932,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 966,
+   "memory": 31391744,
+   "result": {
+    "output": 1293219,
+    "badge": "No change",
+    "exactSize": 1293219,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 699,
+      "verify": 240
+     },
+     "leftOut": [
+      "extra pictures or data stored after the photo (1526 KB)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "HTC-One.jpg",
+   "size": 1554290,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1046,
+   "memory": 31588352,
+   "result": {
+    "output": 1384028,
+    "badge": "No change",
+    "exactSize": 1384028,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 743,
+      "verify": 268
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "iphone_hdr_YES.jpg",
+   "size": 1976579,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1434,
+   "memory": 59768832,
+   "result": {
+    "output": 1785327,
+    "badge": "No change",
+    "exactSize": 1785327,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1092,
+      "verify": 318
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "iPhone-5s.jpg",
+   "size": 1247708,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1255,
+   "memory": 58523648,
+   "result": {
+    "output": 1169829,
+    "badge": "No change",
+    "exactSize": 1169829,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 876,
+      "verify": 342
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "LG-G3.jpg",
+   "size": 5618721,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3105,
+   "memory": 87228416,
+   "result": {
+    "output": 4778833,
+    "badge": "No change",
+    "exactSize": 4778833,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2430,
+      "verify": 630
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Motorola-XT1068-Moto-G.jpg",
+   "size": 1914675,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1492,
+   "memory": 59375616,
+   "result": {
+    "output": 1612919,
+    "badge": "No change",
+    "exactSize": 1612919,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1056,
+      "verify": 409
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Nexus-4.jpg",
+   "size": 2822493,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1686,
+   "memory": 61210624,
+   "result": {
+    "output": 2522414,
+    "badge": "No change",
+    "exactSize": 2522414,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1177,
+      "verify": 480
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Nokia-Lumia-1520.jpg",
+   "size": 4837421,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3408,
+   "memory": 140050432,
+   "result": {
+    "output": 4483186,
+    "badge": "No change",
+    "exactSize": 4483186,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2512,
+      "verify": 855
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Nokia-Lumia-800.jpg",
+   "size": 1286767,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1677,
+   "memory": 82378752,
+   "result": {
+    "output": 1158018,
+    "badge": "No change",
+    "exactSize": 1158018,
+    "detail": {
+     "sourceQuality": 93,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1245,
+      "verify": 401
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "OnePlus8.jpg",
+   "size": 5528597,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3111,
+   "memory": 103284736,
+   "result": {
+    "output": 4506817,
+    "badge": "No change",
+    "exactSize": 4506817,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2372,
+      "verify": 689
+     },
+     "leftOut": [
+      "extra pictures or data stored after the photo (262 KB)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Oppo-R7-Plus.jpg",
+   "size": 1914693,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1977,
+   "memory": 94699520,
+   "result": {
+    "output": 1794081,
+    "badge": "No change",
+    "exactSize": 1794081,
+    "detail": {
+     "sourceQuality": 78,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1364,
+      "verify": 585
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-GT-I9100-Galaxy-SII.jpg",
+   "size": 3308686,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2200,
+   "memory": 69992448,
+   "result": {
+    "output": 2947193,
+    "badge": "No change",
+    "exactSize": 2947193,
+    "detail": {
+     "sourceQuality": 98,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1677,
+      "verify": 487
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-GT-I9300-Galaxy-SIII.jpg",
+   "size": 5211201,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2246,
+   "memory": 93126656,
+   "result": {
+    "output": 4674379,
+    "badge": "No change",
+    "exactSize": 4674379,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1731,
+      "verify": 466
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-GT-I9505-Galaxy-S4.jpg",
+   "size": 1936020,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1587,
+   "memory": 71106560,
+   "result": {
+    "output": 1776165,
+    "badge": "No change",
+    "exactSize": 1776165,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1212,
+      "verify": 344
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SC-02C.jpg",
+   "size": 3288225,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2032,
+   "memory": 70057984,
+   "result": {
+    "output": 2959363,
+    "badge": "No change",
+    "exactSize": 2959363,
+    "detail": {
+     "sourceQuality": 98,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1543,
+      "verify": 453
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G850F-Galaxy-S5-Alpha.jpg",
+   "size": 4360630,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2921,
+   "memory": 108527616,
+   "result": {
+    "output": 3940172,
+    "badge": "No change",
+    "exactSize": 3940172,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2295,
+      "verify": 590
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G900F-Galaxy-S5.jpg",
+   "size": 5013199,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3288,
+   "memory": 120586240,
+   "result": {
+    "output": 4556267,
+    "badge": "No change",
+    "exactSize": 4556267,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2413,
+      "verify": 830
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G935L-Galaxy-S7-Edge.jpg",
+   "size": 4167727,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3228,
+   "memory": 105381888,
+   "result": {
+    "output": 3812138,
+    "badge": "No change",
+    "exactSize": 3812138,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 2623,
+      "verify": 571
+     },
+     "leftOut": [
+      "extra pictures or data stored after the photo (1 KB)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G950F-Galaxy-S8.jpg",
+   "size": 22965268,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2085,
+   "memory": 85721088,
+   "result": {
+    "badge": "No change",
+    "reason": "This file could not be rewritten safely",
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {},
+     "exactFailed": "jpegtran: Invalid SOS parameters for sequential JPEG",
+     "leftOut": [
+      "extra pictures or data stored after the photo (18470 KB)"
+     ]
+    },
+    "output": 4494935
+   }
+  },
+  {
+   "name": "Samsung-SM-G960F-Galaxy-S9.jpg",
+   "size": 8950694,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 4446,
+   "memory": 136708096,
+   "result": {
+    "output": 7539812,
+    "badge": "No change",
+    "exactSize": 7539812,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 3554,
+      "verify": 840
+     },
+     "leftOut": [
+      "extra pictures or data stored after the photo (1 KB)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-G965W-Galaxy-S9-plus.jpg",
+   "size": 1348982,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2015,
+   "memory": 124583936,
+   "result": {
+    "output": 1200151,
+    "badge": "No change",
+    "exactSize": 1200151,
+    "detail": {
+     "sourceQuality": 89,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1473,
+      "verify": 511
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-J327T1.jpg",
+   "size": 945207,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 895,
+   "memory": 36896768,
+   "result": {
+    "output": 893558,
+    "badge": "No change",
+    "exactSize": 893558,
+    "detail": {
+     "sourceQuality": 87,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 614,
+      "verify": 257
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-N900A-Galaxy-Note-3.jpg",
+   "size": 3973471,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2554,
+   "memory": 74645504,
+   "result": {
+    "output": 3548756,
+    "badge": "No change",
+    "exactSize": 3548756,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1939,
+      "verify": 574
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-N910F-Galaxy-Note-4.jpg",
+   "size": 6478926,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 4477,
+   "memory": 123404288,
+   "result": {
+    "output": 5950594,
+    "badge": "No change",
+    "exactSize": 5950594,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 3594,
+      "verify": 839
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Samsung-SM-N950F-Note-8.jpg",
+   "size": 7380416,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2279,
+   "memory": 91422720,
+   "result": {
+    "output": 2892995,
+    "badge": "No change",
+    "exactSize": 2892995,
+    "detail": {
+     "sourceQuality": 96,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1668,
+      "verify": 566
+     },
+     "leftOut": [
+      "the motion clip, because it can hold the location as well"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sony-D5403-Xperia-Z2.jpg",
+   "size": 3723140,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2210,
+   "memory": 62914560,
+   "result": {
+    "output": 3354709,
+    "badge": "No change",
+    "exactSize": 3354709,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1695,
+      "verify": 484
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Sony-D6603-Xperia-Z3.jpg",
+   "size": 4946346,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 2492,
+   "memory": 87097344,
+   "result": {
+    "output": 4203497,
+    "badge": "No change",
+    "exactSize": 4203497,
+    "detail": {
+     "sourceQuality": 95,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1905,
+      "verify": 540
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Sony-E5823-Xperia-Z5.jpg",
+   "size": 2006177,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 15,
+   "memory": 0,
+   "failed": "Location and camera data could not be removed. Damaged JPEG"
+  },
+  {
+   "name": "Sony-Ericsson-C905c.jpg",
+   "size": 1625144,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1522,
+   "memory": 67043328,
+   "result": {
+    "output": 1473145,
+    "badge": "No change",
+    "exactSize": 1473145,
+    "detail": {
+     "sourceQuality": 93,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 1154,
+      "verify": 338
+     },
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "Sony-Ericsson-U10i.jpg",
+   "size": 1522541,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1209,
+   "memory": 50659328,
+   "result": {
+    "output": 1222381,
+    "badge": "No change",
+    "exactSize": 1222381,
+    "detail": {
+     "sourceQuality": 90,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 881,
+      "verify": 296
+     },
+     "leftOut": []
+    }
+   }
+  }
+ ]
+}

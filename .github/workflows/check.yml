@@ -13,3 +13,24 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+  # Uses the built app the way a person does. Playwright's WebKit on a Mac is the closest thing to Safari that can run here.
+  app:
+    name: app in ${{ matrix.browser }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: chromium, os: ubuntu-latest }
+          - { browser: firefox, os: ubuntu-latest }
+          - { browser: webkit, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - run: node scripts/fetch-testfiles.ts photos/Apple-iPhone-6.jpg screenshots/NewPipe-00.png webp/webpvp8l.webp webp/Animation-Lossy.webp hdr/apple_gainmap_new.jpg
+      - run: node scripts/app-test.ts ${{ matrix.browser }}

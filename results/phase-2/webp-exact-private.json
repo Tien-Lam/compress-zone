@@ -1,0 +1,339 @@
+{
+ "measured": "2026-12-31T04:04:22.218Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "exact",
+  "removePrivate": true
+ },
+ "medianSaving": 1.05,
+ "files": [
+  {
+   "name": "Alpha-Lossless-1.webp",
+   "size": 92312,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 554,
+   "memory": 25516352,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "exactSize": 93526,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": true
+    }
+   }
+  },
+  {
+   "name": "Alpha-Lossy-1.webp",
+   "size": 23404,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 71,
+   "memory": 16777216,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": true
+    }
+   }
+  },
+  {
+   "name": "lossless-1.webp",
+   "size": 1151752,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 6785,
+   "memory": 103387136,
+   "result": {
+    "output": 1117276,
+    "badge": "No change",
+    "exactSize": 1117276,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "lossless-2.webp",
+   "size": 245400,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3743,
+   "memory": 103387136,
+   "result": {
+    "output": 218712,
+    "badge": "No change",
+    "exactSize": 218712,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "lossless-3.webp",
+   "size": 399456,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3493,
+   "memory": 87527424,
+   "result": {
+    "output": 385856,
+    "badge": "No change",
+    "exactSize": 385856,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "lossless-4.webp",
+   "size": 359174,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3023,
+   "memory": 87527424,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "exactSize": 365530,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false
+    }
+   }
+  },
+  {
+   "name": "lossless-5.webp",
+   "size": 598558,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 3105,
+   "memory": 87527424,
+   "result": {
+    "output": 578010,
+    "badge": "No change",
+    "exactSize": 578010,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "lossy95-Apple-iPhone-5.webp",
+   "size": 1668940,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 657,
+   "memory": 42467328,
+   "result": {
+    "badge": "No change",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    },
+    "output": 1652762
+   }
+  },
+  {
+   "name": "lossy95-Apple-iPhone-6.webp",
+   "size": 2016540,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 445,
+   "memory": 43253760,
+   "result": {
+    "badge": "No change",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    },
+    "output": 1996266
+   }
+  },
+  {
+   "name": "lossy95-Google-Pixel-2.webp",
+   "size": 3588896,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 986,
+   "memory": 67174400,
+   "result": {
+    "badge": "No change",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    },
+    "output": 3549772
+   }
+  },
+  {
+   "name": "lossy95-Samsung-SM-G960F-Galaxy-S9.webp",
+   "size": 6893388,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1031,
+   "memory": 75104256,
+   "result": {
+    "badge": "No change",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    },
+    "output": 6848294
+   }
+  },
+  {
+   "name": "Nikon-Coolpix-P7000.webp",
+   "size": 474772,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 359,
+   "memory": 49020928,
+   "result": {
+    "badge": "No change",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    },
+    "output": 410838
+   }
+  },
+  {
+   "name": "Photo-1.webp",
+   "size": 176972,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 74,
+   "memory": 16777216,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false
+    }
+   }
+  },
+  {
+   "name": "webpvp8.webp",
+   "size": 273410,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 90,
+   "memory": 16777216,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This WebP was saved with some loss, so it cannot shrink without change",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false
+    }
+   }
+  },
+  {
+   "name": "webpvp8l.webp",
+   "size": 1205814,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 5655,
+   "memory": 64744192,
+   "result": {
+    "output": 1036212,
+    "badge": "No change",
+    "exactSize": 1036212,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    }
+   }
+  },
+  {
+   "name": "webpvp8x.webp",
+   "size": 1634530,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 4388,
+   "memory": 65608192,
+   "result": {
+    "output": 1388842,
+    "badge": "No change",
+    "exactSize": 1388842,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "leftOut": []
+    }
+   }
+  }
+ ]
+}

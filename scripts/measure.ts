@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const { values: v, positionals: [name, mode, ...files] } = parseArgs({ allowPositionals: true, options: { limit: { type: 'string' }, share: { type: 'string' }, pages: { type: 'string', default: '3' }, keep: { type: 'string' }, engine: { type: 'string', default: 'chrome' }, ms: { type: 'string' }, extra: { type: 'string', default: '{}' }, port: { type: 'string', default: '4173' }, base: { type: 'string' }, channel: { type: 'string' }, device: { type: 'string', default: 'Linux, 4 cores' } } });
+const { values: v, positionals: [name, mode, ...files] } = parseArgs({ allowPositionals: true, options: { limit: { type: 'string' }, share: { type: 'string' }, pages: { type: 'string', default: '3' }, keep: { type: 'string' }, engine: { type: 'string', default: 'chrome' }, ms: { type: 'string' }, extra: { type: 'string', default: '{}' }, port: { type: 'string', default: '4173' }, phase: { type: 'string', default: 'phase-1' }, base: { type: 'string' }, channel: { type: 'string' }, device: { type: 'string', default: 'Linux, 4 cores' } } });
 const root = join(import.meta.dirname, '..'), pw = createRequire(import.meta.url)('playwright');
 const base = v.base ?? `http://localhost:${v.port}/`, running = await fetch(base).then(() => true, () => false);
 const server = running ? undefined : spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', v.port!, '--strictPort'], { cwd: root, stdio: 'ignore', detached: true });
@@ -20,7 +20,7 @@ if (v.keep) mkdirSync(v.keep, { recursive: true });
 try {
   await Promise.all(Array.from({ length: Math.min(Number(v.pages), files.length) }, async () => {
     const page = await browser.newPage(); page.on('console', (m: { type(): string; text(): string }) => { if (m.type() === 'error') console.log('  page:', m.text().slice(0, 300)); });
-    await page.goto(base); await page.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.id = 'feed'; document.body.append(i); });
+    await page.goto(base + 'test/'); await page.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.id = 'feed'; document.body.append(i); });
     for (let f = queue.shift(); f; f = queue.shift()) {
       await page.setInputFiles('#feed', f);
       if (v.share) options = { ...options, limitBytes: Math.floor(statSync(f).size * Number(v.share)) };
@@ -42,4 +42,4 @@ results.sort((a, b) => String(a.name).localeCompare(String(b.name)));
 const saving = results.filter((r) => !r.failed).map((r) => { const x = r.result as { output?: number }; return 100 - (100 * (x.output ?? Number(r.size))) / Number(r.size); }).sort((a, b) => a - b);
 const median = saving.length ? (saving[(saving.length - 1) >> 1] + saving[saving.length >> 1]) / 2 : NaN;
 console.log(`${results.length} files, ${results.length - saving.length} failed, median saving ${median.toFixed(1)}%, slowest ${(Math.max(...results.map((r) => Number(r.ms))) / 1000).toFixed(1)} s, most memory ${(Math.max(...results.map((r) => Number(r.memory))) / 1e6).toFixed(0)} MB`);
-writeFileSync(join(root, 'results/phase-1', `${name}.json`), JSON.stringify({ measured: new Date().toISOString(), device: `${v.device}, ${v.channel ?? v.engine}, ${v.pages} at once`, options, medianSaving: Number(median.toFixed(2)), files: results }, null, 1));
+writeFileSync(join(root, 'results', v.phase!, `${name}.json`), JSON.stringify({ measured: new Date().toISOString(), device: `${v.device}, ${v.channel ?? v.engine}, ${v.pages} at once`, options, medianSaving: Number(median.toFixed(2)), files: results }, null, 1));

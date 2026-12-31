@@ -135,7 +135,7 @@ const server = createServer((q, a) => {
     if (path === '/drive/progress') { lastWord = body.toString(); return send('', 'text/plain'); }
     if (path === '/drive/report') { const r = JSON.parse(body.toString()) as Report; r.size ??= statSync(files[at]).size; add(r); return send('', 'text/plain'); }
     try {
-      const file = join(dist, normalize(path === '/' ? '/index.html' : path)); if (!file.startsWith(dist)) throw new Error('outside');
+      const file = join(dist, normalize(path === '/' ? '/test/index.html' : path)); if (!file.startsWith(dist)) throw new Error('outside');
       let data: Buffer | string = readFileSync(file); if (path === '/') data = data.toString().replace('</head>', '<script type="module" src="/drive.js"></script></head>');
       send(data, types[extname(file)] ?? 'application/octet-stream');
     } catch { a.writeHead(404); a.end(); }

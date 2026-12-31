@@ -17,7 +17,7 @@ describe('labels for settings chosen by hand', () => {
 describe('settings chosen by hand', () => {
   it('start where Recommended is', () => {
     const usual = Object.fromEntries(Object.entries(groups).map(([g, { knobs }]) => [g, knobs.flatMap((k) => ('usual' in k ? [k.usual] : []))]));
-    expect(usual).toEqual({ photo: [settings.target.image], png: [settings.target.image], gif: [settings.target.gif], pdf: [settings.target.pdfImage], video: [settings.target.videoAverage] });
+    expect(usual).toEqual({ photo: [settings.target.image], png: [settings.target.image], webp: [settings.target.image], gif: [settings.target.gif], pdf: [settings.target.pdfImage], video: [settings.target.videoAverage] });
     for (const { knobs } of Object.values(groups)) for (const k of knobs) if ('choices' in k) expect(k.choices[0][1]).toBeUndefined();
     expect(startFor(86, 85)).toBe(86); expect(startFor(86, 95)).toBe(86); expect(startFor(86, 50)).toBeLessThan(60);
   });

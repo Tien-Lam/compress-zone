@@ -4,13 +4,16 @@ import { parseGif } from './gif.ts';
 import { readMovie, type Track } from './isobmff.ts';
 import { parseJpeg } from './jpeg.ts';
 import { parsePng } from './png.ts';
+import { mentionsPlace } from './private.ts';
 import { readWebm } from './webm.ts';
 
 export type Kind = 'jpeg' | 'png' | 'gif' | 'webp' | 'heic' | 'pdf' | 'mp4' | 'mov' | 'webm' | 'mkv' | 'unknown';
 export interface Facts {
   name: string; size: number; claimed: string; kind: Kind;
   width?: number; height?: number; codec?: string; hdr?: string; location?: boolean; camera?: string; date?: string;
-  duration?: number; tracks?: Track[]; frames?: number; notes: string[]; error?: string;
+  duration?: number; tracks?: Track[]; frames?: number; animated?: boolean; motionPhoto?: boolean; notes: string[]; error?: string;
+  /** The page could not start its own code to look at the file. */
+  notLoaded?: boolean;
 }
 
 /** Decides from the first bytes, never from the name. */
@@ -31,9 +34,9 @@ const camera = (make?: string, model?: string) => (model && make && !model.toLow
 
 /** What the test page shows about a file before any engine touches it. */
 export async function inspect(file: File): Promise<Facts> {
-  const src = fromBlob(file), head = await src.read(0, 1024), kind = detect(head);
-  const f: Facts = { name: file.name, size: file.size, claimed: file.type, kind, notes: [] };
+  const src = fromBlob(file), f: Facts = { name: file.name, size: file.size, claimed: file.type, kind: 'unknown', notes: [] };
   try {
+    const kind = f.kind = detect(await src.read(0, 1024).catch(() => { throw new Error('It may be a folder, or it was moved'); }));
     if (kind === 'mp4' || kind === 'mov') {
       const m = await readMovie(src);
       if (!m) throw new Error('No movie header found: the file is damaged or incomplete');
@@ -50,16 +53,16 @@ export async function inspect(file: File): Promise<Facts> {
         Object.assign(f, { width: j.width, height: j.height, codec: `JPEG, ${['', 'grey', '', 'colour', 'CMYK'][j.components]}, quality about ${j.quality}${j.progressive ? ', progressive' : ''}`,
           hdr: j.hdr, location: j.location, camera: camera(j.exif?.make, j.exif?.model), date: j.exif?.date });
         if (j.pictures > 1) f.notes.push(`${j.pictures} pictures in one file`);
-        if (j.motionPhoto) f.notes.push('Motion photo');
+        f.motionPhoto = j.motionPhoto; if (j.motionPhoto) f.notes.push('Motion photo');
         if (j.trailing && !j.trailingIsPadding) f.notes.push(`${j.trailing.toLocaleString('en')} bytes after the main picture`);
       }
       if (kind === 'png') {
         const p = parsePng(b), exif = p.chunks.find((c) => c.type === 'eXIf');
-        Object.assign(f, { width: p.width, height: p.height, codec: `PNG, ${p.bits}-bit ${['grey', '', 'colour', 'palette', 'grey with transparency', '', 'colour with transparency'][p.colour]}`, location: exif ? readExif(exif.data).location : false });
-        if (p.animated) f.notes.push('Animated PNG');
+        Object.assign(f, { width: p.width, height: p.height, codec: `PNG, ${p.bits}-bit ${['grey', '', 'colour', 'palette', 'grey with transparency', '', 'colour with transparency'][p.colour]}`, location: (exif ? readExif(exif.data).location : false) || p.chunks.some((c) => /^[it]TXt$/.test(c.type) && mentionsPlace(c.data)) });
+        f.animated = p.animated; if (p.animated) f.notes.push('Animated PNG');
         if (p.interlaced) f.notes.push('Interlaced');
       }
-      if (kind === 'gif') { const g = parseGif(b); Object.assign(f, { width: g.width, height: g.height, codec: 'GIF', frames: g.frames.length, duration: g.frames.reduce((s, x) => s + x.delay, 0) / 100 }); }
+      if (kind === 'gif') { const g = parseGif(b); Object.assign(f, { width: g.width, height: g.height, codec: 'GIF', frames: g.frames.length, duration: g.frames.reduce((s, x) => s + x.delay, 0) / 100, location: g.extras.some(mentionsPlace) }); }
       if (kind === 'webp') webp(b, f);
       if (kind === 'heic') heic(b, f);
       if (kind === 'pdf') pdf(b, f);
@@ -71,10 +74,11 @@ export async function inspect(file: File): Promise<Facts> {
 function webp(b: Uint8Array, f: Facts) {
   for (let at = 12; at + 8 <= b.length;) {
     const type = ascii(b, at, 4), n = b[at + 4] | (b[at + 5] << 8) | (b[at + 6] << 16) | (b[at + 7] << 24), p = at + 8;
-    if (type === 'VP8X') { f.width = 1 + (b[p + 4] | (b[p + 5] << 8) | (b[p + 6] << 16)); f.height = 1 + (b[p + 7] | (b[p + 8] << 8) | (b[p + 9] << 16)); if (b[p] & 2) f.notes.push('Animated WebP, not supported yet'); }
+    if (type === 'VP8X') { f.width = 1 + (b[p + 4] | (b[p + 5] << 8) | (b[p + 6] << 16)); f.height = 1 + (b[p + 7] | (b[p + 8] << 8) | (b[p + 9] << 16)); if (b[p] & 2) { f.animated = true; f.notes.push('Animated WebP, not supported yet'); } }
     if (type === 'VP8 ') { f.codec = 'WebP, lossy'; f.width ??= (b[p + 6] | (b[p + 7] << 8)) & 0x3fff; f.height ??= (b[p + 8] | (b[p + 9] << 8)) & 0x3fff; }
     if (type === 'VP8L') { f.codec = 'WebP, lossless'; const v = b[p + 1] | (b[p + 2] << 8) | (b[p + 3] << 16) | (b[p + 4] << 24); f.width ??= (v & 0x3fff) + 1; f.height ??= ((v >> 14) & 0x3fff) + 1; }
-    if (type === 'EXIF') f.location = readExif(ascii(b, p, 4) === 'Exif' ? b.subarray(p + 6, p + n) : b.subarray(p, p + n)).location;
+    if (type === 'XMP ') f.location ||= mentionsPlace(b.subarray(p, p + n));
+    if (type === 'EXIF') f.location ||= readExif(ascii(b, p, 4) === 'Exif' ? b.subarray(p + 6, p + n) : b.subarray(p, p + n)).location;
     at = p + n + (n & 1);
   }
   f.location ??= false; f.codec ??= 'WebP';

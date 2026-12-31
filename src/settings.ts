@@ -30,6 +30,8 @@ export const settings = {
   video: { askAgainMs: 2_000, tryOutMs: 10_000, stallMs: 20_000, sections: 3, sectionSeconds: 2, framesPerSection: 10, maxSteps: 4, startFactor: 0.6, limitGain: 1, stopAboveOriginal: 0.9, minSaving: 0.1, oddFrame: 60 },
   /** Colour tolerance is a weighted squared distance; see core/gif.ts. */
   gif: { maxPixels: 25e6, maxTotalPixels: 200e6, first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
+  /** How the app shares out the device. Phones get one job at a time and smaller limits, because no real phone has been measured yet. */
+  app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPixels: 24e6, maxGifPixels: 60e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, maxComparePixels: 100e6 },
   sizeLimit: {
     floorScore: 50,
     /** After this long, a picture or GIF goes straight to its smallest allowed size. */

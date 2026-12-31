@@ -1,0 +1,622 @@
+{
+ "measured": "2026-12-31T03:57:25.256Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 27.51,
+ "files": [
+  {
+   "name": "clip-1440.gif",
+   "size": 3035847,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 30977,
+   "memory": 143294112,
+   "result": {
+    "output": 1427046,
+    "badge": "High quality",
+    "score": 85.40730656551092,
+    "width": 360,
+    "height": 270,
+    "detail": {
+     "frames": 30,
+     "loops": 0,
+     "exactSeconds": 4.391900000000373,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 87.58249035044733,
+       "sampledScore": 87.58249035044733,
+       "size": 1565290
+      },
+      {
+       "tolerance": 375,
+       "score": 79.17343813001212,
+       "sampledScore": 79.17343813001212,
+       "size": 1150104
+      },
+      {
+       "tolerance": 237,
+       "score": 83.82361923367476,
+       "sampledScore": 83.82361923367476,
+       "size": 1344193
+      },
+      {
+       "tolerance": 189,
+       "score": 85.40730656551092,
+       "sampledScore": 85.40730656551092,
+       "size": 1427046
+      }
+     ]
+    },
+    "exactSize": 3016695
+   }
+  },
+  {
+   "name": "clip-720p.gif",
+   "size": 1914505,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 27082,
+   "memory": 187323264,
+   "result": {
+    "output": 1765955,
+    "badge": "High quality",
+    "score": 85.63135507789741,
+    "width": 480,
+    "height": 270,
+    "detail": {
+     "frames": 30,
+     "loops": 0,
+     "exactSeconds": 1.7717999999998137,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 73.6796026586892,
+       "sampledScore": 73.6796026586892,
+       "size": 1518612
+      },
+      {
+       "tolerance": 35,
+       "score": 90.4886527947643,
+       "sampledScore": 90.98932654532084,
+       "size": 1857649
+      },
+      {
+       "tolerance": 72,
+       "score": 87.33059141589727,
+       "sampledScore": 87.96636306238013,
+       "size": 1805404
+      },
+      {
+       "tolerance": 104,
+       "score": 84.03229627443245,
+       "sampledScore": 84.03229627443245,
+       "size": 1727106
+      },
+      {
+       "tolerance": 87,
+       "score": 86.03119799216428,
+       "sampledScore": 86.14793973797985,
+       "size": 1781437
+      },
+      {
+       "tolerance": 95,
+       "score": 85.63135507789741,
+       "sampledScore": 85.64830366729983,
+       "size": 1765955
+      }
+     ]
+    },
+    "exactSize": 1909931
+   }
+  },
+  {
+   "name": "clip-iphone.gif",
+   "size": 2587589,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 34862,
+   "memory": 188100864,
+   "result": {
+    "output": 2154922,
+    "badge": "High quality",
+    "score": 86.16411291279952,
+    "width": 480,
+    "height": 270,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 3.692100000000093,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 82.06543296702775,
+       "sampledScore": 82.06543296702775,
+       "size": 1969064
+      },
+      {
+       "tolerance": 35,
+       "score": 92.1608639357238,
+       "sampledScore": 92.1608639357238,
+       "size": 2489447
+      },
+      {
+       "tolerance": 72,
+       "score": 87.62519303178256,
+       "sampledScore": 88.09202872417288,
+       "size": 2289208
+      },
+      {
+       "tolerance": 104,
+       "score": 86.16411291279952,
+       "sampledScore": 86.16411291279952,
+       "size": 2154922
+      },
+      {
+       "tolerance": 125,
+       "score": 83.68179377161987,
+       "sampledScore": 83.68179377161987,
+       "size": 2033628
+      }
+     ]
+    },
+    "exactSize": 2570780
+   }
+  },
+  {
+   "name": "clip-live.gif",
+   "size": 4159457,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 31895,
+   "memory": 205720320,
+   "result": {
+    "output": 3324898,
+    "badge": "High quality",
+    "score": 87.11555536856213,
+    "width": 320,
+    "height": 426,
+    "detail": {
+     "frames": 38,
+     "loops": 0,
+     "exactSeconds": 3.908899999999907,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 87.71859214212651,
+       "sampledScore": 87.71859214212651,
+       "size": 3448485
+      },
+      {
+       "tolerance": 375,
+       "score": 79.63881073614108,
+       "sampledScore": 79.63881073614108,
+       "size": 2880471
+      },
+      {
+       "tolerance": 237,
+       "score": 84.78120679552217,
+       "sampledScore": 84.78120679552217,
+       "size": 3168570
+      },
+      {
+       "tolerance": 189,
+       "score": 87.11555536856213,
+       "sampledScore": 87.11555536856213,
+       "size": 3324898
+      }
+     ]
+    },
+    "exactSize": 4132500
+   }
+  },
+  {
+   "name": "clip-phone-a.gif",
+   "size": 3030800,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 29687,
+   "memory": 137734272,
+   "result": {
+    "output": 2057847,
+    "badge": "High quality",
+    "score": 86.20004686404012,
+    "width": 400,
+    "height": 226,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 2.8,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 90.81823628157326,
+       "sampledScore": 90.85258049991351,
+       "size": 2389193
+      },
+      {
+       "tolerance": 375,
+       "score": 80.75111925298485,
+       "sampledScore": 80.75111925298485,
+       "size": 1527972
+      },
+      {
+       "tolerance": 237,
+       "score": 84.71538707785497,
+       "sampledScore": 84.71538707785497,
+       "size": 1942977
+      },
+      {
+       "tolerance": 189,
+       "score": 87.67810729967378,
+       "sampledScore": 87.67810729967378,
+       "size": 2175109
+      },
+      {
+       "tolerance": 212,
+       "score": 86.20004686404012,
+       "sampledScore": 86.20004686404012,
+       "size": 2057847
+      }
+     ]
+    },
+    "exactSize": 2991873
+   }
+  },
+  {
+   "name": "clip-portrait.gif",
+   "size": 3925404,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 31344,
+   "memory": 192819456,
+   "result": {
+    "output": 2811279,
+    "badge": "High quality",
+    "score": 86.16114127017158,
+    "width": 270,
+    "height": 480,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 4.0945,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 90.2731898049435,
+       "sampledScore": 90.2731898049435,
+       "size": 3063706
+      },
+      {
+       "tolerance": 375,
+       "score": 78.91329107217318,
+       "sampledScore": 78.91329107217318,
+       "size": 2326941
+      },
+      {
+       "tolerance": 237,
+       "score": 86.16114127017158,
+       "sampledScore": 86.16114127017158,
+       "size": 2811279
+      },
+      {
+       "tolerance": 298,
+       "score": 84.1391932400694,
+       "sampledScore": 84.1391932400694,
+       "size": 2676974
+      }
+     ]
+    },
+    "exactSize": 3892869
+   }
+  },
+  {
+   "name": "clip-thermal.gif",
+   "size": 1628699,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 17275,
+   "memory": 115344390,
+   "result": {
+    "output": 1419960,
+    "badge": "High quality",
+    "score": 88.08187516295719,
+    "width": 240,
+    "height": 320,
+    "detail": {
+     "frames": 41,
+     "loops": 0,
+     "exactSeconds": 1.647399999999907,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 83.02194498919745,
+       "sampledScore": 83.02194498919745,
+       "size": 1247737
+      },
+      {
+       "tolerance": 35,
+       "score": 93.6702417577125,
+       "sampledScore": 93.6702417577125,
+       "size": 1568564
+      },
+      {
+       "tolerance": 72,
+       "score": 90.14959642737432,
+       "sampledScore": 90.43050196088437,
+       "size": 1491683
+      },
+      {
+       "tolerance": 104,
+       "score": 84.90086204374705,
+       "sampledScore": 84.90086204374705,
+       "size": 1397710
+      },
+      {
+       "tolerance": 87,
+       "score": 87.84392158240361,
+       "sampledScore": 87.84392158240361,
+       "size": 1440019
+      },
+      {
+       "tolerance": 95,
+       "score": 88.08187516295719,
+       "sampledScore": 88.08187516295719,
+       "size": 1419960
+      }
+     ]
+    },
+    "exactSize": 1626052
+   }
+  },
+  {
+   "name": "iss634.gif",
+   "size": 277517,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5919,
+   "memory": 94197699,
+   "result": {
+    "output": 175005,
+    "badge": "High quality",
+    "score": 88.41258924734423,
+    "width": 245,
+    "height": 245,
+    "detail": {
+     "frames": 42,
+     "loops": 0,
+     "exactSeconds": 0.5161999999997205,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 82.05231211019453,
+       "sampledScore": 82.05231211019453,
+       "size": 173838
+      },
+      {
+       "tolerance": 35,
+       "score": 95.81033815782914,
+       "sampledScore": 95.89550825399124,
+       "size": 181429
+      },
+      {
+       "tolerance": 72,
+       "score": 95.10713403914524,
+       "sampledScore": 95.10713403914524,
+       "size": 179401
+      },
+      {
+       "tolerance": 104,
+       "score": 89.65187659864957,
+       "sampledScore": 89.65187659864957,
+       "size": 176352
+      },
+      {
+       "tolerance": 125,
+       "score": 89.4922815003549,
+       "sampledScore": 89.4922815003549,
+       "size": 175915
+      },
+      {
+       "tolerance": 137,
+       "score": 88.41258924734423,
+       "sampledScore": 88.421099836437,
+       "size": 175005
+      }
+     ]
+    },
+    "exactSize": 228111
+   }
+  },
+  {
+   "name": "terminalizer-demo.gif",
+   "size": 1010491,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 39198,
+   "memory": 448575936,
+   "result": {
+    "output": 836254,
+    "badge": "High quality",
+    "score": 92.83614113708512,
+    "width": 1776,
+    "height": 764,
+    "detail": {
+     "frames": 55,
+     "loops": 0,
+     "exactSeconds": 9.247799999999813,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 95.1952813871111,
+       "sampledScore": 95.54657519371985,
+       "size": 947264
+      },
+      {
+       "tolerance": 375,
+       "score": 92.83614113708512,
+       "sampledScore": 92.83614113708512,
+       "size": 836254
+      }
+     ]
+    },
+    "exactSize": 1010491
+   }
+  },
+  {
+   "name": "terminalizer-floating.gif",
+   "size": 263679,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4753,
+   "memory": 250635280,
+   "result": {
+    "output": 100526,
+    "badge": "High quality",
+    "score": 85.16509950000523,
+    "width": 824,
+    "height": 334,
+    "detail": {
+     "frames": 17,
+     "loops": 0,
+     "exactSeconds": 1.0896000000000932,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 91.05230481928844,
+       "sampledScore": 91.05230481928844,
+       "size": 113218
+      },
+      {
+       "tolerance": 375,
+       "score": 85.16509950000523,
+       "sampledScore": 85.16509950000523,
+       "size": 100526
+      }
+     ]
+    },
+    "exactSize": 146233
+   }
+  },
+  {
+   "name": "terminalizer-install.gif",
+   "size": 234425,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 19386,
+   "memory": 215333280,
+   "result": {
+    "output": 171959,
+    "badge": "High quality",
+    "score": 91.38922159641824,
+    "width": 1776,
+    "height": 270,
+    "detail": {
+     "frames": 37,
+     "loops": 0,
+     "exactSeconds": 1.7023999999999069,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 95.83395124255269,
+       "sampledScore": 96.75908783304425,
+       "size": 229753
+      },
+      {
+       "tolerance": 375,
+       "score": 90.6036919245052,
+       "sampledScore": 94.1132098997254,
+       "size": 217365
+      },
+      {
+       "tolerance": 938,
+       "score": 73.02229311641312,
+       "sampledScore": 88.4312645729392,
+       "size": 146982
+      },
+      {
+       "tolerance": 593,
+       "score": 91.38922159641824,
+       "sampledScore": 91.38922159641824,
+       "size": 171959
+      },
+      {
+       "tolerance": 746,
+       "score": 71.477906164037,
+       "sampledScore": 89.66229038608687,
+       "size": 154405
+      },
+      {
+       "tolerance": 665,
+       "score": 83.95190131779964,
+       "sampledScore": 83.95190131779964,
+       "size": 166286
+      }
+     ]
+    },
+    "exactSize": 234425
+   }
+  },
+  {
+   "name": "terminalizer-window.gif",
+   "size": 359835,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5082,
+   "memory": 306893624,
+   "result": {
+    "output": 123226,
+    "badge": "High quality",
+    "score": 85.46894505092665,
+    "width": 788,
+    "height": 278,
+    "detail": {
+     "frames": 17,
+     "loops": 0,
+     "exactSeconds": 0.7662999999998137,
+     "tried": [
+      {
+       "tolerance": 150,
+       "score": 89.85093591464715,
+       "sampledScore": 89.85093591464715,
+       "size": 135624
+      },
+      {
+       "tolerance": 375,
+       "score": 83.55100406496453,
+       "sampledScore": 83.55100406496453,
+       "size": 121104
+      },
+      {
+       "tolerance": 237,
+       "score": 87.06657269472417,
+       "sampledScore": 87.06657269472417,
+       "size": 128273
+      },
+      {
+       "tolerance": 298,
+       "score": 85.46894505092665,
+       "sampledScore": 85.46894505092665,
+       "size": 123226
+      }
+     ]
+    },
+    "exactSize": 233640
+   }
+  }
+ ]
+}

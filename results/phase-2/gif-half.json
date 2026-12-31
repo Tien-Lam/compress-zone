@@ -1,0 +1,544 @@
+{
+ "measured": "2026-12-31T04:03:41.842Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "limit",
+  "limitBytes": 179917
+ },
+ "medianSaving": 61.65,
+ "files": [
+  {
+   "name": "clip-1440.gif",
+   "size": 3035847,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1517923
+   },
+   "ms": 7807,
+   "memory": 143294112,
+   "result": {
+    "output": 1125339,
+    "badge": "High quality",
+    "score": 78.55358370383784,
+    "width": 360,
+    "height": 270,
+    "exactSize": 3016695,
+    "detail": {
+     "frames": 30,
+     "loops": 0,
+     "exactSeconds": 2.335799999999814,
+     "tried": [
+      {
+       "w": 360,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 78.55358370383784,
+       "size": 1125339
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "clip-720p.gif",
+   "size": 1914505,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 957252
+   },
+   "ms": 24678,
+   "memory": 188568448,
+   "result": {
+    "output": 869300,
+    "badge": "Visible quality loss",
+    "score": 68.85670689216653,
+    "width": 307,
+    "height": 173,
+    "exactSize": 1909931,
+    "detail": {
+     "frames": 30,
+     "loops": 0,
+     "exactSeconds": 1.800899999999907,
+     "tried": [
+      {
+       "w": 480,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 57.768789492742826,
+       "size": 1091961
+      },
+      {
+       "w": 480,
+       "colours": 0,
+       "tolerance": 1200,
+       "score": 20.925869723166848,
+       "size": 690370
+      },
+      {
+       "w": 480,
+       "colours": 128,
+       "tolerance": 1200,
+       "score": 28.404392770565934,
+       "size": 732024
+      },
+      {
+       "w": 480,
+       "colours": 64,
+       "tolerance": 3000,
+       "score": -5.360983326075974,
+       "size": 491807
+      },
+      {
+       "w": 384,
+       "colours": 256,
+       "tolerance": 100,
+       "score": 62.34532490421096,
+       "size": 1271878
+      },
+      {
+       "w": 384,
+       "colours": 256,
+       "tolerance": 1200,
+       "score": 37.14063584925646,
+       "size": 574873
+      },
+      {
+       "w": 384,
+       "colours": 64,
+       "tolerance": 3000,
+       "score": 4.628127314367614,
+       "size": 347302
+      },
+      {
+       "w": 307,
+       "colours": 256,
+       "tolerance": 100,
+       "score": 68.85670689216653,
+       "size": 869300
+      }
+     ],
+     "reducedFrom": "480 x 270"
+    }
+   }
+  },
+  {
+   "name": "clip-iphone.gif",
+   "size": 2587589,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1293794
+   },
+   "ms": 31120,
+   "memory": 189346048,
+   "result": {
+    "output": 1183667,
+    "badge": "Visible quality loss",
+    "score": 69.67969528874998,
+    "width": 307,
+    "height": 173,
+    "exactSize": 2570780,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 2.3345999999996274,
+     "tried": [
+      {
+       "w": 480,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 67.42513112563584,
+       "size": 1440774
+      },
+      {
+       "w": 480,
+       "colours": 0,
+       "tolerance": 1200,
+       "score": 36.90927279331247,
+       "size": 877891
+      },
+      {
+       "w": 480,
+       "colours": 128,
+       "tolerance": 1200,
+       "score": 37.40421472011002,
+       "size": 1176698
+      },
+      {
+       "w": 480,
+       "colours": 64,
+       "tolerance": 3000,
+       "score": 5.4682755341630696,
+       "size": 849152
+      },
+      {
+       "w": 384,
+       "colours": 256,
+       "tolerance": 100,
+       "score": 67.95147551693235,
+       "size": 1782198
+      },
+      {
+       "w": 384,
+       "colours": 256,
+       "tolerance": 1200,
+       "score": 41.79725330006242,
+       "size": 892915
+      },
+      {
+       "w": 384,
+       "colours": 64,
+       "tolerance": 3000,
+       "score": 8.550496467872968,
+       "size": 574715
+      },
+      {
+       "w": 307,
+       "colours": 256,
+       "tolerance": 100,
+       "score": 69.67969528874998,
+       "size": 1183667
+      }
+     ],
+     "reducedFrom": "480 x 270"
+    }
+   }
+  },
+  {
+   "name": "clip-live.gif",
+   "size": 4159457,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2079728
+   },
+   "ms": 15121,
+   "memory": 205720320,
+   "result": {
+    "output": 1886678,
+    "badge": "Visible quality loss",
+    "score": 59.12289537645791,
+    "width": 320,
+    "height": 426,
+    "exactSize": 4132500,
+    "detail": {
+     "frames": 38,
+     "loops": 0,
+     "exactSeconds": 2.3897999999998136,
+     "tried": [
+      {
+       "w": 320,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 79.06145498405192,
+       "size": 2836814
+      },
+      {
+       "w": 320,
+       "colours": 0,
+       "tolerance": 1200,
+       "score": 59.12289537645791,
+       "size": 1886678
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "clip-phone-a.gif",
+   "size": 3030800,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1515400
+   },
+   "ms": 8444,
+   "memory": 137734272,
+   "result": {
+    "output": 1495282,
+    "badge": "High quality",
+    "score": 80.00864956286135,
+    "width": 400,
+    "height": 226,
+    "exactSize": 2991873,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 2.876399999999907,
+     "tried": [
+      {
+       "w": 400,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 80.00864956286135,
+       "size": 1495282
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "clip-portrait.gif",
+   "size": 3925404,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1962702
+   },
+   "ms": 13785,
+   "memory": 192819456,
+   "result": {
+    "output": 1535721,
+    "badge": "Visible quality loss",
+    "score": 61.37072839288018,
+    "width": 270,
+    "height": 480,
+    "exactSize": 3892869,
+    "detail": {
+     "frames": 36,
+     "loops": 0,
+     "exactSeconds": 2.756299999999814,
+     "tried": [
+      {
+       "w": 270,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 78.22816208202819,
+       "size": 2276026
+      },
+      {
+       "w": 270,
+       "colours": 0,
+       "tolerance": 1200,
+       "score": 61.37072839288018,
+       "size": 1535721
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "clip-thermal.gif",
+   "size": 1628699,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 814349
+   },
+   "ms": 4696,
+   "memory": 115344390,
+   "result": {
+    "output": 565480,
+    "badge": "Visible quality loss",
+    "score": 58.05670010602099,
+    "width": 240,
+    "height": 320,
+    "exactSize": 1626052,
+    "detail": {
+     "frames": 41,
+     "loops": 0,
+     "exactSeconds": 1.247899999999907,
+     "tried": [
+      {
+       "w": 240,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 74.14526820715584,
+       "size": 890618
+      },
+      {
+       "w": 240,
+       "colours": 0,
+       "tolerance": 1200,
+       "score": 58.05670010602099,
+       "size": 565480
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "iss634.gif",
+   "size": 277517,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 138758
+   },
+   "ms": 1528,
+   "memory": 94197699,
+   "result": {
+    "output": 135216,
+    "badge": "High quality",
+    "score": 76.19429052644902,
+    "width": 245,
+    "height": 245,
+    "exactSize": 228111,
+    "detail": {
+     "frames": 42,
+     "loops": 0,
+     "exactSeconds": 0.44539999999990687,
+     "tried": [
+      {
+       "w": 245,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 76.19429052644902,
+       "size": 135216
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "terminalizer-demo.gif",
+   "size": 1010491,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 505245
+   },
+   "ms": 33196,
+   "memory": 448575936,
+   "result": {
+    "output": 272695,
+    "badge": "High quality",
+    "score": 85.17720739102265,
+    "width": 1776,
+    "height": 764,
+    "exactSize": 1010491,
+    "detail": {
+     "frames": 55,
+     "loops": 0,
+     "exactSeconds": 8.468399999999907,
+     "tried": [
+      {
+       "w": 1776,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 92.6536126176045,
+       "size": 846680
+      },
+      {
+       "w": 1776,
+       "colours": 0,
+       "tolerance": 1200,
+       "score": 88.90574801825638,
+       "size": 532533
+      },
+      {
+       "w": 1776,
+       "colours": 0,
+       "tolerance": 3000,
+       "score": 85.17720739102265,
+       "size": 272695
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "terminalizer-floating.gif",
+   "size": 263679,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 131839
+   },
+   "ms": 2134,
+   "memory": 250635280,
+   "result": {
+    "output": 99096,
+    "badge": "High quality",
+    "score": 85.06417957989134,
+    "width": 824,
+    "height": 334,
+    "exactSize": 146233,
+    "detail": {
+     "frames": 17,
+     "loops": 0,
+     "exactSeconds": 0.6931999999997206,
+     "tried": [
+      {
+       "w": 824,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 85.06417957989134,
+       "size": 99096
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "terminalizer-install.gif",
+   "size": 234425,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 117212
+   },
+   "ms": 7690,
+   "memory": 215333280,
+   "result": {
+    "output": 76793,
+    "badge": "Visible quality loss",
+    "score": 68.60857340925928,
+    "width": 1776,
+    "height": 270,
+    "exactSize": 234425,
+    "detail": {
+     "frames": 37,
+     "loops": 0,
+     "exactSeconds": 1.8999000000003725,
+     "tried": [
+      {
+       "w": 1776,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 94.16798832476569,
+       "size": 212032
+      },
+      {
+       "w": 1776,
+       "colours": 0,
+       "tolerance": 1200,
+       "score": 89.15111174847341,
+       "size": 123909
+      },
+      {
+       "w": 1776,
+       "colours": 0,
+       "tolerance": 3000,
+       "score": 68.60857340925928,
+       "size": 76793
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "terminalizer-window.gif",
+   "size": 359835,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 179917
+   },
+   "ms": 1943,
+   "memory": 306893624,
+   "result": {
+    "output": 120898,
+    "badge": "High quality",
+    "score": 82.45927673216676,
+    "width": 788,
+    "height": 278,
+    "exactSize": 233640,
+    "detail": {
+     "frames": 17,
+     "loops": 0,
+     "exactSeconds": 0.522,
+     "tried": [
+      {
+       "w": 788,
+       "colours": 0,
+       "tolerance": 400,
+       "score": 82.45927673216676,
+       "size": 120898
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

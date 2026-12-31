@@ -1,0 +1,96 @@
+/** Every word the app shows, apart from the reasons the engines give. */
+import type { Kind } from '../core/inspect.ts';
+import type { Badge, Mode } from '../engines/types.ts';
+
+const n = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+export const size = (b: number) => (b >= 1e6 ? `${(b / 1e6).toFixed(b < 9.95e6 ? 1 : 0)} MB` : b >= 1000 ? `${Math.round(b / 1000)} KB` : `${b} bytes`);
+/** For limits: never rounds a file over the limit down to it. */
+export const exactSize = (b: number) => (b >= 1e6 ? `${(Math.ceil(b / 1e4) / 100).toString()} MB` : b >= 1000 ? `${(Math.ceil(b / 100) / 10).toString()} KB` : `${b} bytes`);
+
+export const text = {
+  title: 'Make photos and GIFs smaller',
+  privacy: 'Files stay on this device. Nothing is uploaded.',
+  choose: 'Choose files',
+  drop: 'or drop them here',
+  addMore: 'Add more files',
+  types: 'JPEG, PNG, WebP and GIF. PDF and video come later.',
+  iosHint: 'Your iPhone may hand over a converted copy of a photo. Sizes are compared with the copy this page gets.',
+
+  settings: 'How to compress',
+  modes: {
+    recommended: { name: 'Recommended', says: 'Smaller, and checked against your original' },
+    limit: { name: 'Under a size limit', says: 'You choose the size' },
+    exact: { name: 'No change', says: 'Every pixel stays the same, so savings are small' },
+    custom: { name: 'My settings', says: 'You choose the quality and size for each type' },
+  } satisfies Record<Mode, { name: string; says: string }>,
+  modeOrder: ['recommended', 'limit', 'exact', 'custom'] as Mode[],
+  effect: { photo: 'Photos: usually a third to a half smaller', png: 'Screenshots: usually about half the size', webp: 'WebP: depends on how it was saved', gif: 'GIFs: usually 10 to 50% smaller' },
+  limitFor: { picture: 'Largest size for each picture', gif: 'Largest size for each GIF' },
+  otherSize: 'Other size', unit: 'Unit',
+  badLimit: 'Type a size above zero',
+  removePrivate: 'Remove location and camera data',
+  removePrivateHint: 'Also removes captions, comments and the moving part of motion photos. The date, rotation and colours stay.',
+
+  start: (k: number) => `Compress ${n(k, 'file')}`,
+  again: (k: number) => `Compress ${n(k, 'file')} again`,
+  stopAll: 'Stop all', clear: 'Remove all files',
+  saveAll: (k: number) => `Save all ${k} as a ZIP`, shareAll: 'Share all', zipping: 'Making the ZIP',
+  save: 'Save', share: 'Share', compare: 'Compare', stop: 'Stop', remove: 'Remove', retry: 'Try again', details: 'Details',
+  forFile: (what: string, name: string) => `${what}: ${name}`,
+
+  looking: 'Looking at the file', ready: 'Ready', waiting: 'Waiting', working: 'Working', stopped: 'Stopped',
+  seconds: (s: number) => `${s} s`,
+  smaller: (p: number) => `${p}% smaller`, same: 'Same size',
+  fromTo: (a: number, b: number) => `${size(a)} to ${size(b)}`,
+  fits: (b: number, limit: number) => `${exactSize(b)}, under your ${exactSize(limit)} limit`,
+  over: (b: number, limit: number) => `Could not get under ${exactSize(limit)}. The smallest that still looks acceptable is ${exactSize(b)}.`,
+  overKept: (limit: number) => `Could not get under ${exactSize(limit)}, so nothing was changed.`,
+  tipOver: { picture: 'Try cropping it, or raise the limit.', gif: 'Try a shorter animation, or raise the limit.' },
+  tipSmaller: 'If you need it smaller, use “Under a size limit”.',
+  reduced: (from: string, to: string) => `Reduced from ${from} to ${to} pixels`,
+  leftOut: (l: string[]) => `Left out: ${l.join('; ')}`,
+  removed: 'No location or camera data in this file',
+  beforeRemoval: 'Made before you chose to remove location and camera data. Compress it again to remove them.',
+  hasLocation: 'Contains a location',
+  frames: (k: number) => n(k, 'frame'),
+
+  badge: {
+    'No change': 'Every pixel is identical to your original.',
+    'Looks the same': 'Differences are very hard to see at normal size. Checked on sample areas.',
+    'High quality': 'Very good quality. Small differences are possible. Checked on sample areas.',
+    'Visible quality loss': 'You will probably see the difference. Compare before you use it.',
+    'Original kept': 'You get your file back untouched.',
+  } satisfies Record<Badge, string>,
+  score: (s: number) => `Quality score ${s.toFixed(0)} of 100, on the weakest area checked`,
+  settingsUsed: (s: string) => `Settings: ${s}`,
+  took: (s: number) => `Took ${s < 10 ? s.toFixed(1) : Math.round(s)} seconds`,
+  noChangeSize: (b: number) => `Without any change it would be ${size(b)}`,
+
+  note: {
+    hdr: 'To fit the limit, the HDR layer may be left out.', motion: 'To fit the limit, the moving part of this photo may be left out.',
+    dimensions: 'To fit the limit, the picture may be made smaller in pixels.',
+    animatedPng: 'Animated PNGs are only shrunk without change.', slow: 'A large animation. This can take a minute or more.',
+  },
+  refused: {
+    type: (k: Kind) => (k === 'pdf' ? 'PDF is not supported yet.' : ['mp4', 'mov', 'webm', 'mkv'].includes(k) ? 'Video is not supported yet.' : k === 'heic' ? 'HEIC and AVIF are not supported yet.' : 'This type of file is not supported yet.'),
+    animatedWebp: 'Animated WebP is not supported yet.', empty: 'This file is empty.',
+    damaged: (why: string) => `This file could not be read. ${why}.`,
+    phonePixels: (mp: number) => `Too large for a phone for now: ${mp} megapixels. It should work on a computer.`,
+    pixels: (mp: number) => `Too large: ${mp} megapixels.`,
+    phoneGif: 'This animation is too large for a phone for now. It should work on a computer.',
+  },
+
+  compareTitle: 'Compare', original: 'Original', result: 'Compressed', close: 'Close', slider: 'Move between the original and the compressed picture',
+  zoom: { fit: 'Fit', one: '100%', two: '200%' }, compareTooBig: 'This picture is too large to compare on this device.',
+
+  progress: (done: number, all: number) => `${done} of ${n(all, 'file')} finished`,
+  finished: (saved: number, bytes: number) => (saved > 0 ? `Finished. ${size(saved)} saved, ${size(bytes)} left.` : 'Finished'),
+  added: (k: number) => `${n(k, 'file')} added`,
+
+  offline: { get: (b: number) => `Make available offline (${size(b)})`, getting: (p: number) => `Downloading, ${p}%`, ready: 'Works offline', failed: 'The download stopped. Try again.', lost: (b: number) => `Part of the offline copy is missing. Download it (${size(b)})` },
+  install: 'Install app', update: 'A new version is ready.', updateLoses: 'Updating empties this list, so save your files first.', updateNow: 'Update now',
+  crashed: (what: string) => `This page closed while working on ${what}. It may have run out of memory. Try that file alone, or on a computer.`,
+  source: 'Source code', licences: 'Licences', testPage: 'Test page', report: 'Report a problem',
+  reportTitle: 'Report a problem', reportSays: 'These technical details can help. They hold no file names and no pictures. Copy them, then paste them into the report if you are happy to share them.',
+  copy: 'Copy details', copied: 'Copied', openReport: 'Open the report page', reportNote: 'The report page is on GitHub, where reports are public.',
+};
