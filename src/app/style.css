@@ -41,6 +41,7 @@ main.busy { flex: 1; }
 .settings legend { font-weight: 700; font-size: 1.125rem; font-stretch: 88%; padding: 0; margin-bottom: .25rem; }
 .mode { border-bottom: 1px solid var(--rule); } .mode > label, .check { display: flex; gap: .75rem; padding: .625rem 0; cursor: pointer; } .mode b { font-weight: 600; display: block; line-height: 1.35; } .mode small, .check small { display: block; color: var(--soft); line-height: 1.4; }
 input[type=radio], input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin: .125rem 0 0; flex: none; }
+.mode span, .check span { min-width: 0; overflow-wrap: anywhere; }
 .effects, .limit, #knobs { margin: 0 0 1rem 2rem; } .effects { color: var(--soft); font-size: .875rem; } .check { padding-top: 1rem; }
 .taps { display: flex; flex-wrap: wrap; gap: .5rem; } .limit > p { font-weight: 600; font-size: .9375rem; margin-bottom: .375rem; }
 .taps > button:not(.button) { min-height: 2.75rem; padding: .25rem .75rem; border: 1px solid var(--control); border-radius: 4px; background: var(--sheet); cursor: pointer; } .taps > button[aria-pressed=true] { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; }
