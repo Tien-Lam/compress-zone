@@ -38,6 +38,8 @@ export const settings = {
     refillMs: 45_000,
     /** This far above the lowest score allowed, a picture is good enough not to try fewer pixels. */
     clearlyFine: 10,
+    /** Results expected to be smaller than this are always made in memory. */
+    smallBytes: 50 * MB, smallBytesPhone: 30 * MB,
     /** Longest result to hold in memory, where the browser has no private storage. */
     memoryBytes: 500 * MB, memoryBytesPhone: 150 * MB, maxFileBytes: 4000 * MB, maxFileBytesPhone: 500 * MB,
     /** A result that was removed is deleted after this long, in case it is still being saved. */

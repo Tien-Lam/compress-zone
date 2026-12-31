@@ -11,6 +11,8 @@ let folder: string[] | undefined, made = 0;
 export const useFolder = (path?: string[]) => { folder = path; made = 0; };
 
 export async function openStore(expected: number, phone: boolean): Promise<Store> {
+  // Small results do not need the disk. In an emulated phone, videos kept there sometimes did not load at all.
+  if (expected <= (phone ? settings.video.smallBytesPhone : settings.video.smallBytes)) return inMemory();
   const dir = await place(); if (!dir) { if (expected > (phone ? settings.video.memoryBytesPhone : settings.video.memoryBytes)) throw new Unsupported('This browser offers no storage for a video this large, which is usual in a private window. Try a normal window'); return inMemory(); }
   // The finished file and the copy that is saved have to fit.
   const e = await navigator.storage.estimate?.().catch(() => undefined); if (e?.quota !== undefined && e.quota - (e.usage ?? 0) < expected * 2) throw new Unsupported(`Not enough free space on this device. This needs about ${Math.ceil((expected * 2) / 1e6)} MB`);
