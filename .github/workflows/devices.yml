@@ -3,6 +3,8 @@
 name: Devices
 on:
   workflow_dispatch:
+    inputs:
+      settings: { type: choice, options: [recommended, mine], default: recommended, description: 'mine uses settings chosen by hand' }
   push:
     branches: [main]
     paths: [src/**, engines/**, public/**, scripts/anywhere.ts, .github/scripts/**, .github/workflows/devices.yml, package-lock.json]
@@ -33,6 +35,7 @@ jobs:
       - run: npm run build
       - run: node scripts/fetch-testfiles.ts $(tr -d '\r' < .github/scripts/files.txt)
       - name: Run the page
+        env: { COMPRESS_SETTINGS: '${{ inputs.settings }}' }
         run: |
           FILES=$(tr -d '\r' < .github/scripts/files.txt | sed 's|^|testfiles/large/|' | tr '\n' ' ')
           ${{ matrix.run }}
