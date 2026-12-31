@@ -69,6 +69,7 @@ interface Report { name: string; size: number; ms?: number; memory?: number; fai
 const refused = (r: Report) => /cannot read this video|not supported/i.test(r.failed ?? ''), isBad = (r: Report) => (!!r.failed && !refused(r)) || !!r.opened?.startsWith('BAD');
 const reports: Report[] = [], again = new Set<number>(); let page: string | undefined, current = -1, at = -1, heard = Date.now(), device: object | undefined, lastWord = 'opening the page', opened = 0;
 const add = (r: Report) => {
+  if (r.failed && !r.failed.includes('Last heard')) r.failed += `. Last heard: ${lastWord}`;
   reports.push(r); current = -1; const x = r.result, out = x?.output ?? r.size;
   console.log(`${isBad(r) ? 'BAD' : refused(r) ? 'no ' : 'ok '} ${r.name.slice(0, 36).padEnd(36)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x!.badge}${x!.reason ? ` (${x!.reason})` : ''}  score ${x!.score?.toFixed(1) ?? '-'}${x!.p10 !== undefined ? `/${x!.p10.toFixed(1)}` : ''}  ${(r.ms! / 1000).toFixed(1)} s  ${(r.memory! / 1e6).toFixed(0)} MB${r.opened ? `  ${r.opened}` : ''}`}`);
 };

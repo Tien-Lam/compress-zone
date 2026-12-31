@@ -10,7 +10,8 @@ export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
 echo no | avdmanager create avd -n phone -k "$image" -d pixel_6 >/dev/null
 emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 6144 -cores 4 >emulator.log 2>&1 &
 timeout 300 adb wait-for-device; timeout 300 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
-adb root >/dev/null; sleep 3; adb wait-for-device
+# Just after starting, the connection can drop for a moment.
+for i in 1 2 3 4 5; do adb root >/dev/null && break; [ $i != 5 ] || exit 1; sleep 3; timeout 60 adb wait-for-device; done; sleep 3; timeout 60 adb wait-for-device
 adb shell "echo 'chrome --disable-fre --no-first-run --no-default-browser-check' > /data/local/tmp/chrome-command-line"
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell dumpsys package com.android.chrome | grep -m1 versionName

@@ -121,6 +121,9 @@ async function compress(job: Job, atMost: number, open: M.Input[]): Promise<Resu
   if (limit && file.size <= limit) return { badge: 'Original kept', reason: 'Already under your limit', detail };
   if (hdr || await video.hasHighDynamicRange()) throw new Unsupported('HDR video is not supported yet');
   if (!(await patient(() => video.canDecode()))) throw new Unsupported('This browser cannot read this video');
+  // Some devices promise to read a video and then never answer.
+  const early = new M.VideoSampleSink(video).getSample(await video.getFirstTimestamp()).then((s) => { s?.close(); return !!s; }), slow = new Promise<false>((ok) => { setTimeout(() => ok(false), settings.video.tryOutMs); });
+  if (!(await Promise.race([early, slow]))) { early.catch(() => {}); throw new Unsupported('This browser cannot read this video'); }
   if ((await input.getVideoTracks()).length > 1) throw new Unsupported('Files with more than one video track are not supported yet');
 
   if (await video.canBeTransparent()) throw new Unsupported('Transparent video is not supported yet');
