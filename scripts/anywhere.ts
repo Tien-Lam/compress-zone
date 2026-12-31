@@ -13,7 +13,8 @@ import { createServer } from 'node:http';
 import { basename, extname, join, normalize } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const { values: v, positionals: [name, ...files] } = parseArgs({ allowPositionals: true, options: { device: { type: 'string', default: 'unnamed' }, open: { type: 'string' }, keep: { type: 'string' }, limit: { type: 'string' }, ms: { type: 'string', default: '180000' }, port: { type: 'string', default: '4190' } } });
+const { values: v, positionals: [name, ...files] } = parseArgs({ allowPositionals: true, options: { device: { type: 'string', default: 'unnamed' }, open: { type: 'string' }, keep: { type: 'string' }, limit: { type: 'string' }, ms: { type: 'string', default: '180000' }, port: { type: 'string', default: '4321' } } });
+// Not every port will do: browsers refuse some, 4190 among them, without a word.
 const root = join(import.meta.dirname, '..'), dist = join(root, 'dist'), url = `http://localhost:${v.port}/`, limitMs = Number(v.ms);
 const options = v.limit ? { mode: 'limit', limitBytes: Number(v.limit) } : { mode: 'recommended' };
 const headers = Object.fromEntries(readFileSync(join(dist, '_headers'), 'utf8').split('\n').filter((l) => /^\s+\S+: /.test(l)).map((l) => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));

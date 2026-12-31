@@ -14,7 +14,7 @@ adb root >/dev/null; sleep 3; adb wait-for-device
 adb shell "echo 'chrome --disable-fre --no-first-run --no-default-browser-check' > /data/local/tmp/chrome-command-line"
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell dumpsys package com.android.chrome | grep -m1 versionName
-adb reverse tcp:4190 tcp:4190
+adb reverse tcp:4321 tcp:4321
 code=0; node scripts/anywhere.ts "android-$api" --device "Android emulator, API $api, GitHub runner" --keep out --open "adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" "$@" || code=$?
 adb exec-out screencap -p > screen.png || true
 exit $code
