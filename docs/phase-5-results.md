@@ -23,7 +23,7 @@ Twelve test files, six phone photos and six phone screenshots, went through each
 
 - **sqz makes smaller files than we do.** On all 11 files that it finished, its result was as small as ours or smaller, at about the score we also aim for. It took 76 to 177 seconds a file here, and ours took 2 to 11. It ran out of our 7 minutes on the twelfth. It was run from the command line, two files at once, so its times are rough.
 - **Squoosh aims at something else.** Its default for photos is a much smaller file with more visible change. For PNG we picked OxiPNG, which changes no pixel. It is made for choosing settings by eye, one picture at a time. Its photos came out without date, camera or location.
-- **Our photos often land above the mark.** Four of six scored 85.7 to 89.5 where 85 is enough, and those are the ones where sqz won by most. That is room to improve, after the launch.
+- **Some of our photos land above the mark.** Three of the six scored 87 or more where 85 is enough, and on those sqz saved 10 to 21 points more. That is room to improve, after the launch.
 - **So the pages do not say that the app is the smallest, the best or the fastest.** They could not.
 
 **Not run**
@@ -34,7 +34,7 @@ Twelve test files, six phone photos and six phone screenshots, went through each
 | FileFork | Its source could not be fetched here |
 | Pressly | Its source was fetched, but building it was not permitted here |
 | Any other PDF or video tool | None could be run, so PDF and video have **no comparison** with other tools in this phase. Phase 3 compares PDFs with Ghostscript |
-| sqz for GIFs | Four of the five GIFs were tried. The three reports that were read say that GIF cannot store partial transparency, so no file was made |
+| sqz for GIFs | Four of the five GIFs were tried. Each time it reported that GIF cannot store partial transparency, and made no file |
 
 ## What was built
 
