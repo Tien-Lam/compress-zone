@@ -26,6 +26,8 @@ export interface Knobs {
 }
 export type Badge = 'No change' | 'Looks the same' | 'High quality' | 'Visible quality loss' | 'Original kept';
 export interface Options { mode: Mode; target?: number; limitBytes?: number; knobs?: Knobs; reducePdfImages?: boolean; progressive?: boolean; password?: string;
+  /** Take location, camera and other private data out of the file, whatever else happens to it. */
+  removePrivate?: boolean;
   /** Tests only: writes PDF pictures wrongly on purpose, to prove that the damage check notices without help from the entry check. */
   fault?: 'colour setting' | 'inverted' | 'grey as colour' }
 export interface Job { bytes: Uint8Array<ArrayBuffer>; file: File; options: Options; deadline: number; progress(text: string): void }
@@ -35,6 +37,8 @@ export interface Result {
   /** Worst checked area for pictures; average for video. */
   score?: number; p10?: number;
   width?: number; height?: number;
+  /** Set when a size limit could not be met. Any output is then the smallest acceptable one, over the limit. */
+  missed?: boolean;
   /** The exact route's size, reported even when another route won. */
   exactSize?: number;
   /** Everything else worth measuring in phase 1. */

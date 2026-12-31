@@ -2,7 +2,9 @@
 const here = import.meta.url;
 export const own = (url: string) => new URL(url, new URL(here).origin).href;
 /** Address of a file from public/, wherever the page is hosted. GitHub Pages serves it from a folder, not the root. */
-export const asset = (path: string) => own(import.meta.env.BASE_URL + path);
+export const asset = (path: string) => own(import.meta.env.BASE_URL + path + (ENGINE_VERSIONS[path] ? `?${ENGINE_VERSIONS[path]}` : ''));
+/** Filled in by vite.config.ts. The engines keep their names from one version of the app to the next, so their address says which one is meant. */
+declare const ENGINE_VERSIONS: Record<string, string>;
 
 const wrappers = new Map<string, string>();
 /**

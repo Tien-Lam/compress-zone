@@ -30,11 +30,11 @@ export function runJob(file: File, options: Options, onProgress: (t: string) => 
 }
 
 /** Looks at a file in a worker too, because the file may be damaged or made to cause trouble. */
-export function inspectFile(file: File): Promise<Facts> {
+export function inspectFile(file: File, picture?: number): Promise<Facts & { picture?: ImageBitmap }> {
   return new Promise((resolve) => {
     const w = startWorker(workerUrl), none = (error: string): Facts => ({ name: file.name, size: file.size, claimed: file.type, kind: 'unknown', notes: [], error });
-    const end = (f: Facts) => { clearTimeout(timer); w.terminate(); resolve(f); }, timer = setTimeout(() => end(none('Reading this file took too long')), settings.hardStop.inspectMs);
-    w.onmessage = ({ data }) => { if (data.facts) end(data.facts); }; w.onerror = () => end(none(notLoaded));
-    w.postMessage({ file, look: true });
+    const end = (f: Facts & { picture?: ImageBitmap }) => { clearTimeout(timer); w.terminate(); resolve(f); }, timer = setTimeout(() => end(none('Reading this file took too long')), settings.hardStop.inspectMs);
+    w.onmessage = ({ data }) => { if (data.facts) end(picture ? { ...data.facts, picture: data.picture } : data.facts); }; w.onerror = () => end(none(notLoaded));
+    w.postMessage({ file, look: true, picture });
   });
 }

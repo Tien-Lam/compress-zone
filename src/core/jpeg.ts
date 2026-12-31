@@ -76,7 +76,7 @@ function tableQuality(b: Uint8Array, p: number): number {
 }
 
 /** Where the multi-picture index keeps each image's size and offset. Offsets count from the block's own header. */
-function mpf(b: Uint8Array, s: Segment) {
+export function mpf(b: Uint8Array, s: Segment) {
   const base = s.at + 8, d = view(b), le = d.getUint16(base) === 0x4949;
   try {
     const ifd = base + d.getUint32(base + 4, le), n = d.getUint16(ifd, le);

@@ -5,7 +5,7 @@ import { decodePng, paeth, parsePng, writePng, type PngInfo } from '../core/png.
 import { chooseCrops, crop, shrink, type Pixels, type Rect } from '../core/crops.ts';
 import { compile, hold, release, watch } from './meter.ts';
 import { fingerprint, quantize, Reference } from './pixels.ts';
-import { fit, grade, settle } from './settle.ts';
+import { finishLimit, fit, grade, settle } from './settle.ts';
 import { Unsupported, type Job, type Result } from './types.ts';
 
 let ready: Promise<unknown> | undefined;
@@ -124,7 +124,7 @@ async function limitPng(job: Job, info: PngInfo, source: Pixels, exact: Uint8Arr
   if (job.bytes.length <= limit) return { badge: 'Original kept', reason: 'Already under your limit', detail };
   if (exact && exact.length <= limit) return { output: exact, badge: 'No change', exactSize: exact.length, detail };
   const scales: number[] = []; for (let s = 1; s > smallest; s *= 0.8) scales.push(s); scales.push(smallest);
-  const late = () => performance.now() > job.deadline;
+  const late = () => performance.now() > job.deadline; let closest: Result | undefined;
   for (const scale of scales) {
     if (late() && scale !== scales.at(-1)) continue;
     const p = shrink(source, Math.round(source.width * scale), Math.round(source.height * scale)), areas = chooseCrops(p), ref = await Reference.of(p, [...areas.search, ...(areas.check === areas.search ? [] : areas.check)]);
@@ -135,14 +135,16 @@ async function limitPng(job: Job, info: PngInfo, source: Pixels, exact: Uint8Arr
       const q = await quantize(p, colours, dither), score = ref.score(filled(q.palette, q.indices, p.width, p.height));
       if (score < floor) break;
       const file = writePng(target, 3, paletteRows(q.indices, p.width, p.height), q.palette); first = Math.min(first, file.length); detail.smallest = Math.min(Number(detail.smallest ?? Infinity), file.length);
+      const badge = grade(score, scale < 1), result: Result = { output: file, badge, score, width: p.width, height: p.height, exactSize: exact?.length, detail: { ...detail, colours, reducedFrom: scale < 1 ? `${source.width} x ${source.height}` : undefined } };
+      if (!closest || file.length < (closest.output as Uint8Array).length) closest = { ...result, missed: true };
       if (file.length > limit * 1.15) { if (colours === 256 && file.length > limit * 4) break; continue; }
       const out = file.length <= limit ? file : await oxipng(file, 2);
       if (out.length > limit) continue;
       ref.free();
-      const badge = score < settings.badge.high ? 'Visible quality loss' : scale < 1 || score < settings.badge.looksSame ? 'High quality' : 'Looks the same';
-      return { output: out, badge, score, width: p.width, height: p.height, exactSize: exact?.length, detail: { ...detail, colours, reducedFrom: scale < 1 ? `${source.width} x ${source.height}` : undefined } };
+      return { ...result, output: out };
     }
     ref.free();
   }
-  return { badge: 'Original kept', reason: 'Could not get under your limit', exactSize: exact?.length, detail };
+  if (closest) { const tight = await oxipng(closest.output as Uint8Array, 2); if (tight.length < (closest.output as Uint8Array).length) closest.output = tight; closest.missed = (closest.output as Uint8Array).length > limit; }
+  return finishLimit(job.bytes.length, exact, closest, detail);
 }

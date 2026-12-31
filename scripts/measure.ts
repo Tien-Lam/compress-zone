@@ -20,7 +20,7 @@ if (v.keep) mkdirSync(v.keep, { recursive: true });
 try {
   await Promise.all(Array.from({ length: Math.min(Number(v.pages), files.length) }, async () => {
     const page = await browser.newPage(); page.on('console', (m: { type(): string; text(): string }) => { if (m.type() === 'error') console.log('  page:', m.text().slice(0, 300)); });
-    await page.goto(base); await page.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.id = 'feed'; document.body.append(i); });
+    await page.goto(base + 'test/'); await page.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.id = 'feed'; document.body.append(i); });
     for (let f = queue.shift(); f; f = queue.shift()) {
       await page.setInputFiles('#feed', f);
       if (v.share) options = { ...options, limitBytes: Math.floor(statSync(f).size * Number(v.share)) };

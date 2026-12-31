@@ -3,7 +3,7 @@ import type { Knobs, Options } from '../engines/types.ts';
 import { settings } from '../settings.ts';
 
 /** The settings a person can change by hand, per type of file. The first choice of every menu, and the marked place on every slider, is what Recommended does. */
-export type Group = 'photo' | 'png' | 'gif' | 'pdf' | 'video';
+export type Group = 'photo' | 'png' | 'webp' | 'gif' | 'pdf' | 'video';
 type Choice = [label: string, value: Knobs[keyof Knobs]];
 type Knob = { key: keyof Knobs; label: string; hint?: string } & ({ from: number; to: number; usual: number } | { choices: Choice[] });
 
@@ -25,6 +25,10 @@ export const groups: Record<Group, { title: string; knobs: Knob[] }> = {
     { key: 'dither', label: 'Gradients', choices: [['Smoothed with fine dots', undefined], ['Flat bands, smaller', false]] },
     { key: 'longSide', label: 'Longest side, at most', choices: sides(2560, 1920, 1600, 1280, 1024, 800, 512) },
   ] },
+  webp: { title: 'WebP', knobs: [
+    quality(target.image),
+    { key: 'longSide', label: 'Longest side, at most', choices: sides(4000, 2560, 1920, 1600, 1280, 1024, 800, 512) },
+  ] },
   gif: { title: 'GIF', knobs: [
     quality(target.gif, 'Fewer colours, frames or pixels come on top of this.'),
     { key: 'colours', label: 'Colours', choices: colours('As in the original', 128, 64, 32, 16) },
@@ -43,7 +47,7 @@ export const groups: Record<Group, { title: string; knobs: Knob[] }> = {
     { key: 'sound', label: 'Sound', choices: [['Keep', undefined], ['Remove', false]] },
   ] },
 };
-export const groupOf = (kind: Kind): Group | undefined => (kind === 'jpeg' ? 'photo' : kind === 'png' || kind === 'gif' || kind === 'pdf' ? kind : ['mp4', 'mov', 'webm'].includes(kind) ? 'video' : undefined);
+export const groupOf = (kind: Kind): Group | undefined => (kind === 'jpeg' ? 'photo' : kind === 'png' || kind === 'webp' || kind === 'gif' || kind === 'pdf' ? kind : ['mp4', 'mov', 'webm'].includes(kind) ? 'video' : undefined);
 
 /** The label a score leads to, in the same words as the results use. */
 export function meaning(group: Group, score: number): string {

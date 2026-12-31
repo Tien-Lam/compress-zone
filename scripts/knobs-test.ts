@@ -27,7 +27,7 @@ try {
   // Three lists at a time.
   const queue = Object.entries(plan).flatMap(([type, { files, steps }]) => (only.length && !only.includes(type) ? [] : files.flatMap((f) => steps.map((list) => ({ type, f, list })))));
   await Promise.all([1, 2, 3].map(async () => {
-  const page = await browser.newPage(); await page.goto(base); await page.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.id = 'feed'; document.body.append(i); });
+  const page = await browser.newPage(); await page.goto(base + 'test/'); await page.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.id = 'feed'; document.body.append(i); });
   for (let job = queue.shift(); job; job = queue.shift()) {
     const { type, f, list } = job, lines: string[] = [], wrong = (t: string) => { bad++; lines.push(`  BAD ${t}`); };
     await page.setInputFiles('#feed', join(large, f)); const seen = new Map<string, Run>(); lines.push(`${type}: ${basename(f)}`);

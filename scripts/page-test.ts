@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const pw = createRequire(import.meta.url)('playwright'), base = process.argv[2] ?? 'http://localhost:4173/', large = join(import.meta.dirname, '../testfiles/large'), photo = join(large, 'photos/Apple-iPhone-6.jpg'), clip = join(large, 'video/iphone-1080p.mov');
 const browser = await pw.chromium.launch(); let bad = 0;
 const ok = (what: string, good: boolean, more = '') => { if (!good) bad++; console.log(`${good ? 'ok ' : 'BAD'} ${what}${good || !more ? '' : `: ${more}`}`); };
-const open = async (size = { width: 390, height: 800 }) => { const c = await browser.newContext({ viewport: size, acceptDownloads: true }), p = await c.newPage(); p.errors = []; p.on('pageerror', (e: Error) => p.errors.push(e.message)); await p.goto(base); return p; };
+const open = async (size = { width: 390, height: 800 }) => { const c = await browser.newContext({ viewport: size, acceptDownloads: true }), p = await c.newPage(); p.errors = []; p.on('pageerror', (e: Error) => p.errors.push(e.message)); await p.goto(base + 'test/'); return p; };
 const status = (p: any) => p.textContent('#status') as Promise<string>, done = (p: any) => p.waitForFunction(() => /^(Finished|Stopped)/.test(document.getElementById('status')!.textContent!), undefined, { timeout: 60_000 });
 const saved = async (p: any) => { const [d] = await Promise.all([p.waitForEvent('download'), p.click('#export')]); const s = await d.createReadStream(); let t = ''; for await (const x of s) t += x; return JSON.parse(t); };
 await Promise.all([
