@@ -107,13 +107,14 @@ let calls = 0; server.on('connection', (s) => { if (calls++ < 3) console.log(`Co
 await new Promise<void>((ok) => server.listen(Number(v.port), ok));
 const open = () => { if (!v.open) return void console.log(`Open ${url}`); const p = spawn(v.open.replaceAll('URL', url), { shell: true, stdio: ['ignore', 'ignore', 'inherit'], detached: process.platform !== 'win32' }); started.push(p.pid!); };
 const started: number[] = []; let retries = 0; open();
+function closeAll() { for (const p of started.splice(0)) try { if (process.platform !== 'win32') process.kill(-p); else spawnSync('taskkill', ['/pid', String(p), '/t', '/f']); } catch { /* it has ended already */ } }
 const watch = setInterval(() => {
   const patience = device ? limitMs + 45_000 : 90_000; if (Date.now() - heard < patience) return;
   lose('The page stopped answering'); if (++retries > 3) { console.log(device ? 'Gave up on the page' : 'The page never opened'); return finish(); }
-  heard = Date.now(); open();
+  heard = Date.now(); closeAll(); open(); // a browser that started badly stays bad, so it is started afresh
 }, 2000);
 await finished; clearInterval(watch); server.closeAllConnections(); server.close();
-for (const p of started) try { if (process.platform !== 'win32') process.kill(-p); else spawnSync('taskkill', ['/pid', String(p), '/t', '/f']); } catch { /* it has ended already */ }
+closeAll();
 const bad = reports.filter(isBad).length;
 console.log(`${reports.length} of ${files.length} files done, ${bad} bad`);
 mkdirSync(join(root, 'results/phase-1'), { recursive: true });

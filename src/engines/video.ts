@@ -97,7 +97,7 @@ function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
 
 /** `atMost` caps the shorter side. Only a size limit uses it, to try again with fewer pixels when the first attempt looks too damaged. */
 export async function compressVideo(job: Job, atMost = Infinity): Promise<Result> {
-  const once = () => compress(job, atMost);
+  const once = () => { const open: M.Input[] = []; return compress(job, atMost, open).finally(() => { for (const i of open) i.dispose(); }); };
   // A device's video support can stop halfway, when it runs out of room or crashes. It is often back a moment later.
   const stopped = (e: unknown) => e instanceof DOMException && ['EncodingError', 'OperationError', 'InvalidStateError'].includes(e.name);
   try { return await once().catch(async (e) => { if (!stopped(e)) throw e; await new Promise((r) => setTimeout(r, settings.video.askAgainMs)); return once(); }); } catch (e) {
@@ -110,9 +110,10 @@ export async function compressVideo(job: Job, atMost = Infinity): Promise<Result
 /** On Android the part of the system that handles video can crash and restart, and until then it says no to everything. So a no is asked for twice. */
 async function patient<T>(ask: () => Promise<T>): Promise<T> { const answer = await ask(); if (answer) return answer; await new Promise((r) => setTimeout(r, settings.video.askAgainMs)); return ask(); }
 
-async function compress(job: Job, atMost: number): Promise<Result> {
+/** Everything in `open` is closed afterwards, with the decoders that belong to it. Ending a worker that still holds one has crashed Chrome 124 on Android. */
+async function compress(job: Job, atMost: number, open: M.Input[]): Promise<Result> {
   const { file, options, progress } = job, detail: Record<string, unknown> = {}, limit = options.mode === 'limit' ? options.limitBytes! : undefined;
-  const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS }), video = await input.getPrimaryVideoTrack();
+  const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS }), video = (open.push(input), await input.getPrimaryVideoTrack());
   if (!video) throw new Unsupported('This file has no video');
   const webm = (await input.getFormat()) instanceof M.WebMInputFormat, movie = webm ? undefined : await readMovie(fromBlob(file)), hdr = movie?.tracks.find((t) => t.kind === 'video')?.hdr;
   if (options.mode === 'exact') return { badge: 'Original kept', reason: 'Video is already compressed: without any change there is about 0% to save', detail };
@@ -248,7 +249,7 @@ async function compress(job: Job, atMost: number): Promise<Result> {
     progress('Checking the finished file');
     output = made.blob; detail.lost = made.lost;
     // Score the finished file itself: trials can flatter.
-    const again = new M.Input({ source: new M.BlobSource(output), formats: M.ALL_FORMATS }), v = (await again.getPrimaryVideoTrack())!, s2 = new M.VideoSampleSink(v), got: { section: number; i: number; p: Pixels }[] = [];
+    const again = new M.Input({ source: new M.BlobSource(output), formats: M.ALL_FORMATS }); open.push(again); const v = (await again.getPrimaryVideoTrack())!, s2 = new M.VideoSampleSink(v), got: { section: number; i: number; p: Pixels }[] = [];
     for (const [k, s] of sections.entries()) for await (const sample of s2.samples(s.from, s.to)) {
       const t = sample.microsecondTimestamp, i = near(s.picks, t); sample.setRotation(0); const f = stored(sample.toVideoFrame()); sample.close();
       if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close();

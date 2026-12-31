@@ -14,7 +14,7 @@ export function runJob(file: File, options: Options, onProgress: (t: string) => 
   return new Promise((resolve) => {
     const w = startWorker(workerUrl), base = { name: file.name, size: file.size, options }, began = performance.now(); let started = false;
     const tooLong = () => end({ failed: 'This took too long, so it was ended' }), whole = /^video\//.test(file.type) ? undefined : setTimeout(tooLong, settings.hardStop.jobMs); let silence = setTimeout(tooLong, settings.hardStop.silenceMs);
-    const end = (o: Partial<Outcome>) => { w.terminate(); clearTimeout(whole); clearTimeout(silence); stop?.removeEventListener('abort', cancel); resolve({ ...base, ms: Math.round(performance.now() - began), memory: 0, ...o }); };
+    const end = (o: Partial<Outcome>) => { if (o.result && /^video\//.test(file.type)) setTimeout(() => w.terminate(), 300); else w.terminate(); clearTimeout(whole); clearTimeout(silence); stop?.removeEventListener('abort', cancel); resolve({ ...base, ms: Math.round(performance.now() - began), memory: 0, ...o }); };
     const cancel = () => end({ failed: 'Stopped', stopped: true });
     stop?.addEventListener('abort', cancel);
     w.onmessage = ({ data }) => {
