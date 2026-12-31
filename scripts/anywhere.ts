@@ -74,7 +74,7 @@ const drive = async (limitMs: number, keep: boolean, mine: boolean) => {
     const c = document.createElement('canvas'), id = <T extends HTMLElement>(x: string) => document.getElementById(x) as T; c.width = 1500; c.height = 1000; const x = c.getContext('2d')!;
     for (let i = 0; i < 4000; i++) { x.fillStyle = `hsl(${(i * 47) % 360} 50% ${20 + (i % 60)}%)`; x.fillRect((i * 379) % 1500, (i * 211) % 1000, 60, 40); }
     const blob = await new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), 'image/jpeg', 0.98)), d = new DataTransfer(); d.items.add(new File([blob], 'made-here.jpg', { type: 'image/jpeg' }));
-    const until = async (f: () => unknown, what: string) => { for (let i = 0; !f(); i++) { if (i > 300) throw new Error(`${what} never came`); await new Promise((r) => setTimeout(r, 200)); } };
+    const until = async (f: () => unknown, what: string) => { for (let i = 0; !f(); i++) { if (i > 100) throw new Error(`${what} never came. Files given: ${d.files.length}, in the field: ${id<HTMLInputElement>('any').files?.length}, status: ${id('status').textContent}, list: ${id('files').textContent!.slice(0, 300)}`); await new Promise((r) => setTimeout(r, 200)); } };
     const input = id<HTMLInputElement>('any'); input.files = d.files; input.dispatchEvent(new Event('change', { bubbles: true })); await until(() => id('knob-photo-quality'), 'The slider');
     if (!document.querySelector<HTMLInputElement>('input[value=recommended]')!.checked) return 'BAD: Recommended is not the default';
     const set = (e: HTMLInputElement | HTMLSelectElement, v: string) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }; set(id<HTMLInputElement>('knob-photo-quality'), '50'); set(id<HTMLSelectElement>('knob-photo-longSide'), '1024 pixels');
