@@ -130,7 +130,7 @@ The target is WCAG 2.2 AA. `npm run app-test` now checks, in Chrome, Firefox and
 - that the keyboard reaches everything, that the focus can be seen and is not covered, and that nothing is under 24 pixels
 - 320 pixels wide, text at twice the size, and wider text spacing
 
-Fixed on the way: buttons whose spoken name did not match the words on them, and refused or failed files that screen readers were not told about. **No person has tried it with a screen reader yet.** That is part of the run on a phone.
+Fixed on the way: buttons whose spoken name did not match the words on them, and refused or failed files that screen readers were not told about. VoiceOver on a MacBook (macOS 27.2, the live app) read the headings, options with name and state, buttons with the file's name, progress, Compare, Save and the problem report clearly, in Chrome and in a test build of Safari's engine. Files were put in by a script, so the Mac's file dialog was not tried. In Chrome, "1 file added" and "Finished" were spoken by themselves. The test build of Safari's engine spoke neither, and not a plain message made as a check either, so **those messages are unconfirmed in Safari itself**, which was not tried. In that build two presses of Tab did not reach the slider in Compare, and it was not looked into further. How much a file shrank is plain text, so it is heard with VoiceOver's reading keys and not with Tab. TalkBack was tried on a simulated phone, see above. **No person has tried it with a screen reader yet.** That is part of the run on a phone.
 
 ## Sharing from Android is switched off
 
