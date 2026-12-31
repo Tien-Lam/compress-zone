@@ -44,6 +44,16 @@ async function tryOut(config: VideoEncoderConfig, s: Shape): Promise<'works' | '
 /** Files store times in different units, so the same frame can differ by a rounding step. */
 const near = (times: number[], t: number) => times.findIndex((p) => Math.abs(p - t) < 2000);
 
+/** Fails when an answer takes far too long. Some encoders and decoders stop halfway without a word. */
+function within<T>(p: Promise<T>): Promise<T> {
+  let timer = 0; return Promise.race([p, new Promise<never>((_, no) => { timer = self.setTimeout(() => no(new DOMException('No answer', 'TimeoutError')), settings.video.stallMs); })]).finally(() => clearTimeout(timer));
+}
+async function* steady<T>(from: AsyncGenerator<T, void, unknown>) {
+  let silent = false;
+  try { for (;;) { const r = await within(from.next()).catch((e) => { silent = e instanceof DOMException && e.name === 'TimeoutError'; throw e; }); if (r.done) return; yield r.value; } }
+  finally { const end = from.return(undefined).catch(() => {}); if (!silent) await end; }
+}
+
 class Encode {
   private e: VideoEncoder; private error?: unknown; private n = 0; private s: Setting; private key: 'avc' | 'hevc' | 'vp9'; private gap: number;
   constructor(c: Chosen, s: Setting, shape: Shape, sink: Sink) {
@@ -54,9 +64,11 @@ class Encode {
   async add(f: VideoFrame) {
     if (this.error) throw this.error;
     this.e.encode(f, { keyFrame: this.n++ % this.gap === 0, ...('quantizer' in this.s ? { [this.key]: { quantizer: this.s.quantizer } } : {}) } as VideoEncoderEncodeOptions);
-    while (this.e.encodeQueueSize > 4 && !this.error) await new Promise((r) => setTimeout(r, 1));
+    for (let size = this.e.encodeQueueSize, since = performance.now(); this.e.encodeQueueSize > 4 && !this.error; await new Promise((r) => setTimeout(r, 1))) {
+      if (this.e.encodeQueueSize !== size) { size = this.e.encodeQueueSize; since = performance.now(); } else if (performance.now() - since > settings.video.stallMs) throw new DOMException('No answer', 'TimeoutError');
+    }
   }
-  async end() { await this.e.flush(); if (this.error) throw this.error; this.e.close(); }
+  async end() { await within(this.e.flush()); if (this.error) throw this.error; this.e.close(); }
   /** Lets the few frames in the queue finish. Closing on top of them crashed Chrome 124 on Android. */
   async cancel() { await this.end().catch(() => { if (this.e.state !== 'closed') this.e.close(); }); }
 }
@@ -103,7 +115,7 @@ export async function compressVideo(job: Job, atMost = Infinity): Promise<Result
   // A device's video support can stop halfway, when it runs out of room or crashes. It is often back a moment later.
   const stopped = (e: unknown) => e instanceof DOMException && ['EncodingError', 'OperationError', 'InvalidStateError'].includes(e.name);
   try { return await once().catch(async (e) => { if (!stopped(e)) throw e; await new Promise((r) => setTimeout(r, settings.video.askAgainMs)); return once(); }); } catch (e) {
-    if (stopped(e)) throw new Error(`This device's video support stopped working. Close other apps and try again (${(e as Error).message})`);
+    if (stopped(e) || (e instanceof DOMException && e.name === 'TimeoutError')) throw new Error(`This device's video support stopped working. Close other apps and try again (${(e as Error).message})`);
     // Some devices accept a clip and give up later. Say so in plain words.
     if (/cannot be decoded in this environment/.test((e as Error).message)) throw new Unsupported('This browser cannot read this video');
     throw e;
@@ -180,7 +192,7 @@ async function compress(job: Job, atMost: number, open: M.Input[]): Promise<Resu
     s.picks = [...new Set(Array.from({ length: n }, (_, i) => Math.min(inside.length - 1, 1 + Math.floor(((i + 0.5) * (inside.length - 1)) / n))))].map((i) => micro(inside[i].t));
     const picks = s.picks; s.picks = [];
     let index = 0, rects: Rect[] = [];
-    for await (const sample of sink.samples(s.from, s.to)) {
+    for await (const sample of steady(sink.samples(s.from, s.to))) {
       if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; }
       const f = prepare(sample, shape), t = f.timestamp; sample.close();
       if (near(picks, t) >= 0) {
@@ -204,8 +216,8 @@ async function compress(job: Job, atMost: number, open: M.Input[]): Promise<Resu
       let failed: unknown;
       const dec = new VideoDecoder({ error: (e) => { failed = e; }, output: (f) => { const i = s.picks.indexOf(f.timestamp); if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close(); } });
       const enc = new Encode(chosen!, setting, shape, (c, m) => { size += c.byteLength; if (failed) return; if (m?.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); });
-      for await (const sample of sink.samples(s.from, s.to)) { if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; } const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close(); }
-      await enc.end(); if (failed) throw failed; await dec.flush(); dec.close(); seconds += s.to - s.from;
+      for await (const sample of steady(sink.samples(s.from, s.to))) { if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; } const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close(); }
+      await enc.end(); if (failed) throw failed; await within(dec.flush()); dec.close(); seconds += s.to - s.from;
     }
     return { ...await judge(got), rate: (size * 8) / seconds };
   };
@@ -263,7 +275,7 @@ async function compress(job: Job, atMost: number, open: M.Input[]): Promise<Resu
     output = made.blob; detail.lost = made.lost;
     // Score the finished file itself: trials can flatter.
     const again = new M.Input({ source: new M.BlobSource(output), formats: M.ALL_FORMATS }); open.push(again); const v = (await again.getPrimaryVideoTrack())!, s2 = new M.VideoSampleSink(v), got: { section: number; i: number; p: Pixels }[] = [];
-    for (const [k, s] of sections.entries()) for await (const sample of s2.samples(s.from, s.to)) {
+    for (const [k, s] of sections.entries()) for await (const sample of steady(s2.samples(s.from, s.to))) {
       const t = sample.microsecondTimestamp, i = near(s.picks, t); sample.setRotation(0); const f = stored(sample.toVideoFrame()); sample.close();
       if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close();
     }
@@ -314,7 +326,7 @@ async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie 
     for await (const p of new M.EncodedPacketSink(track).packets()) { size += p.byteLength; await source.add(p, head ? { decoderConfig: config ?? undefined } : undefined); head = false; if (over) return; }
     source.close();
   }));
-  for await (const sample of sink.samples()) {
+  for await (const sample of steady(sink.samples())) {
     if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; }
     const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close();
     if (++n % 15 === 0) { progress(Math.round((100 * n) / total)); if (size > stop || (n > total / 4 && (size / n) * total > stop * 1.15)) { over = true; break; } }
