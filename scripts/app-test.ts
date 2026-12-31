@@ -25,11 +25,12 @@ function site() {
   return new Promise<{ url: string; changed: Map<string, string>; asked: string[]; off(): Promise<void> }>((ok) => s.listen(0, () => ok({ url: `http://localhost:${(s.address() as { port: number }).port}/`, changed, asked, off: () => new Promise((done) => { s.close(() => done()); s.closeAllConnections(); }) })));
 }
 const browser = await pw[which].launch(); let bad = 0;
-const ok = (what: string, good: unknown, more: unknown = '') => { if (!good) bad++; console.log(`${good ? 'ok ' : 'BAD'} ${what}${good || more === '' ? '' : `: ${String(more).slice(0, 1500)}`}`); };
+const ok = (what: string, good: unknown, more: unknown = '') => { if (!good) bad++; console.log(`${good ? 'ok ' : 'BAD'} ${what}${good || more === '' ? '' : `: ${String(more).slice(0, 3000)}`}`); };
+const pages: any[] = [];
 const open = async (url: string, size = { width: 1200, height: 900 }) => {
   const c = await browser.newContext({ viewport: size, acceptDownloads: true }), p = await c.newPage(); p.setDefaultTimeout(30_000); p.errors = []; p.on('pageerror', (e: Error) => p.errors.push(e.message)); p.sent = [];
   c.on('request', (q: any) => { const u = new URL(q.url()); if (!['blob:', 'data:'].includes(u.protocol) && u.origin !== new URL(url).origin || q.method() !== 'GET' || q.postData()) p.sent.push(`${q.method()} ${q.url()}`); });
-  await p.goto(url); return p;
+  await p.goto(url); pages.push(p); return p;
 };
 const add = async (p: any, files: string[]) => { await p.setInputFiles('#pick', files); await p.waitForFunction(() => !document.querySelector('[data-status=looking]')); };
 const run = async (p: any) => { await p.click('#start'); await p.waitForFunction(() => !document.querySelector('[data-status=working],[data-status=waiting]') && document.querySelector('[data-status=done],[data-status=failed]'), undefined, { timeout: 90_000 }); };
@@ -38,7 +39,7 @@ const got = async (p: any, click: () => Promise<void>) => { const [d] = await Pr
 /** The technical details from the app's own problem report. */
 const said = async (p: any) => { await p.getByRole('button', { name: 'Report a problem' }).click(); const t = await p.locator('.report textarea').inputValue(); await p.keyboard.press('Escape'); await p.waitForSelector('dialog', { state: 'detached' }); return (t as string).split('\n').slice(4).join('\n'); };
 const facts = (d: Uint8Array) => inspect(new File([d as Uint8Array<ArrayBuffer>], 'x'));
-const part = async (name: string, f: () => Promise<void>) => { try { await f(); } catch (e) { ok(name, false, (e as Error).message); } };
+const part = async (name: string, f: () => Promise<void>) => { try { await f(); } catch (e) { ok(name, false, `${(e as Error).message}\n${(await Promise.all(pages.map((p) => p.locator('.rows').innerText({ timeout: 1000 }).catch(() => 'no files')))).map((t, i) => `  page ${i + 1}, ${pages[i].viewportSize().width} wide: ${t.replaceAll('\n', ' | ')}`).join('\n')}`); } };
 
 await Promise.all([
   part('adding, compressing and saving', async () => {
