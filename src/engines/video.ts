@@ -63,15 +63,17 @@ function stored(f: VideoFrame): VideoFrame {
   const n = new VideoFrame(f, { displayWidth: r.width, displayHeight: r.height }); f.close(); return n;
 }
 
+/** One canvas for every resized frame. Safari allows only so much canvas memory in all, and frees old ones too late: a new one per frame ran out within a short clip. */
+const easel = new OffscreenCanvas(1, 1), brush = easel.getContext('2d')!;
 /** A frame without its rotation tag, resized if needed. The file's own rotation is written to the new file instead. */
 function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
   sample.setRotation(0); sample.setFlip(false);
   const f = stored(sample.toVideoFrame());
   if (!s.part && f.displayWidth === s.width && f.displayHeight === s.height) return f;
-  const c = new OffscreenCanvas(s.width, s.height), x = c.getContext('2d')!; x.imageSmoothingQuality = 'high'; const p = s.part ?? { x: 0, y: 0, width: f.displayWidth, height: f.displayHeight }, kx = s.width / p.width, ky = s.height / p.height; x.drawImage(f, -p.x * kx, -p.y * ky, f.displayWidth * kx, f.displayHeight * ky); f.close();
-  const when = { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration };
-  // Safari on a Mac without a graphics chip refuses a canvas here ("Buffer has no frame"), so hand over the pixels themselves.
-  try { return new VideoFrame(c, when); } catch { return new VideoFrame(x.getImageData(0, 0, s.width, s.height).data, { ...when, format: 'RGBA', codedWidth: s.width, codedHeight: s.height }); }
+  if (easel.width !== s.width || easel.height !== s.height) { easel.width = s.width; easel.height = s.height; brush.imageSmoothingQuality = 'high'; }
+  const p = s.part ?? { x: 0, y: 0, width: f.displayWidth, height: f.displayHeight }, kx = s.width / p.width, ky = s.height / p.height;
+  brush.drawImage(f, -p.x * kx, -p.y * ky, f.displayWidth * kx, f.displayHeight * ky); f.close();
+  return new VideoFrame(easel, { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration });
 }
 
 /** `atMost` caps the shorter side. Only a size limit uses it, to try again with fewer pixels when the first attempt looks too damaged. */
