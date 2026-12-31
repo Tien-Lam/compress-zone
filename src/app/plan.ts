@@ -30,7 +30,7 @@ export const mayStart = (running: Facts[], next: Facts, phone: boolean, cores: n
 /** Things people should know before the work starts. */
 export function notes(f: Facts, mode: Mode): string[] {
   const n = text.note, out: string[] = [], limited = mode === 'limit';
-  if (f.kind === 'pdf') return [f.notes.includes('Digitally signed') && n.signed, f.notes.includes('Has JPEG photos') && (limited ? n.pdfLimit : mode === 'recommended' && n.pdfDpi)].filter((x) => typeof x === 'string');
+  if (f.kind === 'pdf') return [f.notes.includes('Digitally signed') && n.signed, f.notes.includes('Has pictures') && (limited ? n.pdfLimit : mode === 'recommended' && n.pdfDpi)].filter((x) => typeof x === 'string');
   if (f.kind === 'png' && f.animated) return [n.animatedPng];
   if (limited) { if (f.hdr && f.kind === 'jpeg') out.push(n.hdr); if (f.motionPhoto) out.push(n.motion); out.push(n.dimensions); }
   if (f.kind === 'gif' && frames(f) > settings.app.slowGifPixels) out.push(n.slow);

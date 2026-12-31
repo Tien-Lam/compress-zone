@@ -100,5 +100,6 @@ function pdf(b: Uint8Array, f: Facts) {
   if (indexOf(b, '/ByteRange') >= 0) f.notes.push('Digitally signed');
   if (indexOf(b, '/AcroForm') >= 0) f.notes.push('Has a form');
   if (indexOf(b, 'pdfaid:part') >= 0) f.notes.push('Marked PDF/A');
-  if (indexOf(b, '/DCTDecode') >= 0) f.notes.push('Has JPEG photos');
+  // Pictures that are not photos count too, because what they are is only known once the file is opened.
+  for (let at = indexOf(b, '/Subtype'); at >= 0; at = indexOf(b, '/Subtype', at + 8)) if (/^\s*\/Image\b/.test(ascii(b, at + 8, 12))) { f.notes.push('Has pictures'); break; }
 }

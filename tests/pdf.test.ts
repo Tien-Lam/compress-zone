@@ -43,6 +43,22 @@ describe('finding how large pictures are shown', () => {
     const doc = await open(picture({ draw: 'q 9 0 0 9 0 0 cm Q /F Do' })); expect(placements(doc, pages(doc))[0].matrix[0]).toBe(36);
   });
 });
+describe('finding pictures that must stay as they are', () => {
+  /** Two pages' worth of objects by hand: a page that draws, and whatever else the test adds. */
+  const doc = (objects: Record<string, unknown>, code: Record<string, string>, resources: unknown = '9 0 R'): Doc => ({ version: '1.7', maxId: 30, trailer: { '/Root': '1 0 R' }, data: (r) => (code[r] === undefined ? undefined : Uint8Array.from(code[r], (c) => c.charCodeAt(0))),
+    objects: new Map(Object.entries({ '1 0 R': { value: { '/Pages': '2 0 R' } }, '2 0 R': { value: { '/Kids': ['3 0 R'] } }, '3 0 R': { value: { '/Contents': '4 0 R', '/Resources': resources, '/Annots': ['7 0 R'] } }, '4 0 R': { stream: { dict: {} } }, '6 0 R': { stream: { dict: { '/Subtype': '/Image' } } }, ...objects })) as Doc['objects'] });
+  const stays = (d: Doc) => { const out = new Set<string>(); placements(d, pages(d), out); return out.has('6 0 R'); };
+  const names = { '9 0 R': { value: { '/XObject': { '/I': '6 0 R' } } } };
+  it('notices a stamp that shares its list of names with the page', () => {
+    expect(stays(doc(names, { '4 0 R': '/I Do' }))).toBe(false);
+    expect(stays(doc({ ...names, '7 0 R': { value: { '/Subtype': '/Stamp', '/AP': { '/N': '8 0 R' } } }, '8 0 R': { stream: { dict: { '/Subtype': '/Form', '/Resources': '9 0 R' } } } }, { '4 0 R': '/I Do' }))).toBe(true);
+    expect(stays(doc({ ...names, '7 0 R': { value: { '/Subtype': '/Stamp', '/AP': { '/N': '8 0 R' } } }, '8 0 R': { stream: { dict: { '/Subtype': '/Form' } } } }, { '4 0 R': '/I Do', '8 0 R': 'q /I Do Q' }))).toBe(true);
+  });
+  it('reads names with other than plain letters, and changes nothing when a name is not found', () => {
+    const odd = (key: string, used: string) => { const d = doc({ '9 0 R': { value: { '/XObject': { [key]: '6 0 R' } } } }, { '4 0 R': `${used} Do` }); return [placements(d, pages(d)).length, stays(d)]; };
+    expect(odd('/Groß', '/Gro\xc3\x9f')).toEqual([1, false]); expect(odd('/Groß', '/Gro#c3#9f')).toEqual([1, false]); expect(odd('n:/Gro#df', '/Gro\xdf')).toEqual([1, false]); expect(odd('/I', '/Other')).toEqual([0, true]);
+  });
+});
 describe('comparing two PDFs', () => {
   it('accepts a repacked copy with new object numbers', async () => {
     const source = picture(), q = await run(source, ['--object-streams=generate', '/w/in.pdf', '/w/out.pdf']);
@@ -67,6 +83,10 @@ describe('facts about real files', () => {
   it.skipIf(!existsSync(at('large/pdf')))('finds pictures above 300 DPI', async () => { const doc = await open(readFileSync(at('large/pdf/photos-full-1.pdf'))); expect(placements(doc, pages(doc)).length).toBeGreaterThan(1); });
 });
 describe('changing a PDF', () => {
+  it('writes very small and very large numbers the way a PDF does', () => {
+    const numbers = [1e-7, -2.5e-9, 0.5, 3, 1e20, 123456789012], json = updates({ version: '1.7', maxId: 1 } as Doc, new Map([['1 0 R', { value: numbers }]]), '/w').json;
+    expect(json).toContain('[0.0000001,-0.0000000025,0.5,3,100000000000000000000.0,123456789012]'); expect((JSON.parse(json) as { qpdf: [object, Record<string, { value: number[] }>] }).qpdf[1]['obj:1 0 R'].value).toEqual(numbers);
+  });
   it('keeps a change to an object that is packed together with others', async () => {
     // More objects than fit in one group: qpdf has opened the first group already when the changes come in, and the others not.
     const packed = (await run(picture({ more: 250 }), ['--object-streams=generate', '/w/in.pdf', '/w/out.pdf'])).FS.readFile('/w/out.pdf').slice(), doc = await open(packed);

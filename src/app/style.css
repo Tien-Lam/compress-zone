@@ -72,7 +72,7 @@ dialog { border: 0; padding: 0; border-radius: 4px; background: var(--page); col
 .inside { padding: 1rem; display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); } .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .head h2 { font-size: 1.25rem; } .report textarea { width: 100%; font-size: .875rem; }
 .sides { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; } .sides span + span { text-align: right; }
 .window { position: relative; overflow: hidden; border-radius: 2px; } .stage { overflow: auto; height: min(62dvh, 46rem); display: grid; place-items: safe center; background: repeating-conic-gradient(#8a8a8a 0 25%, #a5a5a5 0 50%) 0 0 / 20px 20px; }
-.stage .wait { position: absolute; z-index: 1; padding: .5rem 1rem; background: var(--page); border-radius: 4px; } .pages { align-items: center; justify-content: center; } .pages button:disabled { opacity: .5; cursor: default; }
+.stage .wait { position: absolute; z-index: 1; padding: .5rem 1rem; background: var(--page); border-radius: 4px; } .pages { align-items: center; justify-content: center; } .pages button[aria-disabled=true] { opacity: .5; cursor: default; }
 .pair { position: relative; display: grid; } .pair img { grid-area: 1 / 1; display: block; max-width: none; user-select: none; }
 .divider { position: absolute; top: 0; width: 4px; margin-left: -2px; background: var(--zone); box-shadow: 0 0 0 1px #2a1533; pointer-events: none; }
 .slide { width: 100%; min-height: 2.75rem; margin: 0; }

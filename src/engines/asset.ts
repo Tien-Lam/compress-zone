@@ -18,7 +18,8 @@ const wrappers = new Map<string, string>();
 export function startWorker(url: string): Worker {
   // Once our service worker looks after the page, it sends the policy along with every worker, and serves it without a connection.
   // Firefox needs this, because it does not ask the service worker for what a blob: worker imports.
-  if (globalThis.navigator?.serviceWorker?.controller) return new Worker(own(url), { type: 'module' });
+  // A worker cannot ask whether that is so, but one that came from an ordinary address was only started that way because it is.
+  if (globalThis.navigator?.serviceWorker?.controller || (!('document' in globalThis) && !self.location.protocol.startsWith('blob'))) return new Worker(own(url), { type: 'module' });
   let w = wrappers.get(url);
   if (!w) wrappers.set(url, (w = URL.createObjectURL(new Blob([`import ${JSON.stringify(own(url))};`], { type: 'text/javascript' }))));
   return new Worker(w, { type: 'module' });

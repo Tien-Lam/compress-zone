@@ -16,7 +16,7 @@ function Picture({ item }: { item: Item }) {
 }
 function Clock({ from }: { from: number }) { const [now, set] = useState(performance.now()); useEffect(() => { const t = setInterval(() => set(performance.now()), 1000); return () => clearInterval(t); }, []); const s = Math.max(0, Math.floor((now - from) / 1000)); return s > 2 ? <span class="clock"> {text.seconds(s)}</span> : null; }
 
-export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item; mode: Mode; cleaning: boolean; retry(): void; compare(): void; open(password: string): void }) {
+export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item; mode: Mode; cleaning: boolean; retry(): void; compare(): void; open(password: string): boolean }) {
   const { file, facts: f, status } = item, r = item.outcome?.result, ready = status === 'ready' || status === 'stopped' || status === 'failed';
   const say = (what: string) => ({ 'aria-label': text.forFile(what, file.name) }), out = status === 'done' ? resultFile(item) : undefined;
   // When a button goes away while it has the focus, the focus moves to the file's name, not to a button that does something else.
@@ -34,7 +34,7 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
       {status === 'waiting' && <p>{text.waiting}</p>}
       {status === 'stopped' && <p>{text.stopped}</p>}
       {status === 'failed' && <p class="problem">{item.why}</p>}
-      {status === 'locked' && <Unlock item={item} open={open} />}
+      {status === 'locked' && <Unlock item={item} open={(p) => { if (open(p)) name.current?.focus({ preventScroll: true }); }} name={name} />}
       {ready && f && notes(f, mode).map((n) => <p class="note">{n}</p>)}
       {status === 'working' && <><p class="now">{item.progress ?? text.working}<Clock from={item.began!} /></p><div class="press" role="progressbar" aria-label={text.forFile(text.working, file.name)}><i /></div></>}
       {r && status === 'done' && <>{cleaning && !item.outcome!.options.removePrivate && <p class="problem">{text.beforeRemoval}</p>}<Result item={item} /></>}
@@ -51,24 +51,28 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
 }
 
 /** Asks for the password of a PDF. It goes to the worker that opens the file and nowhere else. */
-function Unlock({ item, open }: { item: Item; open(password: string): void }) {
-  const [typed, setTyped] = useState(''), id = `password-${item.id}`;
+function Unlock({ item, open, name }: { item: Item; open(password: string): void; name: { current: HTMLHeadingElement | null } }) {
+  const [typed, setTyped] = useState(''), id = `password-${item.id}`, field = useRef<HTMLInputElement>(null);
+  // Back to the field after a wrong password, unless the person has moved on.
+  useEffect(() => { if (item.password && document.activeElement === name.current) field.current?.focus(); }, []);
   return <form class="unlock" onSubmit={(e) => { e.preventDefault(); if (typed) open(typed); }}>
-    <p id={`${id}-why`} class={item.password ? 'problem' : ''}>{item.why}.</p>
-    <label for={id}>{text.password}</label><input id={id} class="field" type="password" autocomplete="off" aria-describedby={`${id}-why`} value={typed} onInput={(e) => setTyped(e.currentTarget.value)} /><button class="button small" disabled={!typed}>{text.unlock}</button>
+    <p id={`${id}-why`} class={item.password ? 'problem' : ''} role={item.password ? 'alert' : undefined}>{item.why}.</p>
+    <label for={id}>{text.password}</label><input ref={field} id={id} class="field" type="password" aria-label={text.forFile(text.password, item.file.name)} autocomplete="off" aria-describedby={`${id}-why`} value={typed} onInput={(e) => setTyped(e.currentTarget.value)} /><button class="button small" aria-label={text.forFile(text.unlock, item.file.name)} disabled={!typed}>{text.unlock}</button>
   </form>;
 }
 
 function Result({ item }: { item: Item }) {
   const { file, facts: f, outcome: o } = item, r = o!.result!, after = r.output?.size ?? file.size, percent = Math.round(100 - (100 * after) / file.size), limit = o!.options.limitBytes, family = familyOf(f!.kind);
-  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[]; pictures?: number; repacked?: { fonts: number }; facts?: { signed?: boolean } }, pdf = f!.kind === 'pdf', bar = useRef<HTMLElement>(null);
+  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[]; pictures?: number; attachmentsKept?: boolean; repacked?: { fonts: number }; facts?: { signed?: boolean } }, pdf = f!.kind === 'pdf', bar = useRef<HTMLElement>(null);
   useEffect(() => { bar.current?.style.setProperty('--left', String(after / file.size)); }, [after]);
+  // A reason of its own explains more than advice that could not help.
+  const own = r.reason?.replace(/^Could not get under your limit(\. )?/, ''), kept = !r.output && own && `${own}.`;
   const lines = [
-    limit && (r.missed ? (r.output ? text.over(after, limit) : text.overKept(limit)) + ' ' + text.tipOver[family] : r.output && text.fits(after, limit)),
+    limit && (r.missed ? (r.output ? text.over(after, limit) : text.overKept(limit)) + ' ' + (kept || text.tipOver[family]) : r.output && text.fits(after, limit)),
     r.reason && !r.missed && `${r.reason}.`, r.badge === 'Original kept' && !limit && f!.kind !== 'png' && !(pdf && !d.pictures) && text.tipSmaller,
     d.reducedFrom && text.reduced(d.reducedFrom, `${r.width} x ${r.height}`), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
     pdf && r.output && !!d.repacked?.fonts && text.fontParts, pdf && r.output && o!.options.password && text.stillLocked,
-    o!.options.removePrivate && (pdf ? text.removedPdf : text.removed),
+    after > file.size && text.grew, o!.options.removePrivate && (pdf ? text.removedPdf : text.removed), d.attachmentsKept && text.attachmentsKept,
   ].filter(Boolean);
   return <div class="result">
     <p class="sum"><strong>{percent > 0 ? text.smaller(percent) : r.output ? text.fromTo(file.size, after) : text.same}</strong>{percent > 0 && <span>{text.fromTo(file.size, after)}</span>}</p>

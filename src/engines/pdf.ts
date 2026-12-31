@@ -1,10 +1,10 @@
 import { same as equal } from '../core/bytes.ts';
 import { settings } from '../settings.ts';
 import { chooseCrops, shrink, type Pixels } from '../core/crops.ts';
-import { parseJpeg } from '../core/jpeg.ts';
+import { parseJpeg, withSmallMetadata } from '../core/jpeg.ts';
 import { compareDocs, dict, dpi, get, isRef, jpegInside, list, pages, placements, summary, type Allowed, type Dict, type Doc, type Placement, type Value } from '../core/pdf.ts';
 import { decodeJpeg, encodeWith, jpegEncoder, optimiseJpeg, searchQuality, subsampling } from './jpeg.ts';
-import { damage, drawBlocks, openForDrawing, Stuck, type Blocks, type Drawable } from './pdf-render.ts';
+import { damage, drawBlocks, openForDrawing, strayDamage, Stuck, type Blocks, type Drawable } from './pdf-render.ts';
 import { NotLoaded } from './asset.ts';
 import { hold, release } from './meter.ts';
 import { fingerprint, Reference } from './pixels.ts';
@@ -84,6 +84,11 @@ async function pixels(doc: Doc, p: Picture): Promise<{ pixels: Pixels; quality: 
 const jpegEntry = (from: Dict, width: number, height: number): Dict => { const d: Dict = { ...from, '/Width': width, '/Height': height, '/Filter': '/DCTDecode' }; delete d['/DecodeParms']; delete d['/Length']; return d; };
 const replacement = (p: Picture, data: Uint8Array, width: number, height: number): Replacement => ({ dict: jpegEntry(p.dict, width, height), data });
 
+/** Gives a photo made again what its camera wrote into it: date, place and camera, without previews. */
+function dress(doc: Doc, p: Picture, m: Made | undefined): Made | undefined {
+  if (!m || p.kind !== 'jpeg') return m; const { data } = imageData(doc, p.ref)!, info = parseJpeg(data); return info.exif ? { ...m, data: withSmallMetadata(data, info, m.data) } : m;
+}
+
 /** Whether pages look exactly the same in both files. A page of the original that will not draw says nothing. */
 async function samePages(a: Uint8Array, b: Uint8Array, password: string | undefined, which: number[], late: () => boolean): Promise<boolean> {
   let x: Drawable | undefined, y: Drawable | undefined; hold(a.length + b.length);
@@ -130,16 +135,16 @@ export async function compressPdf(job: Job): Promise<Result> {
     if (facts.signed) return { badge: 'Original kept', reason: 'This PDF is digitally signed, and any change would break the signature', detail };
     const skipped: Record<string, number> = {}, third = () => performance.now() > job.deadline - settings.pdf.limitMs / 3;
     progress('Packing what is there more tightly');
-    const start = performance.now(); let tight = await timed('repack', async () => repack(source.doc, String(facts.pdfa), () => third() || performance.now() > start + settings.pdf.repackMs)); detail.repacked = tight.counts;
+    const start = performance.now(); let tight = await timed('repack', async () => repack(source.doc, String(facts.pdfa), () => third() || performance.now() > start + settings.pdf.repackMs, !facts.pdfx)); detail.repacked = tight.counts;
     // Everything from here on works with the document in which repeated parts are one. The written file is compared with the original.
     const doc = tight.doc, where = new Map<string, Placement[]>(), sizes = new Map([...source.doc.objects.keys()].map((ref) => [ref, source.doc.size!(ref)])); for (const [ref, c] of tight.changes) if ('data' in c && c.data) sizes.set(ref, c.data.length);
-    const found = await timed('find', async () => findPictures(doc, sizes, skipped, where));
+    let complex = false; const found = await timed('find', async () => { try { return findPictures(doc, sizes, skipped, where); } catch { complex = true; where.clear(); return []; } });
     detail.skipped = skipped; detail.pictures = found.length; detail.megapixels = Math.round(found.reduce((n, p) => n + p.width * p.height, 0) / 1e5) / 10;
     detail.dpi = found.slice(0, 20).map((p) => Math.round(p.dpi));
 
     /** JPEG pictures whose data was only packed better: pixel for pixel the same. */
     const same = new Map<string, Replacement>();
-    const write = (c: Map<string, Change>) => timed('write', () => writePdf(bytes, source.doc, new Map([...tight.changes, ...same, ...c]), !!facts.pdfa, options.password));
+    const write = (c: Map<string, Change>) => timed('write', () => writePdf(bytes, source.doc, new Map([...tight.changes, ...same, ...c]), !!facts.pdfa || !!facts.pdfx, options.password));
     /** Reads the written file again. Returns what is wrong with it as a whole, and which images do not match their entries. */
     const inspect = (out: Uint8Array, made: Map<string, Replacement>) => timed('structure', async () => {
       const again = await openPdf(out, options.password);
@@ -170,15 +175,16 @@ export async function compressPdf(job: Job): Promise<Result> {
           const i = parseJpeg(found.data); if (i.width * i.height > settings.pdf.maxPicturePixels || i.components !== components(doc, d) || i.width !== get(doc, d['/Width']) || i.height !== get(doc, d['/Height']) || i.bits !== get(doc, d['/BitsPerComponent'])) continue;
           const smaller = await timed('exact', () => optimiseJpeg(found.data)); if (smaller.length >= size) continue;
           if (fingerprint((await timed('verify', () => decodeJpeg(found.data))).data) === fingerprint((await timed('verify', () => decodeJpeg(smaller))).data)) same.set(ref, { dict: jpegEntry(d, i.width, i.height), data: smaller });
-        } catch { /* this picture stays as it is */ }
+        } catch (e) { if (e instanceof NotLoaded) throw e; /* otherwise this picture stays as it is */ }
       }
     };
     /** The file with nothing changed that anyone can see. If it does not come out right, it is written again without repacking. */
     let drawn = false;
     const unchanged = async (): Promise<Uint8Array<ArrayBuffer> | undefined> => {
       for (;;) {
-        const out = await write(new Map()), { differences, wrong } = await inspect(out, new Map());
-        if (!differences.length && !wrong.length) {
+        let out: Uint8Array<ArrayBuffer> | undefined, differences: string[] = [], wrong: string[] = [];
+        try { out = await write(new Map()); ({ differences, wrong } = await inspect(out, new Map())); } catch (e) { if (e instanceof NotLoaded) throw e; differences.push((e as Error).message); }
+        if (out && !differences.length && !wrong.length) {
           // Each scan was read back and compared already. Drawing a few pages with another reader guards against both being wrong in the same way.
           const on = [...new Set([...tight.scans].flatMap((ref) => (where.get(ref) ?? []).map((p) => p.page)))].sort((a, b) => a - b), some = new Set([on[0], on[on.length >> 1], on.at(-1)!]);
           if (!on.length || drawn || await timed('draw scans', () => samePages(bytes, out, options.password, [...some], third))) { drawn = true; return out; }
@@ -188,7 +194,7 @@ export async function compressPdf(job: Job): Promise<Result> {
         same.clear(); tight = { ...tight, doc: source.doc, changes: new Map(), allowed: new Map(), alias: new Map(), scans: new Set(), counts: { merged: 0, fonts: 0, packed: 0, scans: 0 } }; detail.repacked = tight.counts;
       }
     };
-    const text = found.length ? 'Already small' : Object.keys(skipped).length ? 'Its pictures are of a kind this version leaves alone' : 'There are no photos in this PDF to shrink';
+    const text = complex ? 'Its pages are too complex for this version to change the photos on them' : found.length ? 'Already small' : Object.keys(skipped).length ? 'Its pictures are of a kind this version leaves alone' : 'There are no photos in this PDF to shrink';
     /** When packing alone saved a lot, there is nothing to excuse. */
     const why = (exact: Uint8Array | undefined, otherwise: string) => (exact && exact.length < bytes.length * (1 - settings.minExtraSaving) ? 'Made smaller without changing anything you can see' : otherwise);
     const broken = 'This file could not be rewritten safely';
@@ -201,7 +207,7 @@ export async function compressPdf(job: Job): Promise<Result> {
     const finish = async (made: Map<string, Made>): Promise<Uint8Array<ArrayBuffer> | undefined> => {
       if (!made.size) return undefined;
       if (options.fault) for (const m of made.values()) Object.assign(m.dict, { 'colour setting': { '/DecodeParms': { '/ColorTransform': 0 } }, inverted: { '/Decode': [1, 0, 1, 0, 1, 0] }, 'grey as colour': { '/ColorSpace': '/DeviceGray' } }[options.fault]);
-      let out = await write(made); const first = await inspect(out, made); let dropped = options.fault ? [] : first.wrong;
+      let out: Uint8Array<ArrayBuffer>; try { out = await write(made); } catch (e) { if (e instanceof NotLoaded) throw e; detail.structure = [(e as Error).message]; return undefined; } const first = await inspect(out, made); let dropped = options.fault ? [] : first.wrong;
       detail.entryFaults = first.wrong.length;
       if (first.differences.length && !options.fault) { detail.structure = first.differences; return undefined; }
       progress('Checking every changed page');
@@ -217,6 +223,8 @@ export async function compressPdf(job: Job): Promise<Result> {
             const drawn = late() ? undefined : (await draw(page).catch(again)) ?? (late() ? undefined : await draw(page).catch(again));
             if (!drawn) { dropped.push(...on.map((p) => p.ref)); detail.uncheckedPages = Number(detail.uncheckedPages ?? 0) + 1; continue; }
             const [before, after] = drawn;
+            // A difference anywhere else means a picture is also shown in a way that was not found.
+            const stray = strayDamage(before, after, on.flatMap((p) => p.placed.filter((x) => x.page === page).map((x) => x.matrix))); worst.push(stray); if (!(stray <= settings.pdf.damageLimit)) dropped.push(...on.map((p) => p.ref));
             for (const p of on) for (const x of p.placed) if (x.page === page) { const d = damage(before, after, x.matrix); worst.push(d); if (!(d <= settings.pdf.damageLimit)) dropped.push(p.ref); }
           }
         } finally { await shut(); release(bytes.length + out.length); }
@@ -258,10 +266,10 @@ export async function compressPdf(job: Job): Promise<Result> {
               m = await remake(p, shrink(s.pixels, ...reduced(p, dpi)), 86, s.subsample, target, stop, least); if (!custom) break;
             }
             if (!m) m = await remake(p, s.pixels, s.quality, s.subsample, target, stop, least);
-            if (m) made.set(p.ref, m);
+            m = dress(doc, p, m); if (m) made.set(p.ref, m);
           } finally { release(size); }
         });
-      } catch (e) { (detail.pictureFailed as string[] | undefined ?? (detail.pictureFailed = [] as string[])).push((e as Error).message); }
+      } catch (e) { if (e instanceof NotLoaded) throw e; (detail.pictureFailed as string[] | undefined ?? (detail.pictureFailed = [] as string[])).push((e as Error).message); }
     }
     if (left) detail.outOfTime = left;
     progress('Packing the rest without changing it'); await tighten(made);
@@ -296,8 +304,8 @@ async function limitPdf(job: Job, doc: Doc, found: Picture[], exact: Uint8Array<
           if (score >= floor) { m = { ...replacement(p, data, small.width, small.height), width: small.width, height: small.height, score, quality: q }; break; }
         }
         ref.free(); enc.stop(); release(held);
-      } catch { /* this picture stays as it is */ }
-      if (m) made.set(p.ref, m);
+      } catch (e) { if (e instanceof NotLoaded) throw e; /* otherwise this picture stays as it is */ }
+      m = dress(doc, p, m); if (m) made.set(p.ref, m);
       size += m?.data.length ?? p.size;
     }
     return { made, size, level };

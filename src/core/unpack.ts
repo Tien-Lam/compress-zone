@@ -71,6 +71,7 @@ function unpredict(d: Uint8Array, p: Packing): Uint8Array {
 }
 /** Undoes every step. Throws when anything is not exactly as it should be, so that nobody works with half a stream. */
 export function unpack(b: Uint8Array, steps: Packing[], limit: number): Uint8Array {
+  if (!b.length) return b; // qpdf calls an empty stream packed although there is nothing in it
   for (const p of steps) {
     if (/^\/Fl/.test(p.filter)) b = unpredict(inflate(b, limit), p); else if (/^\/LZW/.test(p.filter)) b = unpredict(lzw(b, p.early, limit), p);
     else if (/^\/A(SCII)?85/.test(p.filter)) b = ascii85(b, limit); else if (/^\/A(SCII)?H/.test(p.filter)) b = hex(b, limit); else b = runLength(b, limit);

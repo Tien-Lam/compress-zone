@@ -23,9 +23,10 @@ export async function compressFile(file: File, options: Options, began: number, 
   const kind = detect(new Uint8Array(await file.slice(0, 1024).arrayBuffer())), load = engines[kind];
   if (!file.size) throw new Error('This file is empty');
   if (!load) throw new Error(kind === 'unknown' ? 'This is not a kind of file this page knows' : 'Not supported yet');
+  if (options.mode === 'limit' && !(options.limitBytes! > 0)) throw new Error('The size limit is missing');
   const media = kind === 'mp4' || kind === 'mov' || kind === 'webm', limit = options.mode === 'limit' ? options.limitBytes! : Infinity;
   const ms = limitMs ?? (kind === 'pdf' ? settings.pdf.limitMs : options.mode === 'limit' ? settings.sizeLimit.limitMs : options.mode === 'custom' ? settings.custom.limitMs : settings.image.hardLimitMs);
-  let bytes = new Uint8Array(media ? new ArrayBuffer(0) : await file.arrayBuffer()), cleaned: { bytes: Uint8Array<ArrayBuffer>; leftOut: string[] } | undefined;
+  let bytes = new Uint8Array(media ? new ArrayBuffer(0) : await file.arrayBuffer()), cleaned: { bytes: Uint8Array<ArrayBuffer>; leftOut: string[]; attachments?: boolean } | undefined;
   if (options.removePrivate) {
     progress('Taking out location and camera data');
     try { cleaned = kind === 'pdf' ? await (await loaded(import('./pdf-private.ts'))).cleanPdf(bytes, options.password) : removePrivate(kind, bytes); } catch (e) { if (e instanceof NotLoaded || e instanceof PasswordNeeded) throw e; throw new Error(`Location and camera data could not be removed. ${(e as Error).message}`); }
@@ -39,7 +40,7 @@ export async function compressFile(file: File, options: Options, began: number, 
   if ((sizeOf(result) ?? bytes.length) > limit && !result.missed) result = { ...result, reason: `Could not get under your limit${result.reason ? `. ${result.reason}` : ''}`, missed: true };
   if (cleaned) {
     const nothing = !result.output && bytes.length === file.size && same(bytes, new Uint8Array(await file.arrayBuffer()));
-    if (!nothing) result = { ...result, ...(result.output ? {} : { output: bytes, badge: 'No change' as const, missed: bytes.length > limit || undefined }), detail: { ...result.detail, leftOut: [...((result.detail.leftOut as string[] | undefined) ?? []), ...cleaned.leftOut] } };
+    if (!nothing) result = { ...result, ...(result.output ? {} : { output: bytes, badge: 'No change' as const, missed: bytes.length > limit || undefined }), detail: { ...result.detail, attachmentsKept: cleaned.attachments || undefined, leftOut: [...((result.detail.leftOut as string[] | undefined) ?? []), ...cleaned.leftOut] } };
   }
   return { ...result, output: result.output && new Blob([result.output], { type: MIME[kind] }) };
 }

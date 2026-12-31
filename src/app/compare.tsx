@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { drawPage } from '../jobs/run.ts';
+import { phone } from './device.ts';
 import { Dialog } from './dialog.tsx';
 import type { Item } from './queue.ts';
 import { size, text } from './text.ts';
@@ -12,7 +13,7 @@ export function Compare({ item, close }: { item: Item; close(): void }) {
   useEffect(() => {
     let gone = false; const urls: string[] = [], show = (a: Blob, b: Blob) => { if (gone) return; urls.push(URL.createObjectURL(a), URL.createObjectURL(b)); setSrc(urls as [string, string]); }, stop = new AbortController();
     if (!pdf) show(item.file, out);
-    else { setSrc(undefined); setProblem(''); const draw = (f: Blob) => drawPage(f, page, item.outcome!.options.password, stop.signal); Promise.all([draw(item.file), draw(out)]).then(([a, b]) => { if (!gone) setPages(a.pages); show(a.image, b.image); }, (e: Error) => { if (!gone) setProblem(`${e.message}.`); }); }
+    else { setSrc(undefined); setProblem(''); const draw = (f: Blob) => drawPage(f, page, item.outcome!.options.password, stop.signal); (phone ? draw(item.file).then(async (a) => [a, await draw(out)]) : Promise.all([draw(item.file), draw(out)])).then(([a, b]) => { if (!gone) setPages(a.pages); show(a.image, b.image); }, (e: Error) => { if (!gone) setProblem(`${e.message}.`); }); }
     return () => { gone = true; stop.abort(); urls.forEach((x) => URL.revokeObjectURL(x)); };
   }, [page]);
   /** The line stays put in the window while the picture scrolls under it. */
@@ -38,7 +39,7 @@ export function Compare({ item, close }: { item: Item; close(): void }) {
       <div class="pair">{src && <><img ref={under} src={src[1]} alt={text.result} draggable={false} /><img ref={top} class="top" src={src[0]} alt={text.original} draggable={false} /></>}</div>
     </div><div class="divider" ref={line} /></div>
     <input ref={slide} class="slide" type="range" min="0" max="100" step="0.5" defaultValue="50" aria-label={text.slider} onInput={(e) => { at.current = Number(e.currentTarget.value); place(); }} />
-    {pdf && pages !== 1 && <div class="taps pages"><button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)}>{text.before}</button><span role="status">{pages > 0 && text.page(page, pages)}</span><button type="button" disabled={!pages || page >= pages} onClick={() => setPage(page + 1)}>{text.after}</button></div>}
+    {pdf && pages !== 1 && <div class="taps pages"><button type="button" aria-disabled={page <= 1} onClick={() => page > 1 && setPage(page - 1)}>{text.before}</button><span role="status">{pages > 0 && text.page(page, pages)}</span><button type="button" aria-disabled={!pages || page >= pages} onClick={() => page < pages && setPage(page + 1)}>{text.after}</button></div>}
     <div class="taps">{(['fit', 'one', 'two'] as const).map((z) => <button type="button" aria-pressed={zoom === z} onClick={() => setZoom(z)}>{text.zoom[z]}</button>)}</div>
   </Dialog>;
 }

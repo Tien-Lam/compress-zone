@@ -23,7 +23,7 @@ function plainData(doc: Doc): { fonts: Set<string>; profiles: Set<string> } {
 }
 
 /** Points every use of a repeated picture, font, colour profile or description at one copy. */
-function merge(doc: Doc, out: Repacked): Doc {
+function merge(doc: Doc, out: Repacked, late: () => boolean): Doc {
   const { fonts, profiles } = plainData(doc), objects = new Map(doc.objects);
   const swap = (v: Value): Value => {
     if (typeof v === 'string') return out.alias.get(v) ?? v;
@@ -35,7 +35,7 @@ function merge(doc: Doc, out: Repacked): Doc {
   for (let round = 0; round < 3; round++) {
     const seen = new Map<string, string[]>(); let found = 0;
     for (const [ref, o] of objects) {
-      if (!o.stream || out.alias.has(ref)) continue; const d = o.stream.dict;
+      if (late()) break; if (!o.stream || out.alias.has(ref)) continue; const d = o.stream.dict;
       if (!(d['/Subtype'] === '/Image' || d['/Type'] === '/Metadata' || fonts.has(ref) || profiles.has(ref))) continue;
       const data = doc.data(ref); if (!data || data.length < 200 || doc.broken?.has(ref)) continue;
       const key = `${data.length} ${fingerprint(data)} ${JSON.stringify(d)}`, twin = seen.get(key)?.find((r) => same(doc.data(r)!, data));
@@ -80,12 +80,13 @@ function scan(doc: Doc, d: Dict, data: Uint8Array): Uint8Array<ArrayBuffer> | un
   const out = encodeJbig2(p), back = decodeJbig2(out); return back.width === width && back.height === height && same(back.data, p.data) ? out : undefined;
 }
 
-export function repack(source: Doc, pdfa: string, late: () => boolean): Repacked {
+/** `newer` says that packing from after the first PDF standards may be used, which print shops can refuse. */
+export function repack(source: Doc, pdfa: string, late: () => boolean, newer = true): Repacked {
   const out: Repacked = { doc: source, changes: new Map(), allowed: new Map(), alias: new Map(), scans: new Set(), counts: { merged: 0, fonts: 0, packed: 0, scans: 0 } };
-  const doc = (out.doc = merge(source, out)), { fonts } = plainData(doc), form = new Set<string>();
+  const doc = (out.doc = merge(source, out, late)), { fonts } = plainData(doc), form = new Set<string>();
   // Fonts of a form are used for text that is typed later, by programs that may lay it out themselves.
-  const collect = (v: Value | undefined, depth = 0) => { if (depth > 6) return; if (isRef(v)) { if (fonts.has(v)) form.add(v); else collect(get(doc, v), depth + 1); } else if (Array.isArray(v)) v.forEach((x) => collect(x, depth + 1)); else if (isDict(v)) for (const x of Object.values(v)) collect(x, depth + 1); };
-  collect(dict(doc, dict(doc, dict(doc, doc.trailer['/Root'])['/AcroForm'])['/DR'])['/Font']);
+  const met = new Set<string>(), collect = (from: Value | undefined) => { const queue = [from]; while (queue.length) { const v = queue.pop(); if (isRef(v)) { if (fonts.has(v)) form.add(v); else if (!met.has(v)) { met.add(v); queue.push(get(doc, v)); } } else if (Array.isArray(v)) queue.push(...v); else if (isDict(v)) queue.push(...Object.values(v)); } };
+  collect(dict(doc, dict(doc, dict(doc, doc.trailer['/Root'])['/AcroForm'])['/DR'])['/Font']); for (const o of doc.objects.values()) if (isDict(o.value) && o.value['/DR'] !== undefined) collect(dict(doc, o.value['/DR'])['/Font']);
 
   // The largest first, in case there is no time for all of them.
   const all = [...doc.objects].filter(([, o]) => o.stream).map(([ref]) => ({ ref, size: doc.size!(ref) })).sort((a, b) => b.size - a.size);
@@ -93,7 +94,7 @@ export function repack(source: Doc, pdfa: string, late: () => boolean): Repacked
     if (size < 100 || late()) break;
     const data = doc.data(ref), d = doc.objects.get(ref)!.stream!.dict; if (!data?.length || doc.broken?.has(ref)) continue;
     if (d['/Subtype'] === '/Image' && size > 200) {
-      const less = scan(doc, d, data), { '/DecodeParms': _, ...rest } = d;
+      const less = newer ? scan(doc, d, data) : undefined, { '/DecodeParms': _, ...rest } = d;
       if (less && less.length < size * (1 - settings.pdf.minRepack)) { out.changes.set(ref, { dict: { ...rest, '/Filter': '/JBIG2Decode' }, data: less }); out.allowed.set(ref, { keys: [], ok: (_, now) => same(less, now) }); out.scans.add(ref); out.counts.scans++; continue; }
     }
     if (d['/Filter'] || !doc.stored?.has(ref) || /^\/(XRef|ObjStm)$/.test(String(d['/Type']))) continue;

@@ -70,24 +70,42 @@ export type Matrix = [number, number, number, number, number, number];
 const multiply = (m: Matrix, n: Matrix): Matrix => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
 export interface Placement { page: number; image: string; matrix: Matrix }
 
+/** A name as the bytes the file has, one character for each. qpdf gives names as text, or after "n:" with the odd bytes written as #xx. */
+const nameBytes = (k: string) => (k.startsWith('n:') ? k.slice(2).replace(/#([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))) : /[^\0-\x7f]/.test(k) ? String.fromCharCode(...new TextEncoder().encode(k)) : k);
+
 /**
  * Pictures that something other than the walked drawing commands refers to: a stamp, a pattern, a mask, a thumbnail.
  * How large those show it is not known, so such a picture must stay as it is. `walked` holds the name lists the walk used.
  */
 function usedElsewhere(doc: Doc, walked: Set<Dict>): Set<string> {
-  const out = new Set<string>(), image = (v: Value) => isRef(v) && doc.objects.get(v)?.stream?.dict['/Subtype'] === '/Image';
+  const out = new Set<string>(), image = (v: Value) => isRef(v) && doc.objects.get(v)?.stream?.dict['/Subtype'] === '/Image', held = new Set<Value>();
+  // Something with drawing commands of its own can share its list of names with a page, so it is followed whatever the walk has seen.
+  const holder = (v: Value | undefined, d = dict(doc, v)) => {
+    const key = isRef(v) ? v : d; if (held.has(key)) return; held.add(key);
+    if (d['/Resources'] !== undefined) { for (const x of Object.values(dict(doc, dict(doc, d['/Resources'])['/XObject']))) if (image(x)) out.add(x as string); else if (dict(doc, x)['/Subtype'] === '/Form') holder(x); return; }
+    // Without a list of its own it uses that of whoever draws it, which can be any.
+    let draws = false; const code = isRef(v) ? doc.data(v) : undefined; if (code) operators(code, (op) => { draws ||= op === 'Do'; });
+    if (draws) for (const [ref, o] of doc.objects) if (o.stream?.dict['/Subtype'] === '/Image') out.add(ref);
+  };
   const queue: Value[] = [doc.trailer]; for (const o of doc.objects.values()) queue.push(o.stream ? o.stream.dict : o.value ?? null);
   while (queue.length) {
     const v = queue.pop()!;
     if (Array.isArray(v)) for (const x of v) { if (image(x)) out.add(x as string); else if (typeof x === 'object') queue.push(x); }
-    else if (isDict(v)) { const known = walked.has(v) || v['/Type'] === '/OBJR'; for (const x of Object.values(v)) { if (image(x)) { if (!known) out.add(x as string); } else if (typeof x === 'object') queue.push(x); } }
+    else if (isDict(v)) {
+      for (const x of Object.values(dict(doc, v['/AP']))) if (isRef(x) && doc.objects.get(x)?.stream) holder(x); else for (const y of Object.values(dict(doc, x))) if (isRef(y)) holder(y);
+      if (v['/Pattern'] !== undefined) for (const x of Object.values(dict(doc, v['/Pattern']))) if (isRef(x) && doc.objects.get(x)?.stream) holder(x);
+      if (v['/Subtype'] === '/Type3') { if (v['/Resources'] !== undefined) holder(v); else for (const x of Object.values(dict(doc, v['/CharProcs']))) holder(x); }
+      if (isRef(v['/G']) && (v['/S'] === '/Alpha' || v['/S'] === '/Luminosity')) holder(v['/G']);
+      const known = walked.has(v) || v['/Type'] === '/OBJR'; for (const x of Object.values(v)) { if (image(x)) { if (!known) out.add(x as string); } else if (typeof x === 'object') queue.push(x); }
+    }
   }
   return out;
 }
 
 /** Finds where every image is drawn by walking the drawing commands, into nested forms too. */
 export function placements(doc: Doc, all: Page[], elsewhere = new Set<string>()): Placement[] {
-  const walked = new Set<Dict>();
+  const walked = new Set<Dict>(), names = new Map<Dict, Map<string, Value>>(), unsure = (d: Dict) => { for (const x of Object.values(d)) if (isRef(x)) elsewhere.add(x); };
+  const named = (d: Dict) => { let m = names.get(d); if (!m) names.set(d, (m = new Map(Object.entries(d).map(([k, v]) => [nameBytes(k), v])))); return m; };
   // Forms can draw each other, so a tiny file can ask for billions of steps.
   const out: Placement[] = []; let left = settings.pdf.maxDrawingBytes;
   all.forEach((page, index) => {
@@ -96,16 +114,17 @@ export function placements(doc: Doc, all: Page[], elsewhere = new Set<string>())
     const size = chunks.reduce((n, c) => n + c.length, 0), joined = new Uint8Array(size); let at = 0; for (const c of chunks) { joined.set(c, at); at += c.length; }
     draw(joined, page.resources, [1, 0, 0, 1, 0, 0], 0);
     function draw(code: Uint8Array, resources: Dict, start: Matrix, depth: number) {
-      if (depth > 12) return;
+      const xobjects = dict(doc, resources['/XObject']), lookup = named(xobjects); if (depth > 12) return unsure(xobjects);
       if ((left -= code.length + 50) < 0) throw new Error('This PDF is too complex for this version');
-      const names = dict(doc, resources['/XObject']); walked.add(names); let m = start; const stack: Matrix[] = [];
+      walked.add(xobjects); let m = start; const stack: Matrix[] = [];
       operators(code, (op, args) => {
         if (op === 'q') stack.push(m);
         else if (op === 'Q') m = stack.pop() ?? m;
         else if (op === 'cm' && args.length >= 6) m = multiply(args.slice(-6).map(Number) as Matrix, m);
         else if (op === 'Do') {
-          const ref = names[args.at(-1) ?? ''], o = isRef(ref) ? doc.objects.get(ref)?.stream : undefined;
-          if (!isRef(ref) || !o) return;
+          const ref = lookup.get(args.at(-1) ?? ''), o = isRef(ref) ? doc.objects.get(ref)?.stream : undefined;
+          // A name that is not found may still be found by a PDF reader, so nothing it could mean is changed.
+          if (!isRef(ref) || !o) { unsure(xobjects); unsure(dict(doc, page.resources['/XObject'])); return; }
           if (o.dict['/Subtype'] === '/Image') out.push({ page: index, image: ref, matrix: m });
           if (o.dict['/Subtype'] === '/Form') {
             const own = list(doc, o.dict['/Matrix']).map((v) => Number(get(doc, v))), inner = own.length === 6 ? multiply(own as Matrix, m) : m, code2 = doc.data(ref);
@@ -189,7 +208,7 @@ export function compareDocs(a: Doc, b: Doc, changed: Map<string, Allowed>): { di
 
 /** Counts shown in results, so a person can see what was checked. */
 export function summary(doc: Doc): Record<string, number | boolean | string> {
-  const root = dict(doc, doc.trailer['/Root']), out: Record<string, number | boolean | string> = { pages: pages(doc).length, formFields: 0, links: 0, otherAnnotations: 0, tags: 0, bookmarks: 0, attachments: 0, signed: false, pdfa: '' };
+  const root = dict(doc, doc.trailer['/Root']), out: Record<string, number | boolean | string> = { pages: pages(doc).length, formFields: 0, links: 0, otherAnnotations: 0, tags: 0, bookmarks: 0, attachments: 0, signed: false, pdfa: '', pdfx: false };
   for (const o of doc.objects.values()) {
     const d = o.stream?.dict ?? o.value; if (!isDict(d)) continue;
     if (d['/ByteRange'] && d['/Contents']) out.signed = true;
@@ -198,6 +217,7 @@ export function summary(doc: Doc): Record<string, number | boolean | string> {
     if (d['/Title'] !== undefined && d['/Parent']) (out.bookmarks as number)++;
     if (d['/Type'] === '/Filespec' || d['/EF']) (out.attachments as number)++;
   }
+  out.pdfx = dict(doc, doc.trailer['/Info'])['/GTS_PDFXVersion'] !== undefined || list(doc, root['/OutputIntents']).some((x) => get(doc, dict(doc, x)['/S']) === '/GTS_PDFX');
   const meta = root['/Metadata'], xmp = isRef(meta) ? doc.data(meta) : undefined;
   if (xmp) out.pdfa = /pdfaid:part(?:>|=["'])\s*(\d)/.exec(new TextDecoder().decode(xmp))?.[1] ?? '';
   return out;

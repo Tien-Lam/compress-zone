@@ -81,6 +81,7 @@ describe('streams packed in older ways', () => {
     expect([...unpack(Uint8Array.of(0x80, 0x0b, 0x60, 0x50, 0x22, 0x0c, 0x0c, 0x85, 0x01), how('/LZWDecode'), 1e6)]).toEqual([45, 45, 45, 45, 45, 65, 45, 45, 45, 66]); // the example in the PDF standard
     expect([...unpack(zlibSync(Uint8Array.of(1, 5, 1, 1, 2, 1, 1, 1)), how('/FlateDecode', { predictor: 12, columns: 3 }), 1e6)]).toEqual([5, 6, 7, 6, 7, 8]);
   });
+  it('may be empty', () => { expect(unpack(new Uint8Array(0), how('/FlateDecode'), 1e6)).toHaveLength(0); });
   it('are refused when they are cut short or unpack to far too much', () => {
     const big = zlibSync(new Uint8Array(3e6)); expect(() => unpack(big, how('/FlateDecode'), 1e6)).toThrow('too much'); expect(() => unpack(zlibSync(bytes(5000)).subarray(0, 3000), how('/FlateDecode'), 1e6)).toThrow(); expect(() => unpack(text('4865'), how('/ASCIIHexDecode'), 1e6)).toThrow();
   });

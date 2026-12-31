@@ -50,7 +50,7 @@ export const text = {
   reduced: (from: string, to: string) => `Reduced from ${from} to ${to} pixels`,
   leftOut: (l: string[]) => `Left out: ${l.join('; ')}`,
   removed: 'No location or camera data in this file',
-  removedPdf: 'No location or camera data in its photos, and no author or program names. What the pages say was not changed.',
+  removedPdf: 'No location or camera data in its photos, no author or program names, and no names on comments. What the pages say was not changed.',
   fontParts: 'Font parts that PDF readers never use were left out. Editing the text in another program may need the original.',
   stillLocked: 'It still opens with the same password.',
   beforeRemoval: 'Made before you chose to remove location and camera data. Compress it again to remove them.',
@@ -64,6 +64,8 @@ export const text = {
     'Visible quality loss': 'You will probably see the difference. Compare before you use it.',
     'Original kept': 'You get your file back untouched.',
   } satisfies Record<Badge, string>,
+  attachmentsKept: 'The files attached to this PDF were not searched. They may still hold private data.',
+  grew: 'Slightly larger, because taking the data out meant writing the file again.',
   sameLook: 'Every page looks exactly like your original.',
   score: (s: number) => `Quality score ${s.toFixed(0)} of 100, on the weakest area checked`,
   settingsUsed: (s: string) => `Settings: ${s}`,
@@ -91,7 +93,7 @@ export const text = {
   drawing: 'Drawing the page', page: (p: number, all: number) => `Page ${p} of ${all}`, before: 'Previous page', after: 'Next page',
 
   progress: (done: number, all: number) => `${done} of ${n(all, 'file')} finished`,
-  finished: (saved: number, bytes: number) => (saved > 0 ? `Finished. ${size(saved)} saved, ${size(bytes)} left.` : 'Finished'),
+  finished: (saved: number, bytes: number, locked: number) => (saved > 0 ? `Finished. ${size(saved)} saved, ${size(bytes)} left.` : 'Finished.') + (locked ? ` ${n(locked, 'PDF')} ${locked === 1 ? 'needs its' : 'need their'} password.` : ''),
   added: (k: number) => `${n(k, 'file')} added`,
 
   offline: { get: (b: number) => `Make available offline (${size(b)})`, getting: (p: number) => `Downloading, ${p}%`, ready: 'Works offline', failed: 'The download stopped. Try again.', lost: (b: number) => `Part of the offline copy is missing. Download it (${size(b)})` },
