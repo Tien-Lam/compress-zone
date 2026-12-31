@@ -63,17 +63,23 @@ function stored(f: VideoFrame): VideoFrame {
   const n = new VideoFrame(f, { displayWidth: r.width, displayHeight: r.height }); f.close(); return n;
 }
 
-/** One canvas for every resized frame. Safari allows only so much canvas memory in all, and frees old ones too late: a new one per frame ran out within a short clip. */
-const easel = new OffscreenCanvas(1, 1), brush = easel.getContext('2d')!;
+/** One canvas for every resized frame. */
+let easel = new OffscreenCanvas(1, 1), brush = easel.getContext('2d')!, plain = false;
 /** A frame without its rotation tag, resized if needed. The file's own rotation is written to the new file instead. */
 function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
   sample.setRotation(0); sample.setFlip(false);
   const f = stored(sample.toVideoFrame());
   if (!s.part && f.displayWidth === s.width && f.displayHeight === s.height) return f;
-  if (easel.width !== s.width || easel.height !== s.height) { easel.width = s.width; easel.height = s.height; brush.imageSmoothingQuality = 'high'; }
   const p = s.part ?? { x: 0, y: 0, width: f.displayWidth, height: f.displayHeight }, kx = s.width / p.width, ky = s.height / p.height;
-  brush.drawImage(f, -p.x * kx, -p.y * ky, f.displayWidth * kx, f.displayHeight * ky); f.close();
-  return new VideoFrame(easel, { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration });
+  const redraw = () => {
+    if (easel.width !== s.width || easel.height !== s.height) { easel.width = s.width; easel.height = s.height; brush.imageSmoothingQuality = 'high'; }
+    brush.drawImage(f, -p.x * kx, -p.y * ky, f.displayWidth * kx, f.displayHeight * ky);
+    return new VideoFrame(easel, { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration });
+  };
+  try { return redraw(); } catch (e) {
+    // Safari on a Mac without a graphics chip gives a canvas nothing to draw on, unless it is asked for in main memory.
+    if (plain) throw e; plain = true; easel = new OffscreenCanvas(1, 1); brush = easel.getContext('2d', { willReadFrequently: true })!; return redraw();
+  } finally { f.close(); }
 }
 
 /** `atMost` caps the shorter side. Only a size limit uses it, to try again with fewer pixels when the first attempt looks too damaged. */

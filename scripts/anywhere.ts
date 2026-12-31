@@ -7,7 +7,7 @@
  *   --open      URL in the command is replaced by the address. Without --open, the address is printed.
  *   --keep dir  saves every compressed file     --limit bytes  uses a size limit     --ms n  time for one file (180000)
  */
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { basename, extname, join, normalize } from 'node:path';
@@ -107,7 +107,7 @@ const watch = setInterval(() => {
   heard = Date.now(); open();
 }, 2000);
 await finished; clearInterval(watch); server.closeAllConnections(); server.close();
-for (const p of started) try { if (process.platform !== 'win32') process.kill(-p); else spawn('taskkill', ['/pid', String(p), '/t', '/f']); } catch { /* it has ended already */ }
+for (const p of started) try { if (process.platform !== 'win32') process.kill(-p); else spawnSync('taskkill', ['/pid', String(p), '/t', '/f']); } catch { /* it has ended already */ }
 const bad = reports.filter(isBad).length;
 console.log(`${reports.length} of ${files.length} files done, ${bad} bad`);
 mkdirSync(join(root, 'results/phase-1'), { recursive: true });

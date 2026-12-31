@@ -23,7 +23,8 @@ Pick files, choose a mode, press the button, then save the results.
 ```
 npm run check          types
 npm test               unit tests
-npm run leak-test      proves in a browser that files stay on the device (needs Playwright, after npm run build)
+npm run page-test      uses the page the way a person would (needs Playwright, after npm run build)
+npm run leak-test      tries to send files off the device, from the page and from its workers
 ```
 
 ## Measure
@@ -35,6 +36,14 @@ npm run measure -- photos recommended testfiles/large/photos/*
 ```
 
 Results go to `results/phase-1/`. `npm run firefox` does the same job in Firefox.
+
+To try the page in any other browser, including Safari and phone emulators:
+
+```
+node scripts/anywhere.ts my-browser --device "what it runs on" files...
+```
+
+It prints an address to open. `.github/workflows/devices.yml` runs it on Android emulators, an iPhone simulator, Mac and Windows.
 
 ## Layout
 
