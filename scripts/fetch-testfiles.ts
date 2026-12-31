@@ -19,7 +19,8 @@ for (const [name, { repo, commit }] of Object.entries(manifest.repositories)) {
   const dir = mkdtempSync(join(tmpdir(), 'testfiles-')), git = (...a: string[]) => execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'ignore', 'inherit'] });
   try {
     git('init', '-q'); git('remote', 'add', 'origin', `https://github.com/${repo}`);
-    git('config', 'core.sparseCheckout', 'true');
+    // Without these, newer versions of git do not know that missing files may be fetched when they are needed.
+    git('config', 'remote.origin.promisor', 'true'); git('config', 'remote.origin.partialclonefilter', 'blob:none');
     git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', commit);
     git('checkout', '-q', commit, '--', ...wanted.map((f) => f.path));
     for (const f of wanted) {

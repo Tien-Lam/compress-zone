@@ -131,10 +131,10 @@ export async function compressVideo(job: Job): Promise<Result> {
   }
 
   const judge = async (got: { section: number; i: number; p: Pixels }[]) => {
-    const scores: number[] = [];
-    for (const g of got) { const s = sections[g.section], ref = await Reference.ofParts([{ x: 0, y: 0, width: g.p.width, height: g.p.height }], [s.originals[g.i]]); scores.push(ref.scoreParts([g.p])); ref.free(); }
+    const scores: number[] = []; let at = 0;
+    for (const g of got) { const s = sections[g.section], ref = await Reference.ofParts([{ x: 0, y: 0, width: g.p.width, height: g.p.height }], [s.originals[g.i]]); scores.push(ref.scoreParts([g.p])); ref.free(); if (scores.at(-1)! <= Math.min(...scores)) at = s.picks[g.i] / 1e6; }
     scores.sort((a, b) => a - b);
-    return { average: scores.reduce((a, b) => a + b, 0) / scores.length, p10: scores[Math.floor(scores.length * 0.1)], count: scores.length };
+    return { average: scores.reduce((a, b) => a + b, 0) / scores.length, p10: scores[Math.floor(scores.length * 0.1)], worst: scores[0], worstAt: at, count: scores.length };
   };
   const trial = async (setting: Setting) => {
     const got: { section: number; i: number; p: Pixels }[] = []; let size = 0, seconds = 0;
@@ -158,7 +158,7 @@ export async function compressVideo(job: Job): Promise<Result> {
     let x = chosen.quantizer ? (shape.codec === 'vp9' ? 30 : 26) : Math.log2(sourceRate * settings.video.startFactor), low = -Infinity, high = Infinity, previous: { x: number; average: number; spare: number } | undefined;
     for (let step = 0; step < settings.video.maxSteps; step++) {
       progress(`Testing quality, step ${step + 1}`);
-      const r = await trial(make(x)); tried.push({ ...make(x), average: r.average, p10: r.p10, rate: Math.round(r.rate) });
+      const r = await trial(make(x)); tried.push({ ...make(x), average: r.average, p10: r.p10, worst: r.worst, worstAt: r.worstAt, rate: Math.round(r.rate) });
       const spare = Math.min(r.average - settings.target.videoAverage, r.p10 - settings.target.videoP10);
       if (spare >= 0) high = x; else low = x;
       if (spare < 0 && previous && x > previous.x && r.average - previous.average < settings.video.limitGain) { detail.atLimit = true; break; }
