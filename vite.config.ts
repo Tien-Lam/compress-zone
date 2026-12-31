@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { defineConfig } from 'vitest/config';
 
@@ -17,10 +17,12 @@ const sourceLink = { name: 'source-link', transformIndexHtml: (html: string) => 
 
 const root = import.meta.dirname, hash = (b: Uint8Array | string) => createHash('sha256').update(b).digest('hex').slice(0, 32);
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
-const engineVersions = Object.fromEntries(walk(join(root, 'public/engines')).filter((f) => /\.(js|wasm)$/.test(f)).map((f) => [relative(join(root, 'public'), f).replaceAll('\\', '/'), hash(readFileSync(f)).slice(0, 8)]));
+/** Files whose names stay the same from one version to the next. A page and its PDF reader must be of the same version. */
+const fixedNames = [...walk(join(root, 'public/engines')).filter((f) => /\.(js|wasm)$/.test(f)), join(root, 'public/pdfjs/pdf.worker.min.mjs')].filter(existsSync);
+const engineVersions = Object.fromEntries(fixedNames.map((f) => [relative(join(root, 'public'), f).replaceAll('\\', '/'), hash(readFileSync(f)).slice(0, 8)]));
 
-/** Parts that only the test page, PDF or video need. The app leaves them out of its offline copy until it uses them. */
-const NOT_IN_APP = /^(test\/|pdfjs\/|_headers$|sw\.js$|assets\/(test|pdf|qpdf|video|stress|mediabunny|webm-|isobmff))/;
+/** Parts that only the test page or video need, and what pdf.js would only use for scripts or without WebAssembly. The app leaves them out of its offline copy until it uses them. */
+const NOT_IN_APP = /^(test\/|pdfjs\/wasm\/(quickjs|LICENSE|.*nowasm)|_headers$|sw\.js$|assets\/(test|video|stress|mediabunny|webm-|isobmff))/;
 /** Writes sw.js with a list of the app's files, so that the app works without a connection. */
 const offline = { name: 'offline', apply: 'build' as const, writeBundle(o: { dir?: string }, bundle: object) {
   const dir = o.dir!; if (!('index.html' in bundle)) return;

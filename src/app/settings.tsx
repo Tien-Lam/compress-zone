@@ -7,14 +7,14 @@ import { familyOf, readLimit, type Family } from './plan.ts';
 import { size, text } from './text.ts';
 
 export interface Choice { mode: Mode; limits: Partial<Record<Family, number>>; removePrivate: boolean }
-const KEY = 'settings', usual: Choice = { mode: 'recommended', limits: { picture: 200 * KB, gif: 5 * MB }, removePrivate: false };
+const KEY = 'settings', usual: Choice = { mode: 'recommended', limits: { picture: 200 * KB, gif: 5 * MB, pdf: 1 * MB }, removePrivate: false };
 /** The last used settings, if this browser kept them. */
 export function readSettings(): Choice {
-  try { const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Choice>, n = (v: unknown, d: number) => (typeof v === 'number' && v > 0 ? v : d); return { mode: text.modeOrder.includes(s.mode!) && s.mode !== 'custom' ? s.mode! : usual.mode, limits: { picture: n(s.limits?.picture, 200 * KB), gif: n(s.limits?.gif, 5 * MB) }, removePrivate: s.removePrivate === true }; } catch { return usual; }
+  try { const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Choice>, n = (v: unknown, d: number) => (typeof v === 'number' && v > 0 ? v : d); return { mode: text.modeOrder.includes(s.mode!) && s.mode !== 'custom' ? s.mode! : usual.mode, limits: { picture: n(s.limits?.picture, 200 * KB), gif: n(s.limits?.gif, 5 * MB), pdf: n(s.limits?.pdf, 1 * MB) }, removePrivate: s.removePrivate === true }; } catch { return usual; }
 }
 
 export function Settings({ choice, change, kinds }: { choice: Choice; change(c: Choice): void; kinds: Kind[] }) {
-  const effects = [...new Set(kinds.map(groupOf))].map((g) => (g ? (text.effect as Record<string, string>)[g] : undefined)).filter(Boolean), families = [...new Set(kinds.map(familyOf))].sort().reverse();
+  const effects = [...new Set(kinds.map(groupOf))].map((g) => (g ? (text.effect as Record<string, string>)[g] : undefined)).filter(Boolean), families = (['picture', 'gif', 'pdf'] as Family[]).filter((f) => kinds.some((k) => familyOf(k) === f));
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch { /* not allowed here */ } }, [choice]);
   useEffect(() => showKnobs(kinds), [kinds.join()]);
   return <section class="settings" aria-label={text.settings}>
@@ -32,7 +32,7 @@ export function Settings({ choice, change, kinds }: { choice: Choice; change(c: 
 }
 
 function Limit({ family, value, change }: { family: Family; value?: number; change(v?: number): void }) {
-  const taps = settings.sizeLimit.oneTap[family === 'gif' ? 'gif' : 'image'], own = value !== undefined && !taps.includes(value), [unit, setUnit] = useState(value && value >= MB ? MB : family === 'gif' ? MB : KB), [typed, setTyped] = useState(own ? String(value! / unit) : ''), id = `limit-${family}`;
+  const taps = settings.sizeLimit.oneTap[family === 'picture' ? 'image' : family], own = value !== undefined && !taps.includes(value), [unit, setUnit] = useState(value && value >= MB ? MB : family === 'picture' ? KB : MB), [typed, setTyped] = useState(own ? String(value! / unit) : ''), id = `limit-${family}`;
   return <div class="limit" role="group" aria-labelledby={`${id}-name`}>
     <p id={`${id}-name`}>{text.limitFor[family]}</p>
     <div class="taps">{taps.map((t) => <button type="button" aria-pressed={!typed && value === t} onClick={() => { setTyped(''); change(t); }}>{size(t).replace('.0', '')}</button>)}</div>

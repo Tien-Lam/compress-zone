@@ -5,8 +5,8 @@ import { cores, phone } from './device.ts';
 import { lookForUpdate } from './offline.ts';
 import { mayStart, refusal, resultName } from './plan.ts';
 
-export type Status = 'looking' | 'refused' | 'ready' | 'waiting' | 'working' | 'done' | 'failed' | 'stopped';
-export interface Item { id: number; file: File; status: Status; facts?: Facts; picture?: ImageBitmap; why?: string; options?: Options; progress?: string; began?: number; outcome?: Outcome; stop?: AbortController }
+export type Status = 'looking' | 'refused' | 'ready' | 'waiting' | 'working' | 'done' | 'failed' | 'stopped' | 'locked';
+export interface Item { id: number; file: File; status: Status; facts?: Facts; picture?: ImageBitmap; why?: string; options?: Options; /** Kept only while the page is open. */ password?: string; progress?: string; began?: number; outcome?: Outcome; stop?: AbortController }
 
 /** The list of files and what is happening to them. It knows nothing about how they are shown. */
 let items: Item[] = [], next = 1, lookingAt = 0;
@@ -34,8 +34,10 @@ export function lookAgain(id: number) { set(id, { status: 'looking', why: undefi
 
 /** Settings are taken as they are when the button is pressed, so changing one midway does not split the batch. */
 export function start(ids: number[], options: (f: Facts) => Options) {
-  items = items.map((i) => (ids.includes(i.id) && i.facts && i.status !== 'refused' && i.status !== 'working' ? { ...i, status: 'waiting', options: options(i.facts), outcome: undefined, why: undefined, progress: undefined } : i)); tell(); pump();
+  items = items.map((i) => (ids.includes(i.id) && i.facts && i.status !== 'refused' && i.status !== 'working' ? { ...i, status: 'waiting', options: { ...options(i.facts), ...(i.password ? { password: i.password } : {}) }, outcome: undefined, why: undefined, progress: undefined } : i)); tell(); pump();
 }
+/** Tries a PDF again with its password. */
+export function unlock(id: number, password: string, options: (f: Facts) => Options) { set(id, { password }); start([id], options); }
 export function stop(ids = items.map((i) => i.id)) {
   for (const i of items.filter((x) => ids.includes(x.id))) { if (i.status === 'waiting') set(i.id, { status: 'stopped' }); if (i.status === 'working') i.stop?.abort(); }
 }
@@ -50,7 +52,7 @@ async function work(i: Item) {
   const stop = new AbortController(); set(i.id, { status: 'working', stop, began: performance.now(), progress: undefined }); mark();
   const o = await runJob(i.file, i.options!, (progress) => set(i.id, { progress }), undefined, stop.signal);
   if (o.notLoaded) lookForUpdate();
-  set(i.id, { status: o.stopped ? 'stopped' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump();
+  set(i.id, { status: o.stopped ? 'stopped' : o.locked ? 'locked' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump();
 }
 
 let lock: Promise<WakeLockSentinel | undefined> | undefined;
@@ -62,7 +64,7 @@ async function stayAwake() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && lock) { lock = undefined; void stayAwake(); } });
 
 /** If the browser closes the page for using too much memory, the next start can say what it was doing. Holds a type and a size, never a name. */
-function mark() { try { const r = running().map((i) => `a ${i.facts!.kind.toUpperCase()} of ${i.facts!.width} x ${i.facts!.height} pixels`); if (r.length) sessionStorage.setItem(MARK, r.join(' and ')); else sessionStorage.removeItem(MARK); } catch { /* not allowed here */ } }
+function mark() { try { const r = running().map((i) => `a ${i.facts!.kind.toUpperCase()} of ${i.facts!.width ? `${i.facts!.width} x ${i.facts!.height} pixels` : `${Math.ceil(i.file.size / 1e6)} MB`}`); if (r.length) sessionStorage.setItem(MARK, r.join(' and ')); else sessionStorage.removeItem(MARK); } catch { /* not allowed here */ } }
 /** Leaving on purpose is not a crash. */
 addEventListener('pagehide', () => { try { sessionStorage.removeItem(MARK); } catch { /* not allowed here */ } });
 export const closedDuring = (() => { try { const s = sessionStorage.getItem(MARK); sessionStorage.removeItem(MARK); return s ?? undefined; } catch { return; } })();

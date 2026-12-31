@@ -24,7 +24,7 @@ describe('faults found in review', () => {
     const d = pdf(o, code); expect(() => placements(d, pages(d))).toThrow('too complex');
   });
   it('never repeats text from a PDF in its results', () => {
-    const d = (v: string) => pdf({ '1 0 R': { value: { '/V': v } } }, {}); const { differences } = compareDocs(d('u:private words'), d('u:x'), new Set());
+    const d = (v: string) => pdf({ '1 0 R': { value: { '/V': v } } }, {}); const { differences } = compareDocs(d('u:private words'), d('u:x'), new Map());
     expect(differences).toHaveLength(1); expect(differences[0]).not.toContain('private');
   });
   it('refuses a GIF that would unpack to too many pixels', () => {

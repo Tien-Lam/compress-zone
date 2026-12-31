@@ -32,5 +32,5 @@ jobs:
       - run: npm ci
       - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
-      - run: node scripts/fetch-testfiles.ts photos/Apple-iPhone-6.jpg screenshots/NewPipe-00.png webp/webpvp8l.webp webp/Animation-Lossy.webp hdr/apple_gainmap_new.jpg
+      - run: node scripts/fetch-testfiles.ts photos/Apple-iPhone-6.jpg screenshots/NewPipe-00.png webp/webpvp8l.webp webp/Animation-Lossy.webp hdr/apple_gainmap_new.jpg pdf/perf_images_jpeg_large.pdf
       - run: node scripts/app-test.ts ${{ matrix.browser }}

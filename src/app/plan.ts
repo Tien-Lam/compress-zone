@@ -1,10 +1,11 @@
 import type { Facts, Kind } from '../core/inspect.ts';
+import type { Mode } from '../engines/types.ts';
 import { settings } from '../settings.ts';
 import { text } from './text.ts';
 
-/** Which limit applies: GIFs are much larger than pictures, so they have one of their own. */
-export type Family = 'picture' | 'gif';
-export const familyOf = (k: Kind): Family => (k === 'gif' ? 'gif' : 'picture');
+/** Which limit applies: GIFs and PDFs are much larger than pictures, so they have one of their own. */
+export type Family = 'picture' | 'gif' | 'pdf';
+export const familyOf = (k: Kind): Family => (k === 'gif' || k === 'pdf' ? k : 'picture');
 const frames = (f: Facts) => (f.width ?? 0) * (f.height ?? 0) * (f.frames ?? 1);
 
 /** Why a file cannot be compressed here, or nothing when it can. */
@@ -12,6 +13,7 @@ export function refusal(f: Facts, phone: boolean): string | undefined {
   const pixels = (f.width ?? 0) * (f.height ?? 0), mp = Math.round(pixels / 1e6);
   if (!f.size) return text.refused.empty;
   if (f.kind === 'unknown' && f.error) return text.refused.damaged(f.error);
+  if (f.kind === 'pdf') return f.size > settings.pdf.maxFileBytes ? text.refused.bytes(settings.pdf.maxFileBytes) : phone && f.size > settings.app.phone.maxPdfBytes ? text.refused.phoneBytes(settings.app.phone.maxPdfBytes) : undefined;
   if (!['jpeg', 'png', 'webp', 'gif'].includes(f.kind)) return text.refused.type(f.kind);
   if (f.error) return text.refused.damaged(f.error.replace(/\.$/, ''));
   if (f.kind === 'webp' && f.animated) return text.refused.animatedWebp;
@@ -19,15 +21,16 @@ export function refusal(f: Facts, phone: boolean): string | undefined {
   if (phone && f.kind !== 'gif' && pixels > settings.app.phone.maxPixels) return text.refused.phonePixels(mp);
   if (phone && f.kind === 'gif' && frames(f) > settings.app.phone.maxGifPixels) return text.refused.phoneGif;
 }
-/** Rough memory a job will need, from what phase 1 measured: 270 MB for 12 megapixels, 400 MB for a large GIF. */
-export const estimate = (f: Facts) => (f.kind === 'gif' ? 150e6 + frames(f) * 5 : 40e6 + (f.width ?? 0) * (f.height ?? 0) * 23);
+/** Rough memory a job will need, from what was measured: 270 MB for 12 megapixels, 400 MB for a large GIF, and for a PDF several copies of it on top of its largest photo. */
+export const estimate = (f: Facts) => (f.kind === 'pdf' ? 300e6 + f.size * 6 : f.kind === 'gif' ? 150e6 + frames(f) * 5 : 40e6 + (f.width ?? 0) * (f.height ?? 0) * 23);
 /** Phones run one job at a time. Computers run as many as fit, up to half the processor cores. A single job may always run. */
 export const mayStart = (running: Facts[], next: Facts, phone: boolean, cores: number) =>
   !running.length || (!phone && running.length < Math.min(settings.app.maxJobs, Math.max(1, Math.floor(cores / 2))) && [...running, next].reduce((n, f) => n + estimate(f), 0) <= settings.app.memoryBudget);
 
 /** Things people should know before the work starts. */
-export function notes(f: Facts, limited: boolean): string[] {
-  const n = text.note, out: string[] = [];
+export function notes(f: Facts, mode: Mode): string[] {
+  const n = text.note, out: string[] = [], limited = mode === 'limit';
+  if (f.kind === 'pdf') return [f.notes.includes('Digitally signed') && n.signed, f.notes.includes('Has pictures') && (limited ? n.pdfLimit : mode === 'recommended' && n.pdfDpi)].filter((x) => typeof x === 'string');
   if (f.kind === 'png' && f.animated) return [n.animatedPng];
   if (limited) { if (f.hdr && f.kind === 'jpeg') out.push(n.hdr); if (f.motionPhoto) out.push(n.motion); out.push(n.dimensions); }
   if (f.kind === 'gif' && frames(f) > settings.app.slowGifPixels) out.push(n.slow);

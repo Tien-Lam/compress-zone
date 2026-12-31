@@ -1,3 +1,4 @@
+import { named } from './asset.ts';
 export type Mode = 'exact' | 'recommended' | 'limit' | 'custom';
 /** What a person can set by hand, for the type of file at hand. Anything left out works as in Recommended mode. */
 export interface Knobs {
@@ -45,3 +46,5 @@ export interface Result {
   detail: Record<string, unknown>;
 }
 export class Unsupported extends Error {}
+/** The file opens only with a password, and none was given or it was wrong. */
+export class PasswordNeeded extends Error { static [Symbol.hasInstance](e: unknown) { return named(e, 'PasswordNeeded'); } override name = 'PasswordNeeded'; }

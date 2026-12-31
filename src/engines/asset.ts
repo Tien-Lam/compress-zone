@@ -6,8 +6,10 @@ export const asset = (path: string) => own(import.meta.env.BASE_URL + path + (EN
 /** Filled in by vite.config.ts. The engines keep their names from one version of the app to the next, so their address says which one is meant. */
 declare const ENGINE_VERSIONS: Record<string, string>;
 
+/** Safari can load the file a worker starts from twice, once more when another part imports it. There are then two classes of each kind, so errors are told apart by name. */
+export const named = (e: unknown, name: string) => e instanceof Error && e.name === name;
 /** Part of the app could not be fetched. That says nothing about the file being worked on, so no engine may treat it as a reason. */
-export class NotLoaded extends Error { constructor(what = '') { super('Could not load the compressor. Check your connection and reload the page'); this.what = what; } readonly what: string; }
+export class NotLoaded extends Error { static [Symbol.hasInstance](e: unknown) { return named(e, 'NotLoaded'); } override name = 'NotLoaded'; constructor(what = '') { super('Could not load the compressor. Check your connection and reload the page'); this.what = what; } readonly what: string; }
 export const loaded = <T>(p: Promise<T>, what = 'part'): Promise<T> => p.catch((e) => { throw new NotLoaded(`${what}: ${(e as Error)?.message ?? e}`); });
 
 const wrappers = new Map<string, string>();
@@ -18,7 +20,8 @@ const wrappers = new Map<string, string>();
 export function startWorker(url: string): Worker {
   // Once our service worker looks after the page, it sends the policy along with every worker, and serves it without a connection.
   // Firefox needs this, because it does not ask the service worker for what a blob: worker imports.
-  if (globalThis.navigator?.serviceWorker?.controller) return new Worker(own(url), { type: 'module' });
+  // A worker cannot ask whether that is so, but one that came from an ordinary address was only started that way because it is.
+  if (globalThis.navigator?.serviceWorker?.controller || (!('document' in globalThis) && !self.location.protocol.startsWith('blob'))) return new Worker(own(url), { type: 'module' });
   let w = wrappers.get(url);
   if (!w) wrappers.set(url, (w = URL.createObjectURL(new Blob([`import ${JSON.stringify(own(url))};`], { type: 'text/javascript' }))));
   return new Worker(w, { type: 'module' });

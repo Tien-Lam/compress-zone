@@ -1,0 +1,93 @@
+{
+ "measured": "2026-12-31T05:58:21.393Z",
+ "device": "Linux, 4 cores, chrome, 4 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 69.32,
+ "files": [
+  {
+   "name": "big.pdf",
+   "size": 41994776,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 54249,
+   "memory": 393028161,
+   "result": {
+    "output": 12885684,
+    "badge": "Looks the same",
+    "score": 85.13681504248505,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 178,
+      "repack": 88,
+      "find": 72,
+      "pictures": 39798,
+      "exact": 2744,
+      "verify": 850,
+      "write": 346,
+      "structure": 291,
+      "render": 9626
+     },
+     "facts": {
+      "pages": 13,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {
+      "over the limit for one PDF": 3
+     },
+     "pictures": 10,
+     "megapixels": 97.1,
+     "dpi": [
+      413,
+      337,
+      497,
+      337,
+      416,
+      337,
+      337,
+      337,
+      430,
+      251
+     ],
+     "entryFaults": 0,
+     "pagesChecked": 10,
+     "damage": 0.8837860831890381,
+     "putBack": 0,
+     "changedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12,
+      13
+     ],
+     "changed": 10,
+     "reducedPictures": 9,
+     "score": 85.13681504248505
+    },
+    "exactSize": 41706443
+   }
+  }
+ ]
+}

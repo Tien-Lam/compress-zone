@@ -1,0 +1,1665 @@
+{
+ "measured": "2026-12-31T05:48:39.803Z",
+ "device": "Linux, 4 cores, chrome, 4 at once",
+ "options": {
+  "mode": "exact"
+ },
+ "medianSaving": 9.81,
+ "files": [
+  {
+   "name": "5000001.pdf",
+   "size": 1486346,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 4858,
+   "memory": 41565984,
+   "result": {
+    "output": 1343502,
+    "badge": "No change",
+    "exactSize": 1343502,
+    "detail": {
+     "time": {
+      "read": 249,
+      "repack": 832,
+      "find": 94,
+      "exact": 2328,
+      "verify": 892,
+      "write": 79,
+      "structure": 136
+     },
+     "facts": {
+      "pages": 9,
+      "formFields": 0,
+      "links": 12,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 5,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 2,
+      "too small to matter": 1
+     },
+     "pictures": 21,
+     "megapixels": 6.9,
+     "dpi": [
+      125,
+      500,
+      500,
+      388,
+      96,
+      114,
+      595,
+      136,
+      136,
+      494,
+      508,
+      154,
+      334,
+      262,
+      292,
+      136,
+      198,
+      206,
+      172,
+      114
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000027.pdf",
+   "size": 808859,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3527,
+   "memory": 38254201,
+   "result": {
+    "output": 759086,
+    "badge": "No change",
+    "exactSize": 759086,
+    "detail": {
+     "time": {
+      "read": 268,
+      "repack": 895,
+      "find": 91,
+      "exact": 1055,
+      "verify": 524,
+      "write": 91,
+      "structure": 285
+     },
+     "facts": {
+      "pages": 15,
+      "formFields": 0,
+      "links": 104,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 13,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 14,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 3,
+      "not 8-bit colour or grey": 2
+     },
+     "pictures": 8,
+     "megapixels": 6.1,
+     "dpi": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000045.pdf",
+   "size": 569952,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1234,
+   "memory": 36469150,
+   "result": {
+    "output": 143274,
+    "badge": "No change",
+    "exactSize": 143274,
+    "detail": {
+     "time": {
+      "read": 201,
+      "repack": 515,
+      "find": 24,
+      "exact": 87,
+      "verify": 50,
+      "write": 69,
+      "structure": 94
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 3,
+      "packed": 3,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 0.1,
+     "dpi": [
+      356
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000076.pdf",
+   "size": 915056,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 2121,
+   "memory": 39258807,
+   "result": {
+    "output": 851255,
+    "badge": "No change",
+    "exactSize": 851255,
+    "detail": {
+     "time": {
+      "read": 373,
+      "repack": 913,
+      "find": 75,
+      "write": 233,
+      "structure": 351
+     },
+     "facts": {
+      "pages": 5,
+      "formFields": 22,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 157,
+      "bookmarks": 7,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 8,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000089.pdf",
+   "size": 13385034,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 26619,
+   "memory": 98852766,
+   "result": {
+    "output": 12090810,
+    "badge": "No change",
+    "exactSize": 12090810,
+    "detail": {
+     "time": {
+      "read": 241,
+      "repack": 123,
+      "find": 73,
+      "exact": 18566,
+      "verify": 5744,
+      "write": 247,
+      "structure": 261
+     },
+     "facts": {
+      "pages": 47,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 95,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 48,
+      "scans": 0
+     },
+     "skipped": {
+      "over the limit for one PDF": 4
+     },
+     "pictures": 43,
+     "megapixels": 98.3,
+     "dpi": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000141.pdf",
+   "size": 696373,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 2219,
+   "memory": 37786991,
+   "result": {
+    "output": 659198,
+    "badge": "No change",
+    "exactSize": 659198,
+    "detail": {
+     "time": {
+      "read": 141,
+      "repack": 198,
+      "find": 70,
+      "exact": 852,
+      "verify": 398,
+      "write": 152,
+      "structure": 194
+     },
+     "facts": {
+      "pages": 11,
+      "formFields": 0,
+      "links": 14,
+      "otherAnnotations": 0,
+      "tags": 240,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 9,
+     "megapixels": 4.4,
+     "dpi": [
+      200,
+      201,
+      227,
+      220,
+      200,
+      195,
+      146,
+      220,
+      220
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000204.pdf",
+   "size": 1166624,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1932,
+   "memory": 39387071,
+   "result": {
+    "output": 492324,
+    "badge": "No change",
+    "exactSize": 492324,
+    "detail": {
+     "time": {
+      "read": 350,
+      "repack": 795,
+      "find": 130,
+      "write": 258,
+      "structure": 250
+     },
+     "facts": {
+      "pages": 44,
+      "formFields": 0,
+      "links": 2,
+      "otherAnnotations": 0,
+      "tags": 2410,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 46,
+      "fonts": 9,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {
+      "has a mask that is tied to its pixels": 1,
+      "a mask": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000250.pdf",
+   "size": 407456,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1175,
+   "memory": 36235598,
+   "result": {
+    "output": 383769,
+    "badge": "No change",
+    "exactSize": 383769,
+    "detail": {
+     "time": {
+      "read": 161,
+      "repack": 445,
+      "find": 47,
+      "exact": 102,
+      "verify": 84,
+      "write": 90,
+      "structure": 146
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 1,
+      "too small to matter": 1
+     },
+     "pictures": 1,
+     "megapixels": 0.3,
+     "dpi": [
+      100
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000288.pdf",
+   "size": 2714330,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 5256,
+   "memory": 47978421,
+   "result": {
+    "output": 2703987,
+    "badge": "No change",
+    "exactSize": 2703987,
+    "detail": {
+     "time": {
+      "read": 106,
+      "repack": 89,
+      "find": 64,
+      "exact": 3213,
+      "verify": 1262,
+      "write": 94,
+      "structure": 147
+     },
+     "facts": {
+      "pages": 7,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 7,
+     "megapixels": 9,
+     "dpi": [
+      300,
+      300,
+      300,
+      300,
+      291,
+      292,
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000309.pdf",
+   "size": 2304462,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 4360,
+   "memory": 66164316,
+   "result": {
+    "output": 1878988,
+    "badge": "No change",
+    "exactSize": 1878988,
+    "detail": {
+     "time": {
+      "read": 106,
+      "repack": 321,
+      "find": 145,
+      "exact": 2327,
+      "verify": 810,
+      "write": 52,
+      "structure": 194
+     },
+     "facts": {
+      "pages": 4,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 3
+     },
+     "pictures": 6,
+     "megapixels": 11.8,
+     "dpi": [
+      3280,
+      213,
+      165,
+      345,
+      556,
+      341
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000358.pdf",
+   "size": 4044172,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 9293,
+   "memory": 54290025,
+   "result": {
+    "output": 3794545,
+    "badge": "No change",
+    "exactSize": 3794545,
+    "detail": {
+     "time": {
+      "read": 301,
+      "repack": 1743,
+      "find": 140,
+      "exact": 4489,
+      "verify": 1638,
+      "write": 143,
+      "structure": 351
+     },
+     "facts": {
+      "pages": 20,
+      "formFields": 0,
+      "links": 34,
+      "otherAnnotations": 0,
+      "tags": 1192,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 12,
+      "scans": 0
+     },
+     "skipped": {
+      "too small to matter": 86,
+      "has a mask that is tied to its pixels": 2,
+      "a mask": 2
+     },
+     "pictures": 37,
+     "megapixels": 25.7,
+     "dpi": [
+      220,
+      220,
+      220,
+      220,
+      220,
+      223,
+      220,
+      259,
+      220,
+      220,
+      230,
+      220,
+      236,
+      119,
+      130,
+      220,
+      234,
+      103,
+      104,
+      104
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000376.pdf",
+   "size": 1978753,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 5658,
+   "memory": 60450335,
+   "result": {
+    "output": 1776246,
+    "badge": "No change",
+    "exactSize": 1776246,
+    "detail": {
+     "time": {
+      "read": 156,
+      "repack": 1658,
+      "find": 87,
+      "exact": 2298,
+      "verify": 669,
+      "write": 97,
+      "structure": 353
+     },
+     "facts": {
+      "pages": 5,
+      "formFields": 0,
+      "links": 3,
+      "otherAnnotations": 0,
+      "tags": 295,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 3,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 2
+     },
+     "pictures": 5,
+     "megapixels": 6.4,
+     "dpi": [
+      232,
+      147,
+      134,
+      157,
+      138
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000460.pdf",
+   "size": 331318,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 2589,
+   "memory": 35964504,
+   "result": {
+    "output": 270204,
+    "badge": "No change",
+    "exactSize": 270204,
+    "detail": {
+     "time": {
+      "read": 91,
+      "repack": 1975,
+      "find": 113,
+      "write": 45,
+      "structure": 189
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 1,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 8,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 2
+     },
+     "pictures": 2,
+     "megapixels": 1.9,
+     "dpi": [
+      300,
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000491.pdf",
+   "size": 424680,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 541,
+   "memory": 35924821,
+   "result": {
+    "output": 89470,
+    "badge": "No change",
+    "exactSize": 89470,
+    "detail": {
+     "time": {
+      "read": 62,
+      "repack": 286,
+      "find": 19,
+      "write": 48,
+      "structure": 51
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 2,
+      "packed": 2,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000538.pdf",
+   "size": 1278896,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3247,
+   "memory": 46624249,
+   "result": {
+    "output": 1151645,
+    "badge": "No change",
+    "exactSize": 1151645,
+    "detail": {
+     "time": {
+      "read": 143,
+      "repack": 822,
+      "find": 277,
+      "exact": 691,
+      "verify": 464,
+      "write": 235,
+      "structure": 375
+     },
+     "facts": {
+      "pages": 113,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 7,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 4,
+      "packed": 4,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 9
+     },
+     "pictures": 2,
+     "megapixels": 5.8,
+     "dpi": [
+      200,
+      150
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000557.pdf",
+   "size": 678430,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1568,
+   "memory": 37149472,
+   "result": {
+    "output": 337366,
+    "badge": "No change",
+    "exactSize": 337366,
+    "detail": {
+     "time": {
+      "read": 128,
+      "repack": 492,
+      "find": 62,
+      "exact": 355,
+      "verify": 169,
+      "write": 79,
+      "structure": 94
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 54,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 6,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 5,
+     "megapixels": 1.2,
+     "dpi": [
+      150,
+      150,
+      149,
+      150,
+      150
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000573.pdf",
+   "size": 359172,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1104,
+   "memory": 36130705,
+   "result": {
+    "output": 332235,
+    "badge": "No change",
+    "exactSize": 332235,
+    "detail": {
+     "time": {
+      "read": 139,
+      "repack": 179,
+      "find": 53,
+      "exact": 216,
+      "verify": 109,
+      "write": 124,
+      "structure": 124
+     },
+     "facts": {
+      "pages": 6,
+      "formFields": 0,
+      "links": 6,
+      "otherAnnotations": 0,
+      "tags": 414,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {
+      "too small to matter": 2
+     },
+     "pictures": 5,
+     "megapixels": 0.5,
+     "dpi": [
+      96,
+      96,
+      96,
+      96,
+      96
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000589.pdf",
+   "size": 2597192,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1690,
+   "memory": 45268067,
+   "result": {
+    "output": 2560658,
+    "badge": "No change",
+    "exactSize": 2560658,
+    "detail": {
+     "time": {
+      "read": 114,
+      "repack": 786,
+      "find": 225,
+      "write": 164,
+      "structure": 224
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 16,
+      "scans": 0
+     },
+     "skipped": {
+      "has its own colour mapping": 1,
+      "a mask": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000607.pdf",
+   "size": 528865,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1777,
+   "memory": 37015880,
+   "result": {
+    "output": 473801,
+    "badge": "No change",
+    "exactSize": 473801,
+    "detail": {
+     "time": {
+      "read": 104,
+      "repack": 384,
+      "find": 33,
+      "exact": 733,
+      "verify": 195,
+      "write": 41,
+      "structure": 156
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 117,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "warnings": 4,
+     "repacked": {
+      "merged": 1,
+      "fonts": 0,
+      "packed": 11,
+      "scans": 0
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 2,
+      "a mask": 2
+     },
+     "pictures": 1,
+     "megapixels": 2.1,
+     "dpi": [
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000683.pdf",
+   "size": 2615926,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 5339,
+   "memory": 120230947,
+   "result": {
+    "output": 2138646,
+    "badge": "No change",
+    "exactSize": 2138646,
+    "detail": {
+     "time": {
+      "read": 173,
+      "repack": 2532,
+      "find": 20,
+      "write": 70,
+      "structure": 159,
+      "draw scans": 2176
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 19,
+      "scans": 4
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 10,
+      "a mask": 4
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000707.pdf",
+   "size": 10334315,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 18396,
+   "memory": 1057376325,
+   "result": {
+    "output": 9569005,
+    "badge": "No change",
+    "exactSize": 9569005,
+    "detail": {
+     "time": {
+      "read": 239,
+      "repack": 11096,
+      "find": 619,
+      "exact": 3563,
+      "verify": 723,
+      "write": 153,
+      "structure": 1352
+     },
+     "facts": {
+      "pages": 32,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 11,
+      "fonts": 0,
+      "packed": 48,
+      "scans": 98
+     },
+     "skipped": {
+      "a mask": 130,
+      "not 8-bit colour or grey": 72,
+      "too small to matter": 21
+     },
+     "pictures": 86,
+     "megapixels": 33.8,
+     "dpi": [
+      437,
+      262,
+      541,
+      543,
+      541,
+      544,
+      541,
+      544,
+      541,
+      541,
+      544,
+      539,
+      544,
+      544,
+      541,
+      542,
+      541,
+      542,
+      541,
+      544
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000724.pdf",
+   "size": 604422,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 656,
+   "memory": 36931369,
+   "result": {
+    "output": 601639,
+    "badge": "No change",
+    "exactSize": 601639,
+    "detail": {
+     "time": {
+      "read": 123,
+      "repack": 240,
+      "find": 13,
+      "write": 96,
+      "structure": 79
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 4,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000759.pdf",
+   "size": 495128,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 694,
+   "memory": 36457141,
+   "result": {
+    "output": 346979,
+    "badge": "No change",
+    "exactSize": 346979,
+    "detail": {
+     "time": {
+      "read": 115,
+      "repack": 224,
+      "find": 61,
+      "write": 104,
+      "structure": 127
+     },
+     "facts": {
+      "pages": 22,
+      "formFields": 0,
+      "links": 18,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 21,
+      "scans": 0
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000817.pdf",
+   "size": 772779,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 7368,
+   "memory": 49903228,
+   "result": {
+    "output": 421460,
+    "badge": "No change",
+    "exactSize": 421460,
+    "detail": {
+     "time": {
+      "read": 71,
+      "repack": 3909,
+      "find": 1,
+      "write": 72,
+      "structure": 51,
+      "draw scans": 3176
+     },
+     "facts": {
+      "pages": 4,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 4
+     },
+     "skipped": {
+      "too large to change safely": 4
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "5000830.pdf",
+   "size": 1105305,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 2465,
+   "memory": 38978581,
+   "result": {
+    "output": 1086250,
+    "badge": "No change",
+    "exactSize": 1086250,
+    "detail": {
+     "time": {
+      "read": 74,
+      "repack": 1953,
+      "find": 14,
+      "exact": 87,
+      "verify": 56,
+      "write": 45,
+      "structure": 101
+     },
+     "facts": {
+      "pages": 6,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "warnings": 2,
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 0,
+      "scans": 0
+     },
+     "skipped": {
+      "not 8-bit colour or grey": 2
+     },
+     "pictures": 3,
+     "megapixels": 0.4,
+     "dpi": [
+      150,
+      150,
+      150
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000874.pdf",
+   "size": 511734,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1624,
+   "memory": 47171666,
+   "result": {
+    "output": 482336,
+    "badge": "No change",
+    "exactSize": 482336,
+    "detail": {
+     "time": {
+      "read": 125,
+      "repack": 590,
+      "find": 86,
+      "exact": 541,
+      "write": 55,
+      "structure": 155
+     },
+     "facts": {
+      "pages": 34,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 16,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 5,
+      "packed": 2,
+      "scans": 0
+     },
+     "skipped": {
+      "a mask": 1
+     },
+     "pictures": 2,
+     "megapixels": 7.9,
+     "dpi": [
+      200,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000910.pdf",
+   "size": 1791338,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 6803,
+   "memory": 42155437,
+   "result": {
+    "output": 1139887,
+    "badge": "No change",
+    "exactSize": 1139887,
+    "detail": {
+     "time": {
+      "read": 106,
+      "repack": 5877,
+      "find": 98,
+      "exact": 93,
+      "verify": 50,
+      "write": 99,
+      "structure": 314
+     },
+     "facts": {
+      "pages": 4,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 223,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 7,
+      "packed": 27,
+      "scans": 0
+     },
+     "skipped": {
+      "not found drawn on a page": 1,
+      "has a mask that is tied to its pixels": 52,
+      "a mask": 52
+     },
+     "pictures": 5,
+     "megapixels": 3.7,
+     "dpi": [
+      108,
+      117,
+      113,
+      119,
+      220
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000928.pdf",
+   "size": 347673,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 1331,
+   "memory": 36029996,
+   "result": {
+    "output": 308314,
+    "badge": "No change",
+    "exactSize": 308314,
+    "detail": {
+     "time": {
+      "read": 35,
+      "repack": 510,
+      "find": 10,
+      "exact": 330,
+      "verify": 153,
+      "write": 29,
+      "structure": 109
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 2,
+      "fonts": 0,
+      "packed": 16,
+      "scans": 0
+     },
+     "skipped": {
+      "not found drawn on a page": 3,
+      "has its own colour mapping": 1,
+      "a mask": 5,
+      "too small to matter": 3
+     },
+     "pictures": 7,
+     "megapixels": 1.2,
+     "dpi": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000941.pdf",
+   "size": 3319818,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 44826,
+   "memory": 49393053,
+   "result": {
+    "output": 3188548,
+    "badge": "No change",
+    "exactSize": 3188548,
+    "detail": {
+     "time": {
+      "read": 138,
+      "repack": 25027,
+      "find": 82,
+      "exact": 1846,
+      "verify": 649,
+      "write": 70,
+      "structure": 11821
+     },
+     "facts": {
+      "pages": 9,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 2,
+      "fonts": 0,
+      "packed": 40,
+      "scans": 0
+     },
+     "skipped": {
+      "has its own colour mapping": 2,
+      "a mask": 1,
+      "not 8-bit colour or grey": 150,
+      "a format this version leaves alone": 10,
+      "too small to matter": 1
+     },
+     "pictures": 27,
+     "megapixels": 32.3,
+     "dpi": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150
+     ]
+    }
+   }
+  },
+  {
+   "name": "5000953.pdf",
+   "size": 863038,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 2262,
+   "memory": 38310463,
+   "result": {
+    "output": 733981,
+    "badge": "No change",
+    "exactSize": 733981,
+    "detail": {
+     "time": {
+      "read": 214,
+      "repack": 563,
+      "find": 75,
+      "exact": 140,
+      "verify": 95,
+      "write": 715,
+      "structure": 331
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": "",
+      "pdfx": false
+     },
+     "repacked": {
+      "merged": 0,
+      "fonts": 0,
+      "packed": 1,
+      "scans": 0
+     },
+     "skipped": {
+      "too small to matter": 1154
+     },
+     "pictures": 5,
+     "megapixels": 0.5,
+     "dpi": [
+      150,
+      150,
+      149,
+      150,
+      149
+     ]
+    }
+   }
+  }
+ ]
+}

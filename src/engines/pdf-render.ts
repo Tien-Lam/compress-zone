@@ -1,4 +1,4 @@
-import { asset, startWorker } from './asset.ts';
+import { asset, NotLoaded, startWorker } from './asset.ts';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { settings } from '../settings.ts';
 import type { Matrix } from '../core/pdf.ts';
@@ -22,7 +22,8 @@ function within<T>(what: string, p: Promise<T>, ms = settings.pdf.drawMs): Promi
 export async function openForDrawing(bytes: Uint8Array, password = '') {
   // The "legacy" build also runs in browsers from before 2025, such as the Chrome that Android 15 came with.
   // pdf.js can only start its own worker from a page, so it is handed one. Its messages then stay apart from ours.
-  const port = startWorker(asset('pdfjs/pdf.worker.min.mjs')), died = new Promise<never>((_, no) => { port.onerror = () => no(new Stuck('The PDF reader')); }); died.catch(() => {});
+  const port = startWorker(asset('pdfjs/pdf.worker.min.mjs')), died = new Promise<never>((_, no) => { port.onerror = (e) => { e.preventDefault(); no(heard ? new Stuck('The PDF reader') : new NotLoaded('the PDF reader')); }; }); died.catch(() => {});
+  let heard = false; port.addEventListener('message', () => { heard = true; }, { once: true });
   const worker = new pdfjs.PDFWorker({ port } as never);
   // pdf.js takes ownership of what it is given, so it gets a copy.
   const task = pdfjs.getDocument({ data: bytes.slice(), worker, password, CanvasFactory, FilterFactory, disableFontFace: true, useSystemFonts: false, useWorkerFetch: true, isEvalSupported: false,
@@ -50,12 +51,42 @@ export async function drawBlocks({ doc, died }: Drawable, index: number): Promis
   return { width: bw, height: bh, data, transform: viewport.transform as Matrix };
 }
 
-/** Average difference, out of 255, inside the area where an image is drawn. */
-export function damage(a: Blocks, b: Blocks, m: Matrix): number {
+/** The largest average difference, out of 255, of any part of a page about a centimetre across, leaving out where the images in question are drawn. */
+export function strayDamage(a: Blocks, b: Blocks, placed: Matrix[]): number {
+  if (a.width !== b.width || a.height !== b.height) return Infinity;
+  const inside = placed.map((m) => area(a, m)), n = 10; let worst = 0;
+  for (let ty = 0; ty < a.height; ty += n) for (let tx = 0; tx < a.width; tx += n) {
+    let sum = 0;
+    for (let y = ty; y < Math.min(a.height, ty + n); y++) for (let x = tx; x < Math.min(a.width, tx + n); x++) {
+      if (inside.some(([x0, x1, y0, y1]) => x >= x0 - 1 && x <= x1 && y >= y0 - 1 && y <= y1)) continue;
+      for (let k = 0; k < 3; k++) { const o = (y * a.width + x) * 3 + k; sum += Math.abs(a.data[o] - b.data[o]); }
+    }
+    worst = Math.max(worst, sum / (n * n * 3));
+  }
+  return worst;
+}
+/** The blocks an image covers: from and to, across and down. */
+function area(a: Blocks, m: Matrix): [number, number, number, number] {
   const t = a.transform, n = settings.pdf.damageBlock, xs: number[] = [], ys: number[] = [];
   for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const x = u * m[0] + v * m[2] + m[4], y = u * m[1] + v * m[3] + m[5]; xs.push((x * t[0] + y * t[2] + t[4]) / n); ys.push((x * t[1] + y * t[3] + t[5]) / n); }
-  const x0 = Math.max(0, Math.floor(Math.min(...xs))), x1 = Math.min(a.width, Math.ceil(Math.max(...xs))), y0 = Math.max(0, Math.floor(Math.min(...ys))), y1 = Math.min(a.height, Math.ceil(Math.max(...ys)));
+  return [Math.max(0, Math.floor(Math.min(...xs))), Math.min(a.width, Math.ceil(Math.max(...xs))), Math.max(0, Math.floor(Math.min(...ys))), Math.min(a.height, Math.ceil(Math.max(...ys)))];
+}
+/** Average difference, out of 255, inside the area where an image is drawn. */
+export function damage(a: Blocks, b: Blocks, m: Matrix): number {
+  const [x0, x1, y0, y1] = area(a, m);
   let sum = 0, count = 0;
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) for (let k = 0; k < 3; k++) { const o = (y * a.width + x) * 3 + k; sum += Math.abs(a.data[o] - b.data[o]); count++; }
   return count ? sum / count : 0;
+}
+
+/** One page as a picture for a person to look at, sharp enough to show what 200 DPI photos lose when enlarged. */
+export async function pageImage(bytes: Uint8Array, number: number, password?: string): Promise<{ image: Blob; pages: number }> {
+  const d = await openForDrawing(bytes, password);
+  try {
+    const page = await within('Reading a page', Promise.race([d.doc.getPage(number), d.died])), one = page.getViewport({ scale: 1 }), { compareDpi, maxCompareSide } = settings.pdf;
+    const viewport = page.getViewport({ scale: Math.min(compareDpi / 72, maxCompareSide / Math.max(one.width, one.height)) }), canvas = new OffscreenCanvas(Math.max(1, Math.floor(viewport.width)), Math.max(1, Math.floor(viewport.height))), context = canvas.getContext('2d')!;
+    context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height);
+    await within('Drawing a page', Promise.race([page.render({ canvas: null, canvasContext: context as never, viewport }).promise, d.died]));
+    return { image: await canvas.convertToBlob({ type: 'image/png' }), pages: d.doc.numPages };
+  } finally { await d.close(); }
 }

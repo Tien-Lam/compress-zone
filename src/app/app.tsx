@@ -2,9 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Facts } from '../core/inspect.ts';
 import { groupOf, readKnobs } from '../testpage/knobs.ts';
 import { canShare, ios, once, save, share } from './device.ts';
+import type { Options } from '../engines/types.ts';
 import { Compare } from './compare.tsx';
 import { familyOf, type Family } from './plan.ts';
-import { add, closedDuring, list, lookAgain, remove, resultFile, start, stop, subscribe, type Item } from './queue.ts';
+import { add, closedDuring, list, lookAgain, remove, resultFile, start, stop, subscribe, unlock, type Item } from './queue.ts';
 import { Foot, Report } from './foot.tsx';
 import { register } from './offline.ts';
 import { Row } from './row.tsx';
@@ -33,24 +34,28 @@ export function App() {
   // With nothing on the page yet, a new version can take over without anyone noticing.
   useEffect(() => { void register(() => !list().length, (go) => setUpdate({ go })).then(setOnline); }, []);
 
-  const usable = items.filter((i) => i.facts && i.status !== 'refused'), fresh = usable.filter((i) => ['ready', 'stopped', 'failed'].includes(i.status)), busy = items.filter((i) => i.status === 'working' || i.status === 'waiting'), done = items.filter((i) => i.status === 'done');
-  const kinds = [...new Set(usable.map((i) => i.facts!.kind))], target = fresh.length ? fresh : usable, looking = items.some((i) => i.status === 'looking');
+  const usable = items.filter((i) => i.facts && i.status !== 'refused'), locked = items.filter((i) => i.status === 'locked').length, busy = items.filter((i) => i.status === 'working' || i.status === 'waiting'), done = items.filter((i) => i.status === 'done');
+  const kinds = [...new Set(usable.map((i) => i.facts!.kind))], looking = items.some((i) => i.status === 'looking');
   const results = done.map(resultFile).filter((f) => !!f), saved = done.reduce((n, i) => n + i.file.size - (i.outcome!.result!.output?.size ?? i.file.size), 0), left = done.reduce((n, i) => n + (i.outcome!.result!.output?.size ?? i.file.size), 0);
 
-  const options = (f: Facts) => {
+  const options = (f: Facts): Options => {
     const removePrivate = choice.removePrivate || undefined;
     if (choice.mode === 'limit') return { mode: choice.mode, limitBytes: choice.limits[familyOf(f.kind)]!, removePrivate };
     if (choice.mode === 'custom') { const g = groupOf(f.kind); return { mode: choice.mode, knobs: g ? readKnobs(g) : {}, removePrivate }; }
     return { mode: choice.mode, removePrivate };
   };
-  const go = (which: Item[]) => {
+  // What is left to do: files not done yet, and those that were done, or failed, with other settings than the ones chosen now.
+  const changed = (i: Item) => { const { password: _, ...was } = i.options ?? ({} as Options); return JSON.stringify(was) !== JSON.stringify(options(i.facts!)); };
+  const fresh = usable.filter((i) => i.status === 'ready' || i.status === 'stopped'), pending = [...fresh, ...usable.filter((i) => (i.status === 'done' || i.status === 'failed') && changed(i))], failed = usable.filter((i) => i.status === 'failed'), target = pending.length ? pending : failed.length ? failed : usable;
+  const ready = (which: Item[]) => {
     const wrong = choice.mode === 'limit' && which.map((i) => familyOf(i.facts!.kind)).find((f) => !choice.limits[f]);
-    if (wrong) { setProblem(text.badLimit); document.getElementById(`limit-${wrong satisfies Family}`)?.focus(); return; }
-    setProblem(''); start(which.map((i) => i.id), options);
+    if (wrong) { setProblem(text.badLimit); document.getElementById(`limit-${wrong satisfies Family}`)?.focus(); return false; }
+    setProblem(''); return true;
   };
+  const go = (which: Item[]) => { if (ready(which)) start(which.map((i) => i.id), options); };
   const saveAll = async () => { setZipping(true); try { save(await zipFiles(results), 'compress-zone.zip'); } catch (e) { setProblem((e as Error).message); } setZipping(false); };
   // The summary is read out by screen readers when a batch ends, and when files come in.
-  const wasBusy = useRef(false); useEffect(() => { if (busy.length) { wasBusy.current = true; say(text.progress(done.length, done.length + busy.length)); } else if (wasBusy.current) { wasBusy.current = false; say(text.finished(saved, left)); } }, [busy.length, done.length]);
+  const wasBusy = useRef(false); useEffect(() => { if (busy.length) { wasBusy.current = true; say(text.progress(done.length, done.length + busy.length)); } else if (wasBusy.current) { wasBusy.current = false; say(text.finished(saved, left, locked)); } }, [busy.length, done.length]);
 
   // A button that had the focus and is gone leaves it on the summary, never on a button that does something else.
   const status = useRef<HTMLParagraphElement>(null), held = !!bar.current?.contains(document.activeElement);
@@ -62,7 +67,7 @@ export function App() {
       <p class="brand">Compress Zone</p>
       <h1>{text.title}</h1>
       <div class="pick">
-        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
+        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
         <span class="drop">{text.drop}</span>
       </div>
       <p class="promise">{text.privacy} <span>{text.types}</span></p>
@@ -76,14 +81,14 @@ export function App() {
         <section class="files" aria-label="Files">
           <div class="bar" ref={bar}>
             {busy.length ? <button key="stop" class="button plain" onClick={once(() => stop())}>{text.stopAll}</button>
-              : <button key="start" id="start" class="button" disabled={!target.length || looking} onClick={once(() => go(target))}>{looking ? text.looking : fresh.length || !usable.length ? text.start(target.length) : text.again(target.length)}</button>}
+              : <button key="start" id="start" class="button" disabled={!target.length || looking} onClick={once(() => go(target))}>{looking ? text.looking : target.some((i) => i.status !== 'done') || !usable.length ? text.start(target.length) : text.again(target.length)}</button>}
             {results.length > 1 && !busy.length && <button class="button plain" id="save-all" disabled={zipping} onClick={saveAll}>{zipping ? text.zipping : text.saveAll(results.length)}</button>}
             {results.length > 1 && !busy.length && canShare(results) && <button class="button plain" onClick={() => share(results)}>{text.shareAll}</button>}
             {!busy.length && <button class="link" id="clear" onClick={once(() => { remove(items.map((i) => i.id)); input.current?.focus(); })}>{text.clear}</button>}
           </div>
           <p class="status" role="status" id="status" tabIndex={-1} ref={status}>{said}</p>
           {problem && <p class="problem" role="alert">{problem}</p>}
-          <ol class="rows">{items.map((i) => <Row key={i.id} item={i} limited={choice.mode === 'limit'} cleaning={choice.removePrivate} retry={() => (i.facts ? go([i]) : lookAgain(i.id))} compare={() => setCompared(i.id)} />)}</ol>
+          <ol class="rows">{items.map((i) => <Row key={i.id} item={i} mode={choice.mode} cleaning={choice.removePrivate} retry={() => (i.facts ? go([i]) : lookAgain(i.id))} compare={() => setCompared(i.id)} open={(password) => ready([i]) && (unlock(i.id, password, options), true)} />)}</ol>
         </section>
       </div>
     </main>

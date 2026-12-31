@@ -46,7 +46,7 @@ self.addEventListener('fetch', (e) => {
   const { request } = e; if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   const url = new URL(request.url), path = (url.origin + url.pathname).slice(scope.length), f = path === '' || path === 'index.html' ? byPath.get('') : byPath.get(path + url.search);
   if (f) e.respondWith(store(f).catch(() => guarded(request)));
-  else if (/^(assets|engines)\//.test(path)) e.respondWith(earlier(path + url.search).then((had) => had ?? guarded(request)));
+  else if (/^(assets|engines|pdfjs)\//.test(path)) e.respondWith(earlier(path + url.search).then((had) => had ?? guarded(request)));
   else if (request.destination === 'worker') e.respondWith(guarded(request));
 });
 
@@ -59,7 +59,8 @@ self.addEventListener('message', (e) => {
     if (e.data === 'download') {
       const c = await caches.open(STORE), left = await missing(), total = sum(left); let done = 0;
       await c.put(WANTED, new Response(''));
-      try { for (const f of left) { await store(f); done += f.bytes; say({ done, total }); } } catch { say({ failed: true }); }
+      // A few at a time: PDF needs some two hundred small files for Asian writing.
+      try { await Promise.all([1, 2, 3, 4, 5, 6].map(async () => { for (let f; (f = left.shift());) { await store(f); done += f.bytes; say({ done, total }); } })); } catch { say({ failed: true }); }
     }
     const left = await missing();
     say({ state: { ready: !left.length, bytes: sum(left), wanted: !!(await (await caches.open(STORE)).match(WANTED)) } });

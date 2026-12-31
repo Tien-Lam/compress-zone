@@ -46,7 +46,7 @@ input[type=radio], input[type=checkbox] { width: 1.25rem; height: 1.25rem; margi
 .taps { display: flex; flex-wrap: wrap; gap: .5rem; } .limit > p { font-weight: 600; font-size: .9375rem; margin-bottom: .375rem; }
 .taps > button:not(.button) { min-height: 2.75rem; padding: .25rem .75rem; border: 1px solid var(--control); border-radius: 4px; background: var(--sheet); cursor: pointer; } .taps > button[aria-pressed=true] { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; }
 .other { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .625rem; } .other input { width: 6rem; }
-input:not([type]), select, textarea { min-height: 2.75rem; padding: .375rem .625rem; border: 1px solid var(--control); border-radius: 4px; background: var(--sheet); max-width: 100%; }
+input:not([type]), .field, select, textarea { min-height: 2.75rem; padding: .375rem .625rem; border: 1px solid var(--control); border-radius: 4px; background: var(--sheet); max-width: 100%; }
 /* The settings by hand, built by src/testpage/knobs.ts. */
 .knobs + .knobs { margin-top: 1.5rem; } .knobs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; } .knobs-head h2 { font-size: 1rem; font-weight: 700; } .knobs-head button { border: 0; background: none; padding: .5rem 0; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; font-size: .875rem; cursor: pointer; }
 .knob { margin-bottom: .875rem; } .knob label { display: block; font-weight: 600; font-size: .9375rem; } .knob select, .knob input { width: 100%; } .knob input[type=range] { min-height: 2.75rem; margin: 0; } .knob output { display: block; overflow-wrap: anywhere; font-size: .9375rem; } .knob .hint { font-size: .875rem; line-height: 1.4; } .ends { display: flex; justify-content: space-between; color: var(--soft); font-size: .8125rem; }
@@ -62,6 +62,7 @@ input:not([type]), select, textarea { min-height: 2.75rem; padding: .375rem .625
 .squash, .press { height: .625rem; background: var(--track); border-radius: 2px; overflow: hidden; margin: .375rem 0 .5rem; } .squash i { display: block; height: 100%; width: 100%; background: var(--zone); transform-origin: left; transform: scaleX(var(--left, 1)); animation: squash .5s cubic-bezier(.7, 0, .2, 1); }
 @keyframes squash { from { transform: scaleX(1); } }
 .press i { display: block; height: 100%; width: 40%; margin-inline: auto; background: var(--zone); animation: pressing 1.6s ease-in-out infinite alternate; } @keyframes pressing { from { transform: scaleX(2.5); } to { transform: scaleX(.4); } }
+.unlock { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .375rem; } .unlock p { width: 100%; } .unlock label { font-weight: 600; font-size: .9375rem; } .unlock .field { flex: 1 1 8rem; min-width: 0; max-width: 16rem; }
 .badge { font-weight: 700; color: var(--good); } .badge.warn { color: var(--bad); } .badge.kept { color: var(--ink); } .clock { color: var(--soft); }
 summary { cursor: pointer; min-height: 2.75rem; display: list-item; align-content: center; text-decoration: underline; text-underline-offset: .2em; font-size: .9375rem; } details p { color: var(--soft); font-size: .9375rem; }
 
@@ -71,6 +72,7 @@ dialog { border: 0; padding: 0; border-radius: 4px; background: var(--page); col
 .inside { padding: 1rem; display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); } .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .head h2 { font-size: 1.25rem; } .report textarea { width: 100%; font-size: .875rem; }
 .sides { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; } .sides span + span { text-align: right; }
 .window { position: relative; overflow: hidden; border-radius: 2px; } .stage { overflow: auto; height: min(62dvh, 46rem); display: grid; place-items: safe center; background: repeating-conic-gradient(#8a8a8a 0 25%, #a5a5a5 0 50%) 0 0 / 20px 20px; }
+.stage .wait { position: absolute; z-index: 1; padding: .5rem 1rem; background: var(--page); border-radius: 4px; } .pages { align-items: center; justify-content: center; } .pages button[aria-disabled=true] { opacity: .5; cursor: default; }
 .pair { position: relative; display: grid; } .pair img { grid-area: 1 / 1; display: block; max-width: none; user-select: none; }
 .divider { position: absolute; top: 0; width: 4px; margin-left: -2px; background: var(--zone); box-shadow: 0 0 0 1px #2a1533; pointer-events: none; }
 .slide { width: 100%; min-height: 2.75rem; margin: 0; }
