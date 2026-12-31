@@ -2,7 +2,7 @@ import { unzipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { packFile } from '../src/core/pack.ts';
 import type { Facts } from '../src/core/inspect.ts';
-import { seen, notes, zippable } from '../src/app/plan.ts';
+import { notes, refusal, seen, zippable } from '../src/app/plan.ts';
 
 describe('the size shown', () => { it('is the one people see, also for clips and photos kept on their side', () => { const f = { width: 1280, height: 720, turned: true } as Facts; expect([seen(f), seen(f, '1280 x 720'), seen({ ...f, turned: false })]).toEqual(['720 x 1280', '720 x 1280', '1280 x 720']); }); });
 describe('a ZIP for types without an engine', () => {
@@ -17,4 +17,5 @@ describe('a ZIP for types without an engine', () => {
     expect([f({ kind: 'jpeg' }), f({ kind: 'webp' }), f({ size: 0 }), f({ error: 'It may be a folder' }), f({ size: 5e9 })]).toEqual([false, false, false, false, false]);
   });
   it('says earlier on a phone that a GIF can be slow', () => { const g = { kind: 'gif', width: 500, height: 400, frames: 30, notes: [] } as unknown as Facts; expect(notes(g, 'recommended', false, true)).toHaveLength(1); expect(notes(g, 'recommended')).toHaveLength(0); });
+  it('lets a phone try an ordinary screen recording, but not a huge one', () => { const g = (frames: number) => ({ kind: 'gif', width: 1776, height: 764, frames, size: 1e6, notes: [] }) as unknown as Facts; expect(refusal(g(55), true)).toBeUndefined(); expect(refusal(g(60), true)).toBeTruthy(); expect(refusal(g(60), false)).toBeUndefined(); });
 });
