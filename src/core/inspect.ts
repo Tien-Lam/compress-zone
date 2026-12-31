@@ -51,7 +51,7 @@ export async function inspect(file: File): Promise<Facts> {
       const b = await src.read(0, src.size);
       if (kind === 'jpeg') {
         const j = parseJpeg(b);
-        Object.assign(f, { width: j.width, height: j.height, turned: (j.exif?.orientation ?? 1) > 4, codec: `JPEG, ${['', 'grey', '', 'colour', 'CMYK'][j.components]}, quality about ${j.quality}${j.progressive ? ', progressive' : ''}`,
+        Object.assign(f, { width: j.width, height: j.height, turned: [5, 6, 7, 8].includes(j.exif?.orientation ?? 1), codec: `JPEG, ${['', 'grey', '', 'colour', 'CMYK'][j.components]}, quality about ${j.quality}${j.progressive ? ', progressive' : ''}`,
           hdr: j.hdr, location: j.location, camera: camera(j.exif?.make, j.exif?.model), date: j.exif?.date });
         if (j.pictures > 1) f.notes.push(`${j.pictures} pictures in one file`);
         f.motionPhoto = j.motionPhoto; if (j.motionPhoto) f.notes.push('Motion photo');

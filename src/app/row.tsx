@@ -36,7 +36,7 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
       {status === 'stopped' && <p>{text.stopped}</p>}
       {status === 'failed' && <p class="problem">{item.why}</p>}
       {status === 'locked' && <Unlock item={item} open={(p) => { if (open(p)) name.current?.focus({ preventScroll: true }); }} name={name} />}
-      {ready && f && notes(f, mode, firefox).map((n) => <p class="note">{n}</p>)}
+      {ready && f && notes(f, mode, firefox, phone).map((n) => <p class="note">{n}</p>)}
       {status === 'working' && <><p class="now">{item.progress ?? text.working}<Clock from={item.began!} /></p><div class="press" role="progressbar" aria-label={text.forFile(text.working, file.name)}><i /></div></>}
       {r && status === 'done' && <>{cleaning && !item.outcome!.options.removePrivate && <p class="problem">{text.beforeRemoval}</p>}<Result item={item} /></>}
     </div>

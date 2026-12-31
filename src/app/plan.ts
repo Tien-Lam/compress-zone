@@ -35,13 +35,13 @@ export const mayStart = (running: Facts[], next: Facts, phone: boolean, cores: n
   !running.length || (!phone && !(isVideo(next.kind) && running.some((f) => isVideo(f.kind))) && running.length < Math.min(settings.app.maxJobs, Math.max(1, Math.floor(cores / 2))) && [...running, next].reduce((n, f) => n + estimate(f), 0) <= settings.app.memoryBudget);
 
 /** Things people should know before the work starts. */
-export function notes(f: Facts, mode: Mode, firefox = false): string[] {
+export function notes(f: Facts, mode: Mode, firefox = false, phone = false): string[] {
   const n = text.note, out: string[] = [], limited = mode === 'limit';
   if (f.kind === 'pdf') return [f.notes.includes('Digitally signed') && n.signed, f.notes.includes('Has pictures') && (limited ? n.pdfLimit : mode === 'recommended' && n.pdfDpi)].filter((x) => typeof x === 'string');
   if (isVideo(f.kind)) return mode === 'exact' ? [] : f.hdr ? [n.hdrVideo] : [firefox && n.firefox, limited && n.videoLimit, (f.duration ?? 0) * (f.width ?? 0) * (f.height ?? 0) > settings.app.slowVideo && n.slowVideo].filter((x) => typeof x === 'string');
   if (f.kind === 'png' && f.animated) return [n.animatedPng];
   if (limited) { if (f.hdr && f.kind === 'jpeg') out.push(n.hdr); if (f.motionPhoto) out.push(n.motion); out.push(n.dimensions); }
-  if (f.kind === 'gif' && frames(f) > settings.app.slowGifPixels) out.push(n.slow);
+  if (f.kind === 'gif' && frames(f) > (phone ? settings.app.phone : settings.app).slowGifPixels) out.push(n.slow);
   return out;
 }
 

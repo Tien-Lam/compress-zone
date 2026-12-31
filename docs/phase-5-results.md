@@ -13,7 +13,7 @@
 
 ## Comparison with other tools
 
-The same public test files went through each tool, with the settings each tool starts with, unless the table says otherwise. A separate build of the quality score judged every result. By file: [`results/phase-5/compare.json`](../results/phase-5/compare.json). Made with `scripts/compare-tools.py`. Compress Zone's photo and screenshot numbers were measured on Linux, and the live app on the MacBook saved the same on all twelve.
+The same public test files went through each tool, with the settings each tool starts with, unless the table says otherwise. A separate build of the quality score judged every result. By file: [`results/phase-5/compare.json`](../results/phase-5/compare.json). Pictures and the GIF were scored with `scripts/compare-tools.py`, which takes the worst area. The videos were scored with `scripts/compare-videos.py`, which takes the average of six whole frames, so do not compare the two kinds of score. Compress Zone's photo and screenshot numbers were measured on Linux, and the live app on the MacBook saved the same on all twelve.
 
 [Nanofile](https://nanofile.io/), [compress1mb](https://compress1mb.pages.dev/) and [Vidshift](https://vidshift.io/) were run on their own sites on 31 December 2026, on a MacBook Pro with Chrome 159. They may change at any time.
 
@@ -22,15 +22,15 @@ The same public test files went through each tool, with the settings each tool s
 | | Photos: saved, middle | Photos: score, middle | Screenshots: saved, middle | Screenshots: score, middle |
 |---|---|---|---|---|
 | Compress Zone, Recommended | 38% | 86 | 52% | 90 |
-| [Squoosh](https://github.com/GoogleChromeLabs/squoosh), its defaults | 70% | 75 | 18% | 100 (no change) |
+| [Squoosh](https://github.com/GoogleChromeLabs/squoosh), its defaults | 70% | 75 | 18% | 100 |
 | [sqz](https://joseprio.github.io/sqz/) 1.1.0, set to a score of 85 | 47% | 85 | 57%, of 5 | 88 |
-| Nanofile | 57% | 78 | 18% | 100 (no change) |
+| Nanofile | 57% | 78 | 18% | 100 |
 | compress1mb, target 1 MB | 81% | fewer pixels in 5 of 6 | 52% | fewer pixels in 5 of 6 |
 | compress1mb, reduce by 50% | 56% | fewer pixels in 6 of 6 | 54% | fewer pixels in 6 of 6 |
 
-- **sqz makes smaller files than we do.** On all 11 files that it finished, its result was as small as ours or smaller, at about the score we also aim for. It took 76 to 177 seconds a file here, and ours took 2 to 11. It ran out of our 7 minutes on the twelfth. It was run from the command line, two files at once, so its times are rough.
-- **Squoosh and Nanofile make photos much smaller, with more change.** Their screenshots have not one pixel changed, and are larger than ours.
-- **compress1mb aims at a size, not at a quality.** It reached the size by making most pictures smaller in pixels, which is a fair way to do that. Its scores are not in the table, because they compare a smaller picture with a shrunken original. They are in the results file.
+- **sqz makes smaller files than we do.** On all 11 files that it finished, its result was as small as ours or smaller, at about the score we also aim for. It took 76 to 177 seconds a file here, and ours took 2 to 11. It ran out of our 7 minutes on the twelfth. It was run from the command line, two files at once, so its times are rough. Its 57% for screenshots leaves out the one it did not finish, which is our best. On the same five, ours saved **49%**.
+- **Squoosh and Nanofile make photos much smaller, with more change.** Their screenshots look exactly like the originals, and are larger than ours.
+- **compress1mb aims at a size, not at a quality.** It made most pictures smaller in pixels, which is a fair way to reach a size. With the target of 1 MB it also did that to three screenshots that were under 1 MB from the start. Its scores are not in the table, because they compare a smaller picture with a shrunken original. They are in the results file.
 - **Private data:** photos from Squoosh, Nanofile and compress1mb came out without location, camera and date. Ours keep them unless "Remove location and camera data" is ticked.
 - **Some of our photos land above the mark.** Three of the six scored 87 or more where 85 is enough, and on those sqz saved 10 to 21 points more. That is room to improve, after the launch.
 
@@ -56,13 +56,13 @@ On the first clip they are about equal. On the second, ours is half the size and
 
 ### One GIF
 
-Compress Zone saved 69% at a score of 87, in about 32 seconds. Nanofile saved 19% at 94, in about 4. The GIF page of compress1mb, set to 1 MB, kept the file as it was, because it was close to that size already.
+Compress Zone saved 69% at a score of 87, in about 32 seconds. Nanofile saved 19% at 94, in about 4. The GIF page of compress1mb, set to 1 MB, kept the file as it was and said that it was already under 1 MB.
 
 **No result, so nothing is claimed**
 
 | Tool | What happened |
 |---|---|
-| compress1mb for video, and for the GIF at 50% | It did not finish within 4 minutes on that MacBook. The cause is not known. That network blocks some advertising addresses, which may matter |
+| compress1mb for video, and for the GIF at 50% | It did not finish within the 4 minutes we waited on that MacBook. The GIF was still going, at 14%, and the page expected about 24 minutes more. The video stood at 5%. The cause is not known. That network blocks some advertising addresses, which may matter |
 | sqz for GIFs | Four of the five GIFs from the web were tried. Each time it reported that GIF cannot store partial transparency, and made no file |
 | FileFork | Its source could not be fetched here |
 | Pressly | Its source was fetched, but building it was not permitted here |
@@ -84,8 +84,8 @@ No page errors, and no request to another address. The video in Safari's engine 
 
 Three things came out of it and the comparison:
 
-- **Videos filmed upright were described on their side,** as 1280 x 720. They now say 720 x 1280, and so do photos that are stored turned.
-- **Large GIFs were cut short on slower computers.** The search for a smaller file stopped after 30 seconds, so one GIF saved 17% here and 69% on the MacBook. It may now take 90 seconds. Over the 12 test GIFs the middle saving went from 28% to **31%**, and the slowest took 59 seconds on 4 cores ([`gif.json`](../results/phase-5/gif.json)). The other eleven gained at most a little.
+- **Videos filmed upright were described on their side,** as 1280 x 720. MP4 and MOV videos now say 720 x 1280, and photos that are stored turned are right too. A turned WebM is still described on its side.
+- **Large GIFs were cut short on slower computers.** The search for a smaller file stopped after 30 seconds, so one GIF saved 17% here and 69% on the MacBook. It may now take 90 seconds, and the app says before the start that a large animation can be slow, on phones also for smaller ones. Over the 12 test GIFs the middle saving went from 28% to **31%**, and the slowest took 59 seconds on 4 cores ([`gif.json`](../results/phase-5/gif.json)). That one GIF made the difference: the rest finish within the old limit when they run alone, as they did here.
 - **That GIF is still refused on phones.** It has 75 million pixels in all its frames and needed 449 MB. The list for phones now asks for a short one.
 
 ## What was built
