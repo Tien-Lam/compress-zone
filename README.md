@@ -4,7 +4,7 @@ Compress Zone (compress.zone): a web app that compresses files on your own devic
 - [The plan](docs/plan.md)
 - [Phase 1 results](docs/phase-1-results.md): what was measured, and which gates passed
 
-At this stage the repository holds the phase 1 test page, not the product. Nothing is hosted anywhere.
+At this stage the repository holds the phase 1 test page, not the product. It is published for testing at https://tien-lam.github.io/compress-zone/ by `.github/workflows/pages.yml`.
 
 ## Run the test page
 

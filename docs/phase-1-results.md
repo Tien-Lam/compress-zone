@@ -36,7 +36,7 @@ A limit of 100 KB nearly always shows on a 12-megapixel photo. That is honest fo
 ## What needs a decision or a device
 
 1. **Video marks: settled at 70 average and 65 for the weakest tenth.** See the next section.
-2. **Phones.** One Android phone and one iPhone have to open the page. The page needs a private address first, which needs approval.
+2. **Phones.** One Android phone and one iPhone have to open the page. The page is published on GitHub Pages for this, at https://tien-lam.github.io/compress-zone/.
 3. **A Windows or Mac computer** for video, since a hardware encoder decides that gate.
 
 ## Why the video mark is 70
@@ -111,6 +111,7 @@ All values live in `src/settings.ts`.
 **Everything**
 - The quality score was compared with a separate implementation on 12 pictures. From a score of 80 up they agree within 0.6 points. Below 65 ours reads up to 1.7 points higher.
 - Files stay on the device: 15 ways of sending data out were tried from inside the page, and the page's policy stopped all of them. Without the policy, 14 got through. A policy cannot stop a page from navigating to another address, so our own code still has to be reviewed for that.
+- **GitHub Pages is weaker than the planned host.** It ignores `public/_headers`, so the policy is written into the page instead. That covers the page but not its workers, which are the parts that read the files. The workers were seen to request only the page's own parts. The public app needs a host that sends the headers.
 - The page ran in Firefox 162 for a photo, a screenshot, two PDFs, a video and GIFs.
 
 ## Changes from the plan
@@ -122,6 +123,6 @@ All values live in `src/settings.ts`.
 ## Not done, and why
 
 - **Comparison with compress1mb and a PDF site.** This work environment is not allowed to reach those sites. It needs that access, or someone to run ten files by hand.
-- **What an iPhone hands over, all phone timings, Safari, hardware video.** These wait for phones, a computer and a private address for the page.
+- **What an iPhone hands over, all phone timings, Safari, hardware video.** These wait for phones, and a computer.
 - **HDR.** Not started, as ordered.
 - **WebP.** Recognised but not compressed yet. It has no gate, and it is part of phase 2.

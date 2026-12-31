@@ -1,3 +1,4 @@
+import { asset } from './asset.ts';
 import decFactory from '@jsquash/jpeg/codec/dec/mozjpeg_dec.js';
 import decUrl from '@jsquash/jpeg/codec/dec/mozjpeg_dec.wasm?url';
 import encFactory from '@jsquash/jpeg/codec/enc/mozjpeg_enc.js';
@@ -15,8 +16,8 @@ interface Tran { HEAPU8: Uint8Array; _malloc(n: number): number; _free(p: number
 
 /** Re-codes the same picture data more tightly. `jpegtran -copy all`, plus whatever follows the main picture. */
 export async function optimiseJpeg(b: Uint8Array, info = parseJpeg(b), progressive = true): Promise<Uint8Array<ArrayBuffer>> {
-  const { default: factory } = await import(/* @vite-ignore */ new URL('/engines/jpegtran.js', self.location.href).href);
-  const { engine: t, stop } = await start<Tran>(factory, '/engines/jpegtran.wasm'), p = t._malloc(info.end);
+  const { default: factory } = await import(/* @vite-ignore */ asset('engines/jpegtran.js'));
+  const { engine: t, stop } = await start<Tran>(factory, asset('engines/jpegtran.wasm')), p = t._malloc(info.end);
   t.HEAPU8.set(b.subarray(0, info.end), p);
   const code = t._jt_run(p, info.end, progressive ? 1 : 0); t._free(p);
   const why = t.UTF8ToString(t._jt_message()), out = t.HEAPU8.slice(t._jt_output(), t._jt_output() + t._jt_length()); stop();

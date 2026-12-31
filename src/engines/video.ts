@@ -1,3 +1,4 @@
+import { asset } from './asset.ts';
 import * as M from 'mediabunny';
 import { settings } from '../settings.ts';
 import { fromBlob } from '../core/bytes.ts';
@@ -8,7 +9,7 @@ import { Reference } from './pixels.ts';
 import { Unsupported, type Job, type Result } from './types.ts';
 
 // The security policy blocks the worker Mediabunny would make for itself, so point it at our copy.
-(globalThis as Record<symbol, unknown>)[Symbol.for('mediabunny:workerUrl')] = '/engines/mediabunny.worker.js';
+(globalThis as Record<symbol, unknown>)[Symbol.for('mediabunny:workerUrl')] = asset('engines/mediabunny.worker.js');
 
 /** How hard to compress: a target bitrate, or a fixed quality step where the encoder offers one. */
 type Setting = { bitrate: number } | { quantizer: number };

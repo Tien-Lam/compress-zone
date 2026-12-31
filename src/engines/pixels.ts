@@ -1,3 +1,4 @@
+import { asset } from './asset.ts';
 import { crop, hasAlpha, toRgb, type Pixels, type Rect } from '../core/crops.ts';
 import { compile, sample, unwatch, watch } from './meter.ts';
 
@@ -16,7 +17,7 @@ export class Reference {
 
   static of(original: Pixels, areas: Rect[]): Promise<Reference> { return Reference.ofParts(areas, areas.map((a) => crop(original, a))); }
   static async ofParts(areas: Rect[], parts: Pixels[]): Promise<Reference> {
-    const r = new Reference(await fresh<ScoreApi>('/engines/ssim2.wasm'), areas);
+    const r = new Reference(await fresh<ScoreApi>(asset('engines/ssim2.wasm')), areas);
     areas.forEach((a, index) => {
       const part = parts[index];
       for (const background of hasAlpha(part) ? [0, 255] : [undefined]) {
@@ -43,7 +44,7 @@ export class Reference {
 }
 
 export async function quantize(p: Pixels, colours: number, dither = 1, speed = 4): Promise<{ indices: Uint8Array; palette: Uint8Array }> {
-  const api = await fresh<QuantApi>('/engines/quant.wasm'), engine = watch(api as unknown as WebAssembly.Exports), n = p.width * p.height;
+  const api = await fresh<QuantApi>(asset('engines/quant.wasm')), engine = watch(api as unknown as WebAssembly.Exports), n = p.width * p.height;
   const input = put(api, p.data), out = api.alloc(n), pal = api.alloc(1024);
   const count = api.quantize(input, p.width, p.height, colours, speed, dither, out, pal);
   sample();

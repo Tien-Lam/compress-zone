@@ -1,3 +1,4 @@
+import { asset } from './asset.ts';
 import * as pdfjs from 'pdfjs-dist';
 import { settings } from '../settings.ts';
 import type { Matrix } from '../core/pdf.ts';
@@ -14,10 +15,10 @@ class FilterFactory { addFilter() { return 'none'; } addHCMFilter() { return 'no
 
 export async function openForDrawing(bytes: Uint8Array, password = '') {
   // pdf.js can only start its own worker from a page, so it is handed one. Its messages then stay apart from ours.
-  const port = new Worker('/pdfjs/pdf.worker.min.mjs', { type: 'module' }), worker = new pdfjs.PDFWorker({ port } as never);
+  const port = new Worker(asset('pdfjs/pdf.worker.min.mjs'), { type: 'module' }), worker = new pdfjs.PDFWorker({ port } as never);
   // pdf.js takes ownership of what it is given, so it gets a copy.
   const task = pdfjs.getDocument({ data: bytes.slice(), worker, password, CanvasFactory, FilterFactory, disableFontFace: true, useSystemFonts: false, useWorkerFetch: true, isEvalSupported: false,
-    cMapUrl: '/pdfjs/cmaps/', cMapPacked: true, standardFontDataUrl: '/pdfjs/standard_fonts/', wasmUrl: '/pdfjs/wasm/', iccUrl: '/pdfjs/iccs/', verbosity: 0 } as never);
+    cMapUrl: asset('pdfjs/cmaps/'), cMapPacked: true, standardFontDataUrl: asset('pdfjs/standard_fonts/'), wasmUrl: asset('pdfjs/wasm/'), iccUrl: asset('pdfjs/iccs/'), verbosity: 0 } as never);
   return { doc: await task.promise, close: async () => { await task.destroy(); worker.destroy(); port.terminate(); } };
 }
 type Drawable = Awaited<ReturnType<typeof openForDrawing>>['doc'];
