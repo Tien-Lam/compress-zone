@@ -26,6 +26,8 @@ export function refusal(f: Facts, phone: boolean, encoder = true): string | unde
   if (phone && f.kind !== 'gif' && pixels > settings.app.phone.maxPixels) return text.refused.phonePixels(mp);
   if (phone && f.kind === 'gif' && frames(f) > settings.app.phone.maxGifPixels) return text.refused.phoneGif;
 }
+/** Whether a ZIP is worth trying: a sound file of a type that has no engine here. */
+export const zippable = (f: Facts, phone: boolean) => f.size > 0 && !f.error && (['unknown', 'heic', 'mkv'].includes(f.kind) || (f.kind === 'webp' && !!f.animated)) && f.size <= (phone ? settings.zip.maxBytesPhone : settings.zip.maxBytes);
 /** Rough memory a job will need, from what was measured: 270 MB for 12 megapixels, 400 MB for a large GIF, and for a PDF several copies of it on top of its largest photo. A video is read a little at a time. */
 export const estimate = (f: Facts) => (isVideo(f.kind) ? 700e6 : f.kind === 'pdf' ? 300e6 + f.size * 6 : f.kind === 'gif' ? 150e6 + frames(f) * 5 : 40e6 + (f.width ?? 0) * (f.height ?? 0) * 23);
 /** Phones run one job at a time. Computers run as many as fit, up to half the processor cores, and one video. A single job may always run. */

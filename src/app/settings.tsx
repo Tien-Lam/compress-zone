@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Kind } from '../core/inspect.ts';
 import type { Mode } from '../engines/types.ts';
 import { settings, KB, MB } from '../settings.ts';
@@ -15,7 +15,8 @@ export function readSettings(): Choice {
 
 export function Settings({ choice, change, kinds }: { choice: Choice; change(c: Choice): void; kinds: Kind[] }) {
   const effects = [...new Set(kinds.map(groupOf))].map((g) => (g ? (text.effect as Record<string, string>)[g] : undefined)).filter(Boolean), families = (['picture', 'gif', 'pdf', 'video'] as Family[]).filter((f) => kinds.some((k) => familyOf(k) === f));
-  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch { /* not allowed here */ } }, [choice]);
+  // Only what the person changed is kept, not what a page starts with.
+  const first = useRef(choice); useEffect(() => { if (choice === first.current) return; try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch { /* not allowed here */ } }, [choice]);
   useEffect(() => showKnobs(kinds), [kinds.join()]);
   return <section class="settings" aria-label={text.settings}>
     <fieldset><legend>{text.settings}</legend>

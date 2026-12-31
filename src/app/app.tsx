@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Facts } from '../core/inspect.ts';
 import { groupOf, readKnobs } from '../testpage/knobs.ts';
 import { canShare, ios, once, save, share } from './device.ts';
@@ -8,7 +8,7 @@ import { tidy } from '../jobs/run.ts';
 import { familyOf, type Family } from './plan.ts';
 import { add, closedDuring, list, lookAgain, remove, resultFile, start, stop, subscribe, unlock, type Item } from './queue.ts';
 import { Foot, Report } from './foot.tsx';
-import { register } from './offline.ts';
+import { register, sharedFiles, wasShared } from './offline.ts';
 import { Row } from './row.tsx';
 import { Settings, readSettings, type Choice } from './settings.tsx';
 import { text } from './text.ts';
@@ -17,9 +17,12 @@ import { zipFiles } from './zip.ts';
 const useItems = () => { const [items, set] = useState(list); useEffect(() => subscribe(() => set(list())), []); return items; };
 const hasFiles = (e: DragEvent) => !!e.dataTransfer?.types.includes('Files');
 
-export function App() {
-  const items = useItems(), [choice, setChoice] = useState<Choice>(readSettings), [over, setOver] = useState(false), [said, say] = useState(''), [problem, setProblem] = useState('');
-  const [compared, setCompared] = useState<number>(), [reporting, setReporting] = useState(false), [zipping, setZipping] = useState(false), [update, setUpdate] = useState<{ go: () => void }>(), [online, setOnline] = useState(false);
+/** What the page itself says, written when the site was built: its heading, the types it is for, and the words below the tool. */
+export interface Around { title: string; accept?: string; mode?: Choice['mode']; about: HTMLElement | null; home: boolean }
+
+export function App({ around }: { around: Around }) {
+  const items = useItems(), [choice, setChoice] = useState<Choice>(() => ({ ...readSettings(), ...(around.mode ? { mode: around.mode } : {}) })), [over, setOver] = useState(false), [said, say] = useState(''), [problem, setProblem] = useState('');
+  const [compared, setCompared] = useState<number>(), [reporting, setReporting] = useState(false), [zipping, setZipping] = useState(false), [update, setUpdate] = useState<{ go: () => void }>(), [online, setOnline] = useState(false), [lost, setLost] = useState(false);
   const input = useRef<HTMLInputElement>(null), bar = useRef<HTMLDivElement>(null);
 
   const bring = (files: FileList | File[] | null | undefined) => { const f = [...(files ?? [])]; if (f.length) { add(f); say(text.added(f.length)); } };
@@ -34,8 +37,11 @@ export function App() {
   }, []);
   // With nothing on the page yet, a new version can take over without anyone noticing.
   useEffect(tidy, []);
-  useEffect(() => { void register(() => !list().length, (go) => setUpdate({ go })).then(setOnline); }, []);
+  // Shared files are fetched first, because a new version taking over would lose them.
+  useEffect(() => { void (async () => { if (wasShared) { const files = await sharedFiles(); if (files.length) bring(files); else setLost(true); } setOnline(await register(() => !list().length, (go) => setUpdate({ go }))); })(); }, []);
 
+  /** The words that came with the page move in here, once. */
+  const words = useCallback((e: HTMLElement | null) => { if (e && around.about) e.append(around.about); }, []);
   const usable = items.filter((i) => i.facts && i.status !== 'refused'), locked = items.filter((i) => i.status === 'locked').length, busy = items.filter((i) => i.status === 'working' || i.status === 'waiting'), done = items.filter((i) => i.status === 'done');
   const kinds = [...new Set(usable.map((i) => i.facts!.kind))], looking = items.some((i) => i.status === 'looking');
   const results = done.map(resultFile).filter((f) => !!f), saved = done.reduce((n, i) => n + i.file.size - (i.outcome!.result!.output?.size ?? i.file.size), 0), left = done.reduce((n, i) => n + (i.outcome!.result!.output?.size ?? i.file.size), 0);
@@ -66,24 +72,26 @@ export function App() {
   const shown = compared === undefined ? undefined : items.find((i) => i.id === compared);
   return <>
     <header class={`zone${items.length ? ' pressed' : ''}${over ? ' over' : ''}`}>
-      <p class="brand">Compress Zone</p>
-      <h1>{text.title}</h1>
+      <p class="brand">{around.home ? 'Compress Zone' : <a href={import.meta.env.BASE_URL}>Compress Zone</a>}</p>
+      <h1>{around.title}</h1>
       <div class="pick">
-        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,video/mp4,video/quicktime,video/webm,.mov,.mp4,.webm" onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
+        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept={around.accept ?? 'image/jpeg,image/png,image/webp,image/gif,application/pdf,video/mp4,video/quicktime,video/webm,.mov,.mp4,.webm'} onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
         <span class="drop">{text.drop}</span>
       </div>
       <p class="promise">{text.privacy} <span>{text.types}</span></p>
     </header>
     <main class={items.length ? 'busy' : ''}>
       {closedDuring && !items.length && <p class="notice">{text.crashed(closedDuring)}</p>}
-      {update && <p class="notice">{text.update} {items.length > 0 && text.updateLoses} <button class="link" onClick={update.go}>{text.updateNow}</button></p>}
+      {lost && !items.length && <p class="notice" role="alert">{text.sharedLost}</p>}
+      {update && <p class="notice" role="status">{text.update} {items.length > 0 && text.updateLoses} <button class="link" onClick={update.go}>{text.updateNow}</button></p>}
       {ios && <p class="hint">{text.iosHint}</p>}
+      <div hidden={!!items.length} ref={words} />
       <div class="bench" hidden={!items.length}>
         <Settings choice={choice} change={(c) => { setChoice(c); setProblem(''); }} kinds={kinds} />
         <section class="files" aria-label="Files">
           <div class="bar" ref={bar}>
             {busy.length ? <button key="stop" class="button plain" onClick={once(() => stop())}>{text.stopAll}</button>
-              : <button key="start" id="start" class="button" disabled={!target.length || looking} onClick={once(() => go(target))}>{looking ? text.looking : target.some((i) => i.status !== 'done') || !usable.length ? text.start(target.length) : text.again(target.length)}</button>}
+              : (looking || usable.length > 0) && <button key="start" id="start" class="button" disabled={!target.length || looking} onClick={once(() => go(target))}>{looking ? text.looking : target.some((i) => i.status !== 'done') || !usable.length ? text.start(target.length) : text.again(target.length)}</button>}
             {results.length > 1 && !busy.length && <button class="button plain" id="save-all" disabled={zipping} onClick={saveAll}>{zipping ? text.zipping : text.saveAll(results.length)}</button>}
             {results.length > 1 && !busy.length && canShare(results) && <button class="button plain" onClick={() => share(results)}>{text.shareAll}</button>}
             {!busy.length && <button class="link" id="clear" onClick={once(() => { remove(items.map((i) => i.id)); input.current?.focus(); })}>{text.clear}</button>}

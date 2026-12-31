@@ -43,7 +43,7 @@ What this changes in the product:
 
 ### Other local tools, and where this one differs
 
-Privacy alone is not a difference, because several free tools already work locally. This table comes from the product reviews, which read each tool's own page or press coverage. Nobody has run them yet.
+Privacy alone is not a difference, because several free tools already work locally. This table comes from the product reviews, which read each tool's own page or press coverage. Squoosh and sqz were run in phase 5, see [phase-5-results.md](phase-5-results.md). The others were not.
 
 | Tool | Covers | Gap |
 |---|---|---|
@@ -387,6 +387,8 @@ Linux results are information only for video. Where the targets come from: photo
 - *Gate:* the phase 1 savings hold. Tracks, date and location survive, and no delivered video contains a location when "Remove location" is on. Copied audio is byte-identical and plays. The 80% size-limit success rate holds. A 2 GB file completes on a laptop, with memory growing by less than 200 MB between 10% and 90% of the job. A 500 MB clip completes on both phones within a time set from phase 1 (starting point: twice the clip's length). iPhone HDR clips behave as decided in phase 1. Private windows work or explain why not. Opt-in GIF to MP4 works.
 
 ### Phase 5: public launch
+
+**Prepared, not launched.** See [phase-5-results.md](phase-5-results.md) and [launch.md](launch.md). Open: both phones, and the tools that could not be reached.
 
 - Landing pages, accessibility pass, Android share target, the ZIP offer for unsupported files, and the full comparison with other local tools, including compress1mb.
 - *Gate:* both phones pass a full manual run. Published claims match the comparison results.

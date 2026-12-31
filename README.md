@@ -6,6 +6,8 @@ Compress Zone (compress.zone): a web app that compresses files on your own devic
 - [Phase 2 results](docs/phase-2-results.md): the same for the app
 - [Phase 3 results](docs/phase-3-results.md): the same for PDFs
 - [Phase 4 results](docs/phase-4-results.md): the same for video
+- [Phase 5 results](docs/phase-5-results.md): preparing the launch, and the comparison with other tools
+- [Launching at compress.zone](docs/launch.md): what is left to do, step by step
 
 The app is at https://tien-lam.github.io/compress-zone/. It handles JPEG, PNG, WebP, GIF, PDF, MP4, MOV and WebM, works offline, and never sends your files anywhere. It is an early version, and search engines are asked not to list it.
 
@@ -58,6 +60,8 @@ It prints an address to open. `.github/workflows/devices.yml` runs it on Android
 | Folder | Contents |
 |---|---|
 | `src/app` | The app: queue, results, compare, saving, offline. All its words are in `text.ts` |
+| `src/pages` | The words of the home page and of the page for each type. Numbers are read from `results/` |
+| `site.json` | The address the site is built for, and whether search engines may list it |
 | `src/jobs` | Runs each file in a worker of its own |
 | `src/core` | Readers and writers for each format, with no browser needed |
 | `src/engines` | One module per file type, plus scoring and memory counting |

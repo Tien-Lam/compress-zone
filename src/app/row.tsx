@@ -31,6 +31,7 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
       <p class="facts">{[size(file.size), f && TYPE[f.kind], f?.width && `${f.width} x ${f.height}`, f && !isVideo(f.kind) && (f.frames ?? 0) > 1 && text.frames(f.frames!), f?.duration && isVideo(f.kind) && text.length(f.duration)].filter(Boolean).join(', ')}{kept && <span class="place">{text.hasLocation}</span>}</p>
       {status === 'looking' && <p>{text.looking}</p>}
       {status === 'refused' && <p class="problem">{item.why}</p>}
+      {status === 'refused' && item.zip && <p class="line" role="status">{item.zip === 'trying' ? text.zip.trying : item.zip === 'useless' ? text.zip.useless : <>{text.zip.offer(file.size, item.zip.size)}{cleaning && ` ${text.zip.keepsData}`}</>}</p>}
       {status === 'waiting' && <p>{text.waiting}</p>}
       {status === 'stopped' && <p>{text.stopped}</p>}
       {status === 'failed' && <p class="problem">{item.why}</p>}
@@ -44,6 +45,7 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
         {canShare([out]) ? <><button class="button small" {...say(text.share)} onClick={() => share([out])}>{text.share}</button><button class="button plain small" {...say(text.save)} onClick={() => save(out, out.name)}>{text.save}</button></> : r.output && <button class="button small save" {...say(text.save)} onClick={() => save(out, out.name)}>{text.save}</button>}
         {r.output && r.badge !== 'No change' && ((f!.width ?? 0) * (f!.height ?? 0) <= (phone ? settings.app.phone.maxComparePixels : settings.app.maxComparePixels) ? <button class="button plain small" {...say(text.compare)} onClick={compare}>{text.compare}</button> : <p class="hint">{text.compareTooBig}</p>)}
       </>}
+      {item.zip instanceof File && <button class="button small zip" {...say(text.zip.save)} onClick={() => { const z = item.zip as File; if (canShare([z])) void share([z]); else save(z, z.name); }}>{text.zip.save}</button>}
       {(status === 'failed' || status === 'stopped') && <button key="retry" class="button plain small" {...say(text.retry)} onClick={once(retry)}>{text.retry}</button>}
       {status === 'working' || status === 'waiting' ? <button key="stop" class="link" {...say(text.stop)} onClick={once(() => stop([item.id]))}>{text.stop}</button> : <button key="remove" class="link" {...say(text.remove)} onClick={once(leave)}>{text.remove}</button>}
     </div>

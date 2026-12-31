@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
+    "axe-core": "4.14.1",
     "gifuct-js": "2.1.2",
     "omggif": "1.0.10",
     "pdf-lib": "1.17.1",

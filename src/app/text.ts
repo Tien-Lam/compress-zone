@@ -32,6 +32,11 @@ export const text = {
   removePrivateHint: 'Also removes captions, comments and the moving part of motion photos. The date, rotation and colours stay.',
   gifToVideo: 'Save GIFs as MP4 video', gifToVideoHint: 'Usually much smaller. A video may not start or repeat by itself everywhere.',
 
+  zip: { trying: 'Checking whether a ZIP would make it smaller', useless: 'A ZIP would not make it much smaller either.', save: 'Save as ZIP',
+    offer: (a: number, b: number) => `Put it in a ZIP instead? That is ${Math.floor(Math.min(99, 100 - (100 * b) / a))}% smaller, ${size(a)} to ${size(b)}. The file inside stays exactly the same.`,
+    keepsData: 'Any location or camera data in the file stays in the ZIP.' },
+  sharedLost: 'The shared files did not arrive. Choose them here instead.',
+
   start: (k: number) => `Compress ${n(k, 'file')}`,
   again: (k: number) => `Compress ${n(k, 'file')} again`,
   stopAll: 'Stop all', clear: 'Remove all files',
