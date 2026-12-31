@@ -1,6 +1,31 @@
-export type Mode = 'exact' | 'recommended' | 'limit';
+export type Mode = 'exact' | 'recommended' | 'limit' | 'custom';
+/** What a person can set by hand, for the type of file at hand. Anything left out works as in Recommended mode. */
+export interface Knobs {
+  /** Lowest SSIMULACRA2 score to accept. For video this is the average; the weakest tenth may be a little lower. */
+  quality?: number;
+  /** Largest longer side in pixels, for pictures and GIFs. Nothing is ever enlarged. */
+  longSide?: number;
+  /** Largest shorter side in pixels, for video: 720 means 720p. */
+  shortSide?: number;
+  /** JPEG: how finely colour is stored compared with brightness. */
+  colourDetail?: 'full' | 'half';
+  /** JPEG: false leaves out previews, private camera data, the HDR layer and the motion clip. */
+  extras?: boolean;
+  /** PNG and GIF: exactly this many colours at most. */
+  colours?: number;
+  /** PNG and GIF: whether gradients are smoothed with fine dots. A PNG has them unless this is false, a GIF only when it is true. */
+  dither?: boolean;
+  /** GIF: keep one frame in this many. */
+  everyNth?: number;
+  /** PDF: photos above this many dots per inch are reduced to it. 0 never reduces. */
+  dpi?: number;
+  /** Video: most frames a second. */
+  fps?: number;
+  /** Video: false removes the sound. */
+  sound?: boolean;
+}
 export type Badge = 'No change' | 'Looks the same' | 'High quality' | 'Visible quality loss' | 'Original kept';
-export interface Options { mode: Mode; target?: number; limitBytes?: number; reducePdfImages?: boolean; progressive?: boolean; password?: string;
+export interface Options { mode: Mode; target?: number; limitBytes?: number; knobs?: Knobs; reducePdfImages?: boolean; progressive?: boolean; password?: string;
   /** Tests only: writes PDF pictures wrongly on purpose, to prove that the damage check notices without help from the entry check. */
   fault?: 'colour setting' | 'inverted' | 'grey as colour' }
 export interface Job { bytes: Uint8Array<ArrayBuffer>; file: File; options: Options; deadline: number; progress(text: string): void }

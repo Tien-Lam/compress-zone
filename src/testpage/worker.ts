@@ -22,7 +22,7 @@ self.onmessage = async (e: MessageEvent<{ file: File; options: Options; limitMs?
     if (!run) throw new Error(kind === 'unknown' ? 'This is not a kind of file this page knows' : 'Not supported yet');
     const media = kind === 'mp4' || kind === 'mov' || kind === 'webm';
     const bytes = new Uint8Array(media ? new ArrayBuffer(0) : await file.arrayBuffer());
-    const result = await run({ file, bytes, options, deadline: began + (limitMs ?? (kind === 'pdf' ? settings.pdf.limitMs : options.mode === 'limit' ? settings.sizeLimit.limitMs : settings.image.hardLimitMs)), progress: (text) => self.postMessage({ progress: text }) });
+    const result = await run({ file, bytes, options, deadline: began + (limitMs ?? (kind === 'pdf' ? settings.pdf.limitMs : options.mode === 'limit' ? settings.sizeLimit.limitMs : options.mode === 'custom' ? settings.custom.limitMs : settings.image.hardLimitMs)), progress: (text) => self.postMessage({ progress: text }) });
     const made = result.output instanceof Blob ? result.output.size : result.output?.length;
     if (options.mode === 'limit' && made !== undefined && made > options.limitBytes!) { Object.assign(result, { output: undefined, badge: 'Original kept', reason: `Could not get under your limit${result.reason ? `. ${result.reason}` : ''}` }); }
     const output = result.output && new Blob([result.output], { type: file.type });

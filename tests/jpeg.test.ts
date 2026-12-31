@@ -49,6 +49,12 @@ describe('camera data under a size limit', () => {
     expect(slim.length).toBeLessThan(250);
     expect(readExif(slim)).toEqual({ make: 'Fairpho', orientation: 6, date: '2024:05:06 07:08:09', location: true });
   });
+  it('copes with a block packed so tightly that lining it up makes it longer', () => {
+    // Three texts of 5 bytes, one after the other: the second and third start on odd places.
+    const b = new Uint8Array(14 + 36 + 15), d = new DataView(b.buffer); b.set(text('MM\0*')); d.setUint32(4, 8); d.setUint16(8, 3);
+    [0x10f, 0x110, 0x131].forEach((id, i) => { const at = 10 + i * 12; d.setUint16(at, id); d.setUint16(at + 2, 2); d.setUint32(at + 4, 5); d.setUint32(at + 8, 50 + i * 5); b.set(text('Abcd\0'), 50 + i * 5); });
+    expect(readExif(slimExif(b)!)).toMatchObject({ make: 'Abcd', model: 'Abcd' });
+  });
   it('returns nothing for damaged data', () => { expect(slimExif(new Uint8Array(4))).toBeUndefined(); const b = exif(); b[8] = 255; b[9] = 255; expect(slimExif(b.slice(0, 400))).toBeUndefined(); });
   it('puts the small block in a JPEG that still reads', () => {
     const source = jpeg([segment(0xe1, [...text('Exif\0\0'), ...exif()]), segment(0xfe, text('comment'))]), out = withSmallMetadata(source, parseJpeg(source), jpeg());

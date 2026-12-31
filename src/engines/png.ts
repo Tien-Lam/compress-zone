@@ -5,7 +5,7 @@ import { decodePng, paeth, parsePng, writePng, type PngInfo } from '../core/png.
 import { chooseCrops, crop, shrink, type Pixels, type Rect } from '../core/crops.ts';
 import { compile, hold, release, watch } from './meter.ts';
 import { fingerprint, quantize, Reference } from './pixels.ts';
-import { settle } from './settle.ts';
+import { fit, grade, settle } from './settle.ts';
 import { Unsupported, type Job, type Result } from './types.ts';
 
 let ready: Promise<unknown> | undefined;
@@ -70,27 +70,31 @@ export async function compressPng(job: Job): Promise<Result> {
   };
   // Rewriting grey as colour would leave a grey colour profile that no longer fits, and browsers then ignore it.
   const greyProfile = (info.colour === 0 || info.colour === 4) && info.chunks.some((c) => c.type === 'iCCP');
-  if (options.mode !== 'recommended' || !source || greyProfile) await lossless();
+  const custom = options.mode === 'custom', knobs = custom ? options.knobs ?? {} : {};
+  if (options.mode === 'exact' || options.mode === 'limit' || !source || greyProfile) await lossless();
   if (options.mode === 'exact' || !source || greyProfile) return settle(bytes.length, exact, undefined, info.animated ? 'Animated PNGs are only shrunk without change' : greyProfile ? 'Grey pictures with a colour profile are only shrunk without change' : 'Already small', detail, options.mode === 'exact');
   hold(source.length);
 
-  const pixels: Pixels = { data: source, width: info.width, height: info.height };
-  if (options.mode === 'limit') return limitPng(job, info, pixels, exact, detail);
-  const target = options.target ?? settings.target.image, areas = chooseCrops(pixels);
+  const whole: Pixels = { data: source, width: info.width, height: info.height };
+  if (options.mode === 'limit') return limitPng(job, info, whole, exact, detail);
+  const [width, height] = fit(info.width, info.height, knobs.longSide), reduced = width < info.width || height < info.height, pixels = reduced ? await timed('resize', () => shrink(whole, width, height)) : whole, shape = { ...info, width, height };
+  if (reduced) { hold(pixels.data.length); release(source.length); }
+  const target = knobs.quality ?? options.target ?? settings.target.image, areas = chooseCrops(pixels);
   const search = await Reference.of(pixels, areas.search), check = areas.check === areas.search ? search : await Reference.of(pixels, areas.check);
   const scoreAll = (p: Pixels) => Math.min(search.score(p), check === search ? 100 : check.score(p)), tried: unknown[] = []; detail.tried = tried;
   let best: { file: Uint8Array<ArrayBuffer>; score: number; how: string } | undefined;
   progress('Trying a smaller set of colours');
-  for (const colours of [256, 128, 64, 32]) {
+  // A number of colours chosen by hand is used as it is, and the label says what it did to the picture.
+  for (const colours of knobs.colours ? [knobs.colours] : [256, 128, 64, 32, ...(custom ? [16, 8] : [])]) {
     if (late()) break;
-    const q = await timed('palette', () => quantize(pixels, colours)), score = await timed('score', () => scoreAll(filled(q.palette, q.indices, info.width, info.height)));
-    if (score < target) { tried.push({ colours, score }); break; }
-    const file = writePng(info, 3, paletteRows(q.indices, info.width, info.height), q.palette);
+    const q = await timed('palette', () => quantize(pixels, colours, knobs.dither === false ? 0 : 1)), score = await timed('score', () => scoreAll(filled(q.palette, q.indices, width, height)));
+    if (!knobs.colours && score < target) { tried.push({ colours, score }); break; }
+    const file = writePng(shape, 3, paletteRows(q.indices, width, height), q.palette);
     tried.push({ colours, score, size: file.length });
     if (best && file.length >= best.file.length) break;
     best = { file, score, how: `${colours} colours` };
   }
-  if (!best && !late()) {
+  if (!best && !knobs.colours && !late()) {
     progress('Smoothing out invisible differences');
     // Step size is tuned on the search areas, then applied to the whole picture once.
     const alpha = info.colour === 6 || info.colour === 4 || info.chunks.some((c) => c.type === 'tRNS'), part = (r: Rect) => crop(pixels, r);
@@ -103,15 +107,15 @@ export async function compressPng(job: Job): Promise<Result> {
     for (; low >= 0 && !best && !late(); low--) {
       const n = await timed('nudge', () => nudge(pixels, steps[low], alpha)), score = await timed('score', () => scoreAll(n.result));
       tried.push({ step: steps[low], whole: score });
-      if (score >= target) best = { file: await timed('pack', () => writePng(info, alpha ? 6 : 2, n.rows)), score, how: `step ${steps[low]}` };
+      if (score >= target) best = { file: await timed('pack', () => writePng(shape, alpha ? 6 : 2, n.rows)), score, how: `step ${steps[low]}` };
     }
   }
   // oxipng keeps its memory, so it runs last, once the scoring engines have given theirs back.
-  release(source.length); search.free(); if (check !== search) check.free();
-  if (best && !late()) { progress('Packing the result'); const tight = await timed('pack', () => oxipng(best!.file, level(info))); tried.push({ packed: best.file.length, oxipng: tight.length }); if (tight.length < best.file.length) best.file = tight; }
+  release(pixels.data.length); search.free(); if (check !== search) check.free();
+  if (best && !late()) { progress('Packing the result'); const tight = await timed('pack', () => oxipng(best!.file, level(shape))); tried.push({ packed: best.file.length, oxipng: tight.length }); if (tight.length < best.file.length) best.file = tight; }
   detail.how = best?.how;
   if (!best || best.file.length > bytes.length * (1 - settings.png.skipExactAbove)) await lossless();
-  return settle(bytes.length, exact, best && { output: best.file, badge: 'Looks the same', score: best.score, width: info.width, height: info.height, detail }, 'No smaller version passed the quality check', detail, false);
+  return settle(bytes.length, exact, best && { output: best.file, badge: custom ? grade(best.score, reduced) : 'Looks the same', score: best.score, width, height, detail: { reducedFrom: reduced ? `${info.width} x ${info.height}` : undefined } }, late() && !best ? 'Ran out of time' : custom ? 'No version reached the quality you chose' : 'No smaller version passed the quality check', detail, false, custom ? 0 : undefined);
 }
 
 /** Fewer colours first, then dimensions. The file stays a PNG. */

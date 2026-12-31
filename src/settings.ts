@@ -9,6 +9,8 @@ export const settings = {
   badge: { looksSame: 85, high: 70 },
   /** Recommended must save this much more of the original than "No change" does, or "No change" wins. */
   minExtraSaving: 0.05,
+  /** For settings chosen by hand: how far the engines may go. */
+  custom: { minJpegQuality: 10, videoP10Below: 5, videoSteps: 6, limitMs: 60_000 },
   /** The page ends a job that is still running after `job`, or a video that reports nothing for `silence`. */
   hardStop: { jobMs: 240_000, silenceMs: 180_000, inspectMs: 20_000 },
   crops: { size: 512, count: 4, align: 16, wholeBelowPixels: 1_000_000 },

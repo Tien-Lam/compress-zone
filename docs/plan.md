@@ -102,7 +102,21 @@ A conversion, such as GIF to MP4, uses the badge its score earns plus "Converted
 
 The details behind a badge say "checked on sample areas", because large files are never scored in full. Video and GIF earn "Looks the same" only if a blind test with at least five people shows they cannot tell the files apart.
 
-A stricter setting of 90 sits in advanced options.
+A fourth choice, **My settings**, shows the settings themselves for each type of file that was picked (owner's request, 31 December 2026). Recommended stays the default and does not change.
+
+| Type | What can be set |
+|---|---|
+| JPEG | Quality to keep (score 30 to 95), longest side, colour detail, hidden extras such as previews and the motion clip |
+| PNG | Quality to keep, number of colours, dotted or flat gradients, longest side |
+| GIF | Quality to keep, number of colours, dotted or flat gradients, one frame in 2, 3 or 4, longest side |
+| PDF | Quality of photos to keep, highest DPI of photos or no reduction |
+| Video | Quality to keep, resolution, frames a second, sound |
+
+Rules for My settings:
+
+- **The badge comes from the measured score, never from the setting.** The marks are the ones in the tables above, so a file set to 50 says "Visible quality loss". A file with reduced dimensions, DPI or frames never says "Looks the same".
+- **Colours, dimensions, DPI and frames chosen by hand are honoured even when the score falls below the quality set,** because they were asked for. The quality slider then limits only the loss added on top. The one exception is a PDF photo that cannot reach the quality at a low DPI: it is tried at a higher DPI, and the row says so.
+- **Any saving counts,** not just 5%, but the result is never larger than the original or than "No change".
 
 ### What to expect
 
@@ -299,7 +313,7 @@ A policy cannot block every route: page navigation still gets through. So the cl
 
 1. **Home:** one large drop area, the supported types, "Files stay on this device. Nothing is uploaded." and a link to the source.
 2. **Queue:** a row per file with progress, sizes, percent saved, badge and cancel. Any format change is stated on the row before it starts. "Download all" makes a ZIP. On iPhone, results open the share sheet so videos and photos can go to Photos.
-3. **Options:** the three modes with their typical effect, one-tap size limits and a field for any size. Advanced settings are folded away.
+3. **Options:** the three modes with their typical effect, one-tap size limits and a field for any size. Below them, My settings with its sliders and menus in plain view, only for the types that were picked.
 4. **Compare:** a slider for images and GIF, a side-by-side page for PDF, a synced frame for video.
 5. **A landing page per type**, each being the working tool with that type preselected, prerendered for search engines. Headings use real search phrases, such as "[how to reduce a pdf file size](https://www.seodata.dev/keyword/how-to-make-a-file-smaller)" (27,100 US searches).
 

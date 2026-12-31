@@ -18,6 +18,7 @@
     "measure": "node scripts/measure.ts",
     "firefox": "node scripts/firefox.ts",
     "page-test": "node scripts/page-test.ts",
+    "knobs-test": "node scripts/knobs-test.ts",
     "leak-test": "node scripts/leak-test.ts",
     "licences": "node scripts/licences.ts"
   },
