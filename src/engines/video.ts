@@ -2,7 +2,7 @@ import * as M from 'mediabunny';
 import { settings } from '../settings.ts';
 import { fromBlob } from '../core/bytes.ts';
 import { chooseCrops, type Pixels, type Rect } from '../core/crops.ts';
-import { readMovie, type Movie } from '../core/isobmff.ts';
+import { readMovie, type Movie, setShownWidth } from '../core/isobmff.ts';
 import { readWebm } from '../core/webm.ts';
 import { hold, release } from './meter.ts';
 import { Reference } from './pixels.ts';
@@ -69,7 +69,9 @@ function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
   const f = stored(sample.toVideoFrame());
   if (!s.part && f.displayWidth === s.width && f.displayHeight === s.height) return f;
   const c = new OffscreenCanvas(s.width, s.height), x = c.getContext('2d')!; x.imageSmoothingQuality = 'high'; const p = s.part ?? { x: 0, y: 0, width: f.displayWidth, height: f.displayHeight }, kx = s.width / p.width, ky = s.height / p.height; x.drawImage(f, -p.x * kx, -p.y * ky, f.displayWidth * kx, f.displayHeight * ky); f.close();
-  return new VideoFrame(c, { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration });
+  const when = { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration };
+  // Safari on a Mac without a graphics chip refuses a canvas here ("Buffer has no frame"), so hand over the pixels themselves.
+  try { return new VideoFrame(c, when); } catch { return new VideoFrame(x.getImageData(0, 0, s.width, s.height).data, { ...when, format: 'RGBA', codedWidth: s.width, codedHeight: s.height }); }
 }
 
 /** `atMost` caps the shorter side. Only a size limit uses it, to try again with fewer pixels when the first attempt looks too damaged. */
@@ -80,6 +82,9 @@ export async function compressVideo(job: Job, atMost = Infinity): Promise<Result
     throw e;
   }
 }
+/** On Android the part of the system that handles video can crash and restart, and until then it says no to everything. So a no is asked for twice. */
+async function patient<T>(ask: () => Promise<T>): Promise<T> { const answer = await ask(); if (answer) return answer; await new Promise((r) => setTimeout(r, settings.video.askAgainMs)); return ask(); }
+
 async function compress(job: Job, atMost: number): Promise<Result> {
   const { file, options, progress } = job, detail: Record<string, unknown> = {}, limit = options.mode === 'limit' ? options.limitBytes! : undefined;
   const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS }), video = await input.getPrimaryVideoTrack();
@@ -88,7 +93,7 @@ async function compress(job: Job, atMost: number): Promise<Result> {
   if (options.mode === 'exact') return { badge: 'Original kept', reason: 'Video is already compressed: without any change there is about 0% to save', detail };
   if (limit && file.size <= limit) return { badge: 'Original kept', reason: 'Already under your limit', detail };
   if (hdr || await video.hasHighDynamicRange()) throw new Unsupported('HDR video is not supported yet');
-  if (!(await video.canDecode())) throw new Unsupported('This browser cannot read this video');
+  if (!(await patient(() => video.canDecode()))) throw new Unsupported('This browser cannot read this video');
   if ((await input.getVideoTracks()).length > 1) throw new Unsupported('Files with more than one video track are not supported yet');
 
   if (await video.canBeTransparent()) throw new Unsupported('Transparent video is not supported yet');
@@ -120,8 +125,8 @@ async function compress(job: Job, atMost: number): Promise<Result> {
       if (to < short) { const k = to / short; shape = { ...shape, width: 2 * Math.round((full.width * k) / 2), height: 2 * Math.round((full.height * k) / 2) }; }
     }
   }
-  let chosen = await choose(shape, !!limit);
-  if (!chosen && shape.codec === 'hevc') { shape.codec = 'avc'; chosen = await choose(shape, !!limit); detail.codecChanged = 'HEVC to H.264'; }
+  let chosen = await (shape.codec === 'hevc' ? choose(shape, !!limit) : patient(() => choose(shape, !!limit)));
+  if (!chosen && shape.codec === 'hevc') { shape.codec = 'avc'; chosen = await patient(() => choose(shape, !!limit)); detail.codecChanged = 'HEVC to H.264'; }
   if (!chosen) return { badge: 'Original kept', reason: "This device can't compress video", detail };
   const hardware = await VideoEncoder.isConfigSupported({ ...chosen.config, hardwareAcceleration: 'prefer-hardware' }).then((r) => r.supported, () => false);
   detail.encoder = `${chosen.config.codec}, ${chosen.quantizer ? 'fixed quality' : 'bitrate'}, ${hardware ? 'hardware available' : 'software only'}`;
@@ -274,6 +279,7 @@ async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie 
   }
   if (over) { enc.cancel(); await output.cancel().catch(() => {}); audio.catch(() => {}); return { size: Math.round((size / n) * total), lost }; }
   await enc.end(); await chain; out.close(); await audio; await output.finalize();
+  if (!webm && wide !== 1) setShownWidth(new Uint8Array(target.buffer!), Math.round(shape.width * wide));
   return { blob: new Blob([target.buffer!]), size, lost };
 }
 

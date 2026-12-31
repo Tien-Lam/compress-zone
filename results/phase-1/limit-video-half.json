@@ -1,11 +1,11 @@
 {
- "measured": "2026-12-31T01:31:42.123Z",
+ "measured": "2026-12-31T01:43:40.339Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "limit",
   "limitBytes": 219695
  },
- "medianSaving": 52.77,
+ "medianSaving": 52.72,
  "files": [
   {
    "name": "flir-low-bitrate.mp4",
@@ -14,13 +14,13 @@
     "mode": "limit",
     "limitBytes": 710388
    },
-   "ms": 15688,
+   "ms": 14623,
    "memory": 189898752,
    "result": {
-    "output": 678676,
+    "output": 680094,
     "badge": "Visible quality loss",
-    "score": 54.52911334499006,
-    "p10": 47.55489142032072,
+    "score": 54.44668876278391,
+    "p10": 47.06228090103353,
     "width": 540,
     "height": 720,
     "detail": {
@@ -30,18 +30,18 @@
      "frames": 84,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 1.2206999999999535,
+     "encodeSeconds": 1.4143999999999068,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
       {
        "bitrate": 414334.3370522607,
-       "average": 54.52911334499006,
-       "p10": 47.55489142032072,
-       "worst": 33.70906339291275,
+       "average": 54.44668876278391,
+       "p10": 47.06228090103353,
+       "worst": 33.35144234928314,
        "worstAt": 8.945,
        "count": 30,
-       "size": 678676
+       "size": 680094
       }
      ],
      "structure": [
@@ -58,13 +58,13 @@
     "mode": "limit",
     "limitBytes": 6894341
    },
-   "ms": 10092,
+   "ms": 8991,
    "memory": 73007104,
    "result": {
-    "output": 6527719,
+    "output": 6519033,
     "badge": "Visible quality loss",
-    "score": 69.29901449857546,
-    "p10": 62.26339126036529,
+    "score": 69.22135774465293,
+    "p10": 61.692067364639264,
     "width": 1920,
     "height": 1080,
     "detail": {
@@ -74,7 +74,7 @@
      "frames": 212,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 4.674100000000093,
+     "encodeSeconds": 3.8948000000002794,
      "lost": [
       "timed metadata",
       "timed metadata"
@@ -83,12 +83,12 @@
      "finished": [
       {
        "bitrate": 7372349.735314932,
-       "average": 69.29901449857546,
-       "p10": 62.26339126036529,
-       "worst": 57.37577764296033,
+       "average": 69.22135774465293,
+       "p10": 61.692067364639264,
+       "worst": 58.13759022489344,
        "worstAt": 2.5,
        "count": 30,
-       "size": 6527719
+       "size": 6519033
       }
      ],
      "structure": [
@@ -104,23 +104,29 @@
     "mode": "limit",
     "limitBytes": 2675286
    },
-   "ms": 9169,
+   "ms": 9668,
    "memory": 134602752,
    "result": {
-    "output": 2555905,
+    "output": 2550194,
     "badge": "Visible quality loss",
-    "score": 61.44025237943415,
-    "p10": 56.691156146898436,
+    "score": 62.47217743764588,
+    "p10": 58.10798326311286,
     "width": 960,
     "height": 720,
     "detail": {
+     "shownPart": {
+      "x": 66,
+      "y": 50,
+      "width": 1308,
+      "height": 980
+     },
      "sourceCodec": "avc",
      "sourceRate": 15526633,
      "seconds": 2.6333333333333333,
      "frames": 64,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 2.0285,
+     "encodeSeconds": 1.7326000000000932,
      "lost": [
       "timed metadata",
       "timed metadata"
@@ -129,18 +135,18 @@
      "finished": [
       {
        "bitrate": 7074080.688607595,
-       "average": 61.44025237943415,
-       "p10": 56.691156146898436,
-       "worst": 56.54365506425932,
-       "worstAt": 1.633333,
+       "average": 62.47217743764588,
+       "p10": 58.10798326311286,
+       "worst": 57.43740152995543,
+       "worstAt": 0.1,
        "count": 10,
-       "size": 2555905
+       "size": 2550194
       }
      ],
      "structure": [
       "timed metadata tracks: 2 to 0"
      ],
-     "reducedFrom": "1440 x 1080"
+     "reducedFrom": "1308 x 980"
     }
    }
   },
@@ -151,13 +157,13 @@
     "mode": "limit",
     "limitBytes": 2774920
    },
-   "ms": 7613,
+   "ms": 7234,
    "memory": 178487296,
    "result": {
-    "output": 2461240,
+    "output": 2503264,
     "badge": "Visible quality loss",
-    "score": 63.715855808160086,
-    "p10": 53.23746175812793,
+    "score": 63.74654866907404,
+    "p10": 52.35272193384986,
     "width": 1280,
     "height": 720,
     "detail": {
@@ -167,18 +173,18 @@
      "frames": 52,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 1.3174000000001398,
+     "encodeSeconds": 1.1947999999998138,
      "lost": [],
      "checkedFrames": 10,
      "finished": [
       {
        "bitrate": 9973100.670464283,
-       "average": 63.715855808160086,
-       "p10": 53.23746175812793,
-       "worst": 23.040247432782213,
+       "average": 63.74654866907404,
+       "p10": 52.35272193384986,
+       "worst": 28.489857449986182,
        "worstAt": 0.1016,
        "count": 10,
-       "size": 2461240
+       "size": 2503264
       }
      ],
      "structure": [
@@ -196,13 +202,13 @@
     "mode": "limit",
     "limitBytes": 4783154
    },
-   "ms": 26220,
+   "ms": 23008,
    "memory": 252215296,
    "result": {
-    "output": 4575905,
+    "output": 4586101,
     "badge": "Visible quality loss",
-    "score": 52.89957001809011,
-    "p10": 38.69752283666392,
+    "score": 52.960672973431755,
+    "p10": 38.32608755884392,
     "width": 1280,
     "height": 720,
     "detail": {
@@ -212,18 +218,18 @@
      "frames": 211,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 4.11459999999986,
+     "encodeSeconds": 3.636,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
       {
        "bitrate": 5019772.462608482,
-       "average": 52.89957001809011,
-       "p10": 38.69752283666392,
-       "worst": 35.738448370196565,
+       "average": 52.960672973431755,
+       "p10": 38.32608755884392,
+       "worst": 36.0531907672713,
        "worstAt": 0.3003,
        "count": 30,
-       "size": 4575905
+       "size": 4586101
       }
      ],
      "structure": [],
@@ -238,13 +244,13 @@
     "mode": "limit",
     "limitBytes": 4787442
    },
-   "ms": 26134,
+   "ms": 21974,
    "memory": 248479744,
    "result": {
-    "output": 4517793,
+    "output": 4524336,
     "badge": "Visible quality loss",
-    "score": 61.0295738210159,
-    "p10": 58.006509865511035,
+    "score": 60.785324063704735,
+    "p10": 57.812079937351804,
     "width": 720,
     "height": 1280,
     "detail": {
@@ -254,18 +260,18 @@
      "frames": 280,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 5.360199999999954,
+     "encodeSeconds": 4.484,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
       {
        "bitrate": 3742610.845714285,
-       "average": 61.0295738210159,
-       "p10": 58.006509865511035,
-       "worst": 18.186030414884158,
+       "average": 60.785324063704735,
+       "p10": 57.812079937351804,
+       "worst": 18.43560808903563,
        "worstAt": 0.3,
        "count": 30,
-       "size": 4517793
+       "size": 4524336
       }
      ],
      "structure": [],
@@ -280,13 +286,13 @@
     "mode": "limit",
     "limitBytes": 2163794
    },
-   "ms": 3065,
+   "ms": 2977,
    "memory": 52035584,
    "result": {
-    "output": 2044021,
+    "output": 2048884,
     "badge": "Visible quality loss",
-    "score": 62.680854920429866,
-    "p10": 58.787642220896615,
+    "score": 62.49968631542047,
+    "p10": 57.999689431470294,
     "width": 1440,
     "height": 1080,
     "detail": {
@@ -296,18 +302,18 @@
      "frames": 72,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 1.3183000000000467,
+     "encodeSeconds": 1.1232000000001863,
      "lost": [],
      "checkedFrames": 10,
      "finished": [
       {
        "bitrate": 5633609,
-       "average": 62.680854920429866,
-       "p10": 58.787642220896615,
-       "worst": 52.20932440675831,
+       "average": 62.49968631542047,
+       "p10": 57.999689431470294,
+       "worst": 52.71130977546971,
        "worstAt": 0.32,
        "count": 10,
-       "size": 2044021
+       "size": 2048884
       }
      ],
      "structure": []
@@ -321,7 +327,7 @@
     "mode": "limit",
     "limitBytes": 799166
    },
-   "ms": 14818,
+   "ms": 12078,
    "memory": 178487296,
    "result": {
     "badge": "Original kept",
@@ -333,7 +339,7 @@
      "frames": 109,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 1.3205,
+     "encodeSeconds": 0.9827999999998137,
      "lost": [],
      "checkedFrames": 10,
      "finished": [
@@ -362,13 +368,13 @@
     "mode": "limit",
     "limitBytes": 686363
    },
-   "ms": 3422,
+   "ms": 2814,
    "memory": 178487296,
    "result": {
-    "output": 657817,
+    "output": 659799,
     "badge": "Visible quality loss",
-    "score": 69.30030001323476,
-    "p10": 67.14062602687146,
+    "score": 69.08827396712073,
+    "p10": 66.88143005525005,
     "width": 1280,
     "height": 720,
     "detail": {
@@ -378,18 +384,18 @@
      "frames": 39,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 0.4556999999999534,
+     "encodeSeconds": 0.3125,
      "lost": [],
      "checkedFrames": 10,
      "finished": [
       {
        "bitrate": 4040507.569230769,
-       "average": 69.30030001323476,
-       "p10": 67.14062602687146,
-       "worst": 65.03032050746042,
+       "average": 69.08827396712073,
+       "p10": 66.88143005525005,
+       "worst": 64.88015989079251,
        "worstAt": 0.066,
        "count": 10,
-       "size": 657817
+       "size": 659799
       }
      ],
      "structure": [
@@ -405,13 +411,13 @@
     "mode": "limit",
     "limitBytes": 3465282
    },
-   "ms": 28298,
+   "ms": 24211,
    "memory": 248479744,
    "result": {
-    "output": 1474485,
+    "output": 1485165,
     "badge": "Visible quality loss",
-    "score": 59.835847105473924,
-    "p10": 37.241929644539695,
+    "score": 60.69001136566996,
+    "p10": 38.9916547247943,
     "width": 540,
     "height": 960,
     "detail": {
@@ -421,23 +427,21 @@
      "frames": 360,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 3.5455999999998604,
+     "encodeSeconds": 3.567899999999907,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
       {
        "bitrate": 2214466.48,
-       "average": 59.835847105473924,
-       "p10": 37.241929644539695,
-       "worst": 10.697124333172603,
+       "average": 60.69001136566996,
+       "p10": 38.9916547247943,
+       "worst": 11.023230728204254,
        "worstAt": 10.8,
        "count": 30,
-       "size": 1474485
+       "size": 1485165
       }
      ],
-     "structure": [
-      "date changed"
-     ],
+     "structure": [],
      "reducedFrom": "1080 x 1920"
     }
    }
@@ -449,13 +453,13 @@
     "mode": "limit",
     "limitBytes": 2841973
    },
-   "ms": 16614,
+   "ms": 14843,
    "memory": 248479744,
    "result": {
-    "output": 1620559,
+    "output": 1620447,
     "badge": "Visible quality loss",
-    "score": 60.17055135367013,
-    "p10": 36.91526912323019,
+    "score": 59.88443848133353,
+    "p10": 35.25916289850993,
     "width": 720,
     "height": 1280,
     "detail": {
@@ -465,23 +469,21 @@
      "frames": 360,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 5.749699999999954,
+     "encodeSeconds": 5.204200000000187,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
       {
        "bitrate": 1815532.72,
-       "average": 60.17055135367013,
-       "p10": 36.91526912323019,
-       "worst": 31.578500197734485,
+       "average": 59.88443848133353,
+       "p10": 35.25916289850993,
+       "worst": 32.65968730961794,
        "worstAt": 3.2,
        "count": 30,
-       "size": 1620559
+       "size": 1620447
       }
      ],
-     "structure": [
-      "date changed"
-     ],
+     "structure": [],
      "reducedFrom": "1080 x 1920"
     }
    }
@@ -493,13 +495,13 @@
     "mode": "limit",
     "limitBytes": 2861208
    },
-   "ms": 16215,
+   "ms": 14809,
    "memory": 248479744,
    "result": {
-    "output": 1499311,
+    "output": 1475862,
     "badge": "Visible quality loss",
-    "score": 61.0961009784546,
-    "p10": 42.32993141419925,
+    "score": 61.71565285244677,
+    "p10": 43.580698077032764,
     "width": 720,
     "height": 1280,
     "detail": {
@@ -509,23 +511,21 @@
      "frames": 360,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 5.175699999999954,
+     "encodeSeconds": 4.9015,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
       {
        "bitrate": 1827789.7866666664,
-       "average": 61.0961009784546,
-       "p10": 42.32993141419925,
-       "worst": 38.472622187905856,
+       "average": 61.71565285244677,
+       "p10": 43.580698077032764,
+       "worst": 38.00174111065246,
        "worstAt": 6.8,
        "count": 30,
-       "size": 1499311
+       "size": 1475862
       }
      ],
-     "structure": [
-      "date changed"
-     ],
+     "structure": [],
      "reducedFrom": "1080 x 1920"
     }
    }
@@ -537,7 +537,7 @@
     "mode": "limit",
     "limitBytes": 219695
    },
-   "ms": 958,
+   "ms": 795,
    "memory": 35188736,
    "result": {
     "output": 198272,
@@ -553,7 +553,7 @@
      "frames": 120,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 0.24779999999981372,
+     "encodeSeconds": 0.194,
      "lost": [
       "timed metadata",
       "timed metadata"

@@ -1,10 +1,10 @@
 {
- "measured": "2026-12-30T15:37:23.828Z",
+ "measured": "2026-12-31T01:37:08.957Z",
  "device": "Linux, 4 cores, chrome, 2 at once",
  "options": {
   "mode": "recommended"
  },
- "medianSaving": 34.52,
+ "medianSaving": 28.24,
  "files": [
   {
    "name": "clip-1440.gif",
@@ -12,8 +12,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 24246,
-   "memory": 127696544,
+   "ms": 19839,
+   "memory": 143294112,
    "result": {
     "output": 1427046,
     "badge": "High quality",
@@ -23,26 +23,30 @@
     "detail": {
      "frames": 30,
      "loops": 0,
-     "exactSeconds": 2.762,
+     "exactSeconds": 2.223,
      "tried": [
       {
        "tolerance": 150,
        "score": 87.58249035044733,
+       "sampledScore": 87.58249035044733,
        "size": 1565290
       },
       {
        "tolerance": 375,
        "score": 79.17343813001212,
+       "sampledScore": 79.17343813001212,
        "size": 1150104
       },
       {
        "tolerance": 237,
        "score": 83.82361923367476,
+       "sampledScore": 83.82361923367476,
        "size": 1344193
       },
       {
        "tolerance": 189,
        "score": 85.40730656551092,
+       "sampledScore": 85.40730656551092,
        "size": 1427046
       }
      ]
@@ -56,47 +60,53 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 18761,
-   "memory": 166941568,
+   "ms": 17950,
+   "memory": 187323264,
    "result": {
     "output": 1765955,
     "badge": "High quality",
-    "score": 85.64830366729983,
+    "score": 85.63135507789741,
     "width": 480,
     "height": 270,
     "detail": {
      "frames": 30,
      "loops": 0,
-     "exactSeconds": 1.0900999999996275,
+     "exactSeconds": 1.4203000000000465,
      "tried": [
       {
        "tolerance": 150,
        "score": 73.6796026586892,
+       "sampledScore": 73.6796026586892,
        "size": 1518612
       },
       {
        "tolerance": 35,
-       "score": 90.98932654532084,
+       "score": 90.4886527947643,
+       "sampledScore": 90.98932654532084,
        "size": 1857649
       },
       {
        "tolerance": 72,
-       "score": 87.96636306238013,
+       "score": 87.33059141589727,
+       "sampledScore": 87.96636306238013,
        "size": 1805404
       },
       {
        "tolerance": 104,
        "score": 84.03229627443245,
+       "sampledScore": 84.03229627443245,
        "size": 1727106
       },
       {
        "tolerance": 87,
-       "score": 86.14793973797985,
+       "score": 86.03119799216428,
+       "sampledScore": 86.14793973797985,
        "size": 1781437
       },
       {
        "tolerance": 95,
-       "score": 85.64830366729983,
+       "score": 85.63135507789741,
+       "sampledScore": 85.64830366729983,
        "size": 1765955
       }
      ]
@@ -110,8 +120,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 27495,
-   "memory": 167719168,
+   "ms": 21268,
+   "memory": 188100864,
    "result": {
     "output": 2154922,
     "badge": "High quality",
@@ -121,36 +131,42 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 2.564,
+     "exactSeconds": 1.921899999999907,
      "tried": [
       {
        "tolerance": 150,
        "score": 82.06543296702775,
+       "sampledScore": 82.06543296702775,
        "size": 1969064
       },
       {
        "tolerance": 35,
        "score": 92.1608639357238,
+       "sampledScore": 92.1608639357238,
        "size": 2489447
       },
       {
        "tolerance": 72,
-       "score": 88.09202872417288,
+       "score": 87.62519303178256,
+       "sampledScore": 88.09202872417288,
        "size": 2289208
       },
       {
        "tolerance": 104,
        "score": 86.16411291279952,
+       "sampledScore": 86.16411291279952,
        "size": 2154922
       },
       {
        "tolerance": 125,
        "score": 83.68179377161987,
+       "sampledScore": 83.68179377161987,
        "size": 2033628
       },
       {
        "tolerance": 114,
        "score": 84.5826065375405,
+       "sampledScore": 84.5826065375405,
        "size": 2084637
       }
      ]
@@ -164,8 +180,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 27586,
-   "memory": 183438080,
+   "ms": 22235,
+   "memory": 205720320,
    "result": {
     "output": 3253342,
     "badge": "High quality",
@@ -175,31 +191,36 @@
     "detail": {
      "frames": 38,
      "loops": 0,
-     "exactSeconds": 3.062299999999814,
+     "exactSeconds": 2.3406999999999534,
      "tried": [
       {
        "tolerance": 150,
        "score": 87.71859214212651,
+       "sampledScore": 87.71859214212651,
        "size": 3448485
       },
       {
        "tolerance": 375,
        "score": 79.63881073614108,
+       "sampledScore": 79.63881073614108,
        "size": 2880471
       },
       {
        "tolerance": 237,
        "score": 84.78120679552217,
+       "sampledScore": 84.78120679552217,
        "size": 3168570
       },
       {
        "tolerance": 189,
        "score": 87.11555536856213,
+       "sampledScore": 87.11555536856213,
        "size": 3324898
       },
       {
        "tolerance": 212,
        "score": 85.81097745241964,
+       "sampledScore": 85.81097745241964,
        "size": 3253342
       }
      ]
@@ -213,8 +234,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 24665,
-   "memory": 122792064,
+   "ms": 20129,
+   "memory": 137734272,
    "result": {
     "output": 2057847,
     "badge": "High quality",
@@ -224,31 +245,36 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 2.182,
+     "exactSeconds": 1.497,
      "tried": [
       {
        "tolerance": 150,
-       "score": 90.85258049991351,
+       "score": 90.81823628157326,
+       "sampledScore": 90.85258049991351,
        "size": 2389193
       },
       {
        "tolerance": 375,
        "score": 80.75111925298485,
+       "sampledScore": 80.75111925298485,
        "size": 1527972
       },
       {
        "tolerance": 237,
        "score": 84.71538707785497,
+       "sampledScore": 84.71538707785497,
        "size": 1942977
       },
       {
        "tolerance": 189,
        "score": 87.67810729967378,
+       "sampledScore": 87.67810729967378,
        "size": 2175109
       },
       {
        "tolerance": 212,
        "score": 86.20004686404012,
+       "sampledScore": 86.20004686404012,
        "size": 2057847
       }
      ]
@@ -262,8 +288,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 29377,
-   "memory": 171913472,
+   "ms": 22684,
+   "memory": 192819456,
    "result": {
     "output": 2754441,
     "badge": "High quality",
@@ -273,31 +299,36 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 2.1560999999996273,
+     "exactSeconds": 1.724,
      "tried": [
       {
        "tolerance": 150,
        "score": 90.2731898049435,
+       "sampledScore": 90.2731898049435,
        "size": 3063706
       },
       {
        "tolerance": 375,
        "score": 78.91329107217318,
+       "sampledScore": 78.91329107217318,
        "size": 2326941
       },
       {
        "tolerance": 237,
        "score": 86.16114127017158,
+       "sampledScore": 86.16114127017158,
        "size": 2811279
       },
       {
        "tolerance": 298,
        "score": 84.1391932400694,
+       "sampledScore": 84.1391932400694,
        "size": 2676974
       },
       {
        "tolerance": 266,
        "score": 85.12585180608586,
+       "sampledScore": 85.12585180608586,
        "size": 2754441
       }
      ]
@@ -311,8 +342,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 18971,
-   "memory": 102827014,
+   "ms": 12138,
+   "memory": 115344390,
    "result": {
     "output": 1419960,
     "badge": "High quality",
@@ -322,36 +353,42 @@
     "detail": {
      "frames": 41,
      "loops": 0,
-     "exactSeconds": 1.3514000000003725,
+     "exactSeconds": 0.8311000000000931,
      "tried": [
       {
        "tolerance": 150,
        "score": 83.02194498919745,
+       "sampledScore": 83.02194498919745,
        "size": 1247737
       },
       {
        "tolerance": 35,
        "score": 93.6702417577125,
+       "sampledScore": 93.6702417577125,
        "size": 1568564
       },
       {
        "tolerance": 72,
-       "score": 90.43050196088437,
+       "score": 90.14959642737432,
+       "sampledScore": 90.43050196088437,
        "size": 1491683
       },
       {
        "tolerance": 104,
        "score": 84.90086204374705,
+       "sampledScore": 84.90086204374705,
        "size": 1397710
       },
       {
        "tolerance": 87,
        "score": 87.84392158240361,
+       "sampledScore": 87.84392158240361,
        "size": 1440019
       },
       {
        "tolerance": 95,
        "score": 88.08187516295719,
+       "sampledScore": 88.08187516295719,
        "size": 1419960
       }
      ]
@@ -365,47 +402,53 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 3769,
-   "memory": 83974083,
+   "ms": 3435,
+   "memory": 94197699,
    "result": {
     "output": 175005,
     "badge": "High quality",
-    "score": 88.421099836437,
+    "score": 88.41258924734423,
     "width": 245,
     "height": 245,
     "detail": {
      "frames": 42,
      "loops": 0,
-     "exactSeconds": 0.34870000000018625,
+     "exactSeconds": 0.3915,
      "tried": [
       {
        "tolerance": 150,
        "score": 82.05231211019453,
+       "sampledScore": 82.05231211019453,
        "size": 173838
       },
       {
        "tolerance": 35,
-       "score": 95.89550825399124,
+       "score": 95.81033815782914,
+       "sampledScore": 95.89550825399124,
        "size": 181429
       },
       {
        "tolerance": 72,
        "score": 95.10713403914524,
+       "sampledScore": 95.10713403914524,
        "size": 179401
       },
       {
        "tolerance": 104,
        "score": 89.65187659864957,
+       "sampledScore": 89.65187659864957,
        "size": 176352
       },
       {
        "tolerance": 125,
        "score": 89.4922815003549,
+       "sampledScore": 89.4922815003549,
        "size": 175915
       },
       {
        "tolerance": 137,
-       "score": 88.421099836437,
+       "score": 88.41258924734423,
+       "sampledScore": 88.421099836437,
        "size": 175005
       }
      ]
@@ -419,33 +462,30 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 60348,
-   "memory": 407026112,
+   "ms": 35402,
+   "memory": 448575936,
    "result": {
-    "output": 619216,
+    "output": 836254,
     "badge": "High quality",
-    "score": 87.25559718254227,
+    "score": 92.83614113708512,
     "width": 1776,
     "height": 764,
     "detail": {
      "frames": 55,
      "loops": 0,
-     "exactSeconds": 15.077099999999627,
+     "exactSeconds": 8.273800000000046,
      "tried": [
       {
        "tolerance": 150,
-       "score": 95.54657519371985,
+       "score": 95.1952813871111,
+       "sampledScore": 95.54657519371985,
        "size": 947264
       },
       {
        "tolerance": 375,
        "score": 92.83614113708512,
+       "sampledScore": 92.83614113708512,
        "size": 836254
-      },
-      {
-       "tolerance": 938,
-       "score": 87.25559718254227,
-       "size": 619216
       }
      ]
     },
@@ -458,8 +498,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 3644,
-   "memory": 223306768,
+   "ms": 3407,
+   "memory": 250635280,
    "result": {
     "output": 100526,
     "badge": "High quality",
@@ -469,16 +509,18 @@
     "detail": {
      "frames": 17,
      "loops": 0,
-     "exactSeconds": 0.9515,
+     "exactSeconds": 0.7533999999999069,
      "tried": [
       {
        "tolerance": 150,
        "score": 91.05230481928844,
+       "sampledScore": 91.05230481928844,
        "size": 113218
       },
       {
        "tolerance": 375,
        "score": 85.16509950000523,
+       "sampledScore": 85.16509950000523,
        "size": 100526
       }
      ]
@@ -492,48 +534,54 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 18173,
-   "memory": 193378720,
+   "ms": 18794,
+   "memory": 215333280,
    "result": {
-    "output": 90359,
+    "output": 171959,
     "badge": "High quality",
-    "score": 86.47470190988653,
+    "score": 91.38922159641824,
     "width": 1776,
     "height": 270,
     "detail": {
      "frames": 37,
      "loops": 0,
-     "exactSeconds": 3.371700000000186,
+     "exactSeconds": 1.859,
      "tried": [
       {
        "tolerance": 150,
-       "score": 96.75908783304425,
+       "score": 95.83395124255269,
+       "sampledScore": 96.75908783304425,
        "size": 229753
       },
       {
        "tolerance": 375,
-       "score": 94.1132098997254,
+       "score": 90.6036919245052,
+       "sampledScore": 94.1132098997254,
        "size": 217365
       },
       {
        "tolerance": 938,
-       "score": 88.4312645729392,
+       "score": 73.02229311641312,
+       "sampledScore": 88.4312645729392,
        "size": 146982
       },
       {
-       "tolerance": 2345,
-       "score": 86.47470190988653,
-       "size": 90359
+       "tolerance": 593,
+       "score": 91.38922159641824,
+       "sampledScore": 91.38922159641824,
+       "size": 171959
       },
       {
-       "tolerance": 5863,
-       "score": 59.76365273757574,
-       "size": 62393
+       "tolerance": 746,
+       "score": 71.477906164037,
+       "sampledScore": 89.66229038608687,
+       "size": 154405
       },
       {
-       "tolerance": 3708,
-       "score": 76.31398437307872,
-       "size": 73030
+       "tolerance": 665,
+       "score": 83.95190131779964,
+       "sampledScore": 83.95190131779964,
+       "size": 166286
       }
      ]
     },
@@ -546,8 +594,8 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 5450,
-   "memory": 273208120,
+   "ms": 4359,
+   "memory": 306893624,
    "result": {
     "output": 123226,
     "badge": "High quality",
@@ -557,26 +605,30 @@
     "detail": {
      "frames": 17,
      "loops": 0,
-     "exactSeconds": 0.7113999999994413,
+     "exactSeconds": 0.482,
      "tried": [
       {
        "tolerance": 150,
        "score": 89.85093591464715,
+       "sampledScore": 89.85093591464715,
        "size": 135624
       },
       {
        "tolerance": 375,
        "score": 83.55100406496453,
+       "sampledScore": 83.55100406496453,
        "size": 121104
       },
       {
        "tolerance": 237,
        "score": 87.06657269472417,
+       "sampledScore": 87.06657269472417,
        "size": 128273
       },
       {
        "tolerance": 298,
        "score": 85.46894505092665,
+       "sampledScore": 85.46894505092665,
        "size": 123226
       }
      ]

@@ -8,9 +8,6 @@ on:
     paths: [src/**, engines/**, public/**, scripts/anywhere.ts, .github/scripts/**, .github/workflows/devices.yml, package-lock.json]
 permissions:
   contents: read
-concurrency:
-  group: devices-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   test:
     name: ${{ matrix.name }}

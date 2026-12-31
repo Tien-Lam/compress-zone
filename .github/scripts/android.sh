@@ -17,4 +17,5 @@ adb shell dumpsys package com.android.chrome | grep -m1 versionName
 adb reverse tcp:4321 tcp:4321
 code=0; node scripts/anywhere.ts "android-$api" --device "Android emulator, API $api, GitHub runner" --keep out --open "adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" "$@" || code=$?
 adb exec-out screencap -p > screen.png || true
+if [ $code != 0 ]; then echo "What the phone's own log says went wrong"; adb logcat -d -v time '*:E' | grep -iE 'crash|fatal|died|lowmemory|killing|chromium|codec' | tail -60 | cut -c1-220 || true; adb logcat -d -v time | grep -iE 'lmkd|am_kill|has died|Fatal signal|tombstone' | tail -30 | cut -c1-220 || true; fi
 exit $code

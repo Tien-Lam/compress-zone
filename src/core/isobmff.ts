@@ -115,3 +115,9 @@ function tags(b: Uint8Array, moov: Box, out: Movie) {
     }
   }
 }
+
+/** Writes the width a video with stretched pixels is shown at into its track header, for software that looks nowhere else. */
+export function setShownWidth(b: Uint8Array, width: number) {
+  const moov = [...boxes(b, 0, b.length)].find((x) => x.type === 'moov'); if (!moov) return;
+  for (const trak of boxes(b, moov.at, moov.end)) if (trak.type === 'trak' && track(b, trak).kind === 'video') view(b).setUint32(child(b, trak, 'tkhd')!.at + (b[child(b, trak, 'tkhd')!.at] === 1 ? 88 : 76), width * 65536);
+}

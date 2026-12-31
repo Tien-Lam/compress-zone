@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-31T01:27:08.132Z",
+ "measured": "2026-12-31T01:44:48.153Z",
  "device": "Linux, 4 cores, chrome, 1 at once",
  "options": {
   "mode": "limit",
@@ -14,7 +14,7 @@
     "mode": "limit",
     "limitBytes": 10000000
    },
-   "ms": 90128,
+   "ms": 67264,
    "memory": 142227456,
    "result": {
     "badge": "Original kept",
@@ -26,7 +26,7 @@
      "frames": 1789,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 24.162899999999908,
+     "encodeSeconds": 16.911700000000188,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
@@ -41,8 +41,7 @@
       }
      ],
      "structure": [
-      "location lost",
-      "date changed"
+      "location lost"
      ],
      "smallest": 9591644,
      "belowFloor": 48.868651460539475

@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-30T15:17:24.562Z",
+ "measured": "2026-12-31T01:41:27.474Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "limit",
@@ -14,7 +14,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 7182,
+   "ms": 5001,
    "memory": 150413456,
    "result": {
     "output": 150995,
@@ -24,11 +24,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 202,
-      "find": 6,
-      "write": 91,
-      "structure": 150,
-      "render": 954
+      "read": 132,
+      "find": 3,
+      "write": 84,
+      "structure": 93,
+      "render": 907
      },
      "facts": {
       "pages": 2,
@@ -48,10 +48,10 @@
       150,
       150
      ],
-     "rest": 1636,
+     "rest": 1616,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 3.0197216038138928,
+     "damage": 3.015832307337696,
      "putBack": 0,
      "level": [
       100,
@@ -67,7 +67,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 4717,
+   "ms": 3446,
    "memory": 135456157,
    "result": {
     "output": 173962,
@@ -77,11 +77,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 201,
-      "find": 4,
-      "write": 95,
-      "structure": 168,
-      "render": 668
+      "read": 113,
+      "find": 3,
+      "write": 105,
+      "structure": 73,
+      "render": 658
      },
      "facts": {
       "pages": 1,
@@ -100,10 +100,10 @@
      "dpi": [
       150
      ],
-     "rest": 1197,
+     "rest": 1187,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 2.819273679417122,
+     "damage": 2.8187323378833193,
      "putBack": 0,
      "level": [
       120,
@@ -119,7 +119,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 7452,
+   "ms": 4620,
    "memory": 184140656,
    "result": {
     "output": 148083,
@@ -129,11 +129,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 196,
-      "find": 10,
-      "write": 96,
-      "structure": 199,
-      "render": 917
+      "read": 116,
+      "find": 3,
+      "write": 80,
+      "structure": 91,
+      "render": 833
      },
      "facts": {
       "pages": 2,
@@ -153,10 +153,10 @@
       150,
       150
      ],
-     "rest": 1627,
+     "rest": 1609,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 4.032098962424718,
+     "damage": 4.031442678670791,
      "putBack": 0,
      "level": [
       100,
@@ -172,7 +172,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 8973,
+   "ms": 5687,
    "memory": 188216622,
    "result": {
     "output": 150700,
@@ -182,11 +182,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 89,
-      "find": 9,
-      "write": 99,
-      "structure": 133,
-      "render": 1026
+      "read": 38,
+      "find": 3,
+      "write": 67,
+      "structure": 67,
+      "render": 940
      },
      "facts": {
       "pages": 2,
@@ -206,10 +206,10 @@
       200,
       200
      ],
-     "rest": 1646,
+     "rest": 1628,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 1.5128139359254011,
+     "damage": 1.5076604160576281,
      "putBack": 0,
      "level": [
       150,
@@ -225,7 +225,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 9573,
+   "ms": 5975,
    "memory": 189497582,
    "result": {
     "output": 157313,
@@ -235,11 +235,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 99,
-      "find": 7,
-      "write": 83,
-      "structure": 133,
-      "render": 745
+      "read": 43,
+      "find": 3,
+      "write": 58,
+      "structure": 78,
+      "render": 1002
      },
      "facts": {
       "pages": 2,
@@ -259,10 +259,10 @@
       200,
       200
      ],
-     "rest": 1633,
+     "rest": 1613,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 2.1102842242161204,
+     "damage": 2.106254848883492,
      "putBack": 0,
      "level": [
       120,
@@ -278,7 +278,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 14275,
+   "ms": 8519,
    "memory": 189039691,
    "result": {
     "output": 185987,
@@ -288,11 +288,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 111,
-      "find": 4,
-      "write": 89,
-      "structure": 138,
-      "render": 1132
+      "read": 34,
+      "find": 3,
+      "write": 69,
+      "structure": 75,
+      "render": 1250
      },
      "facts": {
       "pages": 3,
@@ -313,10 +313,10 @@
       200,
       200
      ],
-     "rest": 2074,
+     "rest": 2050,
      "entryFaults": 0,
      "pagesChecked": 3,
-     "damage": 1.24803102088243,
+     "damage": 1.2485804171985468,
      "putBack": 0,
      "level": [
       150,
@@ -332,7 +332,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 6774,
+   "ms": 4648,
    "memory": 164418661,
    "result": {
     "output": 169772,
@@ -342,11 +342,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 119,
-      "find": 4,
-      "write": 65,
-      "structure": 116,
-      "render": 617
+      "read": 31,
+      "find": 2,
+      "write": 47,
+      "structure": 82,
+      "render": 733
      },
      "facts": {
       "pages": 1,
@@ -365,10 +365,10 @@
      "dpi": [
       220
      ],
-     "rest": 1190,
+     "rest": 1180,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 1.0823528984611002,
+     "damage": 1.0788025553381757,
      "putBack": 0,
      "level": [
       150,
@@ -384,7 +384,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 6469,
+   "ms": 4508,
    "memory": 158570065,
    "result": {
     "output": 153229,
@@ -394,11 +394,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 53,
-      "find": 4,
-      "write": 63,
-      "structure": 102,
-      "render": 587
+      "read": 51,
+      "find": 3,
+      "write": 56,
+      "structure": 68,
+      "render": 603
      },
      "facts": {
       "pages": 1,
@@ -417,10 +417,10 @@
      "dpi": [
       220
      ],
-     "rest": 1201,
+     "rest": 1191,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 1.199545421535415,
+     "damage": 1.195967633051846,
      "putBack": 0,
      "level": [
       150,
@@ -436,7 +436,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 14900,
+   "ms": 9400,
    "memory": 175547421,
    "result": {
     "output": 143214,
@@ -446,11 +446,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 136,
-      "find": 10,
-      "write": 93,
-      "structure": 177,
-      "render": 862
+      "read": 53,
+      "find": 12,
+      "write": 95,
+      "structure": 78,
+      "render": 1206
      },
      "facts": {
       "pages": 2,
@@ -470,10 +470,10 @@
       300,
       300
      ],
-     "rest": 1657,
+     "rest": 1638,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 2.4311056812985825,
+     "damage": 2.4239788766706396,
      "putBack": 0,
      "level": [
       120,
@@ -489,7 +489,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 7608,
+   "ms": 5158,
    "memory": 167408787,
    "result": {
     "output": 125181,
@@ -499,11 +499,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 106,
-      "find": 8,
-      "write": 88,
-      "structure": 144,
-      "render": 510
+      "read": 56,
+      "find": 4,
+      "write": 58,
+      "structure": 70,
+      "render": 752
      },
      "facts": {
       "pages": 1,
@@ -522,10 +522,10 @@
      "dpi": [
       300
      ],
-     "rest": 1186,
+     "rest": 1174,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 2.1485354732135495,
+     "damage": 2.1466246149002677,
      "putBack": 0,
      "level": [
       120,
@@ -541,7 +541,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 12866,
+   "ms": 7947,
    "memory": 204336490,
    "result": {
     "output": 166052,
@@ -551,11 +551,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 101,
-      "find": 32,
-      "write": 121,
-      "structure": 154,
-      "render": 1006
+      "read": 55,
+      "find": 12,
+      "write": 68,
+      "structure": 101,
+      "render": 1417
      },
      "facts": {
       "pages": 2,
@@ -575,10 +575,10 @@
       337,
       337
      ],
-     "rest": 1638,
+     "rest": 1616,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 3.1449546781653135,
+     "damage": 3.1406197294744653,
      "putBack": 0,
      "level": [
       100,
@@ -594,7 +594,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 12872,
+   "ms": 8770,
    "memory": 223049545,
    "result": {
     "output": 150757,
@@ -604,11 +604,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 110,
-      "find": 11,
-      "write": 94,
-      "structure": 159,
-      "render": 917
+      "read": 41,
+      "find": 7,
+      "write": 71,
+      "structure": 84,
+      "render": 1633
      },
      "facts": {
       "pages": 2,
@@ -628,10 +628,10 @@
       337,
       386
      ],
-     "rest": 1650,
+     "rest": 1628,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 1.512398735636061,
+     "damage": 1.5047305894743155,
      "putBack": 0,
      "level": [
       150,
@@ -647,7 +647,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 11239,
+   "ms": 7576,
    "memory": 200997881,
    "result": {
     "output": 157595,
@@ -657,11 +657,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 85,
-      "find": 19,
-      "write": 62,
-      "structure": 131,
-      "render": 801
+      "read": 52,
+      "find": 7,
+      "write": 65,
+      "structure": 89,
+      "render": 1253
      },
      "facts": {
       "pages": 2,
@@ -681,10 +681,10 @@
       337,
       251
      ],
-     "rest": 1635,
+     "rest": 1613,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 2.129691001971411,
+     "damage": 2.1237980859325223,
      "putBack": 0,
      "level": [
       120,
@@ -700,7 +700,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 9570,
+   "ms": 6540,
    "memory": 206395018,
    "result": {
     "output": 170030,
@@ -710,11 +710,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 70,
-      "find": 10,
-      "write": 72,
-      "structure": 116,
-      "render": 694
+      "read": 40,
+      "find": 8,
+      "write": 64,
+      "structure": 89,
+      "render": 1298
      },
      "facts": {
       "pages": 1,
@@ -733,10 +733,10 @@
      "dpi": [
       416
      ],
-     "rest": 1192,
+     "rest": 1180,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 1.170462850525085,
+     "damage": 1.1610549624457487,
      "putBack": 0,
      "level": [
       150,
@@ -752,7 +752,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 14437,
+   "ms": 10219,
    "memory": 188826743,
    "result": {
     "output": 143134,
@@ -762,11 +762,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 114,
-      "find": 32,
-      "write": 116,
-      "structure": 143,
-      "render": 982
+      "read": 58,
+      "find": 14,
+      "write": 95,
+      "structure": 103,
+      "render": 1594
      },
      "facts": {
       "pages": 2,
@@ -786,10 +786,10 @@
       337,
       430
      ],
-     "rest": 1657,
+     "rest": 1638,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 2.3803898736573044,
+     "damage": 2.373024021415668,
      "putBack": 0,
      "level": [
       120,
@@ -805,7 +805,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 7609,
+   "ms": 4800,
    "memory": 169129960,
    "result": {
     "output": 174567,
@@ -815,11 +815,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 124,
-      "find": 21,
-      "write": 90,
-      "structure": 148,
-      "render": 642
+      "read": 45,
+      "find": 12,
+      "write": 100,
+      "structure": 78,
+      "render": 824
      },
      "facts": {
       "pages": 1,
@@ -838,10 +838,10 @@
      "dpi": [
       337
      ],
-     "rest": 1199,
+     "rest": 1187,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 2.9939193361292884,
+     "damage": 2.99336628231652,
      "putBack": 0,
      "level": [
       120,
@@ -857,7 +857,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 17012,
+   "ms": 11084,
    "memory": 208099592,
    "result": {
     "output": 186171,
@@ -867,11 +867,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 76,
-      "find": 10,
-      "write": 78,
-      "structure": 109,
-      "render": 1331
+      "read": 37,
+      "find": 7,
+      "write": 73,
+      "structure": 84,
+      "render": 1984
      },
      "facts": {
       "pages": 3,
@@ -892,10 +892,10 @@
       337,
       337
      ],
-     "rest": 2077,
+     "rest": 2050,
      "entryFaults": 0,
      "pagesChecked": 3,
-     "damage": 1.3114954370826788,
+     "damage": 1.2987374752471197,
      "putBack": 0,
      "level": [
       150,
@@ -911,7 +911,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 10603,
+   "ms": 7131,
    "memory": 218027576,
    "result": {
     "output": 152430,
@@ -921,11 +921,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 119,
-      "find": 13,
-      "write": 110,
-      "structure": 131,
-      "render": 833
+      "read": 78,
+      "find": 8,
+      "write": 77,
+      "structure": 97,
+      "render": 1418
      },
      "facts": {
       "pages": 1,
@@ -944,10 +944,10 @@
      "dpi": [
       497
      ],
-     "rest": 1203,
+     "rest": 1191,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 1.3537490896667976,
+     "damage": 1.3476444872676092,
      "putBack": 0,
      "level": [
       150,
@@ -963,7 +963,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 9199,
+   "ms": 6169,
    "memory": 196753562,
    "result": {
     "output": 125158,
@@ -973,11 +973,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 72,
-      "find": 15,
-      "write": 78,
-      "structure": 140,
-      "render": 625
+      "read": 58,
+      "find": 12,
+      "write": 79,
+      "structure": 97,
+      "render": 1192
      },
      "facts": {
       "pages": 1,
@@ -996,10 +996,10 @@
      "dpi": [
       413
      ],
-     "rest": 1186,
+     "rest": 1174,
      "entryFaults": 0,
      "pagesChecked": 1,
-     "damage": 2.161152759975114,
+     "damage": 2.1548458148747818,
      "putBack": 0,
      "level": [
       120,
@@ -1015,7 +1015,7 @@
     "mode": "limit",
     "limitBytes": 200000
    },
-   "ms": 11288,
+   "ms": 7043,
    "memory": 228168145,
    "result": {
     "output": 148381,
@@ -1025,11 +1025,11 @@
     "badge": "Visible quality loss",
     "detail": {
      "time": {
-      "read": 123,
-      "find": 27,
-      "write": 109,
-      "structure": 137,
-      "render": 939
+      "read": 63,
+      "find": 11,
+      "write": 82,
+      "structure": 92,
+      "render": 1179
      },
      "facts": {
       "pages": 2,
@@ -1049,10 +1049,10 @@
       389,
       266
      ],
-     "rest": 1629,
+     "rest": 1608,
      "entryFaults": 0,
      "pagesChecked": 2,
-     "damage": 3.708415928171642,
+     "damage": 3.706968728520228,
      "putBack": 0,
      "level": [
       100,
