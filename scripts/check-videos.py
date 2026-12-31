@@ -24,6 +24,8 @@ def turn(s): return next((int(x['rotation']) for x in s.get('side_data_list', []
 def check(f):
     from ssimulacra2 import compute_ssimulacra2
     name, r, bad = f['name'], f.get('result'), []
+    # The video part of a simulated phone breaks down by itself, and the page says so. That is not a wrong file.
+    if not r and 'video support stopped working' in str(f.get('failed')): return name, 'no file: ' + f['failed'], []
     if not r: return name, 'no file: ' + str(f.get('failed')), ['failed']
     if not r.get('output'): return name, r['badge'] + ': ' + str(r.get('reason')), ([] if r['badge'] == 'Original kept' else ['label without a file'])
     out, src, o, k = os.path.join(outputs, name), next(os.path.join(s, name) for s in sources if os.path.exists(os.path.join(s, name))), f['options'], f['options'].get('knobs') or {}

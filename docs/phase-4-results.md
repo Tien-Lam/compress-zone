@@ -37,7 +37,7 @@ After those runs, two things were changed that were not measured there again: wh
 
 - **Only the picture is made again.** Everything else in an MP4 or MOV is copied as it stands by a writer of our own. So sound, subtitles, chapters, dates and tags cannot be lost because a library does not know them. WebM files, and MP4 files stored in many small parts, are written from scratch, and parts that would be lost keep the original or are listed.
 - **Every finished file is read again.** The number of frames, tracks, languages, length, rotation, shape, date, location and camera name must match, and the picture is scored again.
-- **Large files go to the browser's private storage,** not to memory. They are removed when the row is removed, when a job stops, and at the next start after a crash.
+- **Large files go to the browser's private storage,** not to memory. Results under 50 MB (30 MB on a phone) stay in memory. Stored ones are removed when the row is removed, when a job stops, and at the next start after a crash.
 - **Under a size limit,** the app looks for the picture size that looks best, and makes the file once more when room is left.
 
 ## What was found and fixed
