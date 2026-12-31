@@ -1,32 +1,49 @@
 import { settings } from '../settings.ts';
 import { same } from './bytes.ts';
+import { KNOWN, unpack, type Packing } from './unpack.ts';
 
 /** qpdf's JSON form of a PDF: names as "/Name", references as "4 0 R", text as "u:..." and bytes as "b:...". */
 export type Value = null | boolean | number | string | Value[] | { [k: string]: Value };
 export type Dict = { [k: string]: Value };
 export interface PdfObject { value?: Value; stream?: { dict: Dict; datafile?: string } }
-/** A stream as the file stores it: its size there, and how it is packed. */
-export interface Stored { length: number; filter: Value | undefined; parms: Value | undefined }
-export interface Doc { version: string; maxId: number; objects: Map<string, PdfObject>; trailer: Dict; data(ref: string): Uint8Array | undefined; stored?: Map<string, Stored> }
+/** How the file packs a stream that is shown unpacked. */
+export interface Stored { filter: Value | undefined; parms: Value | undefined }
+export interface Doc { version: string; maxId: number; objects: Map<string, PdfObject>; trailer: Dict; data(ref: string): Uint8Array | undefined; /** Bytes a stream takes in the file. */ size?(ref: string): number; stored?: Map<string, Stored>; broken?: Set<string> }
 
 const REF = /^\d+ \d+ R$/;
 export const isRef = (v: Value | undefined): v is string => typeof v === 'string' && REF.test(v);
 export const isDict = (v: Value | undefined): v is Dict => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-export function readDoc(json: string, file: (name: string) => Uint8Array): Doc {
-  const [head, body] = (JSON.parse(json) as { qpdf: [{ pdfversion: string; maxobjectid: number }, Record<string, PdfObject>] }).qpdf, objects = new Map<string, PdfObject>();
+/**
+ * Reads qpdf's JSON, in which every stream is as the file has it. Streams packed in ways that lose nothing are shown unpacked: their
+ * dictionary without the packing, and their data unpacked each time it is asked for, because all of it at once can be far too much.
+ * One that cannot be unpacked is noted in `broken` the first time someone asks, and its data is then as the file has it.
+ */
+export function readDoc(json: string, file: (name: string) => Uint8Array, size = (name: string) => file(name).length): Doc {
+  const [head, body] = (JSON.parse(json) as { qpdf: [{ pdfversion: string; maxobjectid: number }, Record<string, PdfObject>] }).qpdf, objects = new Map<string, PdfObject>(), stored = new Map<string, Stored>(), steps = new Map<string, Packing[]>(), broken = new Set<string>();
   for (const [k, o] of Object.entries(body)) if (k.startsWith('obj:')) objects.set(k.slice(4), o);
-  return { version: head.pdfversion, maxId: head.maxobjectid, objects, trailer: (body.trailer as PdfObject).value as Dict,
-    data: (ref) => { const name = objects.get(ref)?.stream?.datafile; return name === undefined ? undefined : file(name); } };
-}
-/** How each stream is stored, from a second reading in which nothing is unpacked. */
-export function readStored(json: string): Map<string, Stored> {
-  const out = new Map<string, Stored>(), objects = (JSON.parse(json) as { qpdf: [unknown, Record<string, PdfObject>] }).qpdf[1];
-  for (const [k, o] of Object.entries(objects)) if (o.stream) {
-    // The length may be kept in an object of its own.
-    const d = o.stream.dict, n = d['/Length'], length = Number(isRef(n) ? objects[`obj:${n}`]?.value : n); if (length >= 0) out.set(k.slice(4), { length, filter: d['/Filter'], parms: d['/DecodeParms'] });
+  const recent = new Map<string, Uint8Array>(); let kept = 0;
+  const doc: Doc = { size: (ref) => { const name = objects.get(ref)?.stream?.datafile; return name === undefined ? 0 : size(name); }, version: head.pdfversion, maxId: head.maxobjectid, objects, stored, broken, trailer: (body.trailer as PdfObject).value as Dict,
+    data: (ref) => {
+      const name = objects.get(ref)?.stream?.datafile, had = recent.get(ref); if (name === undefined) return; if (had) return had;
+      let d = file(name); const how = steps.get(ref); if (!how) return d;
+      try { d = unpack(d, how, settings.pdf.maxStreamBytes); } catch { broken.add(ref); steps.delete(ref); return d; }
+      if (d.length < 1e6) { if ((kept += d.length) > 30e6) { recent.clear(); kept = d.length; } recent.set(ref, d); } return d;
+    } };
+  for (const [ref, { stream }] of objects) if (stream?.datafile !== undefined) {
+    const { '/Filter': filter, '/DecodeParms': parms, ...rest } = stream.dict, names = list(doc, filter).map((f) => String(get(doc, f))), more = list(doc, parms).map((p) => dict(doc, p));
+    if (!names.every((f) => KNOWN.has(f))) continue;
+    stored.set(ref, { filter, parms }); if (!names.length) continue;
+    steps.set(ref, names.map((f, i) => step(doc, f, more[i] ?? {}))); stream.dict = rest;
   }
-  return out;
+  return doc;
+}
+const step = (doc: Doc, filter: string, p: Dict): Packing => { const v = (k: string, usual: number) => Number(get(doc, p[k]) ?? usual); return { filter, predictor: v('/Predictor', 1), colors: v('/Colors', 1), bits: v('/BitsPerComponent', 8), columns: v('/Columns', 1), early: v('/EarlyChange', 1) !== 0 }; };
+/** The JPEG file inside a picture, taken out of any packing around it, and the settings that go with it. Nothing when it is not a JPEG or its packing is damaged. */
+export function jpegInside(doc: Doc, ref: string): { data: Uint8Array; parms?: Value } | undefined {
+  const d = doc.objects.get(ref)?.stream?.dict ?? {}, filters = list(doc, d['/Filter']).map((f) => String(get(doc, f))), parms = list(doc, d['/DecodeParms']), data = doc.data(ref);
+  if (!data || !['/DCTDecode', '/DCT'].includes(filters.at(-1) ?? '') || !filters.slice(0, -1).every((f) => KNOWN.has(f))) return;
+  try { return { data: unpack(data, filters.slice(0, -1).map((f, i) => step(doc, f, dict(doc, parms[i]))), settings.pdf.maxStreamBytes), parms: parms.length === filters.length ? get(doc, parms.at(-1)) ?? undefined : undefined }; } catch { return; }
 }
 /** Follows references until something solid. */
 export function get(doc: Doc, v: Value | undefined): Value | undefined {
@@ -155,9 +172,9 @@ export function compareDocs(a: Doc, b: Doc, changed: Map<string, Allowed>): { di
       if (!ox && !oy) continue;
       if (!ox?.stream !== !oy?.stream) { note(at, 'one side is a stream'); continue; }
       if (ox?.stream && oy?.stream) {
-        const may = changed.get(x), skip = may ? new Set([...LAYOUT, ...may.keys]) : LAYOUT, strip = (d: Dict) => Object.fromEntries(Object.entries(d).filter(([k]) => !skip.has(k)));
+        const p = a.data(x), q = b.data(y), may = changed.get(x), skip = may ? new Set([...LAYOUT, ...may.keys]) : LAYOUT, strip = (d: Dict) => Object.fromEntries(Object.entries(d).filter(([k]) => !skip.has(k)));
         if (may) moved.set(x, y); else if (/^\/(XRef|ObjStm)$/.test(String(ox.stream.dict['/Type']))) continue;
-        const p = a.data(x), q = b.data(y); if (!p || !q || !(may ? may.ok(p, q) : same(p, q))) note(at, 'stream data differs');
+        const packed = (d: Doc, r: string) => (d.broken?.has(r) ? JSON.stringify(d.stored?.get(r)) : ''); if (!p || !q || packed(a, x) !== packed(b, y) || !(may ? may.ok(p, q) : same(p, q))) note(at, 'stream data differs');
         queue.push([strip(ox.stream.dict), strip(oy.stream.dict), at]);
       } else queue.push([ox?.value, oy?.value, at]);
     } else if (isRef(y)) { const oy = b.objects.get(y); if (oy?.stream) note(at, 'a plain value became a stream'); else queue.push([x, oy?.value, at]); }

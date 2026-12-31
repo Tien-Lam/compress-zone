@@ -1,16 +1,16 @@
-import { unzlibSync } from 'fflate';
 import { same as equal } from '../core/bytes.ts';
 import { settings } from '../settings.ts';
 import { chooseCrops, shrink, type Pixels } from '../core/crops.ts';
 import { parseJpeg } from '../core/jpeg.ts';
-import { compareDocs, dict, dpi, get, isRef, list, pages, placements, summary, type Allowed, type Dict, type Doc, type Placement, type Value } from '../core/pdf.ts';
+import { compareDocs, dict, dpi, get, isRef, jpegInside, list, pages, placements, summary, type Allowed, type Dict, type Doc, type Placement, type Value } from '../core/pdf.ts';
 import { decodeJpeg, encodeWith, jpegEncoder, optimiseJpeg, searchQuality, subsampling } from './jpeg.ts';
 import { damage, drawBlocks, openForDrawing, Stuck, type Blocks, type Drawable } from './pdf-render.ts';
 import { NotLoaded } from './asset.ts';
 import { hold, release } from './meter.ts';
 import { fingerprint, Reference } from './pixels.ts';
 import { repack } from './pdf-repack.ts';
-import { openPdf, writePdf, type Change } from './qpdf.ts';
+import { openPdf, writePdf } from './qpdf.ts';
+import type { Change } from '../core/update.ts';
 import { finishLimit, grade, settle, startFor } from './settle.ts';
 import type { Job, Result } from './types.ts';
 
@@ -33,15 +33,11 @@ const components = (doc: Doc, d: Dict): number | undefined => { const cs = get(d
 
 /** The JPEG or raw pixels of an image, with outer filters undone. Undefined when this version leaves it alone. */
 function imageData(doc: Doc, ref: string): { kind: 'jpeg' | 'raw'; data: Uint8Array; size: number } | undefined {
-  const d = doc.objects.get(ref)!.stream!.dict, filters = list(doc, d['/Filter']).map((f) => get(doc, f)), parms = list(doc, d['/DecodeParms']); let data = doc.data(ref);
-  if (!data) return undefined;
-  if (!filters.length) return { kind: 'raw', data, size: Infinity };
-  if (filters.at(-1) !== '/DCTDecode') return undefined;
-  const size = data.length;
-  for (const [i, f] of filters.slice(0, -1).entries()) { if (f !== '/FlateDecode' || Number(dict(doc, parms[i])['/Predictor'] ?? 1) > 1) return undefined; data = unzlibSync(data); }
+  const data = doc.data(ref); if (!data || doc.broken?.has(ref)) return undefined;
+  if (!doc.objects.get(ref)!.stream!.dict['/Filter']) return { kind: 'raw', data, size: Infinity };
+  const jpeg = jpegInside(doc, ref);
   // Colours stored without the usual transform and without saying so in the JPEG would come out wrong.
-  if (Number(dict(doc, parms.at(-1))['/ColorTransform'] ?? 1) === 0) return undefined;
-  return { kind: 'jpeg', data, size };
+  return jpeg && Number(get(doc, dict(doc, jpeg.parms)['/ColorTransform']) ?? 1) !== 0 ? { kind: 'jpeg', data: jpeg.data, size: data.length } : undefined;
 }
 
 /** A colour mapping that maps every value to itself, which some programs write out although it is the usual one. */
@@ -128,15 +124,15 @@ export async function compressPdf(job: Job): Promise<Result> {
   const timed = async <T>(name: string, f: () => Promise<T>) => { const t = performance.now(); try { return await f(); } finally { time[name] = Math.round(performance.now() - t + (time[name] ?? 0)); } };
   if (bytes.length > settings.pdf.maxFileBytes) return { badge: 'Original kept', reason: 'This PDF is too large for this version', detail };
   progress('Reading the PDF');
-  const source = await timed('read', () => openPdf(bytes, options.password, true)), facts = summary(source.doc);
+  const source = await timed('read', () => openPdf(bytes, options.password)), facts = summary(source.doc);
   detail.facts = facts; if (source.messages.length) detail.warnings = source.messages.length;
   try {
     if (facts.signed) return { badge: 'Original kept', reason: 'This PDF is digitally signed, and any change would break the signature', detail };
     const skipped: Record<string, number> = {}, third = () => performance.now() > job.deadline - settings.pdf.limitMs / 3;
     progress('Packing what is there more tightly');
-    let tight = await timed('repack', async () => repack(source.doc, String(facts.pdfa), third)); detail.repacked = tight.counts;
+    const start = performance.now(); let tight = await timed('repack', async () => repack(source.doc, String(facts.pdfa), () => third() || performance.now() > start + settings.pdf.repackMs)); detail.repacked = tight.counts;
     // Everything from here on works with the document in which repeated parts are one. The written file is compared with the original.
-    const doc = tight.doc, where = new Map<string, Placement[]>(), sizes = new Map([...source.doc.stored ?? []].map(([ref, x]) => [ref, x.length])); for (const [ref, c] of tight.changes) if ('data' in c && c.data) sizes.set(ref, c.data.length);
+    const doc = tight.doc, where = new Map<string, Placement[]>(), sizes = new Map([...source.doc.objects.keys()].map((ref) => [ref, source.doc.size!(ref)])); for (const [ref, c] of tight.changes) if ('data' in c && c.data) sizes.set(ref, c.data.length);
     const found = await timed('find', async () => findPictures(doc, sizes, skipped, where));
     detail.skipped = skipped; detail.pictures = found.length; detail.megapixels = Math.round(found.reduce((n, p) => n + p.width * p.height, 0) / 1e5) / 10;
     detail.dpi = found.slice(0, 20).map((p) => Math.round(p.dpi));
@@ -157,6 +153,8 @@ export async function compressPdf(job: Job): Promise<Result> {
         for (const ref of pictures.keys()) {
           // A repeated picture may only be reachable by the name of its twin.
           const to = moved.get(ref) ?? [...tight.alias].flatMap(([twin, r]) => (r === ref && moved.has(twin) ? [moved.get(twin)!] : []))[0], d = to ? again.doc.objects.get(to)?.stream?.dict : undefined, data = to ? again.doc.data(to) : undefined;
+          // Nothing in the document leads to it, so it was left out.
+          if (!to && !made.has(ref)) continue;
           try { const i = parseJpeg(data!); if (i.width !== get(again.doc, d!['/Width']) || i.height !== get(again.doc, d!['/Height']) || i.components !== components(again.doc, d!) || i.bits !== get(again.doc, d!['/BitsPerComponent']) || get(again.doc, d!['/Filter']) !== '/DCTDecode' || d!['/DecodeParms']) wrong.push(ref); } catch { wrong.push(ref); }
         }
         return { differences, wrong };

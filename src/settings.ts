@@ -23,7 +23,7 @@ export const settings = {
   shrinkFilter: 'lanczos3' as const,
   pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB, minImageSaving: 0.05,
     /** Packing a part again must save this share of it. Parts larger than `maxRepackBytes` stay packed as they are. */
-    minRepack: 0.01, maxRepackBytes: 80 * MB, maxScanPixels: 80e6, maxRenderSide: 4096, compareDpi: 200, maxCompareSide: 3000, limitMs: 120_000,
+    minRepack: 0.01, maxRepackBytes: 80 * MB, maxScanPixels: 80e6, maxStreamBytes: 256 * MB, repackMs: 25_000, maxRenderSide: 4096, compareDpi: 200, maxCompareSide: 3000, limitMs: 120_000,
     /** How long one page may take to draw, or a file to open for drawing, before it is started afresh. */
     drawMs: 40_000,
     maxDrawingBytes: 50 * MB, maxFileBytes: 100 * MB, maxPixels: 100e6, maxPicturePixels: 25e6,

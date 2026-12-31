@@ -1,3 +1,4 @@
+import { zlibSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { bilevel, decodeFax, decodeJbig2, encodeJbig2 } from '../src/core/bilevel.ts';
 import { ascii, concat, view } from '../src/core/bytes.ts';
@@ -5,6 +6,7 @@ import { onlyTrimmed, trimFont } from '../src/core/font.ts';
 import type { Dict, Doc, PdfObject } from '../src/core/pdf.ts';
 import { decodePng, writePng } from '../src/core/png.ts';
 import { filterRows } from '../src/core/raster.ts';
+import { unpack } from '../src/core/unpack.ts';
 import { repack } from '../src/engines/pdf-repack.ts';
 
 const bytes = (n: number, seed = 1) => Uint8Array.from({ length: n }, () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >> 16) & 255);
@@ -57,7 +59,7 @@ describe('rows of a picture', () => {
 });
 
 describe('packing a PDF again', () => {
-  const make = (objects: Record<string, PdfObject>, data: Record<string, Uint8Array>, stored: Record<string, [number, string?]>): Doc => ({ version: '1.7', maxId: 20, objects: new Map(Object.entries(objects)), trailer: { '/Root': '1 0 R' }, data: (r) => data[r], stored: new Map(Object.entries(stored).map(([r, [length, filter]]) => [r, { length, filter, parms: undefined }])) });
+  const make = (objects: Record<string, PdfObject>, data: Record<string, Uint8Array>, size: Record<string, number>): Doc => ({ version: '1.7', maxId: 20, objects: new Map(Object.entries(objects)), trailer: { '/Root': '1 0 R' }, data: (r) => data[r], size: (r) => size[r] ?? 0, stored: new Map(Object.keys(size).map((r) => [r, { filter: '/FlateDecode', parms: undefined }])) });
   const picture = (more: Dict = {}): PdfObject => ({ stream: { dict: { '/Subtype': '/Image', '/Width': 40, '/Height': 50, '/BitsPerComponent': 8, '/ColorSpace': '/DeviceGray', ...more } } });
   it('keeps one copy of a picture and its mask, and points every page at it', () => {
     const d = bytes(2000), m = bytes(2000, 5), doc = make({ '1 0 R': { value: { '/A': '2 0 R', '/B': ['3 0 R'] } }, '2 0 R': picture({ '/SMask': '4 0 R' }), '3 0 R': picture({ '/SMask': '5 0 R' }), '4 0 R': picture(), '5 0 R': picture() }, { '2 0 R': d, '3 0 R': d.slice(), '4 0 R': m, '5 0 R': m.slice() }, {});
@@ -67,7 +69,19 @@ describe('packing a PDF again', () => {
     const d = bytes(2000), doc = make({ '1 0 R': { value: { '/A': '2 0 R', '/B': '3 0 R' } }, '2 0 R': picture(), '3 0 R': picture({ '/Intent': '/Perceptual' }) }, { '2 0 R': d, '3 0 R': d.slice() }, {}); expect(repack(doc, '', () => false).alias.size).toBe(0);
   });
   it('leaves fonts alone that a form may use for new text', () => {
-    const f = font({ ...usual, GPOS: bytes(5000, 7) }), objects: Record<string, PdfObject> = { '1 0 R': { value: { '/Type': '/Catalog' } }, '2 0 R': { value: { '/FontFile2': '3 0 R' } }, '3 0 R': { stream: { dict: { '/Length1': f.length } } }, '4 0 R': { value: { '/FontDescriptor': '2 0 R' } } }, run = () => repack(make(objects, { '3 0 R': f }, { '3 0 R': [f.length, '/FlateDecode'] }), '', () => false).counts.fonts;
+    const f = font({ ...usual, GPOS: bytes(5000, 7) }), objects: Record<string, PdfObject> = { '1 0 R': { value: { '/Type': '/Catalog' } }, '2 0 R': { value: { '/FontFile2': '3 0 R' } }, '3 0 R': { stream: { dict: { '/Length1': f.length } } }, '4 0 R': { value: { '/FontDescriptor': '2 0 R' } } }, run = () => repack(make(objects, { '3 0 R': f }, { '3 0 R': f.length }), '', () => false).counts.fonts;
     expect(run()).toBe(1); objects['1 0 R'] = { value: { '/AcroForm': { '/DR': { '/Font': { '/F1': '4 0 R' } } } } }; expect(run()).toBe(0);
+  });
+});
+
+describe('streams packed in older ways', () => {
+  const text = (t: string) => new TextEncoder().encode(t), how = (filter: string, more = {}) => [{ filter, predictor: 1, colors: 1, bits: 8, columns: 1, early: true, ...more }], get = (b: Uint8Array, filter: string, more = {}) => new TextDecoder().decode(unpack(b, how(filter, more), 1e6));
+  it('are read', () => {
+    expect(get(text('87cUR D]i,"\nEbo7~>'), '/ASCII85Decode')).toBe('Hello World'); expect(get(text('48 65 6C6c 6F>'), '/ASCIIHexDecode')).toBe('Hello'); expect(get(Uint8Array.of(1, 72, 101, 255, 108, 0, 111, 128), '/RunLengthDecode')).toBe('Hello');
+    expect([...unpack(Uint8Array.of(0x80, 0x0b, 0x60, 0x50, 0x22, 0x0c, 0x0c, 0x85, 0x01), how('/LZWDecode'), 1e6)]).toEqual([45, 45, 45, 45, 45, 65, 45, 45, 45, 66]); // the example in the PDF standard
+    expect([...unpack(zlibSync(Uint8Array.of(1, 5, 1, 1, 2, 1, 1, 1)), how('/FlateDecode', { predictor: 12, columns: 3 }), 1e6)]).toEqual([5, 6, 7, 6, 7, 8]);
+  });
+  it('are refused when they are cut short or unpack to far too much', () => {
+    const big = zlibSync(new Uint8Array(3e6)); expect(() => unpack(big, how('/FlateDecode'), 1e6)).toThrow('too much'); expect(() => unpack(zlibSync(bytes(5000)).subarray(0, 3000), how('/FlateDecode'), 1e6)).toThrow(); expect(() => unpack(text('4865'), how('/ASCIIHexDecode'), 1e6)).toThrow();
   });
 });
