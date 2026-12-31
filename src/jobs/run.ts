@@ -10,7 +10,14 @@ const notLoaded = new NotLoaded().message;
 /** What browsers say when a part of the page could not be fetched: offline, or the page was published again while open. */
 const loading = /dynamically imported module|importing a module script|failed to fetch|load failed|networkerror/i;
 
-export function runJob(file: File, options: Options, onProgress: (t: string) => void, limitMs?: number, stop?: AbortSignal): Promise<Outcome> {
+const pause = () => new Promise((ok) => setTimeout(ok, 300));
+/** Runs a job in a worker of its own. Loading a part can fail once for no lasting reason (Safari does it without a connection, although the part is stored), so that is tried again. */
+export async function runJob(file: File, options: Options, onProgress: (t: string) => void, limitMs?: number, stop?: AbortSignal): Promise<Outcome> {
+  const first = await runOnce(file, options, onProgress, limitMs, stop); if (!first.notLoaded || stop?.aborted) return first;
+  await pause(); if (stop?.aborted) return { ...first, failed: 'Stopped', stopped: true, notLoaded: undefined };
+  const again = await runOnce(file, options, onProgress, limitMs, stop); return { ...again, what: again.what ?? `second try, after ${first.what}` };
+}
+function runOnce(file: File, options: Options, onProgress: (t: string) => void, limitMs?: number, stop?: AbortSignal): Promise<Outcome> {
   return new Promise((resolve) => {
     const w = startWorker(workerUrl), base = { name: file.name, size: file.size, options }, began = performance.now(); let started = false;
     const tooLong = () => end({ failed: 'This took too long, so it was ended' }), whole = /^video\//.test(file.type) ? undefined : setTimeout(tooLong, settings.hardStop.jobMs); let silence = setTimeout(tooLong, settings.hardStop.silenceMs);
@@ -30,7 +37,8 @@ export function runJob(file: File, options: Options, onProgress: (t: string) => 
 }
 
 /** Looks at a file in a worker too, because the file may be damaged or made to cause trouble. */
-export function inspectFile(file: File, picture?: number): Promise<Facts & { picture?: ImageBitmap }> {
+export async function inspectFile(file: File, picture?: number): Promise<Facts & { picture?: ImageBitmap }> { const f = await inspectOnce(file, picture); if (!f.notLoaded) return f; await pause(); return inspectOnce(file, picture); }
+function inspectOnce(file: File, picture?: number): Promise<Facts & { picture?: ImageBitmap }> {
   return new Promise((resolve) => {
     const w = startWorker(workerUrl), none = (error: string): Facts => ({ name: file.name, size: file.size, claimed: file.type, kind: 'unknown', notes: [], error });
     const end = (f: Facts & { picture?: ImageBitmap }) => { clearTimeout(timer); w.terminate(); resolve(f); }, timer = setTimeout(() => end(none('Reading this file took too long')), settings.hardStop.inspectMs);

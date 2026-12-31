@@ -81,6 +81,7 @@ await Promise.all([
   part('without a connection', async () => {
     const s = await site(), p = await open(s.url); await p.locator('#offline button').click(); await p.waitForFunction(() => document.querySelector('#offline')!.textContent === 'Works offline'); await s.off();
     await p.reload(); ok('the app opens with the network gone', await p.isVisible('h1')); await add(p, [photo, shot, webp, gif]); await run(p); ok('and compresses every type', (await p.locator('[data-status=done]').count()) === 4, await said(p));
+    console.log('  ' + (await said(p)).replaceAll('\n', '\n  '));
     await p.click('input[value=limit]'); await run(p); ok('under a limit as well', (await p.locator('[data-status=done]').count()) === 4, await p.locator('.rows').textContent()); await p.click('input[value=exact]'); await run(p); ok('and without change', (await p.locator('[data-status=done]').count()) === 4, await said(p));
   }),
   part('engines that are missing, and new versions', async () => {
