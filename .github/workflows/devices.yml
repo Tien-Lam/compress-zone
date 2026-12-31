@@ -1,0 +1,49 @@
+# Runs the page in browsers and simulated phones that the other checks do not cover.
+# A simulated phone shows whether the page works there. It says nothing about a real phone's speed, memory or video encoder.
+name: Devices
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-t4eir8]
+    paths: [src/**, engines/**, public/**, scripts/anywhere.ts, .github/scripts/**, .github/workflows/devices.yml, package-lock.json]
+permissions:
+  contents: read
+concurrency: { group: devices-${{ github.ref }}, cancel-in-progress: true }
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: android-35, os: ubuntu-latest, run: '.github/scripts/android.sh 35 $FILES' }
+          - { name: android-36, os: ubuntu-latest, run: '.github/scripts/android.sh 36 $FILES' }
+          - { name: ios-simulator, os: macos-latest, run: '.github/scripts/ios.sh $FILES' }
+          - { name: mac-safari, os: macos-latest, run: 'node scripts/anywhere.ts mac-safari --device "Mac, Safari, GitHub runner" --keep out --open "open -a Safari URL" $FILES' }
+          - { name: mac-chrome, os: macos-latest, run: 'node scripts/anywhere.ts mac-chrome --device "Mac, Chrome, GitHub runner" --keep out --open "open -a \"Google Chrome\" URL --args --no-first-run --autoplay-policy=no-user-gesture-required" $FILES' }
+          - { name: windows-chrome, os: windows-latest, run: 'node scripts/anywhere.ts windows-chrome --device "Windows, Chrome, GitHub runner" --keep out --open "\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --headless=new --user-data-dir=$RUNNER_TEMP/chrome --autoplay-policy=no-user-gesture-required URL" $FILES' }
+          - { name: windows-firefox, os: windows-latest, run: 'mkdir -p $RUNNER_TEMP/ff; node scripts/anywhere.ts windows-firefox --device "Windows, Firefox, GitHub runner" --keep out --open "\"C:/Program Files/Mozilla Firefox/firefox.exe\" -headless -no-remote -profile $RUNNER_TEMP/ff URL" $FILES' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/fetch-testfiles.ts $(tr -d '\r' < .github/scripts/files.txt)
+      - name: Run the page
+        run: |
+          FILES=$(tr -d '\r' < .github/scripts/files.txt | sed 's|^|testfiles/large/|' | tr '\n' ' ')
+          ${{ matrix.run }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            results/phase-1/${{ matrix.name }}.json
+            out
+            screen.png
+            emulator.log
+          if-no-files-found: ignore

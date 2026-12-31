@@ -1,0 +1,109 @@
+/**
+ * Runs the built page in any browser that can open an address, without a driver: Safari, a phone simulator, an emulator.
+ * The page asks this server for one file after the other, compresses it, checks that this browser can open the result, and
+ * reports back. Everything stays on this computer. The page gets the same policy as the planned host sends.
+ *
+ * node scripts/anywhere.ts <output name> --device "its name" --open "command that opens an address" [options] files...
+ *   --open      URL in the command is replaced by the address. Without --open, the address is printed.
+ *   --keep dir  saves every compressed file     --limit bytes  uses a size limit     --ms n  time for one file (180000)
+ */
+import { spawn } from 'node:child_process';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { basename, extname, join, normalize } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const { values: v, positionals: [name, ...files] } = parseArgs({ allowPositionals: true, options: { device: { type: 'string', default: 'unnamed' }, open: { type: 'string' }, keep: { type: 'string' }, limit: { type: 'string' }, ms: { type: 'string', default: '180000' }, port: { type: 'string', default: '4190' } } });
+const root = join(import.meta.dirname, '..'), dist = join(root, 'dist'), url = `http://localhost:${v.port}/`, limitMs = Number(v.ms);
+const options = v.limit ? { mode: 'limit', limitBytes: Number(v.limit) } : { mode: 'recommended' };
+const headers = Object.fromEntries(readFileSync(join(dist, '_headers'), 'utf8').split('\n').filter((l) => /^\s+\S+: /.test(l)).map((l) => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
+const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.heic': 'image/heic', '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.mov': 'video/quicktime', '.webm': 'video/webm' };
+if (v.keep) mkdirSync(v.keep, { recursive: true });
+
+/** Runs inside the page. */
+const drive = async (limitMs: number, keep: boolean) => {
+  const t = (self as unknown as { testpage: { runJob(f: File, o: object, p: (s: string) => void, ms: number): Promise<{ failed?: string; result?: { output?: Blob | number; width?: number } }>; inspect(f: File): Promise<{ frames?: number }> } }).testpage;
+  const post = (path: string, body: BodyInit) => fetch(path, { method: 'POST', body });
+  const video = (b: Blob) => new Promise<string>((ok) => {
+    const e = document.createElement('video'); let last = 'nothing'; e.muted = true; e.playsInline = true; e.src = URL.createObjectURL(b); document.body.append(e);
+    const end = (s: string) => { e.remove(); URL.revokeObjectURL(e.src); ok(s); };
+    for (const n of ['loadedmetadata', 'loadeddata', 'playing']) e.addEventListener(n, () => { last = n; });
+    e.onerror = () => end(`BAD: ${e.error?.message || 'does not play'}`); e.onended = () => end(`plays to the end, ${e.videoWidth} x ${e.videoHeight}, ${e.duration.toFixed(2)} s`);
+    e.play().catch((x) => { if (last === 'nothing') end(`BAD: ${x}`); }); setTimeout(() => end(`${last === 'playing' ? 'plays' : 'BAD'}: last event was ${last} after 25 s, at ${e.currentTime.toFixed(1)} s`), 25_000);
+  });
+  const opens = async (b: Blob, frames?: number): Promise<string> => {
+    if (b.type.startsWith('video/')) return video(b);
+    if (b.type === 'image/gif' && 'ImageDecoder' in self) {
+      const d = new ImageDecoder({ data: await b.arrayBuffer(), type: b.type }); await d.tracks.ready; await d.completed; const n = d.tracks.selectedTrack!.frameCount;
+      for (let i = 0; i < n; i++) (await d.decode({ frameIndex: i })).image.close();
+      return `${n === frames ? '' : 'BAD: '}${n} of ${frames} frames decode`;
+    }
+    if (b.type.startsWith('image/')) { const i = await createImageBitmap(b), s = `opens, ${i.width} x ${i.height}${frames ? ', first frame only' : ''}`; i.close(); return s; }
+    return 'not checked here';
+  };
+  const encoders: string[] = [];
+  if ('VideoEncoder' in self) for (const [n, codec] of [['H.264', 'avc1.640028'], ['HEVC', 'hvc1.1.6.L123.B0'], ['VP9', 'vp09.00.40.08'], ['AV1', 'av01.0.08M.08']]) for (const hardwareAcceleration of ['prefer-hardware', 'prefer-software'] as const) {
+    if ((await VideoEncoder.isConfigSupported({ codec, width: 1920, height: 1080, bitrate: 8e6, framerate: 30, hardwareAcceleration }).catch(() => undefined))?.supported) encoders.push(`${n} (${hardwareAcceleration.slice(7)})`);
+  }
+  await post('/drive/hello', JSON.stringify({ browser: navigator.userAgent, cores: navigator.hardwareConcurrency, screen: `${screen.width} x ${screen.height} at ${devicePixelRatio}`, encoders }));
+  for (;;) {
+    const next = (await (await post('/drive/next', '')).json()) as { i: number; name: string; type: string; options: object } | null;
+    if (!next) { document.getElementById('status')!.textContent = 'Finished'; return; }
+    let report: Record<string, unknown>;
+    try {
+      const file = new File([await (await fetch(`/drive/file/${next.i}`)).blob()], next.name, { type: next.type }), facts = await t.inspect(file);
+      let last = 0;
+      const o = await t.runJob(file, next.options, (s) => { document.getElementById('status')!.textContent = `${next.name}: ${s}`; if (Date.now() - last > 2000) { last = Date.now(); void post('/drive/progress', s); } }, limitMs), out = o.result?.output as Blob | undefined;
+      const opened = out && (await opens(out, facts.frames).catch((e) => `BAD: ${e}`));
+      if (out && keep) await post(`/drive/output/${next.i}`, out);
+      if (o.result) o.result.output = out?.size;
+      report = { ...o, opened };
+    } catch (e) { report = { name: next.name, failed: `Page: ${e}` }; }
+    await post('/drive/report', JSON.stringify(report));
+  }
+};
+
+interface Report { name: string; size: number; ms?: number; memory?: number; failed?: string; opened?: string; result?: { output?: number; badge: string; reason?: string; score?: number; p10?: number; detail?: object } }
+const reports: Report[] = []; let current = -1, at = -1, heard = Date.now(), device: object | undefined, lastWord = 'opening the page', opened = 0;
+const add = (r: Report) => {
+  reports.push(r); current = -1; const x = r.result, out = x?.output ?? r.size;
+  console.log(`${r.failed || r.opened?.startsWith('BAD') ? 'BAD' : 'ok '} ${r.name.slice(0, 36).padEnd(36)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x!.badge}${x!.reason ? ` (${x!.reason})` : ''}  score ${x!.score?.toFixed(1) ?? '-'}${x!.p10 !== undefined ? `/${x!.p10.toFixed(1)}` : ''}  ${(r.ms! / 1000).toFixed(1)} s  ${(r.memory! / 1e6).toFixed(0)} MB${r.opened ? `  ${r.opened}` : ''}`}`);
+};
+/** The page was reloaded, or went silent, while it had a file: count that file as lost and go on with the next. */
+const lose = (why: string) => { if (current >= 0) add({ name: basename(files[current]), size: statSync(files[current]).size, failed: `${why}. Last heard: ${lastWord}` }); };
+let finish = (_: void) => {}; const finished = new Promise<void>((ok) => { finish = ok; });
+
+const server = createServer((q, a) => {
+  const path = decodeURIComponent(new URL(q.url!, url).pathname), chunks: Buffer[] = [];
+  q.on('data', (c) => chunks.push(c)); q.on('end', () => {
+    const body = Buffer.concat(chunks), send = (data: Buffer | string, type: string) => { a.writeHead(200, { ...headers, 'Content-Type': type, 'Cache-Control': 'no-store' }); a.end(data); };
+    if (path.startsWith('/drive')) heard = Date.now();
+    if (path === '/drive.js') return send(`(${drive})(${limitMs}, ${!!v.keep});`, types['.js']);
+    if (path === '/drive/hello') { lose('The page was reloaded, probably after running out of memory'); device ??= JSON.parse(body.toString()); if (opened++ === 0) console.log(JSON.stringify(device)); return send('', 'text/plain'); }
+    if (path === '/drive/next') { if (++at >= files.length) { send('null', types['.json']); return void setTimeout(finish, 300); } current = at; lastWord = 'start'; return send(JSON.stringify({ i: at, name: basename(files[at]), type: types[extname(files[at]).toLowerCase()] ?? '', options }), types['.json']); }
+    if (path.startsWith('/drive/file/')) return send(readFileSync(files[Number(path.slice(12))]), 'application/octet-stream');
+    if (path.startsWith('/drive/output/')) { writeFileSync(join(v.keep!, basename(files[Number(path.slice(14))])), body); return send('', 'text/plain'); }
+    if (path === '/drive/progress') { lastWord = body.toString(); return send('', 'text/plain'); }
+    if (path === '/drive/report') { const r = JSON.parse(body.toString()) as Report; r.size ??= statSync(files[at]).size; add(r); return send('', 'text/plain'); }
+    try {
+      const file = join(dist, normalize(path === '/' ? '/index.html' : path)); if (!file.startsWith(dist)) throw new Error('outside');
+      let data: Buffer | string = readFileSync(file); if (path === '/') data = data.toString().replace('</head>', '<script type="module" src="/drive.js"></script></head>');
+      send(data, types[extname(file)] ?? 'application/octet-stream');
+    } catch { a.writeHead(404); a.end(); }
+  });
+});
+await new Promise<void>((ok) => server.listen(Number(v.port), ok));
+const open = () => { if (!v.open) return void console.log(`Open ${url}`); const p = spawn(v.open.replaceAll('URL', url), { shell: true, stdio: ['ignore', 'ignore', 'inherit'], detached: process.platform !== 'win32' }); started.push(p.pid!); };
+const started: number[] = []; let retries = 0; open();
+const watch = setInterval(() => {
+  const patience = device ? limitMs + 45_000 : 90_000; if (Date.now() - heard < patience) return;
+  lose('The page stopped answering'); if (++retries > 3) { console.log(device ? 'Gave up on the page' : 'The page never opened'); return finish(); }
+  heard = Date.now(); open();
+}, 2000);
+await finished; clearInterval(watch); server.closeAllConnections(); server.close();
+for (const p of started) try { if (process.platform !== 'win32') process.kill(-p); else spawn('taskkill', ['/pid', String(p), '/t', '/f']); } catch { /* it has ended already */ }
+const bad = reports.filter((r) => r.failed || r.opened?.startsWith('BAD')).length;
+console.log(`${reports.length} of ${files.length} files done, ${bad} bad`);
+mkdirSync(join(root, 'results/phase-1'), { recursive: true });
+writeFileSync(join(root, 'results/phase-1', `${name}.json`), JSON.stringify({ measured: new Date().toISOString(), device: v.device, ...device, options, files: reports }, null, 1));
+process.exit(bad || reports.length < files.length ? 1 : 0);

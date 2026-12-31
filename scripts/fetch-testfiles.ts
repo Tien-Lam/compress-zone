@@ -1,6 +1,6 @@
 /**
  * Fetches the large test files into testfiles/large (not committed), at pinned commits, and checks every checksum.
- * Run: node scripts/fetch-testfiles.ts [folder]   for example "video", to fetch only that part
+ * Run: node scripts/fetch-testfiles.ts [start of a name...]   for example "video", to fetch only that part
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -14,7 +14,7 @@ const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')) a
 const good = (path: string, sha: string) => existsSync(path) && createHash('sha256').update(readFileSync(path)).digest('hex') === sha;
 
 for (const [name, { repo, commit }] of Object.entries(manifest.repositories)) {
-  const wanted = manifest.files.filter((f) => f.repo === name && f.file.startsWith(process.argv[2] ?? '') && !good(join(root, 'large', f.file), f.sha256));
+  const wanted = manifest.files.filter((f) => f.repo === name && (process.argv.length < 3 || process.argv.slice(2).some((p) => f.file.startsWith(p))) && !good(join(root, 'large', f.file), f.sha256));
   if (!wanted.length) continue;
   const dir = mkdtempSync(join(tmpdir(), 'testfiles-')), git = (...a: string[]) => execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'ignore', 'inherit'] });
   try {
