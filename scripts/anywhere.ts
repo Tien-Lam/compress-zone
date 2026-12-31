@@ -46,7 +46,26 @@ const drive = async (limitMs: number, keep: boolean) => {
   if ('VideoEncoder' in self) for (const [n, codec] of [['H.264', 'avc1.640028'], ['HEVC', 'hvc1.1.6.L123.B0'], ['VP9', 'vp09.00.40.08'], ['AV1', 'av01.0.08M.08']]) for (const hardwareAcceleration of ['prefer-hardware', 'prefer-software'] as const) {
     if ((await VideoEncoder.isConfigSupported({ codec, width: 1920, height: 1080, bitrate: 8e6, framerate: 30, hardwareAcceleration }).catch(() => undefined))?.supported) encoders.push(`${n} (${hardwareAcceleration.slice(7)})`);
   }
-  await post('/drive/hello', JSON.stringify({ browser: navigator.userAgent, cores: navigator.hardwareConcurrency, screen: `${screen.width} x ${screen.height} at ${devicePixelRatio}`, encoders }));
+  // The browser's own video support, with none of our code: 90 frames in and out again. If this fails, no page can compress video here.
+  const plainVideo = async (): Promise<string> => {
+    if (!('VideoEncoder' in self)) return 'missing';
+    const w = 1280, h = 720; let config: VideoEncoderConfig | undefined, fault = '', out = 0, chunks = 0;
+    for (const codec of ['avc1.640028', 'vp09.00.40.08']) { const c = { codec, width: w, height: h, bitrate: 4e6, framerate: 30 }; if (!config && (await VideoEncoder.isConfigSupported(c)).supported) config = c; }
+    if (!config) return 'no encoder';
+    const note = (where: string) => (e: Error) => { fault ||= `${where}: ${e.message}`; };
+    const dec = new VideoDecoder({ output: (f) => { out++; f.close(); }, error: note('decoder') });
+    const enc = new VideoEncoder({ output: (c, m) => { chunks++; if (fault) return; if (m?.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); }, error: note('encoder') });
+    const c = new OffscreenCanvas(w, h), x = c.getContext('2d', { willReadFrequently: true })!, began = performance.now();
+    const work = (async () => {
+      enc.configure(config!);
+      for (let i = 0; i < 90 && !fault; i++) { x.fillStyle = `hsl(${i * 4} 60% 50%)`; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.fillRect(i * 10, 200, 200, 200); const f = new VideoFrame(c, { timestamp: Math.round((i * 1e6) / 30) }); enc.encode(f, { keyFrame: i % 30 === 0 }); f.close(); while (enc.encodeQueueSize > 4 && !fault) await new Promise((r) => setTimeout(r, 1)); }
+      await enc.flush(); await dec.flush();
+    })().catch(note('call'));
+    await Promise.race([work, new Promise((r) => setTimeout(r, 30_000))]);
+    return !fault && out === 90 ? `works, ${((performance.now() - began) / 1000).toFixed(1)} s` : `FAILS: ${chunks} of 90 frames encoded, ${out} decoded, ${fault || 'then silence for 30 s'}`;
+  };
+  const plain = await plainVideo().catch((e) => `FAILS: ${e}`);
+  await post('/drive/hello', JSON.stringify({ browser: navigator.userAgent, cores: navigator.hardwareConcurrency, screen: `${screen.width} x ${screen.height} at ${devicePixelRatio}`, encoders, plainVideo: plain }));
   for (;;) {
     const next = (await (await post('/drive/next', '')).json()) as { i: number; name: string; type: string; options: object } | null;
     if (!next) { document.getElementById('status')!.textContent = 'Finished'; return; }
@@ -65,9 +84,9 @@ const drive = async (limitMs: number, keep: boolean) => {
 };
 
 interface Report { name: string; size: number; ms?: number; memory?: number; failed?: string; opened?: string; result?: { output?: number; badge: string; reason?: string; score?: number; p10?: number; detail?: object } }
-/** A browser without HEVC says so. That is the right answer, not a fault. */
-const refused = (r: Report) => /cannot read this video|not supported/i.test(r.failed ?? ''), isBad = (r: Report) => (!!r.failed && !refused(r)) || !!r.opened?.startsWith('BAD');
-const reports: Report[] = [], again = new Set<number>(); let page: string | undefined, current = -1, at = -1, heard = Date.now(), device: object | undefined, lastWord = 'opening the page', opened = 0;
+/** A browser without HEVC says so, and so does one whose own video support fails without our code. That is the right answer, not a fault. */
+const refused = (r: Report) => /cannot read this video|not supported/i.test(r.failed ?? '') || (device?.plainVideo?.startsWith('FAILS') && /video support stopped working/.test(r.failed ?? '')), isBad = (r: Report) => (!!r.failed && !refused(r)) || !!r.opened?.startsWith('BAD');
+const reports: Report[] = [], again = new Set<number>(); let page: string | undefined, current = -1, at = -1, heard = Date.now(), device: { plainVideo?: string } | undefined, lastWord = 'opening the page', opened = 0;
 const add = (r: Report) => {
   if (r.failed && !r.failed.includes('Last heard')) r.failed += `. Last heard: ${lastWord}`;
   reports.push(r); current = -1; const x = r.result, out = x?.output ?? r.size;
