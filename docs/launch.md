@@ -85,7 +85,7 @@ About ten minutes for each phone. Use your own files. They stay on the phone.
 5. Lock the phone during a video of a minute or more, then unlock it. The job should go on or say what happened.
 6. Press "Make available offline", turn on airplane mode, close the app and open it again. Compress one photo.
 7. **Android only, and only if `sharing` was turned on:** install the app. In the gallery, share two photos to Compress Zone. They should be in the list. Compress them, do not save, and share a third. Are the first results still there?
-8. Turn on the phone's screen reader (TalkBack or VoiceOver) and compress one photo with it.
+8. Turn on the phone's screen reader (TalkBack or VoiceOver) and compress one photo with it. Is each of the four options read with its name?
 9. Press "Report a problem", copy the details, and send them with anything that looked wrong.
 
 Also try one video of about 500 MB, and one PDF scan of about 20 MB on the Android phone. The plan asks for both.

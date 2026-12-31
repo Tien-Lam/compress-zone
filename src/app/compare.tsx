@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { drawPage } from '../jobs/run.ts';
 import { phone } from './device.ts';
 import { Dialog } from './dialog.tsx';
+import { replaced } from './offline.ts';
 import { isVideo } from './plan.ts';
 import type { Item } from './queue.ts';
 import { size, text } from './text.ts';
@@ -17,7 +18,7 @@ export function Compare({ item, close }: { item: Item; close(): void }) {
   useEffect(() => {
     let gone = false; const urls: string[] = [], show = (a: Blob, b: Blob) => { if (gone) return; urls.push(URL.createObjectURL(a), URL.createObjectURL(b)); setSrc(urls as [string, string]); }, stop = new AbortController();
     if (!pdf) show(item.file, out);
-    else { setSrc(undefined); setProblem(''); const draw = (f: Blob) => drawPage(f, page, item.outcome!.options.password, stop.signal); (phone ? draw(item.file).then(async (a) => [a, await draw(out)]) : Promise.all([draw(item.file), draw(out)])).then(([a, b]) => { if (!gone) setPages(a.pages); show(a.image, b.image); }, (e: Error) => { if (!gone) setProblem(`${e.message}.`); }); }
+    else { setSrc(undefined); setProblem(''); const draw = (f: Blob) => drawPage(f, page, item.outcome!.options.password, stop.signal); (phone ? draw(item.file).then(async (a) => [a, await draw(out)]) : Promise.all([draw(item.file), draw(out)])).then(([a, b]) => { if (!gone) setPages(a.pages); show(a.image, b.image); }, async (e: Error) => { const why = /^Could not load the compressor/.test(e.message) && (await replaced()) ? text.replaced : e.message; if (!gone) setProblem(`${why}.`); }); }
     return () => { gone = true; stop.abort(); urls.forEach((x) => URL.revokeObjectURL(x)); };
   }, [page]);
   /** The line stays put in the window while the picture scrolls under it. */

@@ -115,6 +115,7 @@ export const text = {
   added: (k: number) => `${n(k, 'file')} added`,
 
   offline: { get: (b: number) => `Make available offline (${size(b)})`, getting: (p: number) => `Downloading, ${p}%`, ready: 'Works offline', failed: 'The download stopped. Try again.', lost: (b: number) => `Part of the offline copy is missing. Download it (${size(b)})` },
+  replaced: 'Compress Zone was updated while this page was open. Save your finished files, then reload the page and add the others again',
   install: 'Install app', update: 'A new version is ready.', updateLoses: 'Updating empties this list, so save your files first.', updateNow: 'Update now',
   crashed: (what: string) => `This page closed while working on ${what}. It may have run out of memory. Try that file alone, or on a computer.`,
   source: 'Source code', licences: 'Licences', testPage: 'Test page', report: 'Report a problem',

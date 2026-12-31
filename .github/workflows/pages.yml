@@ -19,6 +19,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env: { PUBLISH: '1' }
+      - run: node scripts/keep-published.ts "$(node -p 'require("./site.json").url')"
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
   publish:

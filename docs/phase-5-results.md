@@ -8,7 +8,7 @@
 
 | Needed | State | Verdict |
 |---|---|---|
-| Both phones pass a full manual run | No phone has been tried. The list for phones was run on a MacBook in a window the size of a phone, see below | **Open** |
+| Both phones pass a full manual run | No phone has been tried. The list for phones was run on two simulated phones and in windows the size of a phone, see below | **Open** |
 | Published claims match the comparison results | Every number on the pages is read from `results/` when the site is built, and a test compares them with these documents. No page compares the app with another tool, or says it is the smallest, the best or the fastest | **Met** for the tools below |
 
 ## Comparison with other tools
@@ -87,6 +87,33 @@ Three things came out of it and the comparison:
 - **Videos filmed upright were described on their side,** as 1280 x 720. MP4 and MOV videos now say 720 x 1280, and photos that are stored turned are right too. A turned WebM is still described on its side.
 - **Large GIFs were cut short on slower computers.** The search for a smaller file stopped after 30 seconds, so one GIF saved 17% here and 69% on the MacBook. It may now take 90 seconds, and the app says before the start that a large animation can be slow, on phones also for smaller ones. Over the 12 test GIFs the middle saving went from 28% to **31%**, and the slowest took 59 seconds on 4 cores ([`gif.json`](../results/phase-5/gif.json)). That one GIF made the difference: the rest finish within the old limit when they run alone, as they did here.
 - **That GIF is no longer refused on phones.** It has 75 million pixels in all its frames, and the limit for phones was 60 million. The limit is now 80 million, and 4 million for a single frame. We counted 449 MB of memory for this GIF on a computer, which leaves out some of what the browser uses, so this is a careful try and not a measured limit. In Chrome set to the size of a phone it now finishes. Whether a real phone manages it is **untested**.
+
+## The list for phones, on simulated phones
+
+Run on the MacBook on 31 December 2026 with the live app and the public test files. **These are programs that imitate a phone, not phones.**
+
+| Step | Android 16 emulator, Chrome 133 | iPhone 17 simulator, iOS 27.3, Safari |
+|---|---|---|
+| Photos | 47% and 40% smaller | 47% and 40% smaller |
+| Screenshot | 39% smaller | 39% smaller |
+| GIF | 66% smaller | 69% smaller (the GIF that was refused before) |
+| PDF | 12% smaller | 21% smaller (another file) |
+| A video of 1 second | Once kept as it was, once "video support stopped working" | "Video support stopped working" |
+| Save | Works | Works |
+| Share | The share menu opened. Nothing was sent on | Works, into the photo library |
+| Limit of 200 KB, then Compare | 172 KB, opens | 200 KB, opens |
+| Remove location and camera data | Both gone. The date stays | Both gone. The date stays |
+| Lock during a video | **No result:** a video of 47 seconds stops without the lock too | Not tried, for the same reason |
+| Work without a connection | Works, also after closing Chrome | "Works offline" appeared. Not tried without a network |
+| Screen reader | TalkBack: add, compress, hear the result and save all work. The file was put in by a script, so the file picker was not tried | Not tried |
+| Report a problem | Opens and is read out. Copy was not pressed | Opens with the right details |
+
+**Only a real phone can show** whether video works at all, what a lock does to it, speed, heat and memory, the 500 MB video and the 20 MB scan, an iPhone without a connection, and what the iPhone's own camera hands over.
+
+Two things came out of it:
+
+- **A page that was open while a new version was published could not compress any more.** It asked for parts that were gone, and blamed the connection. The site now keeps the parts of earlier versions for a week (`scripts/keep-published.ts`), so such a page goes on working. If a part is missing all the same, the app says that it was updated. The engines whose file names never change are not kept. If one of those changes, an open page may still have to be reloaded. The same goes for pages that are open when the site moves to another address.
+- **TalkBack read the name of an option only after its state,** on the next swipe. That was seen once and could not be repeated. The page gives each option its full name, so nothing was changed. "Choose files" was read twice, as text and as the button, which does no harm. The option names are on the list for a real phone.
 
 ## What was built
 

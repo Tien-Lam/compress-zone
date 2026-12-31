@@ -23,6 +23,10 @@ export async function sharedFiles(): Promise<File[]> {
   const w = navigator.serviceWorker?.controller; if (!w) return [];
   return new Promise((ok) => { const c = new MessageChannel(), timer = setTimeout(() => ok([]), 10_000); c.port1.onmessage = ({ data }) => { clearTimeout(timer); ok(data.files); }; w.postMessage({ shared: share }, [c.port2]); });
 }
+/** Whether the site has a newer version than this page. sw.js always comes from the host, and lists the files of the newest. */
+export async function replaced(): Promise<boolean> {
+  try { const own = document.querySelector<HTMLScriptElement>('script[type=module][src]')!.src.split('/').pop()!, r = await fetch(`${import.meta.env.BASE_URL}sw.js`, { cache: 'no-cache', signal: AbortSignal.timeout(5000) }); return r.ok && !(await r.text()).includes(own); } catch { return false; }
+}
 /** Looks for a new version. Called when a part of the app is missing, which is what an old page sees after the site was published again. */
 export const lookForUpdate = () => void navigator.serviceWorker?.getRegistration(import.meta.env.BASE_URL).then((r) => r?.update()).catch(() => {});
 
