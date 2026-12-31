@@ -1,4 +1,5 @@
 import { settings } from '../settings.ts';
+import { loaded, NotLoaded } from './asset.ts';
 import { same } from '../core/bytes.ts';
 import { detect, type Kind } from '../core/inspect.ts';
 import { removePrivate } from '../core/private.ts';
@@ -6,14 +7,14 @@ import type { Job, Options, Result } from './types.ts';
 
 export const MIME: Partial<Record<Kind, string>> = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', pdf: 'application/pdf', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
 const engines: Partial<Record<Kind, () => Promise<(j: Job) => Promise<Result>>>> = {
-  jpeg: async () => (await import('./jpeg.ts')).compressJpeg,
-  png: async () => (await import('./png.ts')).compressPng,
-  webp: async () => (await import('./webp.ts')).compressWebp,
-  gif: async () => (await import('./gif.ts')).compressGif,
-  pdf: async () => (await import('./pdf.ts')).compressPdf,
-  mp4: async () => (await import('./video.ts')).compressVideo,
-  mov: async () => (await import('./video.ts')).compressVideo,
-  webm: async () => (await import('./video.ts')).compressVideo,
+  jpeg: async () => (await loaded(import('./jpeg.ts'))).compressJpeg,
+  png: async () => (await loaded(import('./png.ts'))).compressPng,
+  webp: async () => (await loaded(import('./webp.ts'))).compressWebp,
+  gif: async () => (await loaded(import('./gif.ts'))).compressGif,
+  pdf: async () => (await loaded(import('./pdf.ts'))).compressPdf,
+  mp4: async () => (await loaded(import('./video.ts'))).compressVideo,
+  mov: async () => (await loaded(import('./video.ts'))).compressVideo,
+  webm: async () => (await loaded(import('./video.ts'))).compressVideo,
 };
 const sizeOf = (r: Result) => (r.output instanceof Blob ? r.output.size : r.output?.length);
 
@@ -33,12 +34,12 @@ export async function compressFile(file: File, options: Options, began: number, 
   }
   let result: Result;
   try { result = await (await load())({ file, bytes, options, deadline: began + ms, progress }); }
-  catch (e) { if (!cleaned) throw e; result = { badge: 'Original kept', reason: (e as Error).message || String(e), detail: {} }; }
+  catch (e) { if (!cleaned || e instanceof NotLoaded) throw e; result = { badge: 'Original kept', reason: (e as Error).message || String(e), detail: {} }; }
   // Types that cannot be made any smaller than "No change" can still end up over the limit. The result says so.
   if ((sizeOf(result) ?? bytes.length) > limit && !result.missed) result = { ...result, reason: `Could not get under your limit${result.reason ? `. ${result.reason}` : ''}`, missed: true };
   if (cleaned) {
     const nothing = !result.output && bytes.length === file.size && same(bytes, new Uint8Array(await file.arrayBuffer()));
-    if (!nothing) result = { ...result, ...(result.output ? {} : { output: bytes, badge: 'No change' as const, missed: bytes.length > limit || undefined }), detail: { ...result.detail, removed: true, leftOut: [...((result.detail.leftOut as string[] | undefined) ?? []), ...cleaned.leftOut] } };
+    if (!nothing) result = { ...result, ...(result.output ? {} : { output: bytes, badge: 'No change' as const, missed: bytes.length > limit || undefined }), detail: { ...result.detail, leftOut: [...((result.detail.leftOut as string[] | undefined) ?? []), ...cleaned.leftOut] } };
   }
   return { ...result, output: result.output && new Blob([result.output], { type: MIME[kind] }) };
 }

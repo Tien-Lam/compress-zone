@@ -1,11 +1,11 @@
-import { asset } from './asset.ts';
+import { asset, loaded, NotLoaded } from './asset.ts';
 import decFactory from '@jsquash/jpeg/codec/dec/mozjpeg_dec.js';
 import decUrl from '@jsquash/jpeg/codec/dec/mozjpeg_dec.wasm?url';
 import encFactory from '@jsquash/jpeg/codec/enc/mozjpeg_enc.js';
 import encUrl from '@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm?url';
 import { defaultOptions } from '@jsquash/jpeg/meta.js';
 import { settings } from '../settings.ts';
-import { attachTrailer, parseJpeg, picturesResolve, withMetadata, withSmallMetadata, type JpegInfo } from '../core/jpeg.ts';
+import { attachTrailer, followers, parseJpeg, picturesResolve, withMetadata, withSmallMetadata, type JpegInfo } from '../core/jpeg.ts';
 import { chooseCrops, crop, shrink, type Pixels } from '../core/crops.ts';
 import { hold, release, start } from './meter.ts';
 import { fingerprint, Reference } from './pixels.ts';
@@ -16,7 +16,7 @@ interface Tran { HEAPU8: Uint8Array; _malloc(n: number): number; _free(p: number
 
 /** Re-codes the same picture data more tightly. `jpegtran -copy all`, plus whatever follows the main picture. */
 export async function optimiseJpeg(b: Uint8Array, info = parseJpeg(b), progressive = true): Promise<Uint8Array<ArrayBuffer>> {
-  const { default: factory } = await import(/* @vite-ignore */ asset('engines/jpegtran.js'));
+  const { default: factory } = await loaded(import(/* @vite-ignore */ asset('engines/jpegtran.js')));
   const { engine: t, stop } = await start<Tran>(factory, asset('engines/jpegtran.wasm')), p = t._malloc(info.end);
   t.HEAPU8.set(b.subarray(0, info.end), p);
   const code = t._jt_run(p, info.end, progressive ? 1 : 0); t._free(p);
@@ -77,7 +77,7 @@ export async function compressJpeg(job: Job): Promise<Result> {
   let exact: Uint8Array<ArrayBuffer> | undefined;
   const lossless = async () => {
     progress('Checking what can be saved without any change');
-    try { exact = await timed('exact', () => optimiseJpeg(bytes, info)); } catch (e) { detail.exactFailed = (e as Error).message; }
+    try { exact = await timed('exact', () => optimiseJpeg(bytes, info)); } catch (e) { if (e instanceof NotLoaded) throw e; detail.exactFailed = (e as Error).message; }
   };
 
   const custom = options.mode === 'custom', knobs = custom ? options.knobs ?? {} : {}, [width, height] = fit(info.width, info.height, knobs.longSide), reduced = width < info.width || height < info.height;
@@ -128,7 +128,7 @@ export async function compressJpeg(job: Job): Promise<Result> {
     if (score >= target && picturesResolve(full)) { 
       // The search areas count too: with a low quality chosen, they can sit on the other side of a label's edge.
       const worst = custom ? Math.min(score, found.score) : score;
-      const leftOut = slim ? ['previews and private camera data', ...(info.hdr ? ['the HDR layer'] : []), ...(info.motionPhoto ? ['the motion clip'] : [])] : undefined;
+      const leftOut = slim ? ['previews and private camera data', ...followers(info)] : undefined;
       best = { output: full, badge: custom ? grade(worst, reduced) : 'Looks the same', score: worst, width, height, detail: { reducedFrom: reduced ? `${info.width} x ${info.height}` : undefined, leftOut } }; break;
     }
   }
@@ -149,8 +149,8 @@ async function limitJpeg(job: Job, info: JpegInfo, source: Pixels, exact: Uint8A
   const shape = { grey: info.components === 1, subsample: 2, progressive: job.options.progressive }, enc = await jpegEncoder();
   const dress = (b: Uint8Array) => (slim ? withSmallMetadata(job.bytes, info, b) : attachTrailer(job.bytes, info, withMetadata(job.bytes, info, b)));
   const sample = encodeWith(enc, { data: new Uint8ClampedArray(64 * 4).fill(255), width: 8, height: 8 }, { ...shape, quality: 50 }), overhead = dress(sample).length - sample.length;
-  detail.overhead = overhead; if (slim) detail.leftOut = [`previews and private camera data (${everything - overhead} bytes)`, ...(info.hdr ? ['the HDR layer'] : []), ...(info.motionPhoto ? ['the motion clip'] : [])];
-  if (overhead > limit * 0.8) { enc.stop(); return { badge: 'Original kept', reason: 'The extra data in this file alone is over the limit', detail }; }
+  detail.overhead = overhead; if (slim) detail.leftOut = [`previews and private camera data (${everything - overhead} bytes)`, ...followers(info)];
+  if (overhead > limit * 0.8) { enc.stop(); return finishLimit(job.bytes.length, exact, undefined, detail); }
   const sizes: number[] = []; detail.sizes = sizes; let closest: Result | undefined;
   for (let scale = 1, next = 1; ; scale = next) {
     const w = Math.max(1, Math.round(source.width * scale)), h = Math.max(1, Math.round(source.height * scale));

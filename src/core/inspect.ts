@@ -12,6 +12,8 @@ export interface Facts {
   name: string; size: number; claimed: string; kind: Kind;
   width?: number; height?: number; codec?: string; hdr?: string; location?: boolean; camera?: string; date?: string;
   duration?: number; tracks?: Track[]; frames?: number; animated?: boolean; motionPhoto?: boolean; notes: string[]; error?: string;
+  /** The page could not start its own code to look at the file. */
+  notLoaded?: boolean;
 }
 
 /** Decides from the first bytes, never from the name. */
@@ -32,9 +34,9 @@ const camera = (make?: string, model?: string) => (model && make && !model.toLow
 
 /** What the test page shows about a file before any engine touches it. */
 export async function inspect(file: File): Promise<Facts> {
-  const src = fromBlob(file), head = await src.read(0, 1024), kind = detect(head);
-  const f: Facts = { name: file.name, size: file.size, claimed: file.type, kind, notes: [] };
+  const src = fromBlob(file), f: Facts = { name: file.name, size: file.size, claimed: file.type, kind: 'unknown', notes: [] };
   try {
+    const kind = f.kind = detect(await src.read(0, 1024).catch(() => { throw new Error('It may be a folder, or it was moved'); }));
     if (kind === 'mp4' || kind === 'mov') {
       const m = await readMovie(src);
       if (!m) throw new Error('No movie header found: the file is damaged or incomplete');

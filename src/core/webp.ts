@@ -13,7 +13,7 @@ export function parseWebp(b: Uint8Array): WebpInfo {
     const type = ascii(b, at, 4), n = d.getUint32(at + 4, true), p = at + 8;
     if (p + n > end) throw new Error('Damaged WebP');
     const data = b.subarray(p, p + n); chunks.push({ type, data }); at = p + n + (n & 1);
-    if (type === 'VP8X' && n >= 10) { info.animated = !!(data[0] & FLAG.ANIM); info.width = 1 + (data[4] | (data[5] << 8) | (data[6] << 16)); info.height = 1 + (data[7] | (data[8] << 8) | (data[9] << 16)); }
+    if (type === 'VP8X' && n >= 10) { info.animated = !!(data[0] & FLAG.ANIM); info.alpha = !!(data[0] & FLAG.ALPH); info.width = 1 + (data[4] | (data[5] << 8) | (data[6] << 16)); info.height = 1 + (data[7] | (data[8] << 8) | (data[9] << 16)); }
     if (type === 'VP8 ' && n >= 10) { info.width ||= (data[6] | (data[7] << 8)) & 0x3fff; info.height ||= (data[8] | (data[9] << 8)) & 0x3fff; }
     if (type === 'VP8L' && n >= 5) { const v = view(data).getUint32(1, true); info.lossless = true; info.alpha ||= !!((v >>> 28) & 1); info.width ||= (v & 0x3fff) + 1; info.height ||= ((v >>> 14) & 0x3fff) + 1; }
     if (type === 'ALPH') info.alpha = true;

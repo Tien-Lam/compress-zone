@@ -25,7 +25,7 @@ const NOT_IN_APP = /^(test\/|pdfjs\/|_headers$|sw\.js$|assets\/(test|pdf|qpdf|vi
 const offline = { name: 'offline', apply: 'build' as const, writeBundle(o: { dir?: string }, bundle: object) {
   const dir = o.dir!; if (!('index.html' in bundle)) return;
   const page = readFileSync(join(dir, 'index.html'), 'utf8'), files = walk(dir).map((f) => relative(dir, f).replaceAll('\\', '/')).filter((f) => !NOT_IN_APP.test(f));
-  const list = files.map((f) => { const data = readFileSync(join(dir, f)); return { path: f === 'index.html' ? '' : f + (engineVersions[f] ? `?${engineVersions[f]}` : ''), hash: hash(data), bytes: data.length, shell: f === 'index.html' || page.includes(f) || /\.(woff2|webmanifest)$|^icons\//.test(f) }; });
+  const list = files.map((f) => { const data = readFileSync(join(dir, f)); return { path: f === 'index.html' ? '' : f + (engineVersions[f] ? `?${engineVersions[f]}` : ''), hash: hash(data), bytes: data.length, shell: f === 'index.html' || page.includes(f) || /\.(woff2|webmanifest)$|^icons\/|^assets\/worker-/.test(f) }; });
   const code = readFileSync(join(root, 'src/app/sw.js'), 'utf8');
   writeFileSync(join(dir, 'sw.js'), `const APP = ${JSON.stringify({ version: hash(JSON.stringify(list) + code + policy).slice(0, 12), headers, files: list })};\n${code}`);
 } };

@@ -7,6 +7,7 @@
  */
 /* global APP */
 const STORE = 'compress-zone', scope = self.registration.scope, key = (f) => `${scope}__stored/${f.hash}`, WANTED = `${scope}__stored/wanted-offline`;
+const OURS = `${scope}__stored/files-${APP.version}`, LISTS = `${scope}__stored/files-`;
 const byPath = new Map(APP.files.map((f) => [f.path, f]));
 
 async function fetchFile(f) {
@@ -14,20 +15,29 @@ async function fetchFile(f) {
   if (!r.ok) throw new Error(`${r.status} for ${f.path}`);
   const data = await r.arrayBuffer(), sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].map((v) => v.toString(16).padStart(2, '0')).join('');
   if (!sum.startsWith(f.hash)) throw new Error(`${f.path} belongs to another version`);
-  // The host may not send the security headers, so they are added here.
-  return new Response(data, { headers: { 'Content-Type': r.headers.get('Content-Type') ?? 'application/octet-stream', ...APP.headers } });
+  return withHeaders(data, r);
 }
+/** The host may not send the security headers, so they are added here. Workers follow no other policy than the one sent with them. */
+const withHeaders = (body, r) => new Response(body, { status: r.status, headers: { 'Content-Type': r.headers.get('Content-Type') ?? 'application/octet-stream', ...APP.headers } });
 async function store(f) { const c = await caches.open(STORE), had = await c.match(key(f)); if (had) return had; const r = await fetchFile(f); await c.put(key(f), r.clone()); return r; }
 const missing = async () => { const c = await caches.open(STORE), out = []; for (const f of APP.files) if (!(await c.match(key(f)))) out.push(f); return out; };
 
 self.addEventListener('install', (e) => e.waitUntil((async () => {
+  await (await caches.open(STORE)).put(OURS, new Response(JSON.stringify({ at: Date.now(), files: APP.files })));
   await Promise.all(APP.files.filter((f) => f.shell).map(store));
   // Someone who asked for the offline copy keeps a complete one. If that fails now, the app says so and offers it again.
   if (await (await caches.open(STORE)).match(WANTED)) await Promise.all(APP.files.map(store)).catch(() => {});
 })()));
 
+/** Lists of files that are stored, newest first. */
+const lists = async (c) => { const out = []; for (const r of await c.keys()) if (r.url.startsWith(LISTS)) out.push({ url: r.url, ...(await (await c.match(r)).json()) }); return out.sort((a, b) => b.at - a.at); };
+/** A file of an earlier version, for a tab that has not been reloaded. */
+async function earlier(path) { const c = await caches.open(STORE); for (const l of await lists(c)) { const f = l.files.find((x) => x.path === path), had = f && (await c.match(key(f))); if (had) return had; } }
+const guarded = async (request) => { const r = await fetch(request); return request.destination === 'worker' && r.ok ? withHeaders(await r.arrayBuffer(), r) : r; };
+
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
-  const c = await caches.open(STORE), keep = new Set([WANTED, ...APP.files.map(key)]);
+  // The version before this one stays as well, because another tab may still be using it.
+  const c = await caches.open(STORE), before = (await lists(c)).find((l) => l.url !== OURS), keep = new Set([WANTED, OURS, ...APP.files.map(key), ...(before ? [before.url, ...before.files.map(key)] : [])]);
   for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
   await self.clients.claim();
 })()));
@@ -35,12 +45,16 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
 self.addEventListener('fetch', (e) => {
   const { request } = e; if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   const url = new URL(request.url), path = (url.origin + url.pathname).slice(scope.length), f = path === '' || path === 'index.html' ? byPath.get('') : byPath.get(path + url.search);
-  if (f) e.respondWith(store(f).catch(() => fetch(request)));
+  if (f) e.respondWith(store(f).catch(() => guarded(request)));
+  else if (/^(assets|engines)\//.test(path)) e.respondWith(earlier(path + url.search).then((had) => had ?? guarded(request)));
+  else if (request.destination === 'worker') e.respondWith(guarded(request));
 });
 
 self.addEventListener('message', (e) => {
   const say = (m) => e.ports[0]?.postMessage(m), sum = (l) => l.reduce((n, f) => n + f.bytes, 0);
   if (e.data === 'activate') return void self.skipWaiting();
+  // An empty page may switch to the new version by itself, but only when no other tab would be disturbed.
+  if (e.data === 'activate-if-alone') return void e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((all) => { const alone = all.length < 2; if (alone) void self.skipWaiting(); say({ alone }); }));
   e.waitUntil((async () => {
     if (e.data === 'download') {
       const c = await caches.open(STORE), left = await missing(), total = sum(left); let done = 0;

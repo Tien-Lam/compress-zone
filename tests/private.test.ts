@@ -4,7 +4,8 @@ import { readExif } from '../src/core/exif.ts';
 import { encodeGif, parseGif } from '../src/core/gif.ts';
 import { parseJpeg, picturesResolve } from '../src/core/jpeg.ts';
 import { buildPng, parsePng, writePng } from '../src/core/png.ts';
-import { plainExif, removePrivate } from '../src/core/private.ts';
+import { plainExif, plainProfile, removePrivate } from '../src/core/private.ts';
+import { readLimit } from '../src/app/plan.ts';
 import { buildWebp, dressWebp, parseWebp } from '../src/core/webp.ts';
 
 const text = (s: string) => new TextEncoder().encode(s), le16 = (v: number) => [v & 255, v >> 8], le32 = (v: number) => [v & 255, (v >> 8) & 255, (v >> 16) & 255, v >>> 24];
@@ -17,6 +18,11 @@ function exif(): Uint8Array {
   const gps = put([...le16(1), ...le16(2), ...le16(5), ...le32(3), ...le32(0), ...le32(0)]), lat = put([48, 1, 51, 1, 30, 1].flatMap(le32)); body.splice(gps - at + 10, 4, ...le32(lat)); add(0x8825, 4, 1, le32(gps));
   return new Uint8Array([0x49, 0x49, 42, 0, 8, 0, 0, 0, ...le16(6), ...entry, ...le32(0), ...body]);
 }
+/** A tiny colour profile with a monitor's name in it. */
+function profile(): Uint8Array {
+  const b = new Uint8Array(132 + 24 + 40), d = view(b); d.setUint32(0, b.length); b[8] = 2; b.set(text('mntrRGB XYZ '), 12); b.set(text('acsp'), 36); b.set(text('Secr'), 48); d.setUint32(128, 2);
+  b.set(text('rXYZ'), 132); d.setUint32(136, 156); d.setUint32(140, 20); b.set(text('mmod'), 144); d.setUint32(148, 176); d.setUint32(152, 20); b.set(text('XYZ '), 156); d.setUint32(164, 777); b.set(text('SecretSerial'), 176); return b;
+}
 const seg = (m: number, ...d: Uint8Array[]) => { const x = concat(d), n = x.length + 2; return concat([new Uint8Array([255, m, n >> 8, n & 255]), x]); };
 const frame = () => [seg(0xdb, new Uint8Array(65).fill(4)), seg(0xc0, new Uint8Array([8, 0, 16, 0, 16, 1, 1, 0x11, 0])), concat([seg(0xda, new Uint8Array([1, 1, 0, 0, 63, 0])), new Uint8Array([1, 2, 3])])];
 const jpeg = (...more: Uint8Array[]) => concat([new Uint8Array([255, 0xd8]), ...more, ...frame(), new Uint8Array([255, 0xd9])]);
@@ -28,6 +34,7 @@ describe('removing location and camera data', () => {
     expect(readExif(plainExif(exif())!)).toEqual({ location: false, orientation: 6, date: '2024:05:06 07:08:09' });
   });
   it('keeps the rotation when the rest of the block is damaged', () => { const e = exif(); expect(readExif(plainExif(e.subarray(0, 8 + 2 + 6 * 12))!).orientation).toBe(6); });
+  it('keeps the colours of a profile, not the name of the monitor', () => { const p = plainProfile(profile())!; expect(indexOf(p, 'Secr')).toBe(-1); expect(view(p).getUint32(0)).toBe(p.length); const at = indexOf(p, 'XYZ ', 200); expect(view(p).getUint32(at + 8)).toBe(777); expect(plainProfile(text('damaged'))).toBeUndefined(); });
   it('cleans a JPEG', () => {
     const b = jpeg(seg(0xe1, text('Exif\0\0'), exif()), seg(0xe1, text('http://ns.adobe.com/xap/1.0/\0<x exif:GPSLatitude="48,51N" photoshop:City="Paris"/>')), seg(0xed, text('Photoshop 3.0\0Paris')), seg(0xe5, text('Secret')), seg(0xfe, text('Secret'))), r = clean('jpeg', concat([b, text('Secret')]));
     const i = parseJpeg(r.bytes); expect(i.location).toBe(false); expect(i.exif?.orientation).toBe(6); expect(i.trailing).toBe(0); expect(i.segments.filter((s) => s.marker === 0xda)).toHaveLength(1);
@@ -50,8 +57,12 @@ describe('removing location and camera data', () => {
     expect(g.extras).toHaveLength(2); const after = parseGif(clean('gif', encodeGif(g)).bytes); expect(after).toMatchObject({ loops: 3, extras: [] }); expect(after.frames).toHaveLength(2);
   });
   it('cleans a WebP', () => {
-    const picture = { type: 'VP8L', data: new Uint8Array([0x2f, 3, 0xc0, 0, 0, 7]) }, b = buildWebp({ width: 4, height: 4, alpha: false }, [picture], [{ type: 'ICCP', data: text('profile') }, { type: 'EXIF', data: exif() }, { type: 'XMP ', data: text('Paris') }]);
+    const picture = { type: 'VP8L', data: new Uint8Array([0x2f, 3, 0xc0, 0, 0, 7]) }, b = buildWebp({ width: 4, height: 4, alpha: false }, [picture], [{ type: 'ICCP', data: profile() }, { type: 'EXIF', data: exif() }, { type: 'XMP ', data: text('Paris') }]);
     const i = parseWebp(clean('webp', b).bytes); expect(i.chunks.map((c) => c.type)).toEqual(['VP8X', 'ICCP', 'VP8L', 'EXIF']); expect(i).toMatchObject({ width: 4, height: 4, lossless: true });
     expect(parseWebp(dressWebp(parseWebp(b), buildWebp({ width: 4, height: 4, alpha: false }, [picture], []))).chunks.map((c) => c.type)).toEqual(['VP8X', 'ICCP', 'VP8L', 'EXIF', 'XMP ']);
   });
+});
+
+describe('typed limits', () => {
+  it('are read the way people write them', () => { for (const [t, v] of [['200', 200_000], ['1.5', 1500], ['1,5', 1500], ['1,000', 1_000_000], ['0,001', 1], ['500 KB', 500_000], ['2mb', 2e6], ['0', undefined], ['', undefined], ['-5', undefined], ['abc', undefined]] as const) expect(readLimit(t, 1000), t).toBe(v); });
 });

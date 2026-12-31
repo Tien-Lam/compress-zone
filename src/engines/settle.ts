@@ -19,7 +19,7 @@ export const fit = (width: number, height: number, side = Infinity): [number, nu
 export const startFor = (usual: number, target: number) => (target < 85 ? Math.round(usual - (85 - target) * 0.9) : usual);
 
 /** What a size limit ends with: a file that fits, or the smallest one that still looks acceptable, marked as over the limit. */
-export function finishLimit(original: number, exact: Uint8Array<ArrayBuffer> | undefined, closest: Result | undefined, detail: Record<string, unknown>): Result {
+export function finishLimit(original: number, exact: Uint8Array<ArrayBuffer> | undefined, closest: Result | undefined, { leftOut: _, ...detail }: Record<string, unknown>): Result {
   const size = (closest?.output as Uint8Array | undefined)?.length ?? Infinity;
   if (closest && !closest.missed) return closest;
   if (closest && size < Math.min(original, exact?.length ?? Infinity)) return { ...closest, reason: 'Could not get under your limit' };

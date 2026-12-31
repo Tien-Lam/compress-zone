@@ -15,11 +15,23 @@ export async function download(progress: (share: number) => void): Promise<Offli
   void navigator.storage?.persist?.().catch(() => {});
   return ask(await active(), 'download', (a) => { if (a.total) progress(a.done! / a.total); });
 }
-/** `onUpdate` gets a function that switches to the new version. */
-export async function register(onUpdate: (go: () => void) => void): Promise<boolean> {
+/** Looks for a new version. Called when a part of the app is missing, which is what an old page sees after the site was published again. */
+export const lookForUpdate = () => void navigator.serviceWorker?.getRegistration(import.meta.env.BASE_URL).then((r) => r?.update()).catch(() => {});
+
+/**
+ * Starts the service worker. `idle` says whether the page can be reloaded without losing anything. If it can, a new version
+ * takes over by itself. If not, `onUpdate` gets a function that switches to it.
+ */
+export async function register(idle: () => boolean, onUpdate: (go: () => void) => void): Promise<boolean> {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return false;
-  let going = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (going) location.reload(); });
-  const tell = (w: ServiceWorker | null) => { if (w && navigator.serviceWorker.controller) onUpdate(() => { going = true; w.postMessage('activate'); }); };
+  const reload = () => location.reload(); let going = false, had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) { had = true; return; } if (going || idle()) reload(); else onUpdate(reload); });
+  const tell = (w: ServiceWorker | null) => {
+    if (!w || !navigator.serviceWorker.controller) return;
+    // Another tab may have switched already. Then there is nothing left to wait for.
+    const go = () => { going = true; if (w.state === 'installed') w.postMessage('activate'); else reload(); }; if (!idle()) return onUpdate(go);
+    const c = new MessageChannel(); c.port1.onmessage = ({ data }) => { if (data.alone) going = true; else onUpdate(go); }; w.postMessage('activate-if-alone', [c.port2]);
+  };
   try {
     const r = await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL });
     tell(r.waiting); r.addEventListener('updatefound', () => { const w = r.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed') tell(w); }); });

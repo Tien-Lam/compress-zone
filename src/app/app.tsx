@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Facts } from '../core/inspect.ts';
 import { groupOf, readKnobs } from '../testpage/knobs.ts';
-import { canShare, ios, save, share } from './device.ts';
+import { canShare, ios, once, save, share } from './device.ts';
 import { Compare } from './compare.tsx';
 import { familyOf, type Family } from './plan.ts';
-import { add, closedDuring, list, remove, resultFile, start, stop, subscribe, type Item } from './queue.ts';
+import { add, closedDuring, list, lookAgain, remove, resultFile, start, stop, subscribe, type Item } from './queue.ts';
 import { Foot, Report } from './foot.tsx';
 import { register } from './offline.ts';
 import { Row } from './row.tsx';
@@ -18,7 +18,7 @@ const hasFiles = (e: DragEvent) => !!e.dataTransfer?.types.includes('Files');
 export function App() {
   const items = useItems(), [choice, setChoice] = useState<Choice>(readSettings), [over, setOver] = useState(false), [said, say] = useState(''), [problem, setProblem] = useState('');
   const [compared, setCompared] = useState<number>(), [reporting, setReporting] = useState(false), [zipping, setZipping] = useState(false), [update, setUpdate] = useState<{ go: () => void }>(), [online, setOnline] = useState(false);
-  const input = useRef<HTMLInputElement>(null), begin = useRef<HTMLButtonElement>(null);
+  const input = useRef<HTMLInputElement>(null), bar = useRef<HTMLDivElement>(null);
 
   const bring = (files: FileList | File[] | null | undefined) => { const f = [...(files ?? [])]; if (f.length) { add(f); say(text.added(f.length)); } };
   useEffect(() => {
@@ -31,7 +31,7 @@ export function App() {
     return () => off.forEach((f) => f());
   }, []);
   // With nothing on the page yet, a new version can take over without anyone noticing.
-  useEffect(() => { void register((go) => (list().length ? setUpdate({ go }) : go())).then(setOnline); }, []);
+  useEffect(() => { void register(() => !list().length, (go) => setUpdate({ go })).then(setOnline); }, []);
 
   const usable = items.filter((i) => i.facts && i.status !== 'refused'), fresh = usable.filter((i) => ['ready', 'stopped', 'failed'].includes(i.status)), busy = items.filter((i) => i.status === 'working' || i.status === 'waiting'), done = items.filter((i) => i.status === 'done');
   const kinds = [...new Set(usable.map((i) => i.facts!.kind))], target = fresh.length ? fresh : usable, looking = items.some((i) => i.status === 'looking');
@@ -52,6 +52,10 @@ export function App() {
   // The summary is read out by screen readers when a batch ends, and when files come in.
   const wasBusy = useRef(false); useEffect(() => { if (busy.length) { wasBusy.current = true; say(text.progress(done.length, done.length + busy.length)); } else if (wasBusy.current) { wasBusy.current = false; say(text.finished(saved, left)); } }, [busy.length, done.length]);
 
+  // A button that had the focus and is gone leaves it on the summary, never on a button that does something else.
+  const status = useRef<HTMLParagraphElement>(null), held = !!bar.current?.contains(document.activeElement);
+  useLayoutEffect(() => { if (held && !bar.current?.contains(document.activeElement) && items.length) status.current?.focus({ preventScroll: true }); }, [!busy.length]);
+
   const shown = compared === undefined ? undefined : items.find((i) => i.id === compared);
   return <>
     <header class={`zone${items.length ? ' pressed' : ''}${over ? ' over' : ''}`}>
@@ -65,21 +69,21 @@ export function App() {
     </header>
     <main class={items.length ? 'busy' : ''}>
       {closedDuring && !items.length && <p class="notice">{text.crashed(closedDuring)}</p>}
-      {update && <p class="notice">{text.update} <button class="link" onClick={update.go}>{text.updateNow}</button></p>}
+      {update && <p class="notice">{text.update} {items.length > 0 && text.updateLoses} <button class="link" onClick={update.go}>{text.updateNow}</button></p>}
       {ios && <p class="hint">{text.iosHint}</p>}
       <div class="bench" hidden={!items.length}>
         <Settings choice={choice} change={(c) => { setChoice(c); setProblem(''); }} kinds={kinds} />
         <section class="files" aria-label="Files">
-          <div class="bar">
-            {busy.length ? <button class="button plain" onClick={() => stop()}>{text.stopAll}</button>
-              : <button ref={begin} id="start" class="button" disabled={!target.length || looking} onClick={() => go(target)}>{looking ? text.looking : fresh.length || !usable.length ? text.start(target.length) : text.again(target.length)}</button>}
+          <div class="bar" ref={bar}>
+            {busy.length ? <button key="stop" class="button plain" onClick={once(() => stop())}>{text.stopAll}</button>
+              : <button key="start" id="start" class="button" disabled={!target.length || looking} onClick={once(() => go(target))}>{looking ? text.looking : fresh.length || !usable.length ? text.start(target.length) : text.again(target.length)}</button>}
             {results.length > 1 && !busy.length && <button class="button plain" id="save-all" disabled={zipping} onClick={saveAll}>{zipping ? text.zipping : text.saveAll(results.length)}</button>}
             {results.length > 1 && !busy.length && canShare(results) && <button class="button plain" onClick={() => share(results)}>{text.shareAll}</button>}
-            {!busy.length && <button class="link" id="clear" onClick={() => { remove(items.map((i) => i.id)); input.current?.focus(); }}>{text.clear}</button>}
+            {!busy.length && <button class="link" id="clear" onClick={once(() => { remove(items.map((i) => i.id)); input.current?.focus(); })}>{text.clear}</button>}
           </div>
-          <p class="status" role="status" id="status">{said}</p>
+          <p class="status" role="status" id="status" tabIndex={-1} ref={status}>{said}</p>
           {problem && <p class="problem" role="alert">{problem}</p>}
-          <ol class="rows">{items.map((i) => <Row key={i.id} item={i} limited={choice.mode === 'limit'} retry={() => go([i])} compare={() => setCompared(i.id)} />)}</ol>
+          <ol class="rows">{items.map((i) => <Row key={i.id} item={i} limited={choice.mode === 'limit'} cleaning={choice.removePrivate} retry={() => (i.facts ? go([i]) : lookAgain(i.id))} compare={() => setCompared(i.id)} />)}</ol>
         </section>
       </div>
     </main>

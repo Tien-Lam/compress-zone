@@ -11,6 +11,7 @@ const frames = (f: Facts) => (f.width ?? 0) * (f.height ?? 0) * (f.frames ?? 1);
 export function refusal(f: Facts, phone: boolean): string | undefined {
   const pixels = (f.width ?? 0) * (f.height ?? 0), mp = Math.round(pixels / 1e6);
   if (!f.size) return text.refused.empty;
+  if (f.kind === 'unknown' && f.error) return text.refused.damaged(f.error);
   if (!['jpeg', 'png', 'webp', 'gif'].includes(f.kind)) return text.refused.type(f.kind);
   if (f.error) return text.refused.damaged(f.error.replace(/\.$/, ''));
   if (f.kind === 'webp' && f.animated) return text.refused.animatedWebp;
@@ -40,4 +41,9 @@ export function distinct(names: string[]): string[] {
   const used = new Set<string>();
   return names.map((name) => { let out = name; for (let i = 2; used.has(out.toLowerCase()); i++) out = name.replace(/(\.[^.]*)?$/, (ext) => ` (${i})${ext}`); used.add(out.toLowerCase()); return out; });
 }
-export function readLimit(value: string, unit: number): number | undefined { const v = Number(value.trim().replace(',', '.')); return value.trim() && Number.isFinite(v) && v > 0 && v * unit >= 1 ? Math.floor(v * unit) : undefined; }
+/** Reads "200", "1.5", "1,5", "1,000" and "500 KB". A comma before exactly three digits separates thousands, unless a zero comes first. */
+export function readLimit(value: string, unit: number): number | undefined {
+  const m = /^(\d[\d.,]*|[.,]\d+)\s*([km])?b?$/i.exec(value.trim()); if (!m) return;
+  const v = Number(/^[1-9]\d{0,2}(,\d{3})+$/.test(m[1]) ? m[1].replaceAll(',', '') : m[1].replace(',', '.')), bytes = v * (m[2] ? (m[2].toLowerCase() === 'k' ? 1000 : 1e6) : unit);
+  return Number.isFinite(bytes) && bytes >= 1 ? Math.floor(bytes) : undefined;
+}

@@ -18,6 +18,9 @@ export interface JpegInfo {
   trailing: number; trailingIsPadding: boolean;
 }
 
+/** What is lost, in words, when only the main picture is kept. */
+export const followers = (i: JpegInfo): string[] => [...(i.hdr ? ['the HDR layer'] : []), ...(i.motionPhoto ? ['the motion clip'] : []), ...(!i.hdr && !i.motionPhoto && i.trailing && !i.trailingIsPadding ? [`extra pictures or data stored after the photo (${Math.max(1, Math.round(i.trailing / 1000))} KB)`] : [])];
+
 const STANDALONE = (m: number) => (m >= 0xd0 && m <= 0xd8) || m === 0x01;
 
 export function parseJpeg(b: Uint8Array): JpegInfo {
@@ -64,6 +67,8 @@ export function parseJpeg(b: Uint8Array): JpegInfo {
   if (!info.width) throw new Error('Damaged JPEG');
   const tail = b.subarray(end);
   if (indexOf(tail, 'MotionPhoto_Data') >= 0) info.motionPhoto = true;
+  // Apple names its HDR layer only inside that layer.
+  if (!info.hdr && info.pictures > 1 && indexOf(tail, 'aux:hdrgainmap') >= 0) info.hdr = 'gain map';
   return Object.assign(info, { segments, end, trailing: tail.length, trailingIsPadding: tail.every((v) => v === 0) || tail.every((v) => v === 0xff) });
 }
 

@@ -2,6 +2,7 @@ import type { Facts } from '../core/inspect.ts';
 import type { Options } from '../engines/types.ts';
 import { inspectFile, runJob, type Outcome } from '../jobs/run.ts';
 import { cores, phone } from './device.ts';
+import { lookForUpdate } from './offline.ts';
 import { mayStart, refusal, resultName } from './plan.ts';
 
 export type Status = 'looking' | 'refused' | 'ready' | 'waiting' | 'working' | 'done' | 'failed' | 'stopped';
@@ -22,10 +23,14 @@ async function look() {
   for (let i; (i = items.find((x) => x.status === 'looking' && !x.began));) {
     const { id, file } = i; set(id, { began: performance.now() });
     const { picture, ...facts } = await inspectFile(file, 128); if (!get(id)) { picture?.close(); continue; }
+    if (facts.notLoaded) { set(id, { began: undefined, status: 'failed', why: facts.error }); lookForUpdate(); continue; }
     const why = refusal(facts, phone); set(id, { facts, picture, began: undefined, status: why ? 'refused' : 'ready', why });
   }
   lookingAt--;
 }
+
+/** For a file that could not be looked at because part of the app was missing. */
+export function lookAgain(id: number) { set(id, { status: 'looking', why: undefined }); void look(); }
 
 /** Settings are taken as they are when the button is pressed, so changing one midway does not split the batch. */
 export function start(ids: number[], options: (f: Facts) => Options) {
@@ -44,6 +49,7 @@ function pump() {
 async function work(i: Item) {
   const stop = new AbortController(); set(i.id, { status: 'working', stop, began: performance.now(), progress: undefined }); mark();
   const o = await runJob(i.file, i.options!, (progress) => set(i.id, { progress }), undefined, stop.signal);
+  if (o.notLoaded) lookForUpdate();
   set(i.id, { status: o.stopped ? 'stopped' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump();
 }
 

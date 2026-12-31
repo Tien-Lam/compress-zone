@@ -25,7 +25,7 @@ export function Compare({ item, close }: { item: Item; close(): void }) {
   const slide = useRef<HTMLInputElement>(null), drag = (e: PointerEvent) => { if (e.pointerType !== 'mouse' || !(e.buttons & 1)) return; const s = stage.current!.getBoundingClientRect(), p = top.current!.getBoundingClientRect(), l = Math.max(s.left, p.left), r = Math.min(s.right, p.right); at.current = Math.max(0, Math.min(100, (100 * (e.clientX - l)) / (r - l))); slide.current!.value = String(at.current); place(); };
   return <Dialog title={text.compareTitle} name="compare" close={close}>
     <div class="sides"><span>{text.original}, {size(item.file.size)}</span><span>{text.result}, {size(out.size)}</span></div>
-    <div class="window"><div class="stage" ref={stage} tabIndex={0} aria-label={text.compareTitle} role="group" onScroll={place} onPointerDown={drag} onPointerMove={drag}>
+    <div class="window"><div class="stage" ref={stage} tabIndex={0} aria-label={text.compareTitle} role="group" onScroll={place} onPointerDown={(e) => { if (e.pointerType === 'mouse' && e.target instanceof HTMLImageElement) stage.current!.setPointerCapture(e.pointerId); drag(e); }} onPointerMove={drag}>
       <div class="pair">{src && <><img ref={under} src={src[1]} alt={text.result} draggable={false} /><img ref={top} class="top" src={src[0]} alt={text.original} draggable={false} /></>}</div>
     </div><div class="divider" ref={line} /></div>
     <input ref={slide} class="slide" type="range" min="0" max="100" step="0.5" defaultValue="50" aria-label={text.slider} onInput={(e) => { at.current = Number(e.currentTarget.value); place(); }} />

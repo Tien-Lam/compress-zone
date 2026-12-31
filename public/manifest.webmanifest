@@ -1,5 +1,5 @@
 {
-  "id": "./", "name": "Compress Zone", "short_name": "Compress",
+  "name": "Compress Zone", "short_name": "Compress",
   "description": "Make photos, screenshots and GIFs smaller on your own device. Nothing is uploaded.",
   "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffb81c", "theme_color": "#ffb81c",
   "icons": [

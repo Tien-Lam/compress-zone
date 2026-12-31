@@ -29,7 +29,7 @@ export const text = {
   otherSize: 'Other size', unit: 'Unit',
   badLimit: 'Type a size above zero',
   removePrivate: 'Remove location and camera data',
-  removePrivateHint: 'Also removes captions, comments and the moving part of motion photos. The date and rotation stay.',
+  removePrivateHint: 'Also removes captions, comments and the moving part of motion photos. The date, rotation and colours stay.',
 
   start: (k: number) => `Compress ${n(k, 'file')}`,
   again: (k: number) => `Compress ${n(k, 'file')} again`,
@@ -49,7 +49,8 @@ export const text = {
   tipSmaller: 'If you need it smaller, use “Under a size limit”.',
   reduced: (from: string, to: string) => `Reduced from ${from} to ${to} pixels`,
   leftOut: (l: string[]) => `Left out: ${l.join('; ')}`,
-  removed: 'Location and camera data removed', nothingPrivate: 'No location or camera data was found',
+  removed: 'No location or camera data in this file',
+  beforeRemoval: 'Made before you chose to remove location and camera data. Compress it again to remove them.',
   hasLocation: 'Contains a location',
   frames: (k: number) => n(k, 'frame'),
 
@@ -86,8 +87,8 @@ export const text = {
   finished: (saved: number, bytes: number) => (saved > 0 ? `Finished. ${size(saved)} saved, ${size(bytes)} left.` : 'Finished'),
   added: (k: number) => `${n(k, 'file')} added`,
 
-  offline: { get: (b: number) => `Make available offline (${size(b)})`, getting: (p: number) => `Downloading, ${p}%`, ready: 'Works offline', failed: 'The download stopped. Try again.', lost: (b: number) => `Your browser removed part of the offline copy. Download it again (${size(b)})` },
-  install: 'Install app', update: 'A new version is ready.', updateNow: 'Update now',
+  offline: { get: (b: number) => `Make available offline (${size(b)})`, getting: (p: number) => `Downloading, ${p}%`, ready: 'Works offline', failed: 'The download stopped. Try again.', lost: (b: number) => `Part of the offline copy is missing. Download it (${size(b)})` },
+  install: 'Install app', update: 'A new version is ready.', updateLoses: 'Updating empties this list, so save your files first.', updateNow: 'Update now',
   crashed: (what: string) => `This page closed while working on ${what}. It may have run out of memory. Try that file alone, or on a computer.`,
   source: 'Source code', licences: 'Licences', testPage: 'Test page', report: 'Report a problem',
   reportTitle: 'Report a problem', reportSays: 'These technical details can help. They hold no file names and no pictures. Copy them, then paste them into the report if you are happy to share them.',

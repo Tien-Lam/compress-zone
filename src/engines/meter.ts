@@ -1,4 +1,4 @@
-import { own } from './asset.ts';
+import { loaded, own } from './asset.ts';
 
 /**
  * Counts the memory a job uses: every WebAssembly heap that is still alive, plus the pixel buffers we hold.
@@ -24,7 +24,7 @@ export const unwatch = (m: WebAssembly.Memory[]) => { sample(); for (const x of 
 const compiled = new Map<string, Promise<WebAssembly.Module>>();
 export function compile(url: string): Promise<WebAssembly.Module> {
   let m = compiled.get(url);
-  if (!m) { m = fetch(own(url)).then(async (r) => { if (!r.ok) throw new Error(`Could not load ${url}`); return WebAssembly.compile(await r.arrayBuffer()); }); compiled.set(url, m); }
+  if (!m) { m = loaded(fetch(own(url)).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); })).then((b) => WebAssembly.compile(b)); compiled.set(url, m); }
   return m;
 }
 

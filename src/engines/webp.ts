@@ -90,8 +90,9 @@ async function limitWebp(job: Job, source: Pixels, exact: Uint8Array<ArrayBuffer
           // Under the limit, the biggest file is the best one. Over it, the smallest.
           if (!had || (fits ? closest!.missed || out.length > had.length : closest!.missed && out.length < had.length)) closest = r;
           if (fits && out.length > limit * 0.88) break;
-        } else if (!fits) break; // smaller would be below the floor
-        else { lo = q + 1; q = Math.round((lo + hi) / 2); continue; }
+        } else { // below the floor: only a better quality will do
+          lo = q + 1; q = Math.round((lo + hi) / 2); continue;
+        }
       }
       if (fits) lo = q + 1; else hi = q - 1;
       q = Math.round((lo + hi) / 2);
