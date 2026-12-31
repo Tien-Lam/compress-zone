@@ -10,7 +10,7 @@
 |---|---|---|
 | Phase 1 savings hold | Medians: photos **37.6%** over 37 (the same as phase 1), screenshots **50.8%** over 24 (was 50.9%), GIF **27.5%** over 12 (was 28.2%, target 8%) | **Pass** |
 | WebP never larger or weaker than its badge, median reported | Median **12.4%** over 16. 4 of them were kept as they were. 9 of the 16 were made by us, 5 from screenshots and 4 from phone photos | **Pass** |
-| Every badge matches an independent check | `scripts/check-results.py` shares no code with the app. It decodes with Pillow and scores with another build of SSIMULACRA2. No faults in any finished set | **Pass** |
+| Every badge matches an independent check | `scripts/check-results.py` shares no code with the app. It decodes with Pillow and scores with another build of SSIMULACRA2. No faults in any of the 13 sets | **Pass** |
 | No location left when "Remove location" is on | ExifTool found none in photos and HDR photos in all three modes (at most 42 files each), nor in GIF and WebP with "No change" | **Pass** on these files. See "Known limits" |
 | No output larger than its input | None, in any set | **Pass** |
 | Size limits kept, or said not to be, with 80% fitting | See below: 90 of 91 fitted. The other was offered at its smallest size, and the app says that it is over | **Pass** |
