@@ -87,7 +87,7 @@ async function squeeze(clip: Clip, job: Job, open: M.Input[], asked = job.option
     if (!c && shape.codec === 'hevc') { full.codec = shape.codec = 'avc'; c = await patient(() => choose(shape, !!limit)); detail.codecChanged = 'HEVC to H.264'; }
     if (!c) return false; chosen = c;
     const hardware = await VideoEncoder.isConfigSupported({ ...c.config, hardwareAcceleration: 'prefer-hardware' }).then((r) => r.supported, () => false);
-    detail.encoder = `${c.config.codec}, ${c.quantizer ? 'fixed quality' : 'bitrate'}, ${hardware ? 'hardware available' : 'software only'}`; return true;
+    detail.encoder = `${c.config.codec}, ${c.quantizer ? 'fixed quality' : 'bitrate'}, ${hardware ? 'hardware available' : 'software only'}${c.config.hardwareAcceleration ? `, ${c.config.hardwareAcceleration}` : ''}`; return true;
   };
   if (!(await timed('encoder', setUp()))) return kept('This browser or device cannot make videos smaller. Try Chrome, Edge or Safari on a computer', { ...detail, cannot: true });
 
@@ -201,12 +201,12 @@ async function squeeze(clip: Clip, job: Job, open: M.Input[], asked = job.option
   /** Scores the finished file itself, because trials can flatter, and checks that nothing is missing from it. */
   const check = async (b: Blob): Promise<Verdict | string> => {
     progress('Checking the finished file');
-    const again = new M.Input({ source: new M.BlobSource(b), formats: M.ALL_FORMATS }); open.push(again); const v = (await again.getPrimaryVideoTrack())!, sink = new M.VideoSampleSink(v), got: { section: number; i: number; p: Pixels }[] = [];
+    const again = new M.Input({ source: new M.BlobSource(b), formats: M.ALL_FORMATS }); open.push(again); const v = (await again.getVideoTracks())[clip.track], sink = new M.VideoSampleSink(v), got: { section: number; i: number; p: Pixels }[] = [];
     for (const [k, s] of sections.entries()) for await (const sample of steady(sink.samples(s.from, s.to))) { const i = near(s.picks, sample.microsecondTimestamp); sample.setRotation(0); const f = stored(sample.toVideoFrame()); sample.close(); if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close(); }
     const expected = sections.reduce((n, s) => n + s.picks.length, 0), count = (await v.computePacketStats()).packetCount;
     if (got.length < expected || count !== using.length) { Object.assign(detail, { framesNow: count, checkedFrames: got.length, expected }); return "This device's encoder left out frames"; }
     const lost = await clip.missing(b, using.length); if (lost.length) { detail.lost = lost; return `The new file would have lost ${lost.join(' and ')}`; }
-    const wide = clip.source === 'gif' ? 1 : await pixelShape(open[0]), now = await pixelShape(again); if (Math.abs(now / wide - 1) > 0.02) return 'The new file had a different shape';
+    const wide = clip.source === 'gif' ? 1 : await pixelShape((await open[0].getVideoTracks())[clip.track]), now = await pixelShape(v); if (Math.abs(now / wide - 1) > 0.02) return 'The new file had a different shape';
     return judge(got);
   };
   const done = (blob: Blob, v: Verdict, more: Partial<Result> = {}): Result => { const smaller = shape.width !== full.width; return { output: blob, badge: passes(v) ? 'High quality' : 'Visible quality loss', score: v.average, p10: v.p10, width: shape.width, height: shape.height, ...more, detail: { ...detail, reducedFrom: smaller ? `${full.width} x ${full.height}` : undefined, fewerFrames: fewer ? `${Math.round(shape.fps)} frames a second instead of ${Math.round(frames.length / length)}` : undefined, leftOut: clip.leftOut.length ? clip.leftOut : undefined } }; };
@@ -229,15 +229,23 @@ async function squeeze(clip: Clip, job: Job, open: M.Input[], asked = job.option
     const floor = sizeLimit.floorScore; let closest = Infinity;
     for (;;) {
       // A short trial shows whether the clip survives at this size, so that the whole file is not made for nothing.
-      progress('Testing quality'); lastSetting = { bitrate: limitRate }; const t = await trial(lastSetting); tried.push({ ...lastSetting, width: shape.width, average: t.average, p10: t.p10, rate: Math.round(t.rate) });
+      progress('Testing quality'); let rate = limitRate; const tryRate = async () => { lastSetting = { bitrate: rate }; const t = await trial(lastSetting); tried.push({ ...lastSetting, width: shape.width, average: t.average, p10: t.p10, rate: Math.round(t.rate) }); return t; };
+      let t = await tryRate();
+      // Safari's encoder uses less than it is given, about a fifth. What it leaves is asked for as well.
+      if (t.rate < limitRate * 0.92) { rate *= Math.min(1.5, limitRate / t.rate); if (t.average < floor - 2 && t.average > floor - 14) t = await tryRate(); }
       if (t.average >= floor - 2 || (step >= small.length && t.average >= floor - 6)) {
-        let rate = limitRate;
-        for (let attempt = 0; attempt < 4; attempt++) {
-          const made = await timed('encode', encodeAll({ bitrate: rate }, limit, limit));
-          if (!made.blob || made.size > limit) { await made.writer.cancel(); closest = Math.min(closest, made.size); rate *= Math.min(0.95, ((limit * (attempt ? 0.93 : 0.96) - other) / Math.max(1, made.size - other))); continue; }
-          const v = await timed('check', check(made.blob)); if (typeof v === 'string') { await made.writer.cancel(); return { ...kept(v, detail), missed: true }; } note({ bitrate: rate }, v, made.size);
-          if (v.average >= floor) return done(made.blob, v); await made.writer.cancel(); break;
+        let best: { blob: Blob; v: Verdict; writer: Writer } | undefined, fault = '';
+        for (let attempt = 0, grown = false; attempt < 4; attempt++) {
+          const since = performance.now(), made = await timed('encode', encodeAll({ bitrate: rate }, limit, limit));
+          if (!made.blob || made.size > limit) { await made.writer.cancel(); closest = Math.min(closest, made.size); if (best) break; rate *= Math.min(0.95, ((limit * (attempt ? 0.93 : 0.96) - other) / Math.max(1, made.size - other))); continue; }
+          const v = await timed('check', check(made.blob)); if (typeof v === 'string') { await made.writer.cancel(); fault = v; break; } note({ bitrate: rate }, v, made.size);
+          if (best && v.average <= best.v.average) { await made.writer.cancel(); break; }
+          await best?.writer.cancel(); best = { blob: made.blob, v, writer: made.writer };
+          // Room that is left makes the picture better, so the file is made once more with it. A long clip that already looks fine is not worth the wait.
+          const room = (limit * 0.97 - other) / Math.max(1, made.size - other); if (grown || room < 1.12 || v.average >= T.videoAverage + 8 || (v.average >= floor && performance.now() - since > S.refillMs)) break;
+          grown = true; rate *= Math.min(2.5, room);
         }
+        if (best && best.v.average >= floor) return done(best.blob, best.v); await best?.writer.cancel(); if (fault) return { ...kept(fault, detail), missed: true };
       }
       if (step >= small.length) break; forget(); shape = reduced(small[step++]); if (!(await setUp())) break;
     }
@@ -248,4 +256,4 @@ async function squeeze(clip: Clip, job: Job, open: M.Input[], asked = job.option
   } finally { forget(); }
 }
 /** How much wider than tall each stored pixel is shown. Nearly always 1. */
-async function pixelShape(i: M.Input): Promise<number> { const r = await (await i.getPrimaryVideoTrack())!.getPixelAspectRatio(); return r.num / r.den; }
+async function pixelShape(t: M.InputVideoTrack): Promise<number> { const r = await t.getPixelAspectRatio(); return r.num / r.den; }

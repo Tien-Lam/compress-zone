@@ -1,6 +1,4 @@
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ascii, fromBytes, u32 } from '../src/core/bytes.ts';
@@ -9,14 +7,13 @@ import { frame, readLayout, scrub, type Changes, type Layout, type Picture } fro
 
 const file = (f: string) => join(import.meta.dirname, '../testfiles', f), small = file('small/video/everything.mov');
 /** Writes the file again the way the engine does, with its own pictures as the new ones, in pieces of a different length. */
-function again(b: Uint8Array, l: Layout, changes: Changes = {}, picture?: (p: Layout['parts'][0]) => Picture | undefined) {
+function again(b: Uint8Array, l: Layout, changes: Changes = {}, picture?: (p: Layout['parts'][0]) => (Picture & { keep?: number[] }) | undefined) {
   const v = l.parts.find((p) => p.kind === 'video')!, pic = picture?.(v), places = new Map<number, number[]>(), data: Uint8Array[] = []; let size = 0;
   for (const p of l.parts) if (!changes.drop?.has(p.id)) { places.set(p.id, []);
-    if (p === v && pic) { let i = 0, at = p.chunks[0].at; const all = p.chunks.flatMap((c) => { let o = c.at; return Array.from({ length: c.count }, (_, k) => { const s = b.subarray(o, o + p.sizeOf(c.first + k)); o += s.length; return s; }); }); void at; for (const n of pic.counts) { places.get(p.id)!.push(size); for (let k = 0; k < n; k++) { const s = all[pic.keep?.[i] ?? i]; i++; data.push(s); size += s.length; } } }
+    if (p === v && pic) { let i = 0; const all = p.chunks.flatMap((c) => { let o = c.at; return Array.from({ length: c.count }, (_, k) => { const s = b.subarray(o, o + p.sizeOf(c.first + k)); o += s.length; return s; }); }); for (const n of pic.counts) { places.get(p.id)!.push(size); for (let k = 0; k < n; k++) { const s = all[pic.keep?.[i] ?? i]; i++; data.push(s); size += s.length; } } }
     else for (const c of p.chunks) { places.get(p.id)!.push(size); data.push(b.subarray(c.at, c.at + c.length)); size += c.length; } }
   const f = frame(l, places, size, pic, changes); return new Uint8Array(Buffer.concat([f.head, ...data, f.tail]));
 }
-declare module '../src/core/remux.ts' { interface Picture { keep?: number[] } }
 const samples = async (b: Uint8Array) => { const l = (await readLayout(fromBytes(b)))!; return l.parts.map((p) => ({ kind: p.kind, codec: p.codec, shown: p.shown, data: Buffer.concat(p.chunks.map((c) => b.subarray(c.at, c.at + c.length))).toString('base64') })); };
 
 describe('writing a video file again', () => {
@@ -54,4 +51,3 @@ describe('data hidden inside the pictures', () => {
   });
   it('is found after other notes, in HEVC too', () => { const d = Uint8Array.from(unit(39 << 1, 1, 1, 1, 9, 5, 3, 71, 80, 83, 128)); scrub(d, true); expect(ascii(d, 0, d.length)).not.toContain('GPS'); });
 });
-void existsSync; void execFileSync; void writeFileSync; void mkdtempSync; void tmpdir;

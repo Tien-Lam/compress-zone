@@ -19,7 +19,8 @@ function names({ codec, width, height, fps }: Shape): string[] {
 export async function choose(s: Shape, bitrateOnly: boolean): Promise<Chosen | undefined> {
   if (!('VideoEncoder' in self)) return;
   // The chip may refuse small or odd pictures that the browser's own encoder takes.
-  for (const more of [{}, { hardwareAcceleration: 'prefer-software' as const }]) for (const codec of names(s)) for (const quantizer of bitrateOnly ? [false] : [true, false]) {
+  // Safari on a fast Mac made HEVC at 14 frames a second when nothing was said, so the chip is asked for by name first.
+  for (const more of [...(s.codec === 'hevc' ? [{ hardwareAcceleration: 'prefer-hardware' as const }] : []), {}, { hardwareAcceleration: 'prefer-software' as const }]) for (const codec of names(s)) for (const quantizer of bitrateOnly ? [false] : [true, false]) {
     const config: VideoEncoderConfig = { codec, width: s.width, height: s.height, framerate: s.fps, latencyMode: 'quality', bitrateMode: quantizer ? 'quantizer' : 'variable', ...more, ...(quantizer ? {} : { bitrate: 4e6 }), ...(s.codec === 'avc' ? { avc: { format: 'avc' as const } } : {}) };
     try {
       if (!(await VideoEncoder.isConfigSupported(config)).supported) continue;

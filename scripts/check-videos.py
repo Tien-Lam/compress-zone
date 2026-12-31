@@ -1,11 +1,11 @@
 """Checks videos the app made with programs that share no code with it: ffmpeg reads and decodes, the ssimulacra2 package scores.
-python3 -I scripts/check-videos.py <results.json> <folder with outputs> <folders with originals...>   Needs ffmpeg, and: pip install pillow numpy ssimulacra2
+python3 -I scripts/check-videos.py <results.json> <folder with outputs> <folders with originals...> [--details]   Needs ffmpeg, and: pip install pillow numpy ssimulacra2
 Frames are taken at other moments than the ones the app checks. Flicker and jerky motion are looked for in every frame."""
 import json, os, re, subprocess, sys, tempfile
 import multiprocessing as mp
 import numpy as np
 from PIL import Image
-report, outputs, sources = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3:]
+report, outputs, sources = json.load(open(sys.argv[1])), sys.argv[2], [a for a in sys.argv[3:] if a != '--details']
 run = lambda *a: subprocess.run(a, capture_output=True)
 probe = lambda f, *a: json.loads(run('ffprobe', '-v', 'error', '-of', 'json', *a, f).stdout or b'{}')
 
@@ -71,8 +71,8 @@ def check(f):
             if pulse > 1.5: bad.append('brightness jumps')
             if stuck: bad.append('motion stands still')
     # Six moments between the ones that are known to be checked, on four areas each.
-    # A file that does not say how its colours are stored is read the way the new one says, as browsers do.
-    colour = lambda s: 'setparams=colorspace={}:range={}'.format(*(s.get(n) or vb.get(n) or d for n, d in (('color_space', 'bt709'), ('color_range', 'tv'))))
+    # A file that does not say which colours it uses is read the way the new one says, as browsers do. Without a range it means the usual limited one.
+    colour = lambda s: 'setparams=colorspace={}:range={}'.format(s.get('color_space') or vb.get('color_space') or 'bt709', s.get('color_range') or 'tv')
     tmp = tempfile.mkdtemp(); got, wide, tall = [], vb['width'], vb['height']
     for i in range(6):
         t = tb[min(len(tb) - 1, int((i + 0.4) / 6 * len(tb)))]; pa, pb = f'{tmp}/a.png', f'{tmp}/b.png'; picture(src, t, (wide, tall), pa, colour(va), part); picture(out, t, (wide, tall), pb, colour(vb), ''); p, q = Image.open(pa).convert('RGB'), Image.open(pb).convert('RGB'); n = 512
@@ -84,6 +84,9 @@ def check(f):
 def eval_ratio(s): sar = s.get('sample_aspect_ratio', '1:1').split(':'); n = float(sar[0]) / float(sar[1]) if sar[0] not in ('0', 'N/A') and len(sar) == 2 else 1; return n * s['width'] / s['height']
 
 if __name__ == '__main__':
-    with mp.Pool(4) as pool: done = pool.map(check, report['files'], 1)
+    files = [{'options': report.get('options', {}), **f} for f in report['files'] if re.search(r'\.(mp4|mov|webm|m4v)$', f['name'], re.I)]
+    if '--details' in sys.argv:
+        for f in files: d = (f.get('result') or {}).get('detail', {}); print(f['name'], f.get('ms'), json.dumps({k: d.get(k) for k in ('encoder', 'times', 'tried', 'finished', 'framesNotRead', 'framesNow', 'expected', 'repeated') if k in d}))
+    with mp.Pool(4) as pool: done = pool.map(check, files, 1)
     for n, t, bad in done: print(('BAD ' if bad else 'ok  ') + n[:34].ljust(35) + t + (''.join('\n      ' + b for b in bad)))
     print(f'{len(done)} files, {sum(1 for d in done if d[2])} with faults'); sys.exit(any(d[2] for d in done))

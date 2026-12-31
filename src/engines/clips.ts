@@ -11,6 +11,8 @@ import { openStore, type Store } from './storage.ts';
 /** What a new file is made of, whatever it was before. Frames are numbered in the order they are shown. */
 export interface Clip {
   width: number; height: number; part?: Rect; codec: Codec; source: string; length: number; first: number;
+  /** Which of the file's video tracks this is, counted from 0. A file can hold more than one. */
+  track: number;
   /** Every frame, in the order shown: its time in seconds and its size in the file. */
   frames: { t: number; size: number }[];
   /** Bytes that a new file holds besides the pictures. */
@@ -36,7 +38,7 @@ const span = (n: number) => 0.5 * n;
 
 /** Any video file. `open` collects what has to be closed afterwards. */
 export async function openVideo(file: File, wishes: Wishes, open: M.Input[]): Promise<Clip> {
-  const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS }), video = (open.push(input), await input.getPrimaryVideoTrack());
+  const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS }), video = (open.push(input), await input.getPrimaryVideoTrack().catch(() => { throw new Error('This video is damaged or incomplete, so it cannot be read'); }));
   if (!video) throw new LeaveAlone('This file has no video');
   const webm = (await input.getFormat()) instanceof M.WebMInputFormat, movie = webm ? undefined : await readMovie(fromBlob(file)), all = movie?.tracks.filter((t) => t.kind === 'video') ?? [], own = all.length === (await input.getVideoTracks()).length ? all[video.number - 1] : undefined;
   if (movie && !own) throw new LeaveAlone('This kind of video is not supported yet');
@@ -49,6 +51,7 @@ export async function openVideo(file: File, wishes: Wishes, open: M.Input[]): Pr
   frames.sort((a, b) => a.t - b.t); if (!frames.length) throw new LeaveAlone('This file has no video');
   const first = frames[0].t, codec = await video.getCodec(), sink = new M.VideoSampleSink(video), shown = own?.shown;
   const base = {
+    track: video.number - 1,
     // Encoders want even sizes, so an odd edge loses one row or column.
     width: await video.getCodedWidth(), height: await video.getCodedHeight(), part: shown && { ...shown, width: shown.width & ~1, height: shown.height & ~1 },
     codec: webm ? 'vp9' as const : codec === 'hevc' ? 'hevc' as const : 'avc' as const, source: codec ?? 'unknown', frames, first, length: (await video.computeDuration()) - first,
@@ -161,7 +164,7 @@ export function openGif(gif: Gif): Clip {
   let t = 0; const width = gif.width & ~1, height = gif.height & ~1;
   // Browsers show very short delays as a tenth of a second.
   const delays = gif.frames.map((f) => (f.delay < 2 ? 10 : f.delay) / 100), frames = gif.frames.map((f, i) => { const at = t; t += delays[i]; return { t: at, size: f.raw?.data.length ?? 1000 }; });
-  return { width: gif.width, height: gif.height, part: width === gif.width && height === gif.height ? undefined : { x: 0, y: 0, width, height }, codec: 'avc', source: 'gif', length: t, first: 0, frames, other: 1000 + frames.length * 12, leftOut: [],
+  return { track: 0, width: gif.width, height: gif.height, part: width === gif.width && height === gif.height ? undefined : { x: 0, y: 0, width, height }, codec: 'avc', source: 'gif', length: t, first: 0, frames, other: 1000 + frames.length * 12, leftOut: [],
     async *play(s, from = -1, to = Infinity) {
       const under = new OffscreenCanvas(gif.width, gif.height), over = new OffscreenCanvas(gif.width, gif.height), a = under.getContext('2d', { willReadFrequently: true })!, b = over.getContext('2d', { willReadFrequently: true })!; let i = -1;
       for (const c of moments(gif)) { i++; if (frames[i].t < from) continue; if (frames[i].t >= to) return; b.putImageData(new ImageData(new Uint8ClampedArray(c), gif.width, gif.height), 0, 0); a.fillStyle = '#fff'; a.fillRect(0, 0, gif.width, gif.height); a.drawImage(over, 0, 0); yield redraw(under, gif.width, gif.height, s, Math.round(frames[i].t * 1e6), Math.round(delays[i] * 1e6)); }

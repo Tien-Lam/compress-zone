@@ -34,6 +34,8 @@ export const settings = {
     chooseMs: 30_000,
     /** Trials use the hardest parts, so they say too much about the size. Only a prediction this far over the most that is worth it ends the job at once. */
     sureTooBig: 1.4,
+    /** Under a size limit, a file that leaves room is made a second time, unless making it took longer than this. */
+    refillMs: 45_000,
     /** Longest result to hold in memory, where the browser has no private storage. */
     memoryBytes: 500 * MB, memoryBytesPhone: 150 * MB, maxFileBytes: 4000 * MB, maxFileBytesPhone: 500 * MB,
     /** A result that was removed is deleted after this long, in case it is still being saved. */

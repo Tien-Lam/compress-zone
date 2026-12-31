@@ -1,0 +1,925 @@
+{
+ "measured": "2026-12-31T06:42:40.880Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "limit",
+  "limitBytes": 2976650
+ },
+ "medianSaving": 52.25,
+ "files": [
+  {
+   "name": "alac.mov",
+   "size": 3823654,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1911827
+   },
+   "ms": 5288,
+   "memory": 52035584,
+   "result": {
+    "output": 1854274,
+    "badge": "Visible quality loss",
+    "score": 64.55705261182365,
+    "p10": 60.9430798874399,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 13978748,
+     "seconds": 2,
+     "frames": 50,
+     "times": {
+      "read": 113,
+      "encoder": 32,
+      "scoring": 1334,
+      "trials": 2459,
+      "encode": 1606,
+      "check": 944
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 6024091.68,
+       "width": 1440,
+       "average": 64.9455260595646,
+       "p10": 60.7492431151681,
+       "rate": 6110688
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 6024091.68,
+       "average": 64.55705261182365,
+       "p10": 60.9430798874399,
+       "worst": 57.790303277791295,
+       "worstAt": 0.32,
+       "count": 10,
+       "size": 1854274
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb75347-0o3ar7vfb2w",
+    "1"
+   ]
+  },
+  {
+   "name": "chapters.webm",
+   "size": 2756290,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1378145
+   },
+   "ms": 121,
+   "memory": 0,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This version would lose the chapters",
+    "detail": {
+     "cannot": true
+    }
+   }
+  },
+  {
+   "name": "cut.mp4",
+   "size": 3000000,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1500000
+   },
+   "ms": 81,
+   "memory": 0,
+   "failed": "No \"moov\" box found; the file is invalid or incomplete."
+  },
+  {
+   "name": "frag.mp4",
+   "size": 4329014,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2164507
+   },
+   "ms": 5375,
+   "memory": 52035584,
+   "result": {
+    "output": 2035790,
+    "badge": "Visible quality loss",
+    "score": 62.18701611987002,
+    "p10": 58.41199626256356,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "times": {
+      "read": 78,
+      "encoder": 27,
+      "scoring": 1285,
+      "trials": 2521,
+      "encode": 1772,
+      "check": 843
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5631549.222222222,
+       "width": 1440,
+       "average": 62.12555944004613,
+       "p10": 58.45036403075079,
+       "rate": 5642952
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 5631549.222222222,
+       "average": 62.18701611987002,
+       "p10": 58.41199626256356,
+       "worst": 52.427764799343976,
+       "worstAt": 0.36,
+       "count": 10,
+       "size": 2035790
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-aqwonxfru2b",
+    "2"
+   ]
+  },
+  {
+   "name": "fullrange.mp4",
+   "size": 3599604,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1799802
+   },
+   "ms": 5366,
+   "memory": 52035584,
+   "result": {
+    "output": 1714010,
+    "badge": "Visible quality loss",
+    "score": 67.23483663808284,
+    "p10": 63.44890264668888,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 14256444,
+     "seconds": 2,
+     "frames": 50,
+     "times": {
+      "read": 142,
+      "encoder": 46,
+      "scoring": 1414,
+      "trials": 2589,
+      "encode": 1642,
+      "check": 867
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 6767859.68,
+       "width": 1440,
+       "average": 67.26742312553691,
+       "p10": 63.684823504885,
+       "rate": 6697376
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 6767859.68,
+       "average": 67.23483663808284,
+       "p10": 63.44890264668888,
+       "worst": 61.758037411604604,
+       "worstAt": 0.32,
+       "count": 10,
+       "size": 1714010
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-110wwavy0uod",
+    "2"
+   ]
+  },
+  {
+   "name": "odd.mp4",
+   "size": 1514533,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 757266
+   },
+   "ms": 3052,
+   "memory": 48955392,
+   "result": {
+    "output": 716454,
+    "badge": "High quality",
+    "score": 76.5630139182777,
+    "p10": 73.37032708631102,
+    "width": 852,
+    "height": 480,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 9300111,
+     "seconds": 1.3,
+     "frames": 39,
+     "times": {
+      "read": 33,
+      "encoder": 10,
+      "scoring": 1675,
+      "trials": 1401,
+      "encode": 595,
+      "check": 944
+     },
+     "shownPart": {
+      "x": 0,
+      "y": 0,
+      "width": 852,
+      "height": 480
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 4451977.6,
+       "width": 852,
+       "average": 76.63541232365253,
+       "p10": 73.42544734069904,
+       "rate": 4388043
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 4451977.6,
+       "average": 76.5630139182777,
+       "p10": 73.37032708631102,
+       "worst": 73.28919702801191,
+       "worstAt": 0.833333,
+       "count": 10,
+       "size": 716454
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb75347-0o3ar7vfb2w",
+    "2"
+   ]
+  },
+  {
+   "name": "odd444.mp4",
+   "size": 1514545,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 757272
+   },
+   "ms": 3072,
+   "memory": 48955392,
+   "result": {
+    "output": 718929,
+    "badge": "High quality",
+    "score": 76.40200032040093,
+    "p10": 72.95513088694989,
+    "width": 852,
+    "height": 480,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 9300111,
+     "seconds": 1.3,
+     "frames": 39,
+     "times": {
+      "read": 31,
+      "encoder": 9,
+      "scoring": 1642,
+      "trials": 1361,
+      "encode": 552,
+      "check": 1009
+     },
+     "shownPart": {
+      "x": 0,
+      "y": 0,
+      "width": 852,
+      "height": 480
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 4451939.2,
+       "width": 852,
+       "average": 76.63017706213724,
+       "p10": 73.18809027174566,
+       "rate": 4414486
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 4451939.2,
+       "average": 76.40200032040093,
+       "p10": 72.95513088694989,
+       "worst": 72.24817223314858,
+       "worstAt": 0.833333,
+       "count": 10,
+       "size": 718929
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-aqwonxfru2b",
+    "3"
+   ]
+  },
+  {
+   "name": "pcm.mov",
+   "size": 3975980,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1987990
+   },
+   "ms": 4657,
+   "memory": 52035584,
+   "result": {
+    "output": 1897227,
+    "badge": "Visible quality loss",
+    "score": 60.62796641018631,
+    "p10": 55.542318313998926,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 13324357,
+     "seconds": 2.04,
+     "frames": 51,
+     "times": {
+      "read": 54,
+      "encoder": 30,
+      "scoring": 2166,
+      "trials": 1825,
+      "encode": 938,
+      "check": 1708
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5215017.2549019605,
+       "width": 1440,
+       "average": 60.27532427586618,
+       "p10": 56.20390659362244,
+       "rate": 5227360
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 5215017.2549019605,
+       "average": 60.62796641018631,
+       "p10": 55.542318313998926,
+       "worst": 45.42935762717535,
+       "worstAt": 0.32,
+       "count": 10,
+       "size": 1897227
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-110wwavy0uod",
+    "3"
+   ]
+  },
+  {
+   "name": "subs.webm",
+   "size": 2756404,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1378202
+   },
+   "ms": 79,
+   "memory": 0,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This version would lose the subtitles",
+    "detail": {
+     "cannot": true
+    }
+   }
+  },
+  {
+   "name": "trimmed.mp4",
+   "size": 2915398,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 1457699
+   },
+   "ms": 4453,
+   "memory": 52035584,
+   "result": {
+    "output": 1373089,
+    "badge": "Visible quality loss",
+    "score": 61.80590045654013,
+    "p10": 60.81040106514843,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 12005967,
+     "seconds": 1.9200000000000002,
+     "frames": 48,
+     "times": {
+      "read": 70,
+      "encoder": 29,
+      "scoring": 1479,
+      "trials": 1938,
+      "encode": 1353,
+      "check": 978
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5687871,
+       "width": 1440,
+       "average": 62.791957811892324,
+       "p10": 61.62704306439581,
+       "rate": 5642213
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 5687871,
+       "average": 61.80590045654013,
+       "p10": 60.81040106514843,
+       "worst": 35.538504334468044,
+       "worstAt": -0.02,
+       "count": 10,
+       "size": 1373089
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb75347-0o3ar7vfb2w",
+    "4"
+   ]
+  },
+  {
+   "name": "turned.mp4",
+   "size": 4328072,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2164036
+   },
+   "ms": 4636,
+   "memory": 52035584,
+   "result": {
+    "output": 2024902,
+    "badge": "Visible quality loss",
+    "score": 61.98089467982463,
+    "p10": 58.54014032951474,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "times": {
+      "read": 72,
+      "encoder": 27,
+      "scoring": 1406,
+      "trials": 1760,
+      "encode": 1665,
+      "check": 1001
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5631443.222222222,
+       "width": 1440,
+       "average": 62.09475632445333,
+       "p10": 58.666881686279915,
+       "rate": 5594492
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 5631443.222222222,
+       "average": 61.98089467982463,
+       "p10": 58.54014032951474,
+       "worst": 51.39629795354489,
+       "worstAt": 0.32,
+       "count": 10,
+       "size": 2024902
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-aqwonxfru2b",
+    "4"
+   ]
+  },
+  {
+   "name": "two-video.mp4",
+   "size": 5652968,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2826484
+   },
+   "ms": 3870,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This device's encoder left out frames",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "times": {
+      "read": 48,
+      "encoder": 33,
+      "scoring": 732,
+      "trials": 1979,
+      "encode": 1206,
+      "check": 496
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 3717704.555555556,
+       "width": 1440,
+       "average": 53.51018120211113,
+       "p10": 52.34852285276964,
+       "rate": 3715212
+      }
+     ],
+     "framesNow": 39,
+     "checkedFrames": 0,
+     "expected": 10
+    },
+    "missed": true
+   }
+  },
+  {
+   "name": "uhd.mp4",
+   "size": 15428922,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 7714461
+   },
+   "ms": 14978,
+   "memory": 52035584,
+   "result": {
+    "output": 7315878,
+    "badge": "High quality",
+    "score": 72.14742007365159,
+    "p10": 68.36225035354768,
+    "width": 3840,
+    "height": 2160,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 61612568,
+     "seconds": 2,
+     "frames": 60,
+     "times": {
+      "read": 105,
+      "encoder": 137,
+      "scoring": 1627,
+      "trials": 7529,
+      "encode": 5378,
+      "check": 1658
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 29518682.24,
+       "width": 3840,
+       "average": 72.2446614563159,
+       "p10": 68.56710073478702,
+       "rate": 29226492
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 29518682.24,
+       "average": 72.14742007365159,
+       "p10": 68.36225035354768,
+       "worst": 67.01509802721525,
+       "worstAt": 0.3,
+       "count": 10,
+       "size": 7315878
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb75347-0o3ar7vfb2w",
+    "5"
+   ]
+  },
+  {
+   "name": "v-subs.mp4",
+   "size": 5853193,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2926596
+   },
+   "ms": 5841,
+   "memory": 52035584,
+   "result": {
+    "output": 2813223,
+    "badge": "Visible quality loss",
+    "score": 69.30199374323452,
+    "p10": 63.25735894716041,
+    "width": 960,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 17676729,
+     "seconds": 2.6333333333333333,
+     "frames": 79,
+     "times": {
+      "read": 135,
+      "encoder": 34,
+      "scoring": 1799,
+      "trials": 2535,
+      "encode": 1639,
+      "check": 1251
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 8446238.460759493,
+       "width": 960,
+       "average": 68.31407117430398,
+       "p10": 63.70480634609095,
+       "rate": 8875456
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 8446238.460759493,
+       "average": 69.30199374323452,
+       "p10": 63.25735894716041,
+       "worst": 59.59389688043566,
+       "worstAt": 2,
+       "count": 10,
+       "size": 2813223
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-aqwonxfru2b",
+    "5"
+   ]
+  },
+  {
+   "name": "vfr.mp4",
+   "size": 1926802,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 963401
+   },
+   "ms": 4240,
+   "memory": 52035584,
+   "result": {
+    "output": 931019,
+    "badge": "High quality",
+    "score": 75.27793029973407,
+    "p10": 71.63528161285204,
+    "width": 720,
+    "height": 1280,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11837594,
+     "seconds": 1.3,
+     "frames": 31,
+     "times": {
+      "read": 120,
+      "encoder": 23,
+      "scoring": 2065,
+      "trials": 1993,
+      "encode": 869,
+      "check": 1077
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5670596.676923077,
+       "width": 720,
+       "average": 75.23988444546296,
+       "p10": 71.80856453143457,
+       "rate": 5714234
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 5670596.676923077,
+       "average": 75.27793029973407,
+       "p10": 71.63528161285204,
+       "worst": 66.92262533357643,
+       "worstAt": 0.1,
+       "count": 10,
+       "size": 931019
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-110wwavy0uod",
+    "5"
+   ]
+  },
+  {
+   "name": "w-alpha.webm",
+   "size": 8238166,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 4119083
+   },
+   "ms": 108,
+   "memory": 0,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Transparent video is not supported yet",
+    "detail": {
+     "cannot": true
+    }
+   }
+  },
+  {
+   "name": "w-anamorphic.mp4",
+   "size": 4314702,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2157351
+   },
+   "ms": 4958,
+   "memory": 52035584,
+   "result": {
+    "output": 2047120,
+    "badge": "Visible quality loss",
+    "score": 67.61972288309212,
+    "p10": 60.03220948983148,
+    "width": 540,
+    "height": 960,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 13006277,
+     "seconds": 2.6333333333333333,
+     "frames": 79,
+     "times": {
+      "read": 70,
+      "encoder": 30,
+      "scoring": 1833,
+      "trials": 2031,
+      "encode": 1278,
+      "check": 1363
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 6206214.562025316,
+       "width": 540,
+       "average": 66.64075939648356,
+       "p10": 59.60894131630211,
+       "rate": 6140292
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 6206214.562025316,
+       "average": 67.61972288309212,
+       "p10": 60.03220948983148,
+       "worst": 59.66644049240466,
+       "worstAt": 2.2,
+       "count": 10,
+       "size": 2047120
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-110wwavy0uod",
+    "7"
+   ]
+  },
+  {
+   "name": "w-dated.mp4",
+   "size": 5953344,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2976672
+   },
+   "ms": 5487,
+   "memory": 52035584,
+   "result": {
+    "output": 2844381,
+    "badge": "Visible quality loss",
+    "score": 68.63507024009635,
+    "p10": 63.53489200770146,
+    "width": 720,
+    "height": 960,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 17984430,
+     "seconds": 2.6333333333333333,
+     "frames": 79,
+     "times": {
+      "read": 76,
+      "encoder": 18,
+      "scoring": 1922,
+      "trials": 2332,
+      "encode": 1593,
+      "check": 1267
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 8595727.95949367,
+       "width": 720,
+       "average": 68.32057615944122,
+       "p10": 61.49245384719848,
+       "rate": 8970136
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 8595727.95949367,
+       "average": 68.63507024009635,
+       "p10": 63.53489200770146,
+       "worst": 63.31636107231375,
+       "worstAt": 2,
+       "count": 10,
+       "size": 2844381
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-aqwonxfru2b",
+    "6"
+   ]
+  },
+  {
+   "name": "w-nodate.mp4",
+   "size": 5953301,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 2976650
+   },
+   "ms": 4150,
+   "memory": 52035584,
+   "result": {
+    "output": 2850915,
+    "badge": "Visible quality loss",
+    "score": 69.2743167087957,
+    "p10": 63.759310372535715,
+    "width": 720,
+    "height": 960,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 17984430,
+     "seconds": 2.6333333333333333,
+     "frames": 79,
+     "times": {
+      "read": 73,
+      "encoder": 33,
+      "scoring": 1262,
+      "trials": 1860,
+      "encode": 1142,
+      "check": 823
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 8595794.430379746,
+       "width": 720,
+       "average": 68.47552728344422,
+       "p10": 61.45789030002706,
+       "rate": 9013432
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 8595794.430379746,
+       "average": 69.2743167087957,
+       "p10": 63.759310372535715,
+       "worst": 63.53722265471491,
+       "worstAt": 2,
+       "count": 10,
+       "size": 2850915
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7534b-110wwavy0uod",
+    "8"
+   ]
+  }
+ ]
+}

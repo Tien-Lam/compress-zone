@@ -1,9 +1,9 @@
 /**
  * Uses the built app the way a person does: node scripts/app-test.ts [chromium|firefox|webkit] [part of a part's name]. Needs Playwright, npm run build
- * and a few files: node scripts/fetch-testfiles.ts photos/Apple-iPhone-6.jpg screenshots/NewPipe-00.png webp/ hdr/ pdf/perf_images
+ * and a few files: node scripts/fetch-testfiles.ts photos/Apple-iPhone-6.jpg screenshots/NewPipe-00.png webp/ hdr/ pdf/perf_images video/phone-720p-b.mp4
  * The pages are served without any headers, as GitHub Pages does.
  */
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -103,6 +103,20 @@ await Promise.all([
     await p.click('input[value=custom]'); await p.selectOption('#knob-pdf-dpi', { label: 'At most 100 DPI' }); await run(p); const by = await row(p, 'perf_images').textContent(); ok('settings by hand are used', /Photos reduced to 100 DPI/.test(by) && !/Looks the same/.test(by), by);
     await p.click('#clear'); await add(p, [placed]); await p.click('input[value=exact]'); await p.check('#private'); await run(p); const clean = await got(p, () => row(p, 'placed').locator('.save').click()), all = (b: Uint8Array) => Buffer.from(b).toString('latin1'), told = await tool(['--qdf', '--object-streams=disable', '/in.pdf', '/out.pdf'], clean.data);
     ok('camera, location and author go', all(readFileSync(placed)).includes('iPhone 6') && !/iPhone 6|Somebody|GPS/.test(all(told.out())) && !/iPhone 6/.test(all(clean.data)), await row(p, 'placed').textContent()); ok('no errors on the page', !p.errors.length, p.errors.join()); ok('nothing was sent anywhere', !p.sent.length, p.sent.join()); await s.off();
+  }),
+  part('videos', async () => {
+    const s = await site(), p = await open(s.url, { width: 320, height: 700 }), clip = large('video/phone-720p-b.mp4'), everything = small('../video/everything.mov'), can = await p.evaluate(() => 'VideoEncoder' in window && VideoEncoder.isConfigSupported({ codec: 'avc1.640028', width: 720, height: 1280, bitrate: 2e6, framerate: 30 }).then((r) => !!r.supported, () => false));
+    const left = () => p.evaluate(async () => { const all: string[] = [], look = async (d: any, at: string) => { for await (const [n, h] of d.entries()) if (h.kind === 'file') all.push(at + n); else await look(h, `${at}${n}/`); }; await look(await navigator.storage.getDirectory(), ''); return all.join(); }).catch(() => ''), plain = /cannot (make|read) this|cannot make videos smaller|Already small/;
+    console.log(`  this browser ${can ? 'makes' : 'does not make'} H.264`); await add(p, [clip, everything, gif]); await p.click('input[value=exact]'); await p.check('#private'); await run(p);
+    const clean = await got(p, () => row(p, 'everything').locator('.save').click()), was = await facts(readFileSync(everything)), now = await facts(clean.data); ok('No change can take the location out of a video', was.location && now.location === false && !now.error && (await badge(p, 'everything')) === 'No change', JSON.stringify(now));
+    await p.uncheck('#private'); await p.click('input[value=recommended]'); await p.check('#gif-video'); await run(p); const said1 = await row(p, 'phone-720p-b').textContent(), made = (await badge(p, 'phone-720p-b')) === 'High quality';
+    ok('a video is smaller, or a plain reason says why not', made || plain.test(said1), said1); if (which === 'webkit') ok('Safari makes it smaller', made, said1);
+    if (made) { const v = await got(p, () => row(p, 'phone-720p-b').locator('.save').click()), a = await facts(readFileSync(clip)), b = await facts(v.data), pick = (f: any) => JSON.stringify([f.width, f.height, f.location, f.date, f.seconds?.toFixed(1), f.sound]); ok('it keeps its shape, length, date and location', v.name === 'phone-720p-b-smaller.mp4' && v.data.length < statSync(clip).size && pick(a) === pick(b), `${pick(a)} ${pick(b)}`); }
+    const g = await row(p, 'local-palettes').textContent(); if ((await badge(p, 'local-palettes')) === 'High quality') { const v = await got(p, () => row(p, 'local-palettes').locator('.save').click()); ok('a GIF can become an MP4', v.name.endsWith('.mp4') && Buffer.from(v.data.subarray(4, 8)).toString() === 'ftyp', v.name); } else ok('a GIF that cannot become an MP4 says why', plain.test(g) || /As an MP4/.test(g), g);
+    await p.click('input[value=limit]'); await p.fill('#limit-video', '0.7'); await run(p); const under = await row(p, 'phone-720p-b').textContent(); ok('a video gets under a limit, or a plain reason says why not', /under your 700 KB limit/.test(under) || plain.test(under) || /Could not get under/.test(under), under);
+    const look = row(p, 'phone-720p-b').getByRole('button', { name: /^Compare/ }); if (await look.count()) { await look.click(); const play = p.getByRole('button', { name: 'Play' }); await play.waitFor(); await play.click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Pause' }).click(); ok('two videos can be compared on a small screen', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0); await p.keyboard.press('Escape'); await p.waitForSelector('dialog', { state: 'detached' }); }
+    await p.fill('#limit-video', '0.6'); await p.click('#start'); await catchIt(p, 'Stop all', true); await p.waitForFunction(() => !document.querySelector('[data-status=working],[data-status=waiting]')); await run(p); ok('a stopped video can go again', (await p.locator('[data-status=failed]').count()) === 0, await p.locator('.rows').textContent());
+    await p.reload(); await p.waitForTimeout(1500); const rest = await left(); ok('a closed page leaves no working files behind', rest === '', rest); ok('no errors on the page', !p.errors.length, p.errors.join()); ok('nothing was sent anywhere', !p.sent.length, p.sent.join()); await s.off();
   }),
   part('without a connection', async () => {
     const s = await site(), p = await open(s.url); await p.locator('#offline button').click(); await p.waitForFunction(() => document.querySelector('#offline')!.textContent === 'Works offline'); await s.off();
