@@ -23,8 +23,21 @@ async function choose(s: Shape, bitrateOnly: boolean): Promise<Chosen | undefine
   if (!('VideoEncoder' in self)) return;
   for (const codec of (s.width * s.height > 2.1e6 ? BIG : CODECS)[s.codec]) for (const quantizer of bitrateOnly ? [false] : [true, false]) {
     const config: VideoEncoderConfig = { codec, width: s.width, height: s.height, framerate: s.fps, latencyMode: 'quality', bitrateMode: quantizer ? 'quantizer' : 'variable', ...(quantizer ? {} : { bitrate: 4e6 }), ...(s.codec === 'avc' ? { avc: { format: 'avc' as const } } : {}) };
-    try { if ((await VideoEncoder.isConfigSupported(config)).supported) return { config, quantizer }; } catch { /* this browser rejects the option outright */ }
+    try {
+      if (!(await VideoEncoder.isConfigSupported(config)).supported) continue;
+      const answer = await tryOut(config, s); if (answer === 'works') return { config, quantizer }; if (answer === 'silent') return;
+    } catch { /* this browser rejects the option outright */ }
   }
+}
+/** Some devices promise an encoder that then fails, or never answers at all. Three black frames show it in a moment. */
+async function tryOut(config: VideoEncoderConfig, s: Shape): Promise<'works' | 'fails' | 'silent'> {
+  let chunks = 0, timer = 0; const e = new VideoEncoder({ output: () => { chunks++; }, error: () => {} }), pixels = new Uint8Array(s.width * s.height + 2 * Math.ceil(s.width / 2) * Math.ceil(s.height / 2)).fill(128); pixels.fill(16, 0, s.width * s.height);
+  const work = async () => {
+    e.configure(config);
+    for (let i = 0; i < 3; i++) { const f = new VideoFrame(pixels, { format: 'I420', codedWidth: s.width, codedHeight: s.height, timestamp: Math.round((i * 1e6) / s.fps) }); e.encode(f, { keyFrame: !i }); f.close(); }
+    await e.flush(); return chunks ? 'works' as const : 'fails' as const;
+  };
+  try { return await Promise.race([work().catch(() => 'fails' as const), new Promise<'silent'>((ok) => { timer = self.setTimeout(() => ok('silent'), settings.video.tryOutMs); })]); } finally { clearTimeout(timer); if (e.state !== 'closed') e.close(); }
 }
 
 /** Files store times in different units, so the same frame can differ by a rounding step. */
