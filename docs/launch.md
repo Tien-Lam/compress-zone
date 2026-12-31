@@ -22,26 +22,28 @@ They are separate on purpose. The domain can move first and be tried on phones, 
 
 ## Moving the domain
 
-Steps 1 to 3 and step 5 need Tien's accounts. Step 4 is for Claude, and comes right after step 3. It is not known here where the domain was bought, so the names of menus there may differ. GitHub's part was checked against its documentation: [verifying a domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages), [setting it up](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
+Steps 1 to 3 and step 5 need Tien's accounts. Step 4 is for Claude, and comes right after step 3. The domain is registered at Cloudflare and uses its nameservers, so all records are set in Cloudflare's dashboard, under **DNS**, then **Records**, for compress.zone. On 31 December 2026 it had no public A, AAAA, MX, TXT or CAA record, and none for `www`. GitHub's part was checked against its documentation: [verifying a domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages), [setting it up](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
 
 **1. Prove to GitHub that the domain is yours.** This stops anyone else from using it on GitHub Pages.
 
 1. On GitHub, click your picture, then **Settings**, then **Pages** in the side menu. These are the settings of your account, not of the repository.
 2. Click **Add a domain**, type `compress.zone`, and click **Add domain**. GitHub shows a name and a code.
-3. Where you bought the domain, open its DNS settings and add this record. Leave it there for good.
+3. In the DNS records at Cloudflare, add this one. Leave it there for good.
 
    | Type | Name | Value |
    |---|---|---|
    | TXT | `_github-pages-challenge-Tien-Lam` | the code from GitHub |
 
-   Most sites add `.compress.zone` to the name by themselves.
+   Cloudflare adds `.compress.zone` to the name by itself.
 4. Back on GitHub, click **Verify**. It can take up to 24 hours before GitHub sees the record.
 
 **2. Tell the repository about the domain.** Do this before step 3, as GitHub advises. Open [the Pages settings of compress-zone](https://github.com/Tien-Lam/compress-zone/settings/pages), type `compress.zone` under **Custom domain**, and click **Save**.
 
 From this moment the site may not load until the steps below are done and the new records are known everywhere, which can take up to 24 hours. Nothing is lost.
 
-**3. Point the domain at GitHub.** Where you bought the domain, first remove the records it came with for `@` and `www`, such as a parking page. Leave any mail (MX) records alone. Then add:
+**3. Point the domain at GitHub.** At Cloudflare, add these. If there are other records for `@` or `www` by then, such as a parking page, remove them first. Leave any mail (MX) records alone.
+
+Set **every one of them to "DNS only"** (grey cloud), and leave them so. Cloudflare may switch the orange cloud on by default, and then the world [sees Cloudflare's addresses](https://developers.cloudflare.com/dns/proxy-status/) instead of GitHub's. GitHub says that records which do not point to its own addresses [can stop the certificate](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https). It has to be renewed later too, and with the grey cloud no second company handles the visits.
 
 | Type | Name | Value |
 |---|---|---|
@@ -55,11 +57,13 @@ From this moment the site may not load until the steps below are done and the ne
 | AAAA | `@` | `2606:50c0:8003::153` |
 | CNAME | `www` | `tien-lam.github.io` |
 
+No CAA record is needed. If one is ever added, one must allow `letsencrypt.org`, [or HTTPS stops working](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages).
+
 Do not add a record for `*`. GitHub warns that it lets others take over parts of the domain.
 
 **4. Claude does this, as soon as step 3 is done.** Change `url` in `site.json` to `https://compress.zone/`, change the address in `README.md`, and merge. The last part of the publish workflow tries the app at the new address, so it fails until HTTPS works. Run that part again after step 5.
 
-**5. Turn on HTTPS.** On the same Pages settings, wait for the check mark beside the domain, then tick **Enforce HTTPS**. The box can take up to 24 hours to appear. The app needs HTTPS to work offline and to be installed.
+**5. Turn on HTTPS.** On the same Pages settings, wait for the check mark beside the domain, then tick **Enforce HTTPS**. The box can take up to 24 hours to appear. If nothing happens long after the records are right, GitHub's advice is to click **Remove** beside the domain, type it again and click **Save**. The app needs HTTPS to work offline and to be installed.
 
 To go back: remove the custom domain in the Pages settings and undo the change to `site.json`.
 
@@ -68,7 +72,7 @@ To go back: remove the custom domain in the Pages settings and undo the change t
 - **Copies already installed from the old address do not move by themselves.** They belong to that address. One that was made available offline keeps running its stored version, and any other may stop working. Remove the old app from the device and install it again from compress.zone. This matters only to people who tried the early version.
 - **Settings do not move either**, for the same reason.
 - **GitHub Pages has a soft limit of 100 GB a month** ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). The complete offline copy is about 8 MB, so that is some 12,000 complete downloads.
-- **Two protections stay weaker on GitHub Pages** until a visitor's second page load, as [phase 2](phase-2-results.md) explains. Cloudflare Pages, which the plan first named, would fix that. It needs a Cloudflare account, and the domain's nameservers [moved to Cloudflare](https://developers.cloudflare.com/pages/configuration/custom-domains/). `public/_headers` is ready for it. It can be done later without changing the address.
+- **Two protections stay weaker on GitHub Pages** until a visitor's second page load, as [phase 2](phase-2-results.md) explains. Cloudflare Pages, which the plan first named, would fix that. The domain [is already at Cloudflare](https://developers.cloudflare.com/pages/configuration/custom-domains/), which that needs. `public/_headers` is ready for it. It can be done later without changing the address.
 
 ## The run on a phone
 

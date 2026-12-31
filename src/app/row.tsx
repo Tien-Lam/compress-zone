@@ -55,8 +55,8 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
 /** Asks for the password of a PDF. It goes to the worker that opens the file and nowhere else. */
 function Unlock({ item, open, name }: { item: Item; open(password: string): void; name: { current: HTMLHeadingElement | null } }) {
   const [typed, setTyped] = useState(''), id = `password-${item.id}`, field = useRef<HTMLInputElement>(null);
-  // Back to the field after a wrong password, unless the person has moved on.
-  useEffect(() => { if (item.password && document.activeElement === name.current) field.current?.focus(); }, []);
+  // Back to the field after a wrong password, unless the person has moved on. Together with the message, not a moment after it.
+  useLayoutEffect(() => { if (item.password && document.activeElement === name.current) field.current?.focus(); }, []);
   return <form class="unlock" onSubmit={(e) => { e.preventDefault(); if (typed) open(typed); }}>
     <p id={`${id}-why`} class={item.password ? 'problem' : ''} role={item.password ? 'alert' : undefined}>{item.why}.</p>
     <label for={id}>{text.password}</label><input ref={field} id={id} class="field" type="password" aria-label={text.forFile(text.password, item.file.name)} autocomplete="off" aria-describedby={`${id}-why`} value={typed} onInput={(e) => setTyped(e.currentTarget.value)} /><button class="button small" aria-label={text.forFile(text.unlock, item.file.name)} disabled={!typed}>{text.unlock}</button>

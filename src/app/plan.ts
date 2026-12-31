@@ -24,7 +24,7 @@ export function refusal(f: Facts, phone: boolean, encoder = true): string | unde
   if (f.kind === 'webp' && f.animated) return text.refused.animatedWebp;
   if (pixels > settings.image.maxPixels) return text.refused.pixels(mp);
   if (phone && f.kind !== 'gif' && pixels > settings.app.phone.maxPixels) return text.refused.phonePixels(mp);
-  if (phone && f.kind === 'gif' && frames(f) > settings.app.phone.maxGifPixels) return text.refused.phoneGif;
+  if (phone && f.kind === 'gif' && (frames(f) > settings.app.phone.maxGifPixels || pixels > settings.app.phone.maxGifFrame)) return text.refused.phoneGif;
 }
 /** Whether a ZIP is worth trying: a sound file of a type that has no engine here. */
 export const zippable = (f: Facts, phone: boolean) => f.size > 0 && !f.error && (['unknown', 'heic', 'mkv'].includes(f.kind) || (f.kind === 'webp' && !!f.animated)) && f.size <= (phone ? settings.zip.maxBytesPhone : settings.zip.maxBytes);
