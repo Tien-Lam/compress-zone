@@ -4,7 +4,7 @@ name: Devices
 on:
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-t4eir8]
+    branches: [main]
     paths: [src/**, engines/**, public/**, scripts/anywhere.ts, .github/scripts/**, .github/workflows/devices.yml, package-lock.json]
 permissions:
   contents: read

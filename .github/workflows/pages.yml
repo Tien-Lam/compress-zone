@@ -1,7 +1,7 @@
 name: Publish the test page
 on:
   push:
-    branches: [main, claude/project-thread-t4eir8]
+    branches: [main]
 permissions:
   contents: read
 concurrency: pages

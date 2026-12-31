@@ -4,7 +4,7 @@ import { chooseCrops, shrink, type Pixels } from '../core/crops.ts';
 import { parseJpeg } from '../core/jpeg.ts';
 import { compareDocs, dict, dpi, get, isRef, list, pages, placements, summary, type Dict, type Doc, type Placement } from '../core/pdf.ts';
 import { decodeJpeg, encodeWith, jpegEncoder, optimiseJpeg, searchQuality, subsampling } from './jpeg.ts';
-import { damage, drawBlocks, openForDrawing } from './pdf-render.ts';
+import { damage, drawBlocks, openForDrawing, Stuck, type Blocks, type Drawable } from './pdf-render.ts';
 import { hold, release } from './meter.ts';
 import { fingerprint, Reference } from './pixels.ts';
 import { openPdf, writePdf, type Replacement } from './qpdf.ts';
@@ -152,14 +152,18 @@ export async function compressPdf(job: Job): Promise<Result> {
       const touched = new Map<number, Picture[]>(); for (const p of found) if (made.has(p.ref)) for (const n of new Set(p.placed.map((x) => x.page))) touched.set(n, [...(touched.get(n) ?? []), p]);
       const worst: number[] = [];
       await timed('render', async () => {
-        const a = await openForDrawing(bytes, options.password), b = await openForDrawing(out, options.password); hold(bytes.length + out.length);
+        hold(bytes.length + out.length); let a: Drawable | undefined, b: Drawable | undefined;
+        const shut = async () => { await a?.close(); await b?.close(); a = b = undefined; };
+        const draw = async (page: number): Promise<[Blocks, Blocks]> => { a ??= await openForDrawing(bytes, options.password); b ??= await openForDrawing(out, options.password); return [await drawBlocks(a, page), await drawBlocks(b, page)]; };
         try {
           for (const [page, on] of touched) {
-            if (late()) { dropped.push(...on.map((p) => p.ref)); detail.uncheckedPages = Number(detail.uncheckedPages ?? 0) + 1; continue; }
-            const before = await drawBlocks(a.doc, page), after = await drawBlocks(b.doc, page);
+            const again = async (e: unknown) => { if (!(e instanceof Stuck)) throw e; detail.stuck = [...((detail.stuck as string[]) ?? []), e.message]; await shut(); return undefined; };
+            const drawn = late() ? undefined : (await draw(page).catch(again)) ?? (late() ? undefined : await draw(page).catch(again));
+            if (!drawn) { dropped.push(...on.map((p) => p.ref)); detail.uncheckedPages = Number(detail.uncheckedPages ?? 0) + 1; continue; }
+            const [before, after] = drawn;
             for (const p of on) for (const x of p.placed) if (x.page === page) { const d = damage(before, after, x.matrix); worst.push(d); if (!(d <= settings.pdf.damageLimit)) dropped.push(p.ref); }
           }
-        } finally { await a.close(); await b.close(); release(bytes.length + out.length); }
+        } finally { await shut(); release(bytes.length + out.length); }
       });
       detail.pagesChecked = touched.size; detail.damage = Math.max(0, ...worst); dropped = [...new Set(dropped)]; detail.putBack = dropped.length;
       if (dropped.length) {
