@@ -2,22 +2,23 @@
 
 31 December 2026. This answers the gates in [the plan](plan.md), section 8. Every measurement is in `results/phase-1/`, by file and device.
 
-**In short:** photos, screenshots, PDF and GIF pass their savings targets on a computer, by a wide margin. Video passes on a Windows laptop with a hardware encoder, though only 6 of 11 camera clips got smaller there. Nothing has been tried on a phone or in Safari yet, so no gate that names a phone is fully passed.
+**In short:** photos, screenshots, PDF and GIF pass their savings targets on a computer, by a wide margin. The PDFs behind that number were made by us, and real ones save much less. Video passes on a MacBook and on a Windows laptop. The page works in Safari, Chrome, Edge and Firefox and on emulated Android phones. No real phone has been tried, so no gate that names a phone is fully passed.
 
 ## The gates
 
 | Type | Needed | Measured | Verdict |
 |---|---|---|---|
-| Photos | 15% median, 30 seconds and 300 MB on the Android phone | **37.6%** over 37 photos. Here it took 6 seconds typically and 18 at worst, with about 270 MB for 12 megapixels. Photos of 14 to 19 megapixels went over, to 345 to 402 MB | **Savings pass. Phone time and memory not tested** |
+| Photos | 15% median, 30 seconds and 300 MB on the Android phone | **37.6%** over 37 photos. Here it took 6 seconds typically and 18 at worst, with about 270 MB for 12 megapixels. Two 12-megapixel Samsung photos went over 300 MB (309 and 358 MB), and photos of 14 to 19 megapixels took 345 to 402 MB. Under a 200 KB limit 17 of 37 went over | **Savings pass. Phone time and memory not tested** |
 | Phone screenshots | 30% median, 30 seconds and 300 MB on the Android phone | **50.9%** over 23 screenshots. Memory was 243 MB or less at normal phone sizes, but 392 MB for one of 2160 x 3840 | **Savings pass. Phone not tested**, and very tall or 4K screenshots are over the memory budget |
-| Ultra HDR and motion photos | HDR layer and motion clip intact | The HDR layer in 3 files, and the motion clip in 1, came out identical byte for byte in both modes. Two of the HDR files are small samples and one was made by us | **Pass on 4 files.** The plan wants more from real phones |
-| PDF, photos up to 300 DPI | 12% median, checks pass on all | **20.6%** over 10 files. Checks passed on all | **Pass** |
-| PDF, photos above 300 DPI | 40% median, checks pass on all | **75.2%** over 10 files. Checks passed on all | **Pass** |
+| Ultra HDR and motion photos | HDR layer and motion clip intact | The HDR layer in 3 files, and the motion clip in 1, came out identical byte for byte in both modes. The Recommended run used a mark of 70, not the usual 85. Two of the HDR files are small samples and one was made by us | **Pass on 4 files.** The plan wants more from real phones |
+| PDF, photos up to 300 DPI | 12% median, checks pass on all | **20.6%** over 10 files, all made by `scripts/make-pdfs.ts` from phone photos saved at JPEG quality 90. The saving depends on that choice. Checks passed on all | **Pass** |
+| PDF, photos above 300 DPI | 40% median, checks pass on all | **75.2%** over 10 files, made the same way. Checks passed on all | **Pass** |
 | Video, Windows laptop (Surface Pro 7+, Edge, hardware H.264) | Half the clips reach the marks, with a 25% median among them | **9 of 14**, saving 16 to 89% with a median of 46% (43% if the first run of one clip counts, see below). That is 6 of 11 camera clips and all 3 screen recordings, which we made from screenshots | **Pass on this device**, narrowly for camera clips. Slow: up to 170 seconds a clip |
-| Video, Linux, information only | The same | With Chrome's software encoder: 0 of 13 clips at the first marks of 80 and 70. At the chosen marks of 70 and 65, 5 of 14, saving 24 to 47% with a median of 38% | Does not count. Phones and a Mac are **not tested** |
+| Video, MacBook (Safari 27.2) | The same | **10 of 14**, saving 33 to 90% with a median of 63%. That is 7 of 11 camera clips and 3 of 3 screen recordings. A one-minute, 117 MB iPhone clip shrank 63% in 44 seconds. Scores were checked with frames decoded outside the browser | **Pass** |
+| Video, Linux, information only | The same | With Chrome's software encoder: 0 of 13 clips at the first marks of 80 and 70. At the chosen marks of 70 and 65, 5 of 14, saving 16 to 50% with a median of 37% | Does not count. Real phones are **not tested** |
 | HDR and HEVC video | 15% | No work started, as the plan orders | **Not tested** |
-| GIF | 8% median, every frame decodes in three browsers | **34.5%** over 12 files. Every frame decodes in Chrome and Firefox | **Savings pass. Safari not tested** |
-| Under a size limit | 80% of files fit | See below. Every photo, screenshot, PDF and GIF fitted | **Pass** for images, PDF and GIF. The one video fitted too, at half the width and height and with clear loss |
+| GIF | 8% median, every frame decodes in three browsers | **28.2%** over 12 files. 7 of them were made from our own test videos. Every frame decodes in Chrome and Firefox. Safari opens them, but this test could only check their first frame there | **Savings pass. Every frame in Safari not confirmed** |
+| Under a size limit | 80% of files fit | See below. Every photo, screenshot, PDF and GIF fitted, and 12 of 14 videos | **Pass.** The one-minute video does not fit 10 MB without going under the quality floor, so it is refused |
 
 ### Under a size limit
 
@@ -29,16 +30,16 @@
 | Phone screenshots | 200 KB | 23 of 23 | 5 |
 | PDFs with photos | 200 KB | 20 of 20 | 20 |
 | PDFs with photos | 1 MB | 20 of 20 | 1 |
-| GIF | Half the original | 12 of 12 | 5 |
-| One-minute 1080p video | 10 MB | 1 of 1 | 1 |
+| GIF | Half the original | 12 of 12 | 6 |
+| Short videos | Half the original | 12 of 13 | 12 |
+| One-minute 1080p video, 81 MB | 10 MB | 0 of 1 | |
 
 A limit of 100 KB nearly always shows on a 12-megapixel photo. That is honest for this mode, and the label says so.
 
 ## What needs a decision or a device
 
 1. **Video marks: settled at 70 average and 65 for the weakest tenth.** See the next section.
-2. **Phones.** One Android phone and one iPhone have to open the page. The page is published on GitHub Pages for this, at https://tien-lam.github.io/compress-zone/.
-3. **A Mac**, if one is available, for video. The Windows laptop is done.
+2. **Phones.** One Android phone and one iPhone have to open the page. The page is published on GitHub Pages for this, at https://tien-lam.github.io/compress-zone/. See "What only a real phone can show".
 
 ## Why the video mark is 70
 
@@ -65,7 +66,7 @@ All values live in `src/settings.ts`.
 |---|---|---|
 | Photo, PDF photo and GIF score | 85 | Confirmed. Savings are well above the targets at this mark |
 | Video marks | 70 average, 65 for the weakest tenth | **Chosen by eye**, see "Why the video mark is 70" |
-| Size-limit floor | Score of 50, and the smallest dimensions in the plan | Confirmed. Everything fitted without going lower |
+| Size-limit floor | Score of 50, and the smallest dimensions in the plan | Confirmed for photos, screenshots, PDF and GIF, which all fitted without going lower. For video it was not enforced at first. It is now, and 2 of 14 clips are refused because of it |
 | PDF damage limit | 5 | **Confirmed.** Correct files gave 0.07 to 2.5. Files broken on purpose gave 33 to 123 |
 | Reduce PDF photos above | 300 DPI, to 200 DPI | Confirmed |
 | Extra saving needed over "No change" | 5% of the original | Kept |
@@ -116,8 +117,40 @@ All values live in `src/settings.ts`.
 **Everything**
 - The quality score was compared with a separate implementation on 12 pictures. From a score of 80 up they agree within 0.6 points. Below 65 ours reads up to 1.7 points higher.
 - Files stay on the device: 15 ways of sending data out were tried from inside the page, and the page's policy stopped all of them. Without the policy, 14 got through. A policy cannot stop a page from navigating to another address, so our own code still has to be reviewed for that.
-- **GitHub Pages is weaker than the planned host.** It ignores `public/_headers`, so the policy is written into the page instead. That covers the page but not its workers, which are the parts that read the files. The workers were seen to request only the page's own parts. The public app needs a host that sends the headers.
-- The page ran in Firefox 162 for a photo, a screenshot, two PDFs, a video and GIFs.
+- **GitHub Pages is weaker than the planned host.** It ignores `public/_headers`, so the policy is written into the page instead. Workers now start in a way that makes them follow the same policy, and 7 ways of sending data out from inside a worker were stopped too. The public app should still use a host that sends the headers.
+
+## Where the page was run
+
+The same 21 files (photos, screenshots, PDFs, GIFs and videos) go through the published code with `scripts/anywhere.ts`. The first seven rows run on GitHub's computers after every change, from `.github/workflows/devices.yml`.
+
+| Where | Files that finished correctly | Notes |
+|---|---|---|
+| Mac, Safari 27.2 | 21 of 21 | |
+| Mac, Chrome | 21 of 21 | |
+| Windows, Chrome | 21 of 21 | |
+| Windows, Firefox 162 | 21 of 21 | It cannot read HEVC, and its encoder did not reach the marks for the 5 other clips, so those keep their originals |
+| Android 16 emulator, Chrome 133 | 21 of 21 | Only a VP9 encoder there. 3 of 6 clips got smaller |
+| Android 15 emulator, Chrome 124 | 21 of 21 | Its video service often stops halfway. The page then keeps the original and says why |
+| iPhone simulator, iOS 26.5, Safari | 21 of 21 | Photos, PDFs and GIFs only. Video could not be tested: GitHub's simulator encoded 0 of 90 frames even without our code. The page says so within half a minute and leaves the file alone |
+| Surface Pro 7+, Edge 159 | 21 of 21 | 5 of 6 clips got smaller. In a second run Windows was almost out of memory, and Edge switched its graphics off halfway. The page went on with the software encoder, which made only 1 of the 4 clips after that smaller |
+| MacBook, Safari 27.2 | A separate run | See the video row above. 7 PDFs, a photo, a PNG and a GIF passed too |
+
+**A rare hang.** Drawing a PDF page for the final check stopped without an error twice in all our runs: once in Edge on the Surface and once in Firefox on Windows. It did not happen in 56 more tries in Chrome and 57 in Firefox, so the cause is not known. The page now starts the check afresh after 40 seconds, and puts the original pictures back if that fails too. This was tested by forcing it.
+
+An emulator or a simulator shows that the page works in that browser. It says nothing about a real phone.
+
+**Found and fixed this way:** PDFs failed in the Chrome that Android 15 ships with and in Safari on GitHub's Mac. Safari ignored the part of a video frame it was asked to score, so damaged videos got a good score. Safari on a Mac without a graphics chip refused resized video frames. Some encoders promise to work and never answer, so the page now tries the encoder on three frames first, and ends a video after 20 silent seconds. When a device's video support stops halfway, the job is tried once more.
+
+**Known and left for phase 4:** Safari drops the last frame of one HEVC live photo clip, 84 of 85. Location and camera are lost from it too. The page lists all three under "Not carried over".
+
+## What only a real phone can show
+
+- Speed, and whether the phone gets hot or slows down
+- Whether the browser runs out of memory. By our count a 48-megapixel photo needs about 1.1 GB and a 108-megapixel one 2.2 GB, and photos above 100 megapixels are refused
+- Whether video works on an iPhone at all, and what a phone's own video encoder does: speed, size and quality
+- What the iPhone's photo picker hands over: the original, or a converted copy without its location or HDR
+- Flicker and jerky motion in finished videos
+- Saving and sharing results from the phone's own menus
 
 ## Changes from the plan
 
@@ -128,6 +161,6 @@ All values live in `src/settings.ts`.
 ## Not done, and why
 
 - **Comparison with compress1mb and a PDF site.** This work environment is not allowed to reach those sites. It needs that access, or someone to run ten files by hand.
-- **What an iPhone hands over, all phone timings, Safari, video on a Mac.** These wait for the devices.
+- **What an iPhone hands over, and all phone timings.** These wait for the devices.
 - **HDR.** Not started, as ordered.
 - **WebP.** Recognised but not compressed yet. It has no gate, and it is part of phase 2.

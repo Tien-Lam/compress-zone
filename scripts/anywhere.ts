@@ -83,14 +83,14 @@ const drive = async (limitMs: number, keep: boolean) => {
   }
 };
 
-interface Report { name: string; size: number; ms?: number; memory?: number; failed?: string; opened?: string; result?: { output?: number; badge: string; reason?: string; score?: number; p10?: number; detail?: object } }
+interface Report { name: string; size: number; ms?: number; memory?: number; failed?: string; opened?: string; result?: { output?: number; badge: string; reason?: string; score?: number; p10?: number; detail?: { stuck?: string[] } } }
 /** A browser without HEVC says so, and so does one whose own video support fails without our code. That is the right answer, not a fault. */
 const refused = (r: Report) => /cannot read this video|not supported/i.test(r.failed ?? '') || (device?.plainVideo?.startsWith('FAILS') && /video support stopped working/.test(r.failed ?? '')), isBad = (r: Report) => (!!r.failed && !refused(r)) || !!r.opened?.startsWith('BAD');
 const reports: Report[] = [], again = new Set<number>(); let page: string | undefined, current = -1, at = -1, heard = Date.now(), device: { plainVideo?: string } | undefined, lastWord = 'opening the page', opened = 0;
 const add = (r: Report) => {
   if (r.failed && !r.failed.includes('Last heard')) r.failed += `. Last heard: ${lastWord}`;
   reports.push(r); current = -1; const x = r.result, out = x?.output ?? r.size;
-  console.log(`${isBad(r) ? 'BAD' : refused(r) ? 'no ' : 'ok '} ${r.name.slice(0, 36).padEnd(36)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x!.badge}${x!.reason ? ` (${x!.reason})` : ''}  score ${x!.score?.toFixed(1) ?? '-'}${x!.p10 !== undefined ? `/${x!.p10.toFixed(1)}` : ''}  ${(r.ms! / 1000).toFixed(1)} s  ${(r.memory! / 1e6).toFixed(0)} MB${r.opened ? `  ${r.opened}` : ''}`}`);
+  console.log(`${isBad(r) ? 'BAD' : refused(r) ? 'no ' : 'ok '} ${r.name.slice(0, 36).padEnd(36)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x!.badge}${x!.reason ? ` (${x!.reason})` : ''}  score ${x!.score?.toFixed(1) ?? '-'}${x!.p10 !== undefined ? `/${x!.p10.toFixed(1)}` : ''}  ${(r.ms! / 1000).toFixed(1)} s  ${(r.memory! / 1e6).toFixed(0)} MB${r.opened ? `  ${r.opened}` : ''}${x!.detail?.stuck ? `  STARTED AFRESH: ${x!.detail.stuck}` : ''}`}`);
 };
 /** The page was reloaded, or went silent, while it had a file: count that file as lost and go on with the next. */
 const lose = (why: string) => { if (current >= 0) add({ name: basename(files[current]), size: statSync(files[current]).size, failed: `${why}. Last heard: ${lastWord}` }); };

@@ -20,6 +20,8 @@ export const settings = {
   /** The one filter used whenever pixels are reduced. */
   shrinkFilter: 'lanczos3' as const,
   pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB, minImageSaving: 0.05, maxRenderSide: 4096, limitMs: 120_000,
+    /** How long one page may take to draw, or a file to open for drawing, before it is started afresh. */
+    drawMs: 40_000,
     maxDrawingBytes: 50 * MB, maxFileBytes: 100 * MB, maxPixels: 100e6, maxPicturePixels: 25e6,
     /** Steps for "Under a size limit", from gentlest to strongest. */
     limitLevels: [[300, 85], [200, 80], [200, 65], [150, 65], [150, 45], [120, 45], [100, 40], [100, 25]] as [dpi: number, quality: number][] },
