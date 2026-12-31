@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-Pick files, choose a mode, press the button, then save the results.
+Pick files, choose a mode, press the button, then save the results. "My settings" shows every setting for the types of files you picked.
 
 ## Check a change
 
@@ -24,6 +24,7 @@ Pick files, choose a mode, press the button, then save the results.
 npm run check          types
 npm test               unit tests
 npm run page-test      uses the page the way a person would (needs Playwright, after npm run build)
+npm run knobs-test     tries settings chosen by hand on real files, and checks sizes and labels (needs npm run testfiles)
 npm run leak-test      tries to send files off the device, from the page and from its workers
 ```
 
@@ -52,6 +53,7 @@ It prints an address to open. `.github/workflows/devices.yml` runs it on Android
 | `src/core` | Readers and writers for each format, with no browser needed |
 | `src/engines` | One module per file type, plus scoring and memory counting |
 | `src/settings.ts` | Every target, floor and limit |
+| `src/testpage/knobs.ts` | The settings a person can change, per type |
 | `src/testpage` | The test page. Each file runs in a worker of its own |
 | `engines` | Source and build scripts for our own WebAssembly |
 | `public/engines` | The built WebAssembly. Rebuild with `npm run engines` |

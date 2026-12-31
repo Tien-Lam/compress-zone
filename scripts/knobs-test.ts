@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const { values: v, positionals: only } = parseArgs({ allowPositionals: true, options: { keep: { type: 'string' }, port: { type: 'string', default: '4181' } } });
+const { values: v, positionals: only } = parseArgs({ allowPositionals: true, options: { keep: { type: 'string' }, port: { type: 'string', default: '4173' } } });
 const root = join(import.meta.dirname, '..'), pw = createRequire(import.meta.url)('playwright'), base = `http://localhost:${v.port}/`, large = join(root, 'testfiles/large');
 type Knobs = Record<string, unknown>; type Run = { size?: number; badge: string; score?: number; p10?: number; width?: number; height?: number; reason?: string; frames?: number; delay?: number; tracks?: string[] };
 /** Each list goes from the largest file expected to the smallest. */
@@ -19,8 +19,8 @@ const plan: Record<string, { files: string[]; steps: Knobs[][] }> = {
   pdf: { files: ['pdf/perf_images_jpeg_large.pdf', 'pdf/perf_images_scan_gray.pdf', 'pdf/issue19971.pdf'], steps: [[{ quality: 85 }, { quality: 65 }, { quality: 40 }], [{ quality: 85, dpi: 0 }, { quality: 85, dpi: 150 }, { quality: 85, dpi: 72 }]] },
   video: { files: ['video/phone-720p-b.mp4', 'video/iphone-live-photo-h264.mov', 'video/small-with-location.mov'], steps: [[{ quality: 70 }, { quality: 55 }, { quality: 40 }], [{ quality: 60 }, { quality: 60, shortSide: 360 }], [{ quality: 60 }, { quality: 60, fps: 15 }], [{ quality: 50 }, { quality: 50, sound: false }]] },
 };
-const server = spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', v.port!, '--strictPort'], { cwd: root, stdio: 'ignore' });
-for (let i = 0; !(await fetch(base).then(() => true, () => false)); i++) { if (i > 100) throw new Error('No server: run npm run build first'); await new Promise((r) => setTimeout(r, 100)); }
+const up = () => fetch(base).then(() => true, () => false), server = await up() ? undefined : spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', v.port!, '--strictPort'], { cwd: root, stdio: 'ignore' });
+for (let i = 0; !(await up()); i++) { if (i > 100) throw new Error('No server: run npm run build first'); await new Promise((r) => setTimeout(r, 100)); }
 const browser = await pw.chromium.launch({ channel: 'chrome' }).catch(() => pw.chromium.launch()); let bad = 0; if (v.keep) mkdirSync(v.keep, { recursive: true });
 const say = (k: Knobs) => Object.entries(k).map(([a, b]) => `${a} ${b}`).join(' ');
 try {
@@ -67,5 +67,5 @@ try {
     console.log(lines.join('\n'));
   }
   }));
-} finally { await browser.close(); server.kill(); }
+} finally { await browser.close(); server?.kill(); }
 console.log(bad ? `${bad} bad` : 'all good'); process.exit(bad ? 1 : 0);
