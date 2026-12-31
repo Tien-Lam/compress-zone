@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const url = process.argv[2], pw = createRequire(import.meta.url)('playwright'), root = join(import.meta.dirname, '..'), commit = process.argv[3];
-const files = [join(root, 'testfiles/small/gif/local-palettes-loop3.gif'), join(mkdtempSync(join(tmpdir(), 'live-')), 'photo.pdf')], browser = await pw.chromium.launch(), context = await browser.newContext(), page = await context.newPage(), outside: string[] = [], missing: string[] = [], errors: string[] = [];
+const files = [join(root, 'testfiles/small/gif/local-palettes-loop3.gif'), join(mkdtempSync(join(tmpdir(), 'live-')), 'photo.pdf'), join(root, 'testfiles/small/video/everything.mov')], browser = await pw.chromium.launch(), context = await browser.newContext(), page = await context.newPage(), outside: string[] = [], missing: string[] = [], errors: string[] = [];
 context.on('request', (q: any) => { const u = new URL(q.url()); if (!['blob:', 'data:'].includes(u.protocol) && u.origin !== new URL(url).origin) outside.push(q.url()); });
 context.on('response', (r: any) => { if (r.status() >= 400 && r.url().startsWith(url)) missing.push(`${r.status()} ${r.url()}`); });
 page.on('pageerror', (e: Error) => errors.push(e.message)); page.setDefaultTimeout(60_000);
@@ -20,11 +20,11 @@ const photoPdf = async () => {
   writeFileSync(files[1], Buffer.from(`${s}xref\n0 6\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`, 'latin1'));
 };
 let bad = 0; const ok = (what: string, good: boolean, more = '') => { if (!good) bad++; console.log(`${good ? 'ok ' : 'BAD'} ${what}${good ? '' : `: ${more}`}`); };
-const compress = async () => { await page.setInputFiles('#pick', files); await page.waitForFunction(() => document.querySelectorAll('[data-status=ready]').length === 2); await page.click('#start'); await page.waitForFunction(() => document.querySelectorAll('[data-status=done],[data-status=failed]').length === 2); return (await page.locator('[data-status=done]').count()) === 2 && (await page.locator('.row', { hasText: 'photo.pdf' }).locator('.badge').textContent()) === 'Looks the same'; };
+const compress = async () => { await page.setInputFiles('#pick', files); await page.waitForFunction(() => document.querySelectorAll('[data-status=ready]').length === 3); await page.click('#start'); await page.waitForFunction(() => document.querySelectorAll('[data-status=done],[data-status=failed]').length === 3); return (await page.locator('[data-status=done]').count()) === 3 && (await page.locator('.row', { hasText: 'photo.pdf' }).locator('.badge').textContent()) === 'Looks the same'; };
 try {
   // The host may go on sending the version before this one for a little while.
   for (let i = 0; ; i++) { await page.goto(`${url}?${i}`); if (!commit || (await page.content()).includes(commit) || (await page.evaluate(async () => (await Promise.all([...document.scripts].filter((s) => s.src).map((s) => fetch(s.src).then((r) => r.text())))).join('')).then((t: string) => t.includes(commit)))) break; if (i > 11) throw new Error(`${commit} is not published yet`); await new Promise((r) => setTimeout(r, 10_000)); }
-  await page.goto(url); await photoPdf(); ok('compresses a GIF and a PDF', await compress(), await page.locator('.rows').innerText());
+  await page.goto(url); await photoPdf(); ok('compresses a GIF, a PDF and a video', await compress(), await page.locator('.rows').innerText());
   await page.locator('#offline button').click(); await page.waitForFunction(() => document.querySelector('#offline')!.textContent === 'Works offline'); ok('can be kept for use offline', true);
   await context.setOffline(true); await page.reload(); ok('compresses them without a connection', await compress(), await page.locator('.rows').innerText()); await context.setOffline(false);
   await page.goto(`${url}test/`); ok('the test page is there', await page.locator('input[type=file]').count() > 0);
