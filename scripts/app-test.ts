@@ -43,7 +43,7 @@ const got = async (p: any, click: () => Promise<void>) => { const [d] = await Pr
 /** The technical details from the app's own problem report. */
 const said = async (p: any) => { await p.getByRole('button', { name: 'Report a problem' }).click(); const t = await p.locator('.report textarea').inputValue(); await p.keyboard.press('Escape'); await p.waitForSelector('dialog', { state: 'detached' }); return (t as string).split('\n').slice(4).join('\n'); };
 const facts = (d: Uint8Array) => inspect(new File([d as Uint8Array<ArrayBuffer>], 'x'));
-const part = async (name: string, f: () => Promise<void>) => { if (process.argv[3] && !name.includes(process.argv[3])) return; try { await f(); } catch (e) { ok(name, false, `${(e as Error).message}\n${(await Promise.all(pages.map((p) => p.locator('.rows').innerText({ timeout: 1000 }).catch(() => 'no files')))).map((t, i) => `  page ${i + 1}, ${pages[i].viewportSize().width} wide: ${t.replaceAll('\n', ' | ')}`).join('\n')}`); } };
+const part = async (name: string, f: () => Promise<void>) => { if (process.argv[3] && !name.includes(process.argv[3])) return; try { await f(); } catch (e) { ok(name, false, `${(e as Error).message}\n${(await Promise.all(pages.map((p) => p.locator('dialog .stage, .rows').allInnerTexts().then((t: string[]) => t.join(' || ')).catch(() => 'no files')))).map((t, i) => `  page ${i + 1}, ${pages[i].viewportSize().width} wide: ${t.replaceAll('\n', ' | ')}`).join('\n')}`); } };
 
 await Promise.all([
   part('adding, compressing and saving', async () => {

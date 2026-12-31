@@ -48,7 +48,10 @@ function inspectOnce(file: File, picture?: number): Promise<Facts & { picture?: 
 }
 
 /** Draws one page of a PDF as a picture, in a worker like everything else that reads files. */
-export function drawPage(file: Blob, number: number, password?: string, stop?: AbortSignal): Promise<{ image: Blob; pages: number }> {
+export async function drawPage(file: Blob, number: number, password?: string, stop?: AbortSignal): Promise<{ image: Blob; pages: number }> {
+  try { return await drawOnce(file, number, password, stop); } catch (e) { const why = (e as Error).message; if (stop?.aborted || !(why === notLoaded || loading.test(why))) throw e; await pause(); return drawOnce(file, number, password, stop); }
+}
+function drawOnce(file: Blob, number: number, password?: string, stop?: AbortSignal): Promise<{ image: Blob; pages: number }> {
   return new Promise((ok, no) => {
     const w = startWorker(workerUrl), end = () => { clearTimeout(timer); w.terminate(); }, timer = setTimeout(() => { end(); no(new Error('Drawing this page took too long')); }, settings.pdf.drawMs);
     stop?.addEventListener('abort', () => { end(); no(new Error('Stopped')); });

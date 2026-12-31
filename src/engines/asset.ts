@@ -6,8 +6,10 @@ export const asset = (path: string) => own(import.meta.env.BASE_URL + path + (EN
 /** Filled in by vite.config.ts. The engines keep their names from one version of the app to the next, so their address says which one is meant. */
 declare const ENGINE_VERSIONS: Record<string, string>;
 
+/** Safari can load the file a worker starts from twice, once more when another part imports it. There are then two classes of each kind, so errors are told apart by name. */
+export const named = (e: unknown, name: string) => e instanceof Error && e.name === name;
 /** Part of the app could not be fetched. That says nothing about the file being worked on, so no engine may treat it as a reason. */
-export class NotLoaded extends Error { constructor(what = '') { super('Could not load the compressor. Check your connection and reload the page'); this.what = what; } readonly what: string; }
+export class NotLoaded extends Error { static [Symbol.hasInstance](e: unknown) { return named(e, 'NotLoaded'); } override name = 'NotLoaded'; constructor(what = '') { super('Could not load the compressor. Check your connection and reload the page'); this.what = what; } readonly what: string; }
 export const loaded = <T>(p: Promise<T>, what = 'part'): Promise<T> => p.catch((e) => { throw new NotLoaded(`${what}: ${(e as Error)?.message ?? e}`); });
 
 const wrappers = new Map<string, string>();
