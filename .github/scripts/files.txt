@@ -19,3 +19,4 @@ video/phone-1440x1080.mp4
 video/nokia-6.1-1080p.mp4
 video/iphone-live-photo-h264.mov
 video/iphone-live-photo-hevc.mov
+webp/webpvp8l.webp
