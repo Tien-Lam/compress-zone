@@ -24,7 +24,7 @@ if (v.keep) mkdirSync(v.keep, { recursive: true });
 /** Runs inside the page. */
 const drive = async (limitMs: number, keep: boolean) => {
   const t = (self as unknown as { testpage: { runJob(f: File, o: object, p: (s: string) => void, ms: number): Promise<{ failed?: string; result?: { output?: Blob | number; width?: number } }>; inspect(f: File): Promise<{ frames?: number }> } }).testpage;
-  const post = (path: string, body: BodyInit) => fetch(path, { method: 'POST', body });
+  const me = String(Math.random()), post = (path: string, body: BodyInit) => fetch(path, { method: 'POST', body, headers: { 'x-page': me } });
   const video = (b: Blob) => new Promise<string>((ok) => {
     const e = document.createElement('video'); let last = 'nothing'; e.muted = true; e.playsInline = true; e.src = URL.createObjectURL(b); document.body.append(e);
     const end = (s: string) => { e.remove(); URL.revokeObjectURL(e.src); ok(s); };
@@ -67,7 +67,7 @@ const drive = async (limitMs: number, keep: boolean) => {
 interface Report { name: string; size: number; ms?: number; memory?: number; failed?: string; opened?: string; result?: { output?: number; badge: string; reason?: string; score?: number; p10?: number; detail?: object } }
 /** A browser without HEVC says so. That is the right answer, not a fault. */
 const refused = (r: Report) => /cannot read this video|not supported/i.test(r.failed ?? ''), isBad = (r: Report) => (!!r.failed && !refused(r)) || !!r.opened?.startsWith('BAD');
-const reports: Report[] = []; let current = -1, at = -1, heard = Date.now(), device: object | undefined, lastWord = 'opening the page', opened = 0;
+const reports: Report[] = [], again = new Set<number>(); let page: string | undefined, current = -1, at = -1, heard = Date.now(), device: object | undefined, lastWord = 'opening the page', opened = 0;
 const add = (r: Report) => {
   reports.push(r); current = -1; const x = r.result, out = x?.output ?? r.size;
   console.log(`${isBad(r) ? 'BAD' : refused(r) ? 'no ' : 'ok '} ${r.name.slice(0, 36).padEnd(36)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x!.badge}${x!.reason ? ` (${x!.reason})` : ''}  score ${x!.score?.toFixed(1) ?? '-'}${x!.p10 !== undefined ? `/${x!.p10.toFixed(1)}` : ''}  ${(r.ms! / 1000).toFixed(1)} s  ${(r.memory! / 1e6).toFixed(0)} MB${r.opened ? `  ${r.opened}` : ''}`}`);
@@ -80,9 +80,15 @@ const server = createServer((q, a) => {
   const path = decodeURIComponent(new URL(q.url!, url).pathname), chunks: Buffer[] = [];
   q.on('data', (c) => chunks.push(c)); q.on('end', () => {
     const body = Buffer.concat(chunks), send = (data: Buffer | string, type: string) => { a.writeHead(200, { ...headers, 'Content-Type': type, 'Cache-Control': 'no-store' }); a.end(data); };
+    // Android's Chrome sometimes opens the address twice. Only the newest page gets files, and what an older one says is ignored.
+    const from = q.headers['x-page'] as string | undefined;
+    if (from && path !== '/drive/hello' && from !== page) return send('null', types['.json']);
     if (path.startsWith('/drive')) heard = Date.now();
     if (path === '/drive.js') return send(`(${drive})(${limitMs}, ${!!v.keep});`, types['.js']);
-    if (path === '/drive/hello') { lose('The page was reloaded, probably after running out of memory'); device ??= JSON.parse(body.toString()); if (opened++ === 0) console.log(JSON.stringify(device)); return send('', 'text/plain'); }
+    if (path === '/drive/hello') { page = from;
+      if (current >= 0 && !again.has(current)) { console.log(`The page opened anew during ${basename(files[current])}. Giving it that file once more.`); again.add(current); at = current - 1; current = -1; }
+      else lose('The page was reloaded twice on this file, probably after running out of memory');
+      device ??= JSON.parse(body.toString()); if (opened++ === 0) console.log(JSON.stringify(device)); return send('', 'text/plain'); }
     if (path === '/drive/next') { if (++at >= files.length) { send('null', types['.json']); return void setTimeout(finish, 300); } current = at; lastWord = 'start'; return send(JSON.stringify({ i: at, name: basename(files[at]), type: types[extname(files[at]).toLowerCase()] ?? '', options }), types['.json']); }
     if (path.startsWith('/drive/file/')) return send(readFileSync(files[Number(path.slice(12))]), 'application/octet-stream');
     if (path.startsWith('/drive/output/')) { writeFileSync(join(v.keep!, basename(files[Number(path.slice(14))])), body); return send('', 'text/plain'); }

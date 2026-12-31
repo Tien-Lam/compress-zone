@@ -84,7 +84,11 @@ function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
 
 /** `atMost` caps the shorter side. Only a size limit uses it, to try again with fewer pixels when the first attempt looks too damaged. */
 export async function compressVideo(job: Job, atMost = Infinity): Promise<Result> {
-  try { return await compress(job, atMost); } catch (e) {
+  const once = () => compress(job, atMost);
+  // A device's video support can stop halfway, when it runs out of room or crashes. It is often back a moment later.
+  const stopped = (e: unknown) => e instanceof DOMException && ['EncodingError', 'OperationError', 'InvalidStateError'].includes(e.name);
+  try { return await once().catch(async (e) => { if (!stopped(e)) throw e; await new Promise((r) => setTimeout(r, settings.video.askAgainMs)); return once(); }); } catch (e) {
+    if (stopped(e)) throw new Error(`This device's video support stopped working. Close other apps and try again (${(e as Error).message})`);
     // Some devices accept a clip and give up later. Say so in plain words.
     if (/cannot be decoded in this environment/.test((e as Error).message)) throw new Unsupported('This browser cannot read this video');
     throw e;
@@ -175,9 +179,9 @@ async function compress(job: Job, atMost: number): Promise<Result> {
     for (const [k, s] of sections.entries()) {
       let failed: unknown;
       const dec = new VideoDecoder({ error: (e) => { failed = e; }, output: (f) => { const i = s.picks.indexOf(f.timestamp); if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close(); } });
-      const enc = new Encode(chosen!, setting, shape, (c, m) => { size += c.byteLength; if (m?.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); });
+      const enc = new Encode(chosen!, setting, shape, (c, m) => { size += c.byteLength; if (failed) return; if (m?.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); });
       for await (const sample of sink.samples(s.from, s.to)) { const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close(); }
-      await enc.end(); await dec.flush(); dec.close(); if (failed) throw failed; seconds += s.to - s.from;
+      await enc.end(); if (failed) throw failed; await dec.flush(); dec.close(); seconds += s.to - s.from;
     }
     return { ...await judge(got), rate: (size * 8) / seconds };
   };
