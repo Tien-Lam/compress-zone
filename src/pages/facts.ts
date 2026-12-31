@@ -15,7 +15,7 @@ function sum(all: ReturnType<typeof files>) {
 }
 export const measured = {
   photo: facts('phase-2/photos'), /** Without the files that were under 100 KB from the start. */ photo100: sum(files('phase-2/photos-100kb-private').filter((f) => f.size > 100_000)), png: facts('phase-2/screenshots'), pngExact: facts('phase-2/screenshots-exact'), webp: facts('phase-2/webp'),
-  gif: facts('phase-2/gif'), gifHalf: facts('phase-2/gif-half'), gifVideo: facts('phase-4/gif-to-mp4'),
+  gif: facts('phase-5/gif'), gifHalf: facts('phase-2/gif-half'), gifVideo: facts('phase-4/gif-to-mp4'),
   pdf: facts('phase-3/real-held-1', 'phase-3/real-held-2'), pdfExact: facts('phase-3/real-held-exact-1', 'phase-3/real-held-exact-2'),
   mac: facts('phase-4/macbook'), surface: facts('phase-4/surface-e403e1c'), linux: facts('phase-4/linux'), macHalf: facts('phase-4/macbook-half'),
 };

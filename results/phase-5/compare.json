@@ -16,6 +16,23 @@
     "output": 1362261,
     "saved": 47.4,
     "score": 85.7
+   },
+   "Nanofile": {
+    "output": 1052266,
+    "saved": 59.4,
+    "score": 78.4
+   },
+   "compress1mb, 1 MB": {
+    "output": 983181,
+    "saved": 62.0,
+    "score": 44.7,
+    "reduced": "3264 x 2448 to 3100 x 2325"
+   },
+   "compress1mb, 50%": {
+    "output": 983181,
+    "saved": 62.0,
+    "score": 44.7,
+    "reduced": "3264 x 2448 to 3100 x 2325"
    }
   },
   "Google-Pixel-2.jpg": {
@@ -34,6 +51,23 @@
     "output": 2405092,
     "saved": 44.8,
     "score": 85.2
+   },
+   "Nanofile": {
+    "output": 1852810,
+    "saved": 57.5,
+    "score": 77.0
+   },
+   "compress1mb, 1 MB": {
+    "output": 871516,
+    "saved": 80.0,
+    "score": -2.0,
+    "reduced": "3024 x 4032 to 2469 x 3291"
+   },
+   "compress1mb, 50%": {
+    "output": 1945826,
+    "saved": 55.4,
+    "score": 79.1,
+    "reduced": "3024 x 4032 to 2880 x 3840"
    }
   },
   "NewPipe-00.png": {
@@ -52,6 +86,23 @@
     "output": 365032,
     "saved": 40.3,
     "score": 90.9
+   },
+   "Nanofile": {
+    "output": 545555,
+    "saved": 10.7,
+    "score": 100.0
+   },
+   "compress1mb, 1 MB": {
+    "output": 299820,
+    "saved": 50.9,
+    "score": -46.7,
+    "reduced": "1080 x 1920 to 792 x 1408"
+   },
+   "compress1mb, 50%": {
+    "output": 297218,
+    "saved": 51.4,
+    "score": -46.7,
+    "reduced": "1080 x 1920 to 792 x 1408"
    }
   },
   "NewPipe-03.png": {
@@ -70,6 +121,23 @@
     "output": 93892,
     "saved": 65.0,
     "score": 84.6
+   },
+   "Nanofile": {
+    "output": 240282,
+    "saved": 10.4,
+    "score": 100.0
+   },
+   "compress1mb, 1 MB": {
+    "output": 119134,
+    "saved": 55.6,
+    "score": -19.8,
+    "reduced": "1080 x 1920 to 678 x 1206"
+   },
+   "compress1mb, 50%": {
+    "output": 119515,
+    "saved": 55.5,
+    "score": -19.8,
+    "reduced": "1080 x 1920 to 678 x 1206"
    }
   },
   "Omni-Notes-1.png": {
@@ -88,6 +156,23 @@
     "output": 470322,
     "saved": 50.7,
     "score": 89.4
+   },
+   "Nanofile": {
+    "output": 781672,
+    "saved": 18.1,
+    "score": 100.0
+   },
+   "compress1mb, 1 MB": {
+    "output": 445486,
+    "saved": 53.3,
+    "score": -6.6,
+    "reduced": "1126 x 2436 to 915 x 1983"
+   },
+   "compress1mb, 50%": {
+    "output": 445704,
+    "saved": 53.3,
+    "score": -6.6,
+    "reduced": "1126 x 2436 to 915 x 1983"
    }
   },
   "OnePlus8.jpg": {
@@ -106,6 +191,23 @@
     "output": 2972789,
     "saved": 46.2,
     "score": 84.6
+   },
+   "Nanofile": {
+    "output": 2370432,
+    "saved": 57.1,
+    "score": 76.3
+   },
+   "compress1mb, 1 MB": {
+    "output": 995496,
+    "saved": 82.0,
+    "score": -34.4,
+    "reduced": "4000 x 3000 to 3126 x 2345"
+   },
+   "compress1mb, 50%": {
+    "output": 2490231,
+    "saved": 55.0,
+    "score": 76.7,
+    "reduced": "4000 x 3000 to 3840 x 2880"
    }
   },
   "Samsung-SM-G960F-Galaxy-S9.jpg": {
@@ -124,6 +226,23 @@
     "output": 4758670,
     "saved": 46.8,
     "score": 85.3
+   },
+   "Nanofile": {
+    "output": 3905251,
+    "saved": 56.4,
+    "score": 78.5
+   },
+   "compress1mb, 1 MB": {
+    "output": 912329,
+    "saved": 89.8,
+    "score": -64.2,
+    "reduced": "4032 x 3024 to 2679 x 2009"
+   },
+   "compress1mb, 50%": {
+    "output": 3873724,
+    "saved": 56.7,
+    "score": 74.8,
+    "reduced": "4032 x 3024 to 3840 x 2880"
    }
   },
   "Sony-D6603-Xperia-Z3.jpg": {
@@ -142,6 +261,23 @@
     "output": 2680500,
     "saved": 45.8,
     "score": 84.3
+   },
+   "Nanofile": {
+    "output": 2428906,
+    "saved": 50.9,
+    "score": 79.8
+   },
+   "compress1mb, 1 MB": {
+    "output": 936284,
+    "saved": 81.1,
+    "score": -61.5,
+    "reduced": "3264 x 2448 to 2524 x 1892"
+   },
+   "compress1mb, 50%": {
+    "output": 2216708,
+    "saved": 55.2,
+    "score": 15.7,
+    "reduced": "3264 x 2448 to 3100 x 2325"
    }
   },
   "StreetComplete-3_surface.png": {
@@ -160,6 +296,23 @@
     "output": 710936,
     "saved": 72.3,
     "score": 85.0
+   },
+   "Nanofile": {
+    "output": 1681464,
+    "saved": 34.5,
+    "score": 100.0
+   },
+   "compress1mb, 1 MB": {
+    "output": 938271,
+    "saved": 63.4,
+    "score": 2.8,
+    "reduced": "1080 x 2400 to 878 x 1954"
+   },
+   "compress1mb, 50%": {
+    "output": 1236131,
+    "saved": 51.8,
+    "score": 56.0,
+    "reduced": "1080 x 2400 to 974 x 2166"
    }
   },
   "iPhone-5s.jpg": {
@@ -178,6 +331,22 @@
     "output": 530314,
     "saved": 57.5,
     "score": 85.2
+   },
+   "Nanofile": {
+    "output": 493183,
+    "saved": 60.5,
+    "score": 80.8
+   },
+   "compress1mb, 1 MB": {
+    "output": 632239,
+    "saved": 49.3,
+    "score": 84.8
+   },
+   "compress1mb, 50%": {
+    "output": 473219,
+    "saved": 62.1,
+    "score": 66.3,
+    "reduced": "3264 x 2448 to 3100 x 2325"
    }
   },
   "mastodon-android-3.png": {
@@ -196,6 +365,22 @@
     "output": 466515,
     "saved": 57.4,
     "score": 88.1
+   },
+   "Nanofile": {
+    "output": 864135,
+    "saved": 21.0,
+    "score": 100.0
+   },
+   "compress1mb, 1 MB": {
+    "output": 688735,
+    "saved": 37.0,
+    "score": 92.1
+   },
+   "compress1mb, 50%": {
+    "output": 487026,
+    "saved": 55.5,
+    "score": -2.6,
+    "reduced": "1242 x 2208 to 1010 x 1797"
    }
   },
   "thunderbird-android-4.png": {
@@ -209,7 +394,129 @@
     "output": 1056218,
     "saved": 18.7,
     "score": 100.0
+   },
+   "Nanofile": {
+    "output": 1056218,
+    "saved": 18.7,
+    "score": 100.0
+   },
+   "compress1mb, 1 MB": {
+    "output": 1009592,
+    "saved": 22.3,
+    "score": 47.2,
+    "reduced": "2160 x 3840 to 1851 x 3291"
+   },
+   "compress1mb, 50%": {
+    "output": 574401,
+    "saved": 55.8,
+    "score": -0.1,
+    "reduced": "2160 x 3840 to 1506 x 2679"
+   }
+  },
+  "terminalizer-demo.gif": {
+   "size": 1010491,
+   "Compress Zone": {
+    "output": 311390,
+    "saved": 69.2,
+    "score": 86.7
+   },
+   "Nanofile": {
+    "output": 814327,
+    "saved": 19.4,
+    "score": 94.2
+   },
+   "compress1mb": {
+    "note": "home page: a JPEG of one frame. GIF page, 1 MB: kept the file. GIF page, 50%: no result in 4 minutes"
+   }
+  },
+  "tracemonkey_with_editable_annotations.pdf": {
+   "size": 1212647,
+   "pages": 14,
+   "characters": 82985,
+   "Compress Zone": {
+    "output": 1071280,
+    "saved": 11.7,
+    "pages": 14,
+    "characters": 82985
+   },
+   "Nanofile": {
+    "output": 1029221,
+    "saved": 15.1,
+    "pages": 14,
+    "characters": 82987
+   },
+   "compress1mb, 1 MB": {
+    "output": 1006426,
+    "saved": 17.0,
+    "pages": 14,
+    "characters": 14
+   },
+   "compress1mb, 50%": {
+    "output": 605333,
+    "saved": 50.1,
+    "pages": 14,
+    "characters": 14
+   }
+  },
+  "freeculture.pdf": {
+   "size": 2598727,
+   "pages": 352,
+   "characters": 719263,
+   "Compress Zone": {
+    "output": 2394571,
+    "saved": 7.9,
+    "pages": 352,
+    "characters": 719263
+   },
+   "Nanofile": {
+    "output": 2285665,
+    "saved": 12.0,
+    "pages": 352,
+    "characters": 719269
+   },
+   "compress1mb, 1 MB": {
+    "output": 1039070,
+    "saved": 60.0,
+    "pages": 352,
+    "characters": 352
+   },
+   "compress1mb, 50%": {
+    "output": 1186745,
+    "saved": 54.3,
+    "pages": 352,
+    "characters": 352
+   }
+  },
+  "iphone-1080p.mov": {
+   "size": 13788683,
+   "Compress Zone": {
+    "output": 6245710,
+    "saved": 54.7,
+    "score": 71.3,
+    "worst": 69.2
+   },
+   "Vidshift": {
+    "output": 6588626,
+    "saved": 52.2,
+    "score": 71.8,
+    "worst": 69.6
+   }
+  },
+  "phone-720p-b.mp4": {
+   "size": 1372726,
+   "Compress Zone": {
+    "output": 304103,
+    "saved": 77.8,
+    "score": 67.6,
+    "worst": 65.9
+   },
+   "Vidshift": {
+    "output": 641400,
+    "saved": 53.3,
+    "score": 77.7,
+    "worst": 76.3
    }
   }
- }
+ },
+ "notes": "Hosted tools and the PDFs, videos and GIF of Compress Zone: MacBook Pro M4 Pro, Chrome 159, 31 December 2026, the defaults of each site. \"reduced\": the tool made the picture smaller in pixels, and the score compares it with the original shrunk to that size. Videos: six frames, average and worst. characters: what pdftotext reads, one per page if there is no text."
 }

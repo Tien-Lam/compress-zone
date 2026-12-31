@@ -1,6 +1,6 @@
 # Launching at compress.zone
 
-31 December 2026. Nothing here has been done yet. The site is still at https://tien-lam.github.io/compress-zone/ and search engines are asked not to list it.
+31 December 2026. Only the comparison is done. The site is still at https://tien-lam.github.io/compress-zone/ and search engines are asked not to list it.
 
 The switches are in [`site.json`](../site.json):
 
@@ -16,7 +16,7 @@ They are separate on purpose. The domain can move first and be tried on phones, 
 
 - [ ] An Android phone and an iPhone pass a full run (see "The run on a phone")
 - [ ] The sentence `phones` in `src/pages/pages.ts` says what was tried
-- [ ] The comparison with the hosted tools is done, or left out for good
+- [x] The comparison with the hosted tools is done
 - [ ] The domain has moved
 - [ ] `listed` is `true`
 
@@ -74,7 +74,7 @@ To go back: remove the custom domain in the Pages settings and undo the change t
 
 About ten minutes for each phone. Use your own files. They stay on the phone.
 
-1. Open the app and add two photos, a screenshot, a GIF, a PDF and a short video. Press Compress. Everything should finish, or say why not.
+1. Open the app and add two photos, a screenshot, a short GIF, a PDF and a short video. Press Compress. Everything should finish, or say why not.
 2. Save one result, share one to another app, and open both. Does the video play with sound, without flicker?
 3. Set a limit of 200 KB on a photo and look at Compare.
 4. Tick "Remove location and camera data" and compress a photo again. The phone's gallery should show no place for it.

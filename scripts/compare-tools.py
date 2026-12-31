@@ -25,6 +25,8 @@ def look(job):
     if not os.path.exists(out): return tool, name, None
     a, b = frames(src), frames(out); r = {'output': os.path.getsize(out), 'saved': round(100 - 100 * os.path.getsize(out) / os.path.getsize(src), 1)}
     if len(a) == len(b) and a[0].shape == b[0].shape: r['score'] = round(min(tiles(a[i], b[i]) for i in sorted({0, len(a) // 2, len(a) - 1})), 1)
+    elif len(a) == len(b) == 1:  # Fewer pixels: compared with the original at the new size, which does not count the detail lost by shrinking.
+        h, w = b[0].shape[:2]; r['score'] = round(tiles(np.asarray(Image.fromarray(a[0]).resize((w, h), Image.LANCZOS)), b[0]), 1); r['reduced'] = f'{a[0].shape[1]} x {a[0].shape[0]} to {w} x {h}'
     else: r['note'] = f'{len(a)} frames of {a[0].shape} became {len(b)} of {b[0].shape}'
     return tool, name, r
 if __name__ == '__main__':
@@ -32,7 +34,7 @@ if __name__ == '__main__':
     with mp.Pool(3) as pool:
         for tool, n, r in pool.imap_unordered(look, [(t, n, f'{src}/{n}', f'{d}/{n}') for t, d in tools.items() for n in names]):
             if r: files[n][tool] = r
-    for n in names: print(n.ljust(34), ' | '.join(f"{t} {files[n][t]['saved']}% score {files[n][t].get('score', '-')}" if t in files[n] else f'{t} -' for t in tools))
+    for n in names: print(n.ljust(34), ' | '.join(f"{t} {files[n][t]['saved']}% score {files[n][t].get('score', '-')}{' reduced' if 'reduced' in files[n][t] else ''}" if t in files[n] else f'{t} -' for t in tools))
     for kind in ('jpg', 'png', 'gif'):
         for t in tools:
             v = [files[n][t] for n in names if n.endswith(kind) and t in files[n]]
