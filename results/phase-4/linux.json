@@ -1,0 +1,419 @@
+{
+ "measured": "2026-12-31T06:34:46.418Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 16.7,
+ "files": [
+  {
+   "name": "clip-vp9.webm",
+   "size": 2756216,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 17960,
+   "memory": 73007104,
+   "result": {
+    "output": 2296165,
+    "badge": "High quality",
+    "score": 80.10667419764033,
+    "p10": 77.20481253400789,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "vp9",
+     "sourceRate": 5449558,
+     "seconds": 4,
+     "frames": 120,
+     "times": {
+      "read": 21,
+      "encoder": 52,
+      "scoring": 7626,
+      "trials": 13917,
+      "encode": 1320,
+      "check": 2547
+     },
+     "encoder": "vp09.00.40.08, fixed quality, software only",
+     "tried": [
+      {
+       "quantizer": 33,
+       "average": 85.18489588212705,
+       "p10": 83.5161247172076,
+       "worst": 82.57445909305885,
+       "worstAt": 2.933,
+       "rate": 8009000,
+       "predicted": 3803951
+      },
+      {
+       "quantizer": 52,
+       "average": 82.38677764552538,
+       "p10": 80.50142207690305,
+       "worst": 79.00463662177464,
+       "worstAt": 2.933,
+       "rate": 5942792,
+       "predicted": 2830696
+      },
+      {
+       "quantizer": 62,
+       "average": 80.12515045055332,
+       "p10": 77.85042752147736,
+       "worst": 75.70165731470057,
+       "worstAt": 2.933,
+       "rate": 5015851,
+       "predicted": 2394075
+      }
+     ],
+     "finished": [
+      {
+       "quantizer": 62,
+       "average": 80.10667419764033,
+       "p10": 77.20481253400789,
+       "worst": 75.77202771034283,
+       "worstAt": 2.933,
+       "count": 30,
+       "size": 2296165
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6uvkw-b2h8d8l2uj",
+    "3"
+   ]
+  },
+  {
+   "name": "iphone-1080p.mov",
+   "size": 13788683,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 22608,
+   "memory": 73007104,
+   "result": {
+    "output": 11485164,
+    "badge": "High quality",
+    "score": 71.46162361217354,
+    "p10": 66.40603656086027,
+    "width": 1920,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15491377,
+     "seconds": 7.065,
+     "frames": 212,
+     "times": {
+      "read": 67,
+      "encoder": 41,
+      "scoring": 6069,
+      "trials": 13830,
+      "encode": 4933,
+      "check": 3624
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 9294825.987261139,
+       "average": 68.84921091022903,
+       "p10": 61.158464374640836,
+       "worst": 54.06679473375142,
+       "worstAt": 0.3,
+       "rate": 9191096,
+       "predicted": 8226408
+      },
+      {
+       "bitrate": 12416322.77477478,
+       "average": 71.62848553086226,
+       "p10": 65.49682137139578,
+       "worst": 57.86263861149173,
+       "worstAt": 0.3,
+       "rate": 12341972,
+       "predicted": 11009025
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 13037138.91351352,
+       "average": 71.46162361217354,
+       "p10": 66.40603656086027,
+       "worst": 58.12123448498981,
+       "worstAt": 0.3,
+       "count": 30,
+       "size": 11485164
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6uvkq-7jmz6zrv1b3",
+    "1"
+   ]
+  },
+  {
+   "name": "nokia-6.1-1080p.mp4",
+   "size": 5549841,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 13917,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 23066441,
+     "seconds": 1.763288888888889,
+     "frames": 52,
+     "times": {
+      "read": 41,
+      "encoder": 40,
+      "scoring": 4516,
+      "trials": 11426,
+      "encode": 1138,
+      "check": 1144
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 13839864.898926238,
+       "average": 54.002676247418435,
+       "p10": 38.64447352728381,
+       "worst": -25.142792697427065,
+       "worstAt": 0.271244,
+       "rate": 15249240,
+       "predicted": 3424133
+      },
+      {
+       "bitrate": 22375577.506679453,
+       "average": 72.8806203156108,
+       "p10": 70.39814219451672,
+       "worst": 50.39139041893354,
+       "worstAt": 0.271244,
+       "rate": 23586810,
+       "predicted": 5261826
+      },
+      {
+       "bitrate": 21623500.61526803,
+       "average": 71.75087906957212,
+       "p10": 69.75322216276007,
+       "worst": 44.9446989480611,
+       "worstAt": 0.271244,
+       "rate": 23017365,
+       "predicted": 5136314
+      },
+      {
+       "bitrate": 21010120.733027093,
+       "average": 70.67183998632433,
+       "p10": 65.45698538088196,
+       "worst": 44.95003238422176,
+       "worstAt": 0.271244,
+       "rate": 22371381,
+       "predicted": 4993932
+      }
+     ],
+     "repeated": [
+      {
+       "bitrate": 13839864.898926238,
+       "average": 53.83046446479351,
+       "p10": 39.33231678657372,
+       "worst": -27.891141645672217,
+       "worstAt": 0.271244
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 22060626.769678447,
+       "average": 72.6351693409966,
+       "p10": 69.09796631856474,
+       "worst": 50.218365992790964,
+       "worstAt": 0.271244,
+       "count": 10,
+       "size": 5177883
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1440x1080.mp4",
+   "size": 4327588,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 6908,
+   "memory": 52035584,
+   "result": {
+    "output": 3597173,
+    "badge": "High quality",
+    "score": 71.4106233012727,
+    "p10": 69.81798606464064,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "times": {
+      "read": 60,
+      "encoder": 39,
+      "scoring": 2536,
+      "trials": 4100,
+      "encode": 1410,
+      "check": 1195
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 7130741.666666659,
+       "average": 65.97644032405093,
+       "p10": 63.63946465114171,
+       "worst": 61.05992520850799,
+       "worstAt": 0.52,
+       "rate": 7051676,
+       "predicted": 2587954
+      },
+      {
+       "bitrate": 9634250.992543641,
+       "average": 70.91183096599231,
+       "p10": 69.00114199458058,
+       "worst": 68.26117037458066,
+       "worstAt": 0.52,
+       "rate": 9678628,
+       "predicted": 3533657
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 10115963.542170824,
+       "average": 71.4106233012727,
+       "p10": 69.81798606464064,
+       "worst": 69.41429625599073,
+       "worstAt": 1.48,
+       "count": 10,
+       "size": 3597173
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6uvkw-b2h8d8l2uj",
+    "1"
+   ]
+  },
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5142,
+   "memory": 52035584,
+   "result": {
+    "output": 803277,
+    "badge": "High quality",
+    "score": 71.99778729123153,
+    "p10": 69.45274442959774,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8433231,
+     "seconds": 1.3,
+     "frames": 39,
+     "times": {
+      "read": 78,
+      "encoder": 28,
+      "scoring": 2701,
+      "trials": 3191,
+      "encode": 720,
+      "check": 1012
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5059938.461538457,
+       "average": 71.96624965723393,
+       "p10": 69.55789015320323,
+       "worst": 64.04145468393598,
+       "worstAt": 0.066,
+       "rate": 5026443,
+       "predicted": 819395
+      },
+      {
+       "bitrate": 4704878.183857949,
+       "average": 71.46872887687232,
+       "p10": 68.67770142513622,
+       "worst": 64.21886874761395,
+       "worstAt": 0.066,
+       "rate": 4684978,
+       "predicted": 763907
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 4940122.093050847,
+       "average": 71.99778729123153,
+       "p10": 69.45274442959774,
+       "worst": 64.61436266395069,
+       "worstAt": 0.066,
+       "count": 10,
+       "size": 803277
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6uvkw-b2h8d8l2uj",
+    "2"
+   ]
+  },
+  {
+   "name": "screen-recording-3.mp4",
+   "size": 5732481,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 9868,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3818271,
+     "seconds": 12,
+     "frames": 360,
+     "times": {
+      "read": 44,
+      "encoder": 61,
+      "scoring": 3542,
+      "trials": 9644
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2290962.400000002,
+       "average": 58.92721718676246,
+       "p10": 39.69666676947254,
+       "worst": 24.139598816151093,
+       "worstAt": 7.4,
+       "rate": 2200637,
+       "predicted": 3308863
+      },
+      {
+       "bitrate": 3434217.2666666633,
+       "average": 67.00220222336766,
+       "p10": 38.600550533373806,
+       "worst": 28.86335461514402,
+       "worstAt": 10.6,
+       "rate": 2306721,
+       "predicted": 3467989
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

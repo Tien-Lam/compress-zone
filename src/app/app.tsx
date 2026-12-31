@@ -4,6 +4,7 @@ import { groupOf, readKnobs } from '../testpage/knobs.ts';
 import { canShare, ios, once, save, share } from './device.ts';
 import type { Options } from '../engines/types.ts';
 import { Compare } from './compare.tsx';
+import { tidy } from '../jobs/run.ts';
 import { familyOf, type Family } from './plan.ts';
 import { add, closedDuring, list, lookAgain, remove, resultFile, start, stop, subscribe, unlock, type Item } from './queue.ts';
 import { Foot, Report } from './foot.tsx';
@@ -32,6 +33,7 @@ export function App() {
     return () => off.forEach((f) => f());
   }, []);
   // With nothing on the page yet, a new version can take over without anyone noticing.
+  useEffect(tidy, []);
   useEffect(() => { void register(() => !list().length, (go) => setUpdate({ go })).then(setOnline); }, []);
 
   const usable = items.filter((i) => i.facts && i.status !== 'refused'), locked = items.filter((i) => i.status === 'locked').length, busy = items.filter((i) => i.status === 'working' || i.status === 'waiting'), done = items.filter((i) => i.status === 'done');
@@ -39,10 +41,10 @@ export function App() {
   const results = done.map(resultFile).filter((f) => !!f), saved = done.reduce((n, i) => n + i.file.size - (i.outcome!.result!.output?.size ?? i.file.size), 0), left = done.reduce((n, i) => n + (i.outcome!.result!.output?.size ?? i.file.size), 0);
 
   const options = (f: Facts): Options => {
-    const removePrivate = choice.removePrivate || undefined;
-    if (choice.mode === 'limit') return { mode: choice.mode, limitBytes: choice.limits[familyOf(f.kind)]!, removePrivate };
-    if (choice.mode === 'custom') { const g = groupOf(f.kind); return { mode: choice.mode, knobs: g ? readKnobs(g) : {}, removePrivate }; }
-    return { mode: choice.mode, removePrivate };
+    const removePrivate = choice.removePrivate || undefined, toVideo = (f.kind === 'gif' && choice.gifToVideo && choice.mode !== 'exact' && 'VideoEncoder' in window) || undefined;
+    if (choice.mode === 'limit') return { mode: choice.mode, limitBytes: choice.limits[familyOf(f.kind)]!, removePrivate, toVideo };
+    if (choice.mode === 'custom') { const g = groupOf(f.kind); return { mode: choice.mode, knobs: g ? readKnobs(g) : {}, removePrivate, toVideo }; }
+    return { mode: choice.mode, removePrivate, toVideo };
   };
   // What is left to do: files not done yet, and those that were done, or failed, with other settings than the ones chosen now.
   const changed = (i: Item) => { const { password: _, ...was } = i.options ?? ({} as Options); return JSON.stringify(was) !== JSON.stringify(options(i.facts!)); };
@@ -67,7 +69,7 @@ export function App() {
       <p class="brand">Compress Zone</p>
       <h1>{text.title}</h1>
       <div class="pick">
-        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
+        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,video/mp4,video/quicktime,video/webm,.mov,.mp4,.webm" onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
         <span class="drop">{text.drop}</span>
       </div>
       <p class="promise">{text.privacy} <span>{text.types}</span></p>

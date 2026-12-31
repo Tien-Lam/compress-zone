@@ -1,0 +1,193 @@
+{
+ "measured": "2026-12-31T06:29:02.133Z",
+ "device": "Linux, 4 cores, chrome, 2 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 36.91,
+ "files": [
+  {
+   "name": "iphone-1080p.mov",
+   "size": 13788683,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 9817,
+   "memory": 73007104,
+   "result": {
+    "output": 8635749,
+    "badge": "High quality",
+    "score": 72.31943967214451,
+    "p10": 67.71683213359353,
+    "width": 1920,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15491377,
+     "seconds": 7.065,
+     "frames": 212,
+     "times": {
+      "read": 44,
+      "encoder": 38,
+      "scoring": 3235,
+      "trials": 4723,
+      "encode": 2656,
+      "check": 2292
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 9294825.987261139,
+       "average": 71.17698834800164,
+       "p10": 66.56193644686215,
+       "worst": 59.02021494304022,
+       "worstAt": 5.531666,
+       "rate": 9217680,
+       "predicted": 8249885
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 9759567.286624197,
+       "average": 72.31943967214451,
+       "p10": 67.71683213359353,
+       "worst": 61.5337248653453,
+       "worstAt": 5.531666,
+       "count": 30,
+       "size": 8635749
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6ntzq-p5yacr464in",
+    "2"
+   ]
+  },
+  {
+   "name": "phone-1440x1080.mp4",
+   "size": 4327588,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4557,
+   "memory": 52035584,
+   "result": {
+    "output": 3618953,
+    "badge": "High quality",
+    "score": 71.49568369495913,
+    "p10": 69.95061348463892,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "times": {
+      "read": 51,
+      "encoder": 30,
+      "scoring": 1564,
+      "trials": 2626,
+      "encode": 1016,
+      "check": 747
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 7130741.666666659,
+       "average": 65.98677158000885,
+       "p10": 63.277223415548754,
+       "worst": 61.76926924403218,
+       "worstAt": 1.48,
+       "rate": 7046016,
+       "predicted": 2585917
+      },
+      {
+       "bitrate": 9628043.744432911,
+       "average": 70.90495527541961,
+       "p10": 69.130846291197,
+       "worst": 66.03095936840494,
+       "worstAt": 1.48,
+       "rate": 9675876,
+       "predicted": 3532666
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 10109445.931654558,
+       "average": 71.49568369495913,
+       "p10": 69.95061348463892,
+       "worst": 66.83076376445459,
+       "worstAt": 1.48,
+       "count": 10,
+       "size": 3618953
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6ntzq-p5yacr464in",
+    "1"
+   ]
+  },
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5514,
+   "memory": 178487296,
+   "result": {
+    "output": 866008,
+    "badge": "High quality",
+    "score": 71.73902633975064,
+    "p10": 70.72588312203804,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8433231,
+     "seconds": 1.3,
+     "frames": 39,
+     "times": {
+      "read": 38,
+      "encoder": 19,
+      "scoring": 4095,
+      "trials": 2653,
+      "encode": 535,
+      "check": 2185
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5059938.461538457,
+       "average": 71.2520507373097,
+       "p10": 69.33016409087604,
+       "worst": 65.10265681425426,
+       "worstAt": 0.066,
+       "rate": 5046745,
+       "predicted": 822694
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 5312935.38461538,
+       "average": 71.73902633975064,
+       "p10": 70.72588312203804,
+       "worst": 64.92503128489008,
+       "worstAt": 0.066,
+       "count": 10,
+       "size": 866008
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6ntzz-fm3z7t7ukh",
+    "1"
+   ]
+  }
+ ]
+}
