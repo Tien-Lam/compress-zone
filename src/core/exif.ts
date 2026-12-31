@@ -44,7 +44,7 @@ const WIDTH = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8];
 export function slimExif(tiff: Uint8Array): Uint8Array | undefined {
   try {
     const d = view(tiff), le = d.getUint16(0) === 0x4949; if (!le && d.getUint16(0) !== 0x4d4d) return undefined;
-    const out = new Uint8Array(tiff.length), o = view(out); let end = 8;
+    const out = new Uint8Array(tiff.length * 2) /* lining entries up can make a tightly packed block a little longer */, o = view(out); let end = 8;
     out.set(tiff.subarray(0, 4)); o.setUint32(4, 8, le);
     const copy = (from: number): number => {
       const start = end, entries: number[] = [];

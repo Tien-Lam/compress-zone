@@ -8,7 +8,7 @@ import { damage, drawBlocks, openForDrawing } from './pdf-render.ts';
 import { hold, release } from './meter.ts';
 import { fingerprint, Reference } from './pixels.ts';
 import { openPdf, writePdf, type Replacement } from './qpdf.ts';
-import { settle } from './settle.ts';
+import { grade, settle, startFor } from './settle.ts';
 import type { Job, Result } from './types.ts';
 
 interface Picture { ref: string; dict: Dict; width: number; height: number; channels: 1 | 3; kind: 'jpeg' | 'raw'; size: number; dpi: number; placed: Placement[] }
@@ -78,17 +78,17 @@ const replacement = (p: Picture, data: Uint8Array, width: number, height: number
 };
 
 /** Smallest version of one image that passes, at one size. */
-async function remake(p: Picture, source: Pixels, quality: number, subsample: number, target: number, late: () => boolean): Promise<Made | undefined> {
+async function remake(p: Picture, source: Pixels, quality: number, subsample: number, target: number, late: () => boolean, least?: number): Promise<Made | undefined> {
   const areas = chooseCrops(source), shape = { grey: p.channels === 1, subsample }, enc = await jpegEncoder(), search = await Reference.of(source, areas.search);
   try {
-    let { quality: q } = await searchQuality(source, search, enc, Math.min(quality, 86), target, shape, late);
+    let { quality: q, score: searched } = await searchQuality(source, search, enc, Math.min(quality, startFor(86, target)), target, shape, late, least);
     const check = areas.check === areas.search ? search : await Reference.of(source, areas.check);
     try {
       for (let attempt = 0; q && attempt < 2; attempt++) {
         const data = encodeWith(enc, source, { ...shape, quality: q });
         if (data.length > p.size * (1 - settings.pdf.minImageSaving)) return undefined;
         const score = check.score(await decodeJpeg(data));
-        if (score >= target) return { ...replacement(p, data, source.width, source.height), width: source.width, height: source.height, score, quality: q };
+        if (score >= target) return { ...replacement(p, data, source.width, source.height), width: source.width, height: source.height, score: least === undefined ? score : Math.min(score, searched), quality: q };
         q = Math.min(settings.image.maxQuality, Math.round(q + Math.max(settings.image.retryQualityStep, 1.2 * (target + 1 - score))));
       }
     } finally { if (check !== search) check.free(); }
@@ -139,7 +139,7 @@ export async function compressPdf(job: Job): Promise<Result> {
     const base = await inspect(exact, same);
     if (base.differences.length || base.wrong.length) { detail.exactFailed = base.differences.concat(base.wrong); exact = undefined; }
     const text = found.length ? 'Already small' : Object.keys(skipped).length ? 'Its pictures are of a kind this version leaves alone' : 'There are no photos in this PDF to shrink';
-    if (options.mode === 'exact' || (!found.length && options.mode === 'recommended') || detail.exactFailed) return settle(bytes.length, exact, undefined, detail.exactFailed ? 'This file could not be rewritten safely' : text, detail, options.mode === 'exact');
+    if (options.mode === 'exact' || (!found.length && options.mode !== 'limit') || detail.exactFailed) return settle(bytes.length, exact, undefined, detail.exactFailed ? 'This file could not be rewritten safely' : text, detail, options.mode === 'exact');
 
     /** Writes a set of new images, drops any that fail a check, and returns the file that is left. */
     const finish = async (made: Map<string, Made>): Promise<Uint8Array<ArrayBuffer> | undefined> => {
@@ -177,7 +177,8 @@ export async function compressPdf(job: Job): Promise<Result> {
       return await limitPdf(job, doc, found, exact, bare, finish, detail);
     }
 
-    const made = new Map<string, Made>(), target = options.target ?? settings.target.pdfImage; let shrunk = 0, left = 0;
+    const custom = options.mode === 'custom', knobs = custom ? options.knobs ?? {} : {}, least = custom ? settings.custom.minJpegQuality : undefined, made = new Map<string, Made>(), target = knobs.quality ?? options.target ?? settings.target.pdfImage;
+    const above = knobs.dpi === 0 || options.reducePdfImages === false ? Infinity : knobs.dpi ?? settings.pdf.reduceAboveDpi, to = knobs.dpi || settings.pdf.reduceToDpi; let left = 0;
     for (const [i, p] of found.entries()) {
       // A third of the time is kept for writing and checking.
       const stop = () => performance.now() > job.deadline - settings.pdf.limitMs / 3;
@@ -188,17 +189,23 @@ export async function compressPdf(job: Job): Promise<Result> {
           const s = await pixels(doc, p), size = s.pixels.data.length; hold(size);
           try {
             let m: Made | undefined;
-            if (options.reducePdfImages !== false && Number.isFinite(p.dpi) && Math.round(p.dpi) > settings.pdf.reduceAboveDpi) m = await remake(p, shrink(s.pixels, ...reduced(p, settings.pdf.reduceToDpi)), 86, s.subsample, target, stop);
-            if (m) shrunk++; else m = await remake(p, s.pixels, s.quality, s.subsample, target, stop);
+            if (Number.isFinite(p.dpi) && Math.round(p.dpi) > above) for (let dpi = to; !m && dpi < p.dpi * 0.95 && !stop(); dpi *= 1.5) {
+              // Small pictures can lose too much at a low resolution chosen by hand. Then a middle way is tried before the full size.
+              m = await remake(p, shrink(s.pixels, ...reduced(p, dpi)), 86, s.subsample, target, stop, least); if (!custom) break;
+            }
+            if (!m) m = await remake(p, s.pixels, s.quality, s.subsample, target, stop, least);
             if (m) made.set(p.ref, m);
           } finally { release(size); }
         });
       } catch (e) { (detail.pictureFailed as string[] | undefined ?? (detail.pictureFailed = [] as string[])).push((e as Error).message); }
     }
-    detail.changed = made.size; detail.reducedPictures = shrunk; if (left) detail.outOfTime = left;
-    const out = await finish(made), score = Math.min(...[...made.values()].map((m) => m.score));
+    if (left) detail.outOfTime = left;
+    // Counted after the checks, which may have put some pictures back.
+    const out = await finish(made), shrunk = found.filter((p) => (made.get(p.ref)?.width ?? p.width) < p.width).length; detail.changed = made.size; detail.reducedPictures = shrunk;
+    const got = found.flatMap((p) => { const m = made.get(p.ref); return m && m.width < p.width ? [Math.round((m.width / p.width) * p.dpi)] : []; }), most = Math.max(to, ...got), reach = most > to * 1.1 ? `between ${to} and ${most}` : to;
+    const score = Math.min(...[...made.values()].map((m) => m.score));
     if (made.size) detail.score = score;
-    return settle(bytes.length, exact, out && { output: out, badge: 'Looks the same', score, reason: shrunk ? 'Photos reduced to 200 DPI; less detail when zoomed or printed large' : undefined, detail }, detail.structure ? 'The smaller version did not pass the structure check' : left === found.length ? 'Ran out of time' : 'No smaller version passed the quality check', detail, false);
+    return settle(bytes.length, exact, out && { output: out, badge: custom ? grade(score, shrunk > 0 && knobs.dpi !== undefined) : 'Looks the same', score, reason: shrunk ? `Photos reduced to ${reach} DPI; less detail when zoomed or printed large` : undefined, detail }, detail.structure ? 'The smaller version did not pass the structure check' : left === found.length ? 'Ran out of time' : custom ? 'No smaller version reached the quality you chose' : 'No smaller version passed the quality check', detail, false, custom ? 0 : undefined);
   } finally { source.close(); }
 }
 

@@ -25,3 +25,10 @@ dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; font-variant
 .outcome strong { color: var(--good); } .outcome strong.warn { color: var(--warn); }
 progress { width: 100%; }
 @media (max-width: 26rem) { dl { grid-template-columns: minmax(0, 1fr); } dt { margin-top: .3rem; } }
+#knobs { display: grid; gap: .75rem; margin: .25rem 0 .5rem; }
+.knobs { border-top: 1px solid var(--line); padding-top: .75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem 1.5rem; align-items: start; min-width: 0; }
+.knobs-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+.knob { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; overflow-wrap: anywhere; } .knob label { display: block; min-height: 0; } .knob .hint { margin: 0; }
+.knob select { width: 100%; min-height: 2.75rem; } .knob input[type=range] { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--accent); }
+.knob output { font-weight: 600; font-variant-numeric: tabular-nums; } .ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; color: var(--soft); font-size: .9rem; }
+.small { min-height: 2.75rem; padding: .25rem .5rem; border-color: transparent; }

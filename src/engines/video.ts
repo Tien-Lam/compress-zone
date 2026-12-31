@@ -3,6 +3,7 @@ import { settings } from '../settings.ts';
 import { fromBlob } from '../core/bytes.ts';
 import { chooseCrops, type Pixels, type Rect } from '../core/crops.ts';
 import { readMovie, type Movie, setShownWidth } from '../core/isobmff.ts';
+import { thin } from '../core/thin.ts';
 import { readWebm } from '../core/webm.ts';
 import { hold, release } from './meter.ts';
 import { Reference } from './pixels.ts';
@@ -115,6 +116,7 @@ async function compress(job: Job, atMost: number): Promise<Result> {
   const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS }), video = await input.getPrimaryVideoTrack();
   if (!video) throw new Unsupported('This file has no video');
   const webm = (await input.getFormat()) instanceof M.WebMInputFormat, movie = webm ? undefined : await readMovie(fromBlob(file)), hdr = movie?.tracks.find((t) => t.kind === 'video')?.hdr;
+  const custom = options.mode === 'custom', knobs = custom ? options.knobs ?? {} : {}, mute = knobs.sound === false, sounded = (await input.getAudioTracks()).length > 0;
   if (options.mode === 'exact') return { badge: 'Original kept', reason: 'Video is already compressed: without any change there is about 0% to save', detail };
   if (limit && file.size <= limit) return { badge: 'Original kept', reason: 'Already under your limit', detail };
   if (hdr || await video.hasHighDynamicRange()) throw new Unsupported('HDR video is not supported yet');
@@ -125,17 +127,20 @@ async function compress(job: Job, atMost: number): Promise<Result> {
   // Sound and subtitles are never dropped quietly: if one can't be carried over, the file stays as it is.
   const kinds = webm ? (await readWebm(fromBlob(file))).tracks.map((t) => t.kind) : (movie?.tracks ?? []).map((t) => t.kind), sounds = (await input.getFormat()) instanceof M.QuickTimeInputFormat ? new M.MovOutputFormat() : webm ? new M.WebMOutputFormat() : new M.Mp4OutputFormat();
   if (kinds.some((k) => /subtitle|text|caption/.test(k))) return { badge: 'Original kept', reason: 'This version would lose the subtitles in this video', detail };
-  for (const t of await input.getAudioTracks()) { const c = await t.getCodec(); if (!c || !sounds.getSupportedAudioCodecs().includes(c)) return { badge: 'Original kept', reason: 'This version would lose the sound of this video', detail }; }
+  if (!mute) for (const t of await input.getAudioTracks()) { const c = await t.getCodec(); if (!c || !sounds.getSupportedAudioCodecs().includes(c)) return { badge: 'Original kept', reason: 'This version would lose the sound of this video', detail }; }
 
   const packets: { t: number; size: number; key: boolean }[] = [];
   for await (const p of new M.EncodedPacketSink(video).packets(undefined, undefined, { metadataOnly: true })) packets.push({ t: p.timestamp, size: p.byteLength, key: p.type === 'key' });
   packets.sort((a, b) => a.t - b.t);
-  const first = packets[0].t, bytes = packets.reduce((n, p) => n + p.size, 0), length = (await video.computeDuration()) - first, sourceRate = (bytes * 8) / length, other = file.size - bytes;
+  const first = packets[0].t, allBytes = packets.reduce((n, p) => n + p.size, 0), length = (await video.computeDuration()) - first, sourceRate = (allBytes * 8) / length, other = file.size - allBytes;
+  const kept = thin(packets, knobs.fps), times = kept.map((p) => p.t * 1e6), fewer = kept.length < packets.length;
+  const wanted = (t: number) => { if (!fewer) return true; let a = 0, b = times.length; while (a < b) { const m = (a + b) >> 1; if (times[m] < t - 2000) a = m + 1; else b = m; } return Math.abs(times[a] - t) < 2000; };
   const codec = await video.getCodec();
-  let shape: Shape = { width: await video.getCodedWidth(), height: await video.getCodedHeight(), fps: packets.length / length, codec: webm ? 'vp9' : codec === 'hevc' ? 'hevc' : 'avc' };
+  let shape: Shape = { width: await video.getCodedWidth(), height: await video.getCodedHeight(), fps: kept.length / length, codec: webm ? 'vp9' : codec === 'hevc' ? 'hevc' : 'avc' };
   // Encoders want even sizes, so an odd edge loses one row or column.
   const part = movie?.tracks.find((t) => t.kind === 'video')?.shown; if (part) { const p = { ...part, width: part.width & ~1, height: part.height & ~1 }; shape = { ...shape, width: p.width, height: p.height, part: p }; detail.shownPart = p; }
-  const full = { ...shape };
+  const full = { ...shape }, halve = (k: number) => ({ ...shape, width: 2 * Math.round((full.width * k) / 2), height: 2 * Math.round((full.height * k) / 2) }), side = Math.min(full.width, full.height);
+  if (knobs.shortSide && knobs.shortSide < side) shape = halve(knobs.shortSide / side);
   Object.assign(detail, { sourceCodec: codec, sourceRate: Math.round(sourceRate), seconds: length, frames: packets.length });
 
   let limitRate = 0;
@@ -166,13 +171,14 @@ async function compress(job: Job, atMost: number): Promise<Result> {
   const sink = new M.VideoSampleSink(video), micro = (t: number) => Math.round(t * 1e6);
   for (const s of sections) {
     // Frame 0 of a section is a keyframe in trials, and so are the encoder's own regular ones; avoid them.
-    const inside = packets.filter((p) => p.t >= s.from && p.t < s.to), n = settings.video.framesPerSection;
+    const inside = kept.filter((p) => p.t >= s.from && p.t < s.to), n = settings.video.framesPerSection;
     s.picks = [...new Set(Array.from({ length: n }, (_, i) => Math.min(inside.length - 1, 1 + Math.floor(((i + 0.5) * (inside.length - 1)) / n))))].map((i) => micro(inside[i].t));
-    const wanted = s.picks; s.picks = [];
+    const picks = s.picks; s.picks = [];
     let index = 0, rects: Rect[] = [];
     for await (const sample of sink.samples(s.from, s.to)) {
+      if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; }
       const f = prepare(sample, shape), t = f.timestamp; sample.close();
-      if (near(wanted, t) >= 0) {
+      if (near(picks, t) >= 0) {
         s.picks.push(t); // the decoder's own time, so later comparisons use the same frame
         if (!rects.length) { const whole = grab(f, { x: 0, y: 0, width: shape.width, height: shape.height }, shape), c = chooseCrops(whole); rects = [...new Set([...c.search, ...c.check])].filter((r) => r.width <= 512 || shape.width * shape.height <= settings.crops.wholeBelowPixels).slice(0, 6); }
         const r = rects[index++ % rects.length]; s.areas.push(r); s.originals.push(grab(f, r, shape)); hold(r.width * r.height * 4);
@@ -193,7 +199,7 @@ async function compress(job: Job, atMost: number): Promise<Result> {
       let failed: unknown;
       const dec = new VideoDecoder({ error: (e) => { failed = e; }, output: (f) => { const i = s.picks.indexOf(f.timestamp); if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close(); } });
       const enc = new Encode(chosen!, setting, shape, (c, m) => { size += c.byteLength; if (failed) return; if (m?.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); });
-      for await (const sample of sink.samples(s.from, s.to)) { const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close(); }
+      for await (const sample of sink.samples(s.from, s.to)) { if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; } const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close(); }
       await enc.end(); if (failed) throw failed; await dec.flush(); dec.close(); seconds += s.to - s.from;
     }
     return { ...await judge(got), rate: (size * 8) / seconds };
@@ -206,7 +212,9 @@ async function compress(job: Job, atMost: number): Promise<Result> {
     detail.repeated = [...((detail.repeated as unknown[]) ?? []), { ...setting, average: r.average, p10: r.p10, worst: r.worst, worstAt: r.worstAt }];
     return trialOnce(setting);
   };
-  const passes = (r: { average: number; p10: number }) => r.average >= settings.target.videoAverage && r.p10 >= settings.target.videoP10;
+  // `aim` is what to reach. `passes` is what the label "High quality" needs, and that never moves.
+  const aim = knobs.quality === undefined ? { average: settings.target.videoAverage, p10: settings.target.videoP10 } : { average: knobs.quality, p10: knobs.quality - settings.custom.videoP10Below };
+  const reaches = (r: { average: number; p10: number }, m: { average: number; p10: number }) => r.average >= m.average && r.p10 >= m.p10, passes = (r: { average: number; p10: number }) => reaches(r, { average: settings.target.videoAverage, p10: settings.target.videoP10 });
 
   const tried: unknown[] = []; detail.tried = tried;
   let setting: Setting = { bitrate: limitRate };
@@ -214,11 +222,12 @@ async function compress(job: Job, atMost: number): Promise<Result> {
     // Search on one number where higher always means better quality: log2 of the bitrate, or the quality step reversed.
     const make = (x: number): Setting => (chosen!.quantizer ? { quantizer: Math.round(shape.codec === 'vp9' ? 63 - x : 51 - x) } : { bitrate: 2 ** x });
     const top = chosen.quantizer ? (shape.codec === 'vp9' ? 50 : 40) : Math.log2(sourceRate * 1.5), unit = chosen.quantizer ? 1 : 0.1;
-    let x = chosen.quantizer ? (shape.codec === 'vp9' ? 30 : 26) : Math.log2(sourceRate * settings.video.startFactor), low = -Infinity, high = Infinity, previous: { x: number; average: number; spare: number } | undefined;
-    for (let step = 0; step < settings.video.maxSteps; step++) {
+    const early = settings.target.videoAverage - aim.average, share = (shape.width * shape.height * kept.length) / (full.width * full.height * packets.length);
+    let x = chosen.quantizer ? Math.min(top, (shape.codec === 'vp9' ? 30 : 26) - Math.round(early * 0.6)) : Math.min(top, Math.log2(sourceRate * settings.video.startFactor * share) - early * 0.05), low = -Infinity, high = Infinity, previous: { x: number; average: number; spare: number } | undefined;
+    for (let step = 0; step < (custom ? settings.custom.videoSteps : settings.video.maxSteps); step++) {
       progress(`Testing quality, step ${step + 1}`);
       const r = await trial(make(x)); tried.push({ ...make(x), average: r.average, p10: r.p10, worst: r.worst, worstAt: r.worstAt, rate: Math.round(r.rate) });
-      const spare = Math.min(r.average - settings.target.videoAverage, r.p10 - settings.target.videoP10);
+      const spare = Math.min(r.average - aim.average, r.p10 - aim.p10);
       if (spare >= 0) high = x; else low = x;
       if (spare < 0 && previous && x > previous.x && r.average - previous.average < settings.video.limitGain) { detail.atLimit = true; break; }
       if ((spare >= 0 && spare < 1.5) || high - low <= unit) break;
@@ -228,19 +237,19 @@ async function compress(job: Job, atMost: number): Promise<Result> {
       previous = { x, average: r.average, spare };
       let next = x - (spare - 0.8) * slope;
       if (next >= high || next <= low) next = (high + low) / 2;
-      next = Math.min(top, chosen.quantizer ? Math.round(next) : next);
+      next = Math.min(top, chosen.quantizer ? Math.max(1, Math.round(next)) : next);
       if (next === x) break; x = next;
     }
-    if (high === Infinity) return { badge: 'Original kept', reason: detail.atLimit ? "This device's encoder can't reach the quality mark for this clip. Try a size limit" : 'No smaller version passed the quality check. Try a size limit', detail };
+    if (high === Infinity) return { badge: 'Original kept', reason: custom ? "This device's encoder can't reach the quality you chose for this clip. Try a lower one" : detail.atLimit ? "This device's encoder can't reach the quality mark for this clip. Try a size limit" : 'No smaller version passed the quality check. Try a size limit', detail };
     setting = make(high);
     if ('bitrate' in setting) setting.bitrate *= 1.05;
   }
 
   let output: Blob | undefined, verdict: Awaited<ReturnType<typeof judge>> | undefined, small: { size: number } | undefined;
-  const target = limit ?? file.size * settings.video.stopAboveOriginal;
+  const target = limit ?? file.size * (custom ? 1 : settings.video.stopAboveOriginal);
   for (let attempt = 0; attempt < (limit ? 3 : 2); attempt++) {
     const began = performance.now();
-    const made = await encodeAll(input, video, movie, webm, shape, chosen, setting, limit ? limit * 1.5 : target, sink, packets.length, (n) => progress(`Compressing, ${n}%`));
+    const made = await encodeAll(input, video, movie, webm, shape, chosen, setting, limit ? limit * 1.5 : target, sink, kept.length, wanted, mute, (n) => progress(`Compressing, ${n}%`));
     detail.encodeSeconds = (performance.now() - began) / 1000;
     if (!made.blob) { detail.stoppedAt = made.size; if (limit && 'bitrate' in setting) { setting = { bitrate: setting.bitrate * 0.6 }; continue; } return { badge: 'Original kept', reason: 'Already small: the new version was not going to be smaller', detail }; }
     small = { size: made.blob.size };
@@ -254,35 +263,37 @@ async function compress(job: Job, atMost: number): Promise<Result> {
       if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close();
     }
     const expected = sections.reduce((n, s) => n + s.picks.length, 0), count = (await v.computePacketStats()).packetCount;
-    if (got.length < expected || Math.abs(count - packets.length) > 1) return { badge: 'Original kept', reason: "This device's encoder left out frames", detail: { ...detail, framesNow: count, checkedFrames: got.length, expected } };
+    if (got.length < expected || Math.abs(count - kept.length) > 1) return { badge: 'Original kept', reason: "This device's encoder left out frames", detail: { ...detail, framesNow: count, checkedFrames: got.length, expected } };
     const ratio = (await v.getSquarePixelWidth()) / (await v.getSquarePixelHeight()) / ((full.width * (await stretch(video))) / full.height); if (Math.abs(ratio - 1) > 0.02) return { badge: 'Original kept', reason: 'The new file had a different shape', detail };
     verdict = await judge(got); detail.checkedFrames = verdict.count; detail.finished = [...((detail.finished as unknown[]) ?? []), { ...setting, ...verdict, size: output.size }];
-    const st = webm ? undefined : await readMovie(fromBlob(output)); detail.structure = movie && st && compare(movie, st);
-    if (limit || passes(verdict)) break;
+    const st = webm ? undefined : await readMovie(fromBlob(output)); const differs = movie && st && compare(movie, st);
+    // What was asked for is listed in plain words; anything else that differs still shows up as a difference.
+    detail.structure = differs?.filter((d) => !(mute && d.startsWith('audio')) && !(fewer && d.startsWith('frames')));
+    if (limit || reaches(verdict, aim)) break;
     output = undefined;
     setting = 'quantizer' in setting ? { quantizer: Math.max(1, setting.quantizer - 3) } : { bitrate: setting.bitrate * 1.25 };
   }
   for (const s of sections) for (const o of s.originals) release(o.data.length);
-  if (!output || !verdict) return { badge: 'Original kept', reason: limit ? 'Could not get under your limit' : 'The finished file did not pass the quality check', detail: { ...detail, smallest: small?.size } };
-  if (!limit && output.size > file.size * (1 - settings.video.minSaving)) return { badge: 'Original kept', reason: 'Already small', detail };
+  if (!output || !verdict) return { badge: 'Original kept', reason: limit ? 'Could not get under your limit' : custom ? 'The finished file did not reach the quality you chose' : 'The finished file did not pass the quality check', detail: { ...detail, smallest: small?.size } };
+  if (!limit && output.size >= file.size * (1 - (custom ? 0 : settings.video.minSaving))) return { badge: 'Original kept', reason: 'Already small', detail };
   const now = Math.min(shape.width, shape.height), smaller = [720, 540, 480, settings.sizeLimit.minVideoShortSide].find((n) => n < now * 0.9);
   if (limit && verdict.average < settings.sizeLimit.floorScore && smaller) return compressVideo(job, smaller);
   if (limit && verdict.average < settings.sizeLimit.floorScore) return { badge: 'Original kept', reason: 'Under your limit this clip would look too damaged. Try a larger limit or a shorter clip', detail: { ...detail, smallest: output.size, belowFloor: verdict.average } };
   const reduced = shape.width !== full.width;
-  return { output, badge: !limit || passes(verdict) ? 'High quality' : 'Visible quality loss', score: verdict.average, p10: verdict.p10, width: shape.width, height: shape.height, detail: { ...detail, reducedFrom: reduced ? `${full.width} x ${full.height}` : undefined } };
+  return { output, badge: passes(verdict) ? 'High quality' : 'Visible quality loss', score: verdict.average, p10: verdict.p10, width: shape.width, height: shape.height, detail: { ...detail, reducedFrom: reduced ? `${full.width} x ${full.height}` : undefined, fewerFrames: fewer ? `${Math.round(shape.fps)} frames a second instead of ${Math.round(packets.length / length)}` : undefined, leftOut: mute && sounded ? ['the sound'] : undefined } };
 }
 
 /** How much wider than tall each stored pixel is shown. Nearly always 1. */
 const stretch = async (v: M.InputVideoTrack) => { const r = await v.getPixelAspectRatio(); return r.num / r.den; };
 
 /** Encodes every frame, copies the sound untouched, and carries tags across. Stops early once `stop` bytes are passed. */
-async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie | undefined, webm: boolean, shape: Shape, chosen: Chosen, setting: Setting, stop: number, sink: M.VideoSampleSink, total: number, progress: (percent: number) => void) {
+async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie | undefined, webm: boolean, shape: Shape, chosen: Chosen, setting: Setting, stop: number, sink: M.VideoSampleSink, total: number, wanted: (t: number) => boolean, mute: boolean, progress: (percent: number) => void) {
   const mov = (await input.getFormat()) instanceof M.QuickTimeInputFormat, target = new M.BufferTarget();
   const format = webm ? new M.WebMOutputFormat() : mov ? new M.MovOutputFormat({ metadataFormat: 'mdta', fastStart: 'in-memory' }) : new M.Mp4OutputFormat({ fastStart: 'in-memory' });
   const output = new M.Output({ format, target }), out = new M.EncodedVideoPacketSource(shape.codec), lost: string[] = [];
   output.addVideoTrack(out, { languageCode: await video.getLanguageCode(), ...(webm ? { rotation: await video.getRotation() } : { transformationMatrix: await video.getTransformationMatrix() }) });
   const copies: { source: M.EncodedAudioPacketSource; track: M.InputAudioTrack }[] = [];
-  for (const track of await input.getAudioTracks()) {
+  for (const track of mute ? [] : await input.getAudioTracks()) {
     const codec = await track.getCodec();
     if (!codec || !format.getSupportedAudioCodecs().includes(codec)) { lost.push(`audio ${codec ?? 'unknown'}`); continue; }
     const source = new M.EncodedAudioPacketSource(codec); output.addAudioTrack(source, { languageCode: await track.getLanguageCode() }); copies.push({ source, track });
@@ -299,6 +310,7 @@ async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie 
     source.close();
   }));
   for await (const sample of sink.samples()) {
+    if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; }
     const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close();
     if (++n % 15 === 0) { progress(Math.round((100 * n) / total)); if (size > stop || (n > total / 4 && (size / n) * total > stop * 1.15)) { over = true; break; } }
   }

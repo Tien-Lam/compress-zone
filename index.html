@@ -24,6 +24,8 @@
       <label><input type="radio" name="mode" value="recommended" checked> Recommended</label>
       <label><input type="radio" name="mode" value="exact"> No change</label>
       <label><input type="radio" name="mode" value="limit"> Under a size limit of <input type="number" id="limit" min="1" value="200" inputmode="decimal" aria-label="Size limit"> <select id="unit" aria-label="Unit"><option value="1000">KB</option><option value="1000000">MB</option></select></label>
+      <label><input type="radio" name="mode" value="custom"> My settings, for a smaller file or better quality</label>
+      <div id="knobs" role="group" aria-label="My settings"></div>
     </fieldset>
     <div class="actions">
       <button id="run">Compress these files</button>

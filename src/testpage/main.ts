@@ -1,7 +1,8 @@
 import { zip } from 'fflate';
-import type { Facts } from '../core/inspect.ts';
+import type { Facts, Kind } from '../core/inspect.ts';
 import { startWorker } from '../engines/asset.ts';
 import type { Mode, Options } from '../engines/types.ts';
+import { groupOf, readKnobs, showKnobs, tellKnobs } from './knobs.ts';
 import { inspectFile, runJob, type Outcome } from './run.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -28,24 +29,25 @@ async function add(files: Iterable<File>, via: string) {
     ]));
     rows.push({ file, via, facts, li, outcomes: [] }); $('files').append(li);
   }
-  $('controls').hidden = rows.length === 0;
+  $('controls').hidden = rows.length === 0; showKnobs(rows.map((r) => r.facts.kind));
   const n = rows.length - before; if (n && !running) $('status').textContent = `${n} ${n === 1 ? 'file' : 'files'} added`;
 }
 
-function options(): Options {
+function options(kind: Kind): Options {
   const mode = (document.querySelector('input[name=mode]:checked') as HTMLInputElement).value as Mode;
+  if (mode === 'custom') { const group = groupOf(kind); return { mode, knobs: group ? readKnobs(group) : {} }; }
   return mode === 'limit' ? { mode, limitBytes: Math.round(Number($<HTMLInputElement>('limit').value) * Number($<HTMLSelectElement>('unit').value)) } : { mode };
 }
 
 function show(o: Outcome): HTMLElement {
   const box = element('div', '', 'outcome'), r = o.result;
   if (!r) { box.append(element('strong', 'Did not finish', 'warn'), list([['Reason', o.failed], ['Time', `${(o.ms / 1000).toFixed(1)} s`]])); return box; }
-  const after = r.output?.size ?? o.size, d = r.detail as { reducedFrom?: string; encoder?: string; structure?: string[]; leftOut?: string[] };
-  const badge = r.badge + (d.reducedFrom && r.badge === 'High quality' ? ` at ${r.width} x ${r.height}` : '');
+  const after = r.output?.size ?? o.size, d = r.detail as { reducedFrom?: string; fewerFrames?: string; encoder?: string; structure?: string[]; leftOut?: string[] };
+  const badge = r.badge + (d.reducedFrom && r.badge === 'High quality' ? ` at ${r.width} x ${r.height}` : '') + (d.fewerFrames && r.badge === 'High quality' ? ', with fewer frames' : '');
   box.append(element('strong', badge, r.badge === 'Original kept' || r.badge === 'Visible quality loss' ? 'warn' : ''), list([
     ['Size', r.output ? `${size(o.size)} to ${size(after)}, ${Math.round(100 - (100 * after) / o.size)}% smaller` : size(o.size)], ['Reason', r.reason],
     ['Score', r.score !== undefined ? `${r.score.toFixed(1)}${r.p10 !== undefined ? ` average, ${r.p10.toFixed(1)} for the weakest tenth` : ' on the weakest checked area'}` : undefined],
-    ['No change alone', r.exactSize && size(r.exactSize)], ['Reduced from', d.reducedFrom], ['Not carried over', r.output && [...(d.leftOut ?? []), ...(r.p10 !== undefined ? d.structure ?? [] : [])].join('; ')], ['Encoder', d.encoder], ['Time', `${(o.ms / 1000).toFixed(1)} s`], ['Memory', size(o.memory)],
+    ['No change alone', r.exactSize && size(r.exactSize)], ['Reduced from', d.reducedFrom], ['Frames', d.fewerFrames], ['Settings', tellKnobs(o.options)], ['Not carried over', r.output && [...(d.leftOut ?? []), ...(r.p10 !== undefined ? d.structure ?? [] : [])].join('; ')], ['Encoder', d.encoder], ['Time', `${(o.ms / 1000).toFixed(1)} s`], ['Memory', size(o.memory)],
   ]));
   return box;
 }
@@ -65,13 +67,15 @@ const showEarlier = () => {
 };
 showEarlier();
 
-const wanted = () => { (document.querySelector('input[value=limit]') as HTMLInputElement).checked = true; };
+const pick = (mode: Mode) => { (document.querySelector(`input[value=${mode}]`) as HTMLInputElement).checked = true; }, wanted = () => pick('limit');
+$('knobs').addEventListener('input', () => pick('custom'));
 for (const id of ['limit', 'unit']) for (const e of ['input', 'change', 'click']) $(id).addEventListener(e, wanted);
 
 $('run').onclick = async () => {
-  const o = options(); if (running) return;
+  if (running) return; const o = options('unknown');
   if (o.mode === 'limit' && !(o.limitBytes! > 0)) { $('status').textContent = 'Type a size limit above zero'; $('limit').focus(); return; }
   if (!rows.length) { $('status').textContent = 'Pick some files first'; return; }
+  const chosen = rows.map((r) => options(r.facts.kind));
   running = new AbortController(); const { signal } = running; let failed = 0;
   $<HTMLButtonElement>('run').disabled = $<HTMLButtonElement>('clear').disabled = true; $('stop').hidden = false; $('stop').focus();
   let wake: WakeLockSentinel | undefined; try { wake = await navigator.wakeLock?.request('screen'); } catch { /* not available */ }
@@ -79,7 +83,8 @@ $('run').onclick = async () => {
     if (signal.aborted) break;
     const status = (t: string) => { $('status').textContent = `File ${i + 1} of ${rows.length}: ${t}`; };
     status('Starting'); keep(label(row));
-    const outcome = await runJob(row.file, o, status, undefined, signal);
+    // Settings as they were when the button was pressed, so changing one midway does not split the batch.
+    const outcome = await runJob(row.file, chosen[i] ?? options(row.facts.kind), status, undefined, signal);
     if (outcome.failed && !outcome.stopped) failed++;
     row.outcomes.push(outcome); row.li.append(show(outcome)); keep();
     $('outputs').hidden = !rows.some((r) => r.outcomes.some((x) => x.result?.output));
@@ -91,7 +96,7 @@ $('run').onclick = async () => {
 $('stop').onclick = () => running?.abort();
 $('clear').onclick = () => {
   rows.length = 0; earlier = []; try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ }
-  $('files').replaceChildren(); showEarlier(); $('controls').hidden = $('outputs').hidden = true; $('status').textContent = 'Cleared'; $('media').focus();
+  $('files').replaceChildren(); showKnobs([]); showEarlier(); $('controls').hidden = $('outputs').hidden = true; $('status').textContent = 'Cleared'; $('media').focus();
 };
 for (const id of ['media', 'any']) $<HTMLInputElement>(id).onchange = async (e) => { const t = e.target as HTMLInputElement; await add(t.files ?? [], id === 'media' ? 'photos or videos picker' : 'files picker'); t.value = ''; };
 
@@ -111,7 +116,7 @@ $('export').onclick = async () => {
 };
 $('outputs').onclick = async () => {
   const out: Record<string, Uint8Array> = {};
-  for (const [i, r] of rows.entries()) for (const [k, o] of r.outcomes.entries()) if (o.result?.output) out[`${i + 1}-${k + 1}-${o.options.mode === 'limit' ? `limit-${o.options.limitBytes! / 1000}KB` : o.options.mode}-${r.file.name}`] = new Uint8Array(await o.result.output.arrayBuffer());
+  for (const [i, r] of rows.entries()) for (const [k, o] of r.outcomes.entries()) if (o.result?.output) out[`${i + 1}-${k + 1}-${o.options.mode === 'limit' ? `limit-${o.options.limitBytes! / 1000}KB` : o.options.mode === 'custom' ? 'my-settings' : o.options.mode}-${r.file.name}`] = new Uint8Array(await o.result.output.arrayBuffer());
   zip(out, { level: 0 }, (e, z) => { if (e) $('status').textContent = 'Could not save the files'; else save(new Blob([z as Uint8Array<ArrayBuffer>]), 'compress-zone-files.zip'); });
 };
 $('stress').onclick = async () => {

@@ -86,7 +86,7 @@ function unlzw(b: Uint8Array, at: number, end: number, min: number, count: numbe
 
 /** What a viewer shows after each frame, as RGBA. The buffer passed to `visit` is reused. */
 export function play(gif: Gif, visit: (canvas: Uint8Array, index: number) => void) { let i = 0; for (const canvas of moments(gif)) visit(canvas, i++); }
-function* moments(gif: Gif): Generator<Uint8Array> {
+export function* moments(gif: Gif): Generator<Uint8Array> {
   const canvas = new Uint8Array(gif.width * gif.height * 4);
   for (const f of gif.frames) {
     const saved = f.disposal === 3 ? canvas.slice() : undefined;
@@ -98,15 +98,25 @@ function* moments(gif: Gif): Generator<Uint8Array> {
 
 /** Compares every frame of two animations of the same size, and returns the frames that changed most, with the place where they did. */
 export function mostChanged(a: Gif, b: Gif, count: number): { frame: number; x: number; y: number; change: number }[] {
-  const n = 16, w = Math.ceil(a.width / n), sums = new Float64Array(w * Math.ceil(a.height / n)), found: { frame: number; x: number; y: number; change: number }[] = [], other = moments(b);
+  const found: { frame: number; x: number; y: number; change: number }[] = [], other = moments(b);
   let frame = 0;
   for (const p of moments(a)) {
-    const q = other.next().value as Uint8Array; sums.fill(0);
-    for (let y = 0, o = 0; y < a.height; y++) for (let x = 0, row = (y >> 4) * w; x < a.width; x++, o += 4) sums[row + (x >> 4)] += p[o + 3] !== q[o + 3] ? 65025 : distance(p[o] - q[o], p[o + 1] - q[o + 1], p[o + 2] - q[o + 2]);
-    let at = 0; for (let i = 1; i < sums.length; i++) if (sums[i] > sums[at]) at = i;
-    found.push({ frame: frame++, x: (at % w) * n, y: Math.floor(at / w) * n, change: sums[at] });
+    found.push({ frame: frame++, ...change(p, other.next().value as Uint8Array, a.width, a.height) });
   }
   return found.sort((s, t) => t.change - s.change).slice(0, count);
+}
+/** The 16 by 16 block that differs most between two pictures of the same size, and by how much. */
+export function change(p: Uint8Array | Uint8ClampedArray, q: Uint8Array | Uint8ClampedArray, width: number, height: number): { x: number; y: number; change: number } {
+  const n = 16, w = Math.ceil(width / n), sums = new Float64Array(w * Math.ceil(height / n));
+  for (let y = 0, o = 0; y < height; y++) for (let x = 0, row = (y >> 4) * w; x < width; x++, o += 4) sums[row + (x >> 4)] += p[o + 3] !== q[o + 3] ? 65025 : distance(p[o] - q[o], p[o + 1] - q[o + 1], p[o + 2] - q[o + 2]);
+  let at = 0; for (let i = 1; i < sums.length; i++) if (sums[i] > sums[at]) at = i;
+  return { x: (at % w) * n, y: Math.floor(at / w) * n, change: sums[at] };
+}
+/** How long each frame stays when only one in `n` is kept. The animation keeps its length. Programs show frames marked 0 or 1 for a tenth of a second. */
+export function thinned(delays: number[], n: number): { index: number; delay: number }[] {
+  const out: { index: number; delay: number }[] = [];
+  delays.forEach((d, i) => { const time = n > 1 && d < 2 ? 10 : d; if (i % n === 0) out.push({ index: i, delay: time }); else out.at(-1)!.delay = Math.min(65535, out.at(-1)!.delay + time); });
+  return out;
 }
 function draw(gif: Gif, f: GifFrame, canvas: Uint8Array) {
   const pal = f.palette ?? gif.palette ?? new Uint8Array(768);

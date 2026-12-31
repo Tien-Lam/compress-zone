@@ -9,7 +9,7 @@ import { attachTrailer, parseJpeg, picturesResolve, withMetadata, withSmallMetad
 import { chooseCrops, crop, shrink, type Pixels } from '../core/crops.ts';
 import { hold, release, start } from './meter.ts';
 import { fingerprint, Reference } from './pixels.ts';
-import { settle } from './settle.ts';
+import { fit, grade, settle, startFor } from './settle.ts';
 import { Unsupported, type Job, type Result } from './types.ts';
 
 interface Tran { HEAPU8: Uint8Array; _malloc(n: number): number; _free(p: number): void; _jt_run(p: number, n: number, progressive: number): number; _jt_output(): number; _jt_length(): number; _jt_message(): number; UTF8ToString(p: number): string }
@@ -42,12 +42,12 @@ export const encodeWith = (e: Encoder, p: Pixels, o: EncodeOptions) => new Uint8
 /** 1 keeps full colour detail, 2 halves it, as the source did. */
 export const subsampling = (i: JpegInfo) => (i.sampling.length === 3 && i.sampling[0][0] * i.sampling[0][1] === i.sampling[1][0] * i.sampling[1][1] ? 1 : 2);
 
-const clampQ = (q: number) => Math.max(settings.image.minQuality, Math.min(settings.image.maxQuality, Math.round(q)));
+const clampQ = (q: number, least = settings.image.minQuality) => Math.max(least, Math.min(settings.image.maxQuality, Math.round(q)));
 
 /** Lowest quality whose worst search area reaches the target. */
-export async function searchQuality(original: Pixels, ref: Reference, enc: Encoder, first: number, target: number, o: Omit<EncodeOptions, 'quality'>, late: () => boolean) {
+export async function searchQuality(original: Pixels, ref: Reference, enc: Encoder, first: number, target: number, o: Omit<EncodeOptions, 'quality'>, late: () => boolean, least = settings.image.minQuality) {
   const parts = ref.areas.map((a) => crop(original, a)), tried: [number, number][] = [];
-  let low = settings.image.minQuality - 1, high = settings.image.maxQuality + 1, q = clampQ(first);
+  let low = least - 1, high = settings.image.maxQuality + 1, q = clampQ(first, least);
   while (tried.length < settings.image.maxSteps && !late()) {
     const back: Pixels[] = [];
     for (const p of parts) back.push(await decodeSmall(encodeWith(enc, p, { ...o, quality: q })));
@@ -55,9 +55,10 @@ export async function searchQuality(original: Pixels, ref: Reference, enc: Encod
     if (s >= target) high = q; else low = q;
     if (high - low <= 1 || (s >= target && s < target + 0.6)) break;
     // The score rises by roughly half a point per quality step near 85, so aim rather than halve.
-    q = Math.max(low + 1, Math.min(high - 1, Math.round(q + (target + 0.3 - s) * (s < 70 ? 1.2 : 1.6))));
+    // Far below 85 that guess is poor. With a limit found on both sides, halving is quicker there.
+    q = least < settings.image.minQuality && target < 70 && low >= least && high <= settings.image.maxQuality ? (low + high) >> 1 : Math.max(low + 1, Math.min(high - 1, Math.round(q + (target + 0.3 - s) * (s < 70 ? 1.2 : 1.6))));
   }
-  return { quality: high <= settings.image.maxQuality ? high : undefined, tried };
+  return { quality: high <= settings.image.maxQuality ? high : undefined, score: tried.find(([q]) => q === high)?.[1] ?? NaN, tried };
 }
 let small: ReturnType<typeof start> | undefined;
 /** One decoder kept for crops, so its small heap is reused. */
@@ -79,7 +80,8 @@ export async function compressJpeg(job: Job): Promise<Result> {
     try { exact = await timed('exact', () => optimiseJpeg(bytes, info)); } catch (e) { detail.exactFailed = (e as Error).message; }
   };
 
-  if (options.mode !== 'recommended' || info.components === 4) await lossless();
+  const custom = options.mode === 'custom', knobs = custom ? options.knobs ?? {} : {}, [width, height] = fit(info.width, info.height, knobs.longSide), reduced = width < info.width || height < info.height;
+  if (options.mode === 'exact' || options.mode === 'limit' || info.components === 4) await lossless();
   if (options.mode === 'exact' || info.components === 4) {
     if (exact && info.components !== 4) {
       const before = await timed('verify', async () => fingerprint((await decodeJpeg(bytes)).data)), after = await timed('verify', async () => fingerprint((await decodeJpeg(exact!)).data));
@@ -90,41 +92,51 @@ export async function compressJpeg(job: Job): Promise<Result> {
   }
 
   progress('Reading the photo');
-  let source: Pixels | undefined = await timed('decode', () => decodeJpeg(bytes)); hold(source.data.length);
+  const read = async () => {
+    const all = await timed('decode', () => decodeJpeg(bytes)); hold(all.data.length); if (!reduced) return all;
+    const small = await timed('resize', async () => shrink(all, width, height)); hold(small.data.length); release(all.data.length); return small;
+  };
+  let source: Pixels | undefined = await read();
   if (options.mode === 'limit') { const r = await limitJpeg(job, info, source, exact, detail); release(source.data.length); return r; }
 
   const areas = chooseCrops(source), search = await Reference.of(source, areas.search);
   // Only the small areas for the final check are kept; the full original is dropped once it is encoded.
   const checkParts = areas.check.map((a) => crop(source!, a));
-  const shape = { grey: info.components === 1, subsample: subsampling(info), progressive: options.progressive }, target = options.target ?? settings.target.image;
-  progress('Finding the smallest size that looks the same');
+  const shape = { grey: info.components === 1, subsample: knobs.colourDetail ? (knobs.colourDetail === 'full' ? 1 : 2) : subsampling(info), progressive: options.progressive }, target = knobs.quality ?? options.target ?? settings.target.image, least = custom ? settings.custom.minJpegQuality : undefined;
+  const slim = knobs.extras === false, dress = (out: Uint8Array) => (slim ? withSmallMetadata(bytes, info, out) : attachTrailer(bytes, info, withMetadata(bytes, info, out)));
+  progress(custom ? 'Finding the smallest size at your quality' : 'Finding the smallest size that looks the same');
   let enc = await jpegEncoder();
-  const found = await timed('search', () => searchQuality(source!, search, enc, Math.min(info.quality, 86), target, shape, late));
+  const found = await timed('search', () => searchQuality(source!, search, enc, Math.min(info.quality, startFor(86, target)), target, shape, late, least));
   detail.tried = found.tried; detail.areas = areas.search.length;
   enc.stop(); search.free();
 
-  let best: Result | undefined, why = 'No smaller version passed the quality check';
+  let best: Result | undefined, why = custom ? 'No version reached the quality you chose' : 'No smaller version passed the quality check';
   detail.checked = [];
-  for (let attempt = 0, q = found.quality; q && attempt < 2 && !late(); attempt++, q = clampQ(q + Math.max(settings.image.retryQualityStep, 1.2 * (target + 1 - (detail.checked as number[]).at(-1)!)))) {
+  for (let attempt = 0, q = found.quality; q && attempt < 2 && !late(); attempt++, q = clampQ(q + Math.max(settings.image.retryQualityStep, 1.2 * (target + 1 - (detail.checked as number[]).at(-1)!)), least)) {
     progress(attempt ? 'Trying again at a higher quality' : 'Compressing the whole photo');
-    if (!source) { source = await timed('decode', () => decodeJpeg(bytes)); hold(source.data.length); }
+    source ??= await read();
     enc = await jpegEncoder();
     const out = await timed('encode', async () => encodeWith(enc, source!, { ...shape, quality: q })); enc.stop();
     release(source.data.length); source = undefined;
-    const full = attachTrailer(bytes, info, withMetadata(bytes, info, out));
+    const full = dress(out);
     if (full.length >= bytes.length) { why = 'Already small'; detail.quality = q; detail.grew = full.length; break; }
     progress('Checking the result');
     let result: Pixels | undefined = await timed('check', () => decodeJpeg(full)); hold(result.data.length);
     const parts = areas.check.map((a) => crop(result!, a)); release(result.data.length); result = undefined;
     const check = await Reference.ofParts(areas.check, checkParts), score = check.scoreParts(parts); check.free();
     detail.quality = q; (detail.checked as number[]).push(score);
-    if (score >= target && picturesResolve(full)) { best = { output: full, badge: 'Looks the same', score, width: info.width, height: info.height, detail }; break; }
+    if (score >= target && picturesResolve(full)) { 
+      // The search areas count too: with a low quality chosen, they can sit on the other side of a label's edge.
+      const worst = custom ? Math.min(score, found.score) : score;
+      const leftOut = slim ? ['previews and private camera data', ...(info.hdr ? ['the HDR layer'] : []), ...(info.motionPhoto ? ['the motion clip'] : [])] : undefined;
+      best = { output: full, badge: custom ? grade(worst, reduced) : 'Looks the same', score: worst, width, height, detail: { reducedFrom: reduced ? `${info.width} x ${info.height}` : undefined, leftOut } }; break;
+    }
   }
   if (source) release(source.data.length);
   if (!best && late()) why = 'Ran out of time';
   // The lossless route has never saved more than 16% on a phone photo, so it is skipped when it cannot win.
   if (!best || (best.output as Uint8Array).length > bytes.length * (1 - settings.image.skipExactAbove)) await lossless();
-  return settle(bytes.length, exact, best, why, detail, false);
+  return settle(bytes.length, exact, best, why, detail, false, custom ? 0 : undefined);
 }
 
 /** Quality first, then dimensions, until the file fits. */
