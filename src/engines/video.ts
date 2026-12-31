@@ -56,7 +56,8 @@ class Encode {
     while (this.e.encodeQueueSize > 4 && !this.error) await new Promise((r) => setTimeout(r, 1));
   }
   async end() { await this.e.flush(); if (this.error) throw this.error; this.e.close(); }
-  cancel() { if (this.e.state !== 'closed') this.e.close(); }
+  /** Lets the few frames in the queue finish. Closing on top of them crashed Chrome 124 on Android. */
+  async cancel() { await this.end().catch(() => { if (this.e.state !== 'closed') this.e.close(); }); }
 }
 
 const canvas = new OffscreenCanvas(1, 1), pen = canvas.getContext('2d', { willReadFrequently: true })!;
@@ -303,7 +304,7 @@ async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie 
     const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close();
     if (++n % 15 === 0) { progress(Math.round((100 * n) / total)); if (size > stop || (n > total / 4 && (size / n) * total > stop * 1.15)) { over = true; break; } }
   }
-  if (over) { enc.cancel(); await output.cancel().catch(() => {}); audio.catch(() => {}); return { size: Math.round((size / n) * total), lost }; }
+  if (over) { await enc.cancel(); await output.cancel().catch(() => {}); audio.catch(() => {}); return { size: Math.round((size / n) * total), lost }; }
   await enc.end(); await chain; out.close(); await audio; await output.finalize();
   if (!webm && wide !== 1) setShownWidth(new Uint8Array(target.buffer!), Math.round(shape.width * wide));
   return { blob: new Blob([target.buffer!]), size, lost };
