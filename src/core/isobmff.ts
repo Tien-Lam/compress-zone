@@ -3,8 +3,10 @@ import { ascii, u16, u32, u64, view, type Source } from './bytes.ts';
 export interface Track {
   id: number; kind: string; codec: string; language: string; duration: number; samples: number;
   width?: number; height?: number; rotation?: number; hdr?: string; bits?: number;
+  /** Set when only part of the stored picture is meant to be seen. */
+  shown?: { x: number; y: number; width: number; height: number };
 }
-export interface Movie { brand: string; duration: number; created: number; tracks: Track[]; location: boolean; model?: string; make?: string; date?: string }
+export interface Movie { brand: string; duration: number; created: number; tracks: Track[]; location: boolean; chapters?: boolean; model?: string; make?: string; date?: string }
 interface Box { type: string; at: number; end: number }
 
 function* boxes(b: Uint8Array, at: number, end: number): Generator<Box> {
@@ -74,6 +76,11 @@ function track(b: Uint8Array, trak: Box): Track {
     t.rotation = (Math.round(Math.atan2(d.getInt32(m + 4), d.getInt32(m)) * 180 / Math.PI) + 360) % 360;
     for (const x of boxes(b, entry.at + 78, entry.end)) {
       if (x.type === 'colr' && ascii(b, x.at, 3) === 'ncl') { const tr = u16(b, x.at + 6); if (tr === 16) t.hdr = 'HDR10 (PQ)'; if (tr === 18) t.hdr = 'HLG'; }
+      // The part of the picture that is meant to be shown: size and offset from the middle, each as a fraction.
+      if (x.type === 'clap') {
+        const at = (k: number) => d.getInt32(x.at + k * 8) / d.getInt32(x.at + k * 8 + 4), w = at(0), h = at(1), cx = (t.width - w) / 2 + at(2), cy = (t.height - h) / 2 + at(3);
+        if (w > 0 && h > 0 && cx >= 0 && cy >= 0 && cx + w <= t.width && cy + h <= t.height && (w < t.width || h < t.height)) t.shown = { x: Math.round(cx), y: Math.round(cy), width: Math.round(w), height: Math.round(h) };
+      }
       if (x.type === 'hvcC') t.bits = (b[x.at + 17] & 7) + 8;
       if (x.type === 'dvcC' || x.type === 'dvvC') t.hdr = `Dolby Vision, profile ${b[x.at + 2] >> 1}`;
     }
@@ -86,6 +93,7 @@ function tags(b: Uint8Array, moov: Box, out: Movie) {
   const udta = child(b, moov, 'udta');
   const user = (type: string) => { const x = child(b, udta, type); return x && new TextDecoder().decode(b.subarray(x.at + 4, x.at + 4 + u16(b, x.at))); };
   if (udta) {
+    if (child(b, udta, 'chpl')) out.chapters = true;
     if (user('\u00a9xyz') || child(b, udta, 'loci')) out.location = true;
     out.model = user('\u00a9mod'); out.make = user('\u00a9mak'); out.date = user('\u00a9day');
   }

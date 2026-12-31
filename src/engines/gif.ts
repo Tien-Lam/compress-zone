@@ -1,6 +1,6 @@
 import { settings } from '../settings.ts';
-import { encodeGif, parseGif, play, type Gif } from '../core/gif.ts';
-import { chooseCrops, hasAlpha, shrink, type Pixels } from '../core/crops.ts';
+import { encodeGif, mostChanged, parseGif, play, type Gif } from '../core/gif.ts';
+import { chooseCrops, crop, hasAlpha, shrink, type Pixels } from '../core/crops.ts';
 import { hold } from './meter.ts';
 import { quantize, Reference } from './pixels.ts';
 import { settle } from './settle.ts';
@@ -27,6 +27,20 @@ async function judge(refs: Reference[], result: Gif, frames: number[]) {
   let worst = 100; play(result, (c, i) => { const k = frames.indexOf(i); if (k >= 0) worst = Math.min(worst, refs[k].score({ data: c, width: result.width, height: result.height })); });
   return worst;
 }
+/**
+ * The sampled frames can all be plain ones while a photo in between is ruined. So every frame is compared in a simple way,
+ * and those that changed most are scored too, each around the place that changed most.
+ */
+async function judgeWorst(before: Gif, after: Gif, skip: boolean, count = 3): Promise<number> {
+  const found = skip ? [] : mostChanged(before, after, count).filter((f) => f.change > 0); if (!found.length) return 100;
+  const { size, align } = settings.crops, whole = before.width * before.height <= settings.gif.wholeBelowPixels, w = whole ? before.width : Math.min(size, before.width), h = whole ? before.height : Math.min(size, before.height);
+  const place = (at: number, crop: number, all: number) => Math.max(0, Math.min(all - crop, Math.round((at + align / 2 - crop / 2) / align) * align)), originals = new Map<number, Pixels>(); let worst = 100;
+  const area = (c: Uint8Array, f: { x: number; y: number }) => crop({ data: c, width: before.width, height: before.height }, { x: place(f.x, w, before.width), y: place(f.y, h, before.height), width: w, height: h });
+  play(before, (c, i) => { const f = found.find((x) => x.frame === i); if (f) originals.set(i, area(c, f)); });
+  const results = new Map<number, Pixels>(); play(after, (c, i) => { const f = found.find((x) => x.frame === i); if (f) results.set(i, area(c, f)); });
+  for (const [i, p] of originals) { const ref = await Reference.of(p, [{ x: 0, y: 0, width: w, height: h }]); worst = Math.min(worst, ref.score(results.get(i)!)); ref.free(); }
+  return worst;
+}
 /** Each frame is held as a scoring engine of its own, so large frames keep one area each: the busiest and the smoothest, in turn. */
 async function references(p: Pixels[]) { const out: Reference[] = []; for (const [i, x] of p.entries()) { const { search } = chooseCrops(x, settings.gif.wholeBelowPixels); out.push(await Reference.of(x, [search.at(i % 2 ? -1 : 0)!])); } return out; }
 
@@ -44,7 +58,7 @@ export async function compressGif(job: Job): Promise<Result> {
   let best: { file: Uint8Array<ArrayBuffer>; score: number } | undefined, low = 0, high = Infinity, tolerance = settings.gif.first;
   for (let step = 0; step < settings.gif.maxSteps && !late(); step++) {
     progress(`Trying a smaller version, step ${step + 1}`);
-    const file = encodeGif(gif, tolerance), score = await judge(refs, parseGif(file), frames); tried.push({ tolerance, score, size: file.length });
+    const file = encodeGif(gif, tolerance), result = parseGif(file), sampledScore = await judge(refs, result, frames), score = Math.min(sampledScore, await judgeWorst(gif, result, sampledScore < target)); tried.push({ tolerance, score, sampledScore, size: file.length });
     if (score >= target) { low = tolerance; best = { file, score }; if (score < target + 0.7) break; } else high = tolerance;
     tolerance = Math.round(high === Infinity ? tolerance * 2.5 : Math.sqrt(Math.max(low, 8) * high));
     if (high !== Infinity && high / Math.max(low, 1) < 1.15) break;
@@ -98,7 +112,7 @@ async function limitGif(job: Job, gif: Gif, exact: Uint8Array<ArrayBuffer> | und
       for (const tolerance of tolerances) {
         if (late() && !last) break;
         job.progress(`Trying ${w} x ${h}`);
-        const file = encodeGif(g, tolerance), score = await judge(refs, parseGif(file), frames); tried.push({ w, colours, tolerance, score, size: file.length });
+        const file = encodeGif(g, tolerance), result = parseGif(file), sampledScore = await judge(refs, result, frames), score = Math.min(sampledScore, await judgeWorst(g, result, sampledScore < floor || file.length > limit)); tried.push({ w, colours, tolerance, score, size: file.length });
         least = Math.min(least, score >= floor ? file.length : Infinity);
         if (score < floor) break;
         if (file.length <= limit) {

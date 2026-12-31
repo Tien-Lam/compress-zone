@@ -12,6 +12,8 @@ export function parsePng(b: Uint8Array): PngInfo {
     if (at + 12 > b.length) throw new Error('Damaged PNG');
     const n = u32(b, at), type = ascii(b, at + 4, 4);
     if (at + 12 + n > b.length) throw new Error('Damaged PNG');
+    // The file's own checksums. Without this, damage would be decoded as noise and saved as a sound file.
+    if (/^[A-Z]/.test(type) && crc([b.subarray(at + 4, at + 8 + n)]) !== u32(b, at + 8 + n)) throw new Error('Damaged PNG');
     chunks.push({ type, data: b.subarray(at + 8, at + 8 + n) });
     at += 12 + n;
     if (type === 'IEND') break;

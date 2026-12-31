@@ -31,7 +31,7 @@ export async function openPdf(bytes: Uint8Array, password = ''): Promise<{ doc: 
   if (r.code !== 0 && r.code !== 3) {
     r.stop(); const why = r.messages.join(' ');
     if (/invalid password/i.test(why)) throw new PasswordNeeded(password ? 'That password does not open this PDF' : 'This PDF needs its password');
-    throw new Error(`This PDF could not be read: ${why.replaceAll('/w/in.pdf', 'file').slice(0, 200)}`);
+    throw new Error('This PDF is damaged and could not be read');
   }
   const doc = readDoc(new TextDecoder().decode(r.read('out.json')), r.read);
   const e = await qpdf([...pass, '--show-encryption', '/w/in.pdf'], { 'in.pdf': bytes }); e.stop();

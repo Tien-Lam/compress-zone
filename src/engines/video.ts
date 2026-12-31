@@ -10,7 +10,7 @@ import { Unsupported, type Job, type Result } from './types.ts';
 
 /** How hard to compress: a target bitrate, or a fixed quality step where the encoder offers one. */
 type Setting = { bitrate: number } | { quantizer: number };
-interface Shape { width: number; height: number; fps: number; codec: 'avc' | 'hevc' | 'vp9' }
+interface Shape { width: number; height: number; fps: number; /** The part of each stored frame to use, when not all of it. */ part?: Rect; codec: 'avc' | 'hevc' | 'vp9' }
 interface Chosen { config: VideoEncoderConfig; quantizer: boolean }
 interface Section { from: number; to: number; picks: number[]; areas: Rect[]; originals: Pixels[] }
 type Sink = (chunk: EncodedVideoChunk, meta?: EncodedVideoChunkMetadata) => void;
@@ -47,24 +47,40 @@ class Encode {
 }
 
 const canvas = new OffscreenCanvas(1, 1), pen = canvas.getContext('2d', { willReadFrequently: true })!;
-/** Part of a frame as RGB, at the result's dimensions. Original and result take the same path, so colour handling cancels out. */
+/**
+ * Part of a frame as RGB, at the result's dimensions. Original and result take the same path, so colour handling cancels out.
+ * The whole frame is drawn and the part is then read, because Safari 27 ignores a source area when it draws a VideoFrame.
+ */
 function grab(f: VideoFrame | OffscreenCanvas, r: Rect, s: Shape): Pixels {
-  const w = f instanceof VideoFrame ? f.displayWidth : f.width, h = f instanceof VideoFrame ? f.displayHeight : f.height;
-  canvas.width = r.width; canvas.height = r.height; pen.imageSmoothingQuality = 'high';
-  pen.drawImage(f, (r.x * w) / s.width, (r.y * h) / s.height, (r.width * w) / s.width, (r.height * h) / s.height, 0, 0, r.width, r.height);
-  return { data: pen.getImageData(0, 0, r.width, r.height).data, width: r.width, height: r.height };
+  if (canvas.width !== s.width || canvas.height !== s.height) { canvas.width = s.width; canvas.height = s.height; pen.imageSmoothingQuality = 'high'; }
+  pen.drawImage(f, 0, 0, s.width, s.height);
+  return { data: pen.getImageData(r.x, r.y, r.width, r.height).data, width: r.width, height: r.height };
+}
+
+/** Some clips store narrow pixels that are stretched when shown. All work here is on the pixels as stored, and the new file is told the same stretch. */
+function stored(f: VideoFrame): VideoFrame {
+  const r = f.visibleRect; if (!r || (r.width === f.displayWidth && r.height === f.displayHeight)) return f;
+  const n = new VideoFrame(f, { displayWidth: r.width, displayHeight: r.height }); f.close(); return n;
 }
 
 /** A frame without its rotation tag, resized if needed. The file's own rotation is written to the new file instead. */
 function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
   sample.setRotation(0); sample.setFlip(false);
-  const f = sample.toVideoFrame();
-  if (f.displayWidth === s.width && f.displayHeight === s.height && f.visibleRect?.width === s.width && f.visibleRect.height === s.height) return f;
-  const c = new OffscreenCanvas(s.width, s.height), x = c.getContext('2d')!; x.imageSmoothingQuality = 'high'; x.drawImage(f, 0, 0, s.width, s.height); f.close();
+  const f = stored(sample.toVideoFrame());
+  if (!s.part && f.displayWidth === s.width && f.displayHeight === s.height) return f;
+  const c = new OffscreenCanvas(s.width, s.height), x = c.getContext('2d')!; x.imageSmoothingQuality = 'high'; const p = s.part ?? { x: 0, y: 0, width: f.displayWidth, height: f.displayHeight }, kx = s.width / p.width, ky = s.height / p.height; x.drawImage(f, -p.x * kx, -p.y * ky, f.displayWidth * kx, f.displayHeight * ky); f.close();
   return new VideoFrame(c, { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration });
 }
 
-export async function compressVideo(job: Job): Promise<Result> {
+/** `atMost` caps the shorter side. Only a size limit uses it, to try again with fewer pixels when the first attempt looks too damaged. */
+export async function compressVideo(job: Job, atMost = Infinity): Promise<Result> {
+  try { return await compress(job, atMost); } catch (e) {
+    // Some devices accept a clip and give up later. Say so in plain words.
+    if (/cannot be decoded in this environment/.test((e as Error).message)) throw new Unsupported('This browser cannot read this video');
+    throw e;
+  }
+}
+async function compress(job: Job, atMost: number): Promise<Result> {
   const { file, options, progress } = job, detail: Record<string, unknown> = {}, limit = options.mode === 'limit' ? options.limitBytes! : undefined;
   const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS }), video = await input.getPrimaryVideoTrack();
   if (!video) throw new Unsupported('This file has no video');
@@ -86,9 +102,9 @@ export async function compressVideo(job: Job): Promise<Result> {
   packets.sort((a, b) => a.t - b.t);
   const first = packets[0].t, bytes = packets.reduce((n, p) => n + p.size, 0), length = (await video.computeDuration()) - first, sourceRate = (bytes * 8) / length, other = file.size - bytes;
   const codec = await video.getCodec();
-  // Some clips store narrow pixels and stretch them when shown. The new file gets ordinary square ones at the size that is shown.
-  const even = (n: number) => 2 * Math.round(n / 2), shown = [await video.getSquarePixelWidth(), await video.getSquarePixelHeight()];
-  let shape: Shape = { width: even(shown[0]), height: even(shown[1]), fps: packets.length / length, codec: webm ? 'vp9' : codec === 'hevc' ? 'hevc' : 'avc' };
+  let shape: Shape = { width: await video.getCodedWidth(), height: await video.getCodedHeight(), fps: packets.length / length, codec: webm ? 'vp9' : codec === 'hevc' ? 'hevc' : 'avc' };
+  // Encoders want even sizes, so an odd edge loses one row or column.
+  const part = movie?.tracks.find((t) => t.kind === 'video')?.shown; if (part) { const p = { ...part, width: part.width & ~1, height: part.height & ~1 }; shape = { ...shape, width: p.width, height: p.height, part: p }; detail.shownPart = p; }
   const full = { ...shape };
   Object.assign(detail, { sourceCodec: codec, sourceRate: Math.round(sourceRate), seconds: length, frames: packets.length });
 
@@ -100,7 +116,7 @@ export async function compressVideo(job: Job): Promise<Result> {
     // Below about 0.05 bits per pixel, fewer pixels look better than starved ones.
     const short = Math.min(shape.width, shape.height), floor = settings.sizeLimit.minVideoShortSide;
     for (const to of [1080, 720, 540, 480, floor]) {
-      if (limitRate / (shape.width * shape.height * shape.fps) >= 0.05) break;
+      if (Math.min(shape.width, shape.height) <= atMost && limitRate / (shape.width * shape.height * shape.fps) >= 0.05) break;
       if (to < short) { const k = to / short; shape = { ...shape, width: 2 * Math.round((full.width * k) / 2), height: 2 * Math.round((full.height * k) / 2) }; }
     }
   }
@@ -204,12 +220,12 @@ export async function compressVideo(job: Job): Promise<Result> {
     // Score the finished file itself: trials can flatter.
     const again = new M.Input({ source: new M.BlobSource(output), formats: M.ALL_FORMATS }), v = (await again.getPrimaryVideoTrack())!, s2 = new M.VideoSampleSink(v), got: { section: number; i: number; p: Pixels }[] = [];
     for (const [k, s] of sections.entries()) for await (const sample of s2.samples(s.from, s.to)) {
-      const t = sample.microsecondTimestamp, i = near(s.picks, t); sample.setRotation(0); const f = sample.toVideoFrame(); sample.close();
+      const t = sample.microsecondTimestamp, i = near(s.picks, t); sample.setRotation(0); const f = stored(sample.toVideoFrame()); sample.close();
       if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close();
     }
     const expected = sections.reduce((n, s) => n + s.picks.length, 0), count = (await v.computePacketStats()).packetCount;
     if (got.length < expected || Math.abs(count - packets.length) > 1) return { badge: 'Original kept', reason: "This device's encoder left out frames", detail: { ...detail, framesNow: count, checkedFrames: got.length, expected } };
-    const ratio = (await v.getDisplayWidth()) / (await v.getDisplayHeight()) / ((await video.getDisplayWidth()) / (await video.getDisplayHeight())); if (Math.abs(ratio - 1) > 0.02) return { badge: 'Original kept', reason: 'The new file had a different shape', detail };
+    const ratio = (await v.getSquarePixelWidth()) / (await v.getSquarePixelHeight()) / ((full.width * (await stretch(video))) / full.height); if (Math.abs(ratio - 1) > 0.02) return { badge: 'Original kept', reason: 'The new file had a different shape', detail };
     verdict = await judge(got); detail.checkedFrames = verdict.count; detail.finished = [...((detail.finished as unknown[]) ?? []), { ...setting, ...verdict, size: output.size }];
     const st = webm ? undefined : await readMovie(fromBlob(output)); detail.structure = movie && st && compare(movie, st);
     if (limit || passes(verdict)) break;
@@ -219,10 +235,15 @@ export async function compressVideo(job: Job): Promise<Result> {
   for (const s of sections) for (const o of s.originals) release(o.data.length);
   if (!output || !verdict) return { badge: 'Original kept', reason: limit ? 'Could not get under your limit' : 'The finished file did not pass the quality check', detail: { ...detail, smallest: small?.size } };
   if (!limit && output.size > file.size * (1 - settings.video.minSaving)) return { badge: 'Original kept', reason: 'Already small', detail };
+  const now = Math.min(shape.width, shape.height), smaller = [720, 540, 480, settings.sizeLimit.minVideoShortSide].find((n) => n < now * 0.9);
+  if (limit && verdict.average < settings.sizeLimit.floorScore && smaller) return compressVideo(job, smaller);
   if (limit && verdict.average < settings.sizeLimit.floorScore) return { badge: 'Original kept', reason: 'Under your limit this clip would look too damaged. Try a larger limit or a shorter clip', detail: { ...detail, smallest: output.size, belowFloor: verdict.average } };
   const reduced = shape.width !== full.width;
   return { output, badge: !limit || passes(verdict) ? 'High quality' : 'Visible quality loss', score: verdict.average, p10: verdict.p10, width: shape.width, height: shape.height, detail: { ...detail, reducedFrom: reduced ? `${full.width} x ${full.height}` : undefined } };
 }
+
+/** How much wider than tall each stored pixel is shown. Nearly always 1. */
+const stretch = async (v: M.InputVideoTrack) => { const r = await v.getPixelAspectRatio(); return r.num / r.den; };
 
 /** Encodes every frame, copies the sound untouched, and carries tags across. Stops early once `stop` bytes are passed. */
 async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie | undefined, webm: boolean, shape: Shape, chosen: Chosen, setting: Setting, stop: number, sink: M.VideoSampleSink, total: number, progress: (percent: number) => void) {
@@ -237,10 +258,11 @@ async function encodeAll(input: M.Input, video: M.InputVideoTrack, movie: Movie 
     const source = new M.EncodedAudioPacketSource(codec); output.addAudioTrack(source, { languageCode: await track.getLanguageCode() }); copies.push({ source, track });
   }
   for (const t of movie?.tracks ?? []) if (!['video', 'audio'].includes(t.kind)) lost.push(t.kind);
-  const tags = await input.getMetadataTags(); output.setMetadataTags({ ...tags, creationTime: movie?.created ? new Date((movie.created - 2082844800) * 1000) : tags.creationTime });
+  const tags = await input.getMetadataTags(); output.setMetadataTags({ ...tags, creationTime: movie ? (movie.created ? new Date((movie.created - 2082844800) * 1000) : null) : tags.creationTime });
+  const wide = await stretch(video), aspect = Math.abs(wide - 1) < 1e-4 ? {} : { displayAspectWidth: Math.round(shape.width * wide), displayAspectHeight: shape.height };
   await output.start();
   let size = 0, chain: Promise<unknown> = Promise.resolve(), n = 0, over = false;
-  const enc = new Encode(chosen, setting, shape, (c, m) => { size += c.byteLength; const p = M.EncodedPacket.fromEncodedChunk(c); chain = chain.then(() => out.add(p, m)); });
+  const enc = new Encode(chosen, setting, shape, (c, m) => { size += c.byteLength; const p = M.EncodedPacket.fromEncodedChunk(c), config = m?.decoderConfig && { ...m, decoderConfig: { ...m.decoderConfig, ...aspect } }; chain = chain.then(() => out.add(p, config ?? m)); });
   const audio = Promise.all(copies.map(async ({ source, track }) => {
     const config = await track.getDecoderConfig(); let head = true;
     for await (const p of new M.EncodedPacketSink(track).packets()) { size += p.byteLength; await source.add(p, head ? { decoderConfig: config ?? undefined } : undefined); head = false; if (over) return; }
@@ -263,6 +285,7 @@ export function compare(a: Movie, b: Movie): string[] {
   if (vb) { if (va.samples !== vb.samples) out.push(`frames: ${va.samples} to ${vb.samples}`); if (va.rotation !== vb.rotation) out.push(`rotation: ${va.rotation} to ${vb.rotation}`); }
   a.tracks.filter((t) => t.kind === 'audio').forEach((t, i) => { const o = b.tracks.filter((x) => x.kind === 'audio')[i]; if (o && (o.language || 'und') !== (t.language || 'und')) out.push(`audio language: ${t.language} to ${o.language}`); });
   if (Math.abs(a.duration - b.duration) > 0.1) out.push(`length: ${a.duration.toFixed(2)} to ${b.duration.toFixed(2)}`);
+  if (a.chapters && !b.chapters) out.push('chapters lost');
   if (a.location !== b.location) out.push('location lost');
   if (a.created !== b.created) out.push('date changed'); if (a.model !== b.model) out.push('camera lost');
   return out;

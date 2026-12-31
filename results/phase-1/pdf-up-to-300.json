@@ -1,6 +1,6 @@
 {
- "measured": "2026-12-30T15:28:16.244Z",
- "device": "Linux, 4 cores, chrome, 3 at once",
+ "measured": "2026-12-31T01:21:13.195Z",
+ "device": "Linux, 4 cores, chrome, 2 at once",
  "options": {
   "mode": "recommended"
  },
@@ -12,7 +12,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7914,
+   "ms": 7379,
    "memory": 231874704,
    "result": {
     "output": 918803,
@@ -20,12 +20,12 @@
     "score": 85.80432861504356,
     "detail": {
      "time": {
-      "read": 144,
+      "read": 88,
       "find": 3,
-      "write": 83,
-      "structure": 112,
-      "pictures": 6809,
-      "render": 667
+      "write": 58,
+      "structure": 87,
+      "pictures": 6407,
+      "render": 552
      },
      "facts": {
       "pages": 2,
@@ -62,7 +62,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6768,
+   "ms": 5183,
    "memory": 237299101,
    "result": {
     "output": 764288,
@@ -70,12 +70,12 @@
     "score": 85.60766219010104,
     "detail": {
      "time": {
-      "read": 168,
-      "find": 5,
-      "write": 61,
-      "structure": 107,
-      "pictures": 5824,
-      "render": 511
+      "read": 107,
+      "find": 2,
+      "write": 53,
+      "structure": 72,
+      "pictures": 4104,
+      "render": 477
      },
      "facts": {
       "pages": 1,
@@ -111,7 +111,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 8746,
+   "ms": 7388,
    "memory": 231808888,
    "result": {
     "output": 975641,
@@ -119,12 +119,12 @@
     "score": 85.31228600468539,
     "detail": {
      "time": {
-      "read": 153,
+      "read": 60,
       "find": 3,
-      "write": 75,
-      "structure": 127,
-      "pictures": 7564,
-      "render": 726
+      "write": 49,
+      "structure": 85,
+      "pictures": 6368,
+      "render": 675
      },
      "facts": {
       "pages": 2,
@@ -161,7 +161,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 4315,
+   "ms": 3689,
    "memory": 262123166,
    "result": {
     "output": 565825,
@@ -169,12 +169,12 @@
     "score": 85.89378641722122,
     "detail": {
      "time": {
-      "read": 70,
+      "read": 65,
       "find": 2,
-      "write": 59,
-      "structure": 90,
-      "pictures": 3414,
-      "render": 626
+      "write": 42,
+      "structure": 81,
+      "pictures": 2903,
+      "render": 544
      },
      "facts": {
       "pages": 2,
@@ -211,7 +211,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7745,
+   "ms": 7405,
    "memory": 279007338,
    "result": {
     "output": 1171189,
@@ -219,12 +219,12 @@
     "score": 86.80083593416475,
     "detail": {
      "time": {
-      "read": 93,
-      "find": 6,
-      "write": 80,
-      "structure": 129,
-      "pictures": 6651,
-      "render": 722
+      "read": 73,
+      "find": 4,
+      "write": 67,
+      "structure": 98,
+      "pictures": 6492,
+      "render": 616
      },
      "facts": {
       "pages": 2,
@@ -261,7 +261,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6277,
+   "ms": 6536,
    "memory": 269565371,
    "result": {
     "output": 986911,
@@ -269,12 +269,12 @@
     "score": 85.35609222820746,
     "detail": {
      "time": {
-      "read": 57,
-      "find": 5,
-      "write": 65,
-      "structure": 90,
-      "pictures": 5094,
-      "render": 917
+      "read": 53,
+      "find": 8,
+      "write": 54,
+      "structure": 87,
+      "pictures": 5512,
+      "render": 759
      },
      "facts": {
       "pages": 3,
@@ -312,7 +312,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 5632,
+   "ms": 4874,
    "memory": 279630949,
    "result": {
     "output": 797116,
@@ -320,12 +320,12 @@
     "score": 85.62199947663841,
     "detail": {
      "time": {
-      "read": 44,
-      "find": 2,
-      "write": 62,
-      "structure": 92,
-      "pictures": 4826,
-      "render": 552
+      "read": 45,
+      "find": 3,
+      "write": 48,
+      "structure": 76,
+      "pictures": 4163,
+      "render": 418
      },
      "facts": {
       "pages": 1,
@@ -361,7 +361,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 4276,
+   "ms": 3662,
    "memory": 270833233,
    "result": {
     "output": 632543,
@@ -369,12 +369,12 @@
     "score": 87.06343181105777,
     "detail": {
      "time": {
-      "read": 39,
-      "find": 2,
-      "write": 49,
-      "structure": 76,
-      "pictures": 3642,
-      "render": 405
+      "read": 42,
+      "find": 3,
+      "write": 46,
+      "structure": 80,
+      "pictures": 3015,
+      "render": 419
      },
      "facts": {
       "pages": 1,
@@ -410,7 +410,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 9494,
+   "ms": 8849,
    "memory": 368223261,
    "result": {
     "output": 2960937,
@@ -418,12 +418,12 @@
     "score": 85.1079483511131,
     "detail": {
      "time": {
-      "read": 99,
-      "find": 12,
-      "write": 76,
-      "structure": 132,
-      "pictures": 8235,
-      "render": 875
+      "read": 51,
+      "find": 5,
+      "write": 55,
+      "structure": 105,
+      "pictures": 7616,
+      "render": 880
      },
      "facts": {
       "pages": 2,
@@ -460,7 +460,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 5854,
+   "ms": 5207,
    "memory": 364672147,
    "result": {
     "output": 1740330,
@@ -468,12 +468,12 @@
     "score": 85.89459992999316,
     "detail": {
      "time": {
-      "read": 60,
-      "find": 6,
-      "write": 55,
-      "structure": 108,
-      "pictures": 5025,
-      "render": 540
+      "read": 50,
+      "find": 5,
+      "write": 61,
+      "structure": 99,
+      "pictures": 4379,
+      "render": 555
      },
      "facts": {
       "pages": 1,

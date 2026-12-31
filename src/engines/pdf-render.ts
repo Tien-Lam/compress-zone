@@ -19,6 +19,8 @@ export async function openForDrawing(bytes: Uint8Array, password = '') {
   const port = startWorker(asset('pdfjs/pdf.worker.min.mjs')), worker = new pdfjs.PDFWorker({ port } as never);
   // pdf.js takes ownership of what it is given, so it gets a copy.
   const task = pdfjs.getDocument({ data: bytes.slice(), worker, password, CanvasFactory, FilterFactory, disableFontFace: true, useSystemFonts: false, useWorkerFetch: true, isEvalSupported: false,
+    // Plain pixels instead of ImageBitmaps between the two workers: in Safari 27 the bitmaps arrived empty.
+    isOffscreenCanvasSupported: false, isImageDecoderSupported: false,
     cMapUrl: asset('pdfjs/cmaps/'), cMapPacked: true, standardFontDataUrl: asset('pdfjs/standard_fonts/'), wasmUrl: asset('pdfjs/wasm/'), iccUrl: asset('pdfjs/iccs/'), verbosity: 0 } as never);
   return { doc: await task.promise, close: async () => { await task.destroy(); worker.destroy(); port.terminate(); } };
 }

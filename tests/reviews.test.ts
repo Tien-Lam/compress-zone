@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chooseCrops } from '../src/core/crops.ts';
-import { encodeGif, parseGif } from '../src/core/gif.ts';
+import { encodeGif, mostChanged, parseGif, type Gif } from '../src/core/gif.ts';
+import { parsePng, writePng } from '../src/core/png.ts';
 import { compareDocs, pages, placements, type Dict, type Doc, type PdfObject } from '../src/core/pdf.ts';
 
 /** Faults that the reviews of the first pull request found. */
@@ -32,4 +33,12 @@ describe('faults found in review', () => {
     const many = new Uint8Array(25 + body.length * 30); many.set(small.subarray(0, 25)); for (let i = 0; i < 30; i++) many.set(body, 25 + i * body.length);
     expect(() => parseGif(many)).toThrow('too large');
   }, 20_000);
+  it('refuses a PNG whose own checksum does not match', () => {
+    const good = writePng({ width: 4, height: 4, bits: 8, colour: 2, interlaced: false, animated: false, chunks: [], location: false }, 2, new Uint8Array(13 * 4)); expect(parsePng(good).width).toBe(4);
+    const bad = good.slice(); bad[bad.length - 20] ^= 1; expect(() => parsePng(bad)).toThrow('Damaged PNG');
+  });
+  it('finds the one frame of a GIF that changed most', () => {
+    const w = 64, h = 64, make = (odd: number): Gif => ({ width: w, height: h, background: 0, aspect: 0, extras: [], palette: new Uint8Array([0, 0, 0, 255, 255, 255, 99, 99, 99, 0, 0, 0]), frames: Array.from({ length: 6 }, (_, f) => ({ x: 0, y: 0, width: w, height: h, delay: 1, disposal: 1, interlaced: false, indices: new Uint8Array(w * h).map((_, i) => (f === 4 && i % w > 40 && i > w * 40 ? odd : 0)) })) });
+    expect(mostChanged(make(1), make(2), 1)).toMatchObject([{ frame: 4, x: 48, y: 48 }]);
+  });
 });

@@ -21,10 +21,10 @@ jobs:
           - { name: android-35, os: ubuntu-latest, run: '.github/scripts/android.sh 35 $FILES' }
           - { name: android-36, os: ubuntu-latest, run: '.github/scripts/android.sh 36 $FILES' }
           - { name: ios-simulator, os: macos-latest, run: '.github/scripts/ios.sh $FILES' }
-          - { name: mac-safari, os: macos-latest, run: 'sudo safaridriver --enable; node scripts/anywhere.ts mac-safari --device "Mac, Safari, GitHub runner" --keep out --open "node .github/scripts/driver.ts safari safaridriver URL" $FILES || { screencapture -x screen.png; sips -Z 700 -s format jpeg -s formatOptions 25 screen.png --out small.jpg >/dev/null; echo PICTURE; base64 -i small.jpg; echo END; exit 1; }' }
+          - { name: mac-safari, os: macos-latest, run: 'sudo safaridriver --enable; node scripts/anywhere.ts mac-safari --device "Mac, Safari, GitHub runner" --keep out --open "node .github/scripts/safari.ts URL" $FILES || { screencapture -x screen.png; sips -Z 700 -s format jpeg -s formatOptions 25 screen.png --out small.jpg >/dev/null; echo PICTURE; base64 -i small.jpg; echo END; exit 1; }' }
           - { name: mac-chrome, os: macos-latest, run: 'node scripts/anywhere.ts mac-chrome --device "Mac, Chrome, GitHub runner" --keep out --open "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --user-data-dir=$RUNNER_TEMP/chrome --autoplay-policy=no-user-gesture-required URL" $FILES' }
           - { name: windows-chrome, os: windows-latest, run: 'node scripts/anywhere.ts windows-chrome --device "Windows, Chrome, GitHub runner" --keep out --open "\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --headless=new --user-data-dir=$RUNNER_TEMP/chrome --autoplay-policy=no-user-gesture-required URL" $FILES' }
-          - { name: windows-firefox, os: windows-latest, run: 'node scripts/anywhere.ts windows-firefox --device "Windows, Firefox, GitHub runner" --keep out --open "node .github/scripts/driver.ts firefox \"$GECKOWEBDRIVER/geckodriver.exe\" URL" $FILES' }
+          - { name: windows-firefox, os: windows-latest, run: 'mkdir -p $RUNNER_TEMP/ff; node scripts/anywhere.ts windows-firefox --device "Windows, Firefox, GitHub runner" --keep out --open "\"C:/Program Files/Mozilla Firefox/firefox.exe\" -headless -no-remote -profile $RUNNER_TEMP/ff URL" $FILES' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults: { run: { shell: bash } }

@@ -85,14 +85,28 @@ function unlzw(b: Uint8Array, at: number, end: number, min: number, count: numbe
 }
 
 /** What a viewer shows after each frame, as RGBA. The buffer passed to `visit` is reused. */
-export function play(gif: Gif, visit: (canvas: Uint8Array, index: number) => void | boolean) {
+export function play(gif: Gif, visit: (canvas: Uint8Array, index: number) => void) { let i = 0; for (const canvas of moments(gif)) visit(canvas, i++); }
+function* moments(gif: Gif): Generator<Uint8Array> {
   const canvas = new Uint8Array(gif.width * gif.height * 4);
-  gif.frames.forEach((f, i) => {
+  for (const f of gif.frames) {
     const saved = f.disposal === 3 ? canvas.slice() : undefined;
     draw(gif, f, canvas);
-    visit(canvas, i);
+    yield canvas;
     dispose(gif, f, canvas, saved);
-  });
+  }
+}
+
+/** Compares every frame of two animations of the same size, and returns the frames that changed most, with the place where they did. */
+export function mostChanged(a: Gif, b: Gif, count: number): { frame: number; x: number; y: number; change: number }[] {
+  const n = 16, w = Math.ceil(a.width / n), sums = new Float64Array(w * Math.ceil(a.height / n)), found: { frame: number; x: number; y: number; change: number }[] = [], other = moments(b);
+  let frame = 0;
+  for (const p of moments(a)) {
+    const q = other.next().value as Uint8Array; sums.fill(0);
+    for (let y = 0, o = 0; y < a.height; y++) for (let x = 0, row = (y >> 4) * w; x < a.width; x++, o += 4) sums[row + (x >> 4)] += p[o + 3] !== q[o + 3] ? 65025 : distance(p[o] - q[o], p[o + 1] - q[o + 1], p[o + 2] - q[o + 2]);
+    let at = 0; for (let i = 1; i < sums.length; i++) if (sums[i] > sums[at]) at = i;
+    found.push({ frame: frame++, x: (at % w) * n, y: Math.floor(at / w) * n, change: sums[at] });
+  }
+  return found.sort((s, t) => t.change - s.change).slice(0, count);
 }
 function draw(gif: Gif, f: GifFrame, canvas: Uint8Array) {
   const pal = f.palette ?? gif.palette ?? new Uint8Array(768);

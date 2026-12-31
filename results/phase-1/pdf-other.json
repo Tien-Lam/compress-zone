@@ -1,6 +1,6 @@
 {
- "measured": "2026-12-30T15:07:19.318Z",
- "device": "Linux, 4 cores, chrome, 3 at once",
+ "measured": "2026-12-31T01:22:55.040Z",
+ "device": "Linux, 4 cores, chrome, 2 at once",
  "options": {
   "mode": "recommended"
  },
@@ -12,14 +12,14 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 146,
+   "ms": 310,
    "memory": 35924481,
    "result": {
     "badge": "Original kept",
     "reason": "This PDF is digitally signed, and any change would break the signature",
     "detail": {
      "time": {
-      "read": 87
+      "read": 192
      },
      "facts": {
       "pages": 1,
@@ -41,7 +41,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 181,
+   "ms": 349,
    "memory": 51862441,
    "result": {
     "output": 20252,
@@ -50,10 +50,10 @@
     "exactSize": 20252,
     "detail": {
      "time": {
-      "read": 51,
-      "find": 1,
-      "write": 27,
-      "structure": 50
+      "read": 159,
+      "find": 3,
+      "write": 47,
+      "structure": 51
      },
      "facts": {
       "pages": 1,
@@ -79,7 +79,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 177,
+   "ms": 231,
    "memory": 51817192,
    "result": {
     "output": 14284,
@@ -88,10 +88,10 @@
     "exactSize": 14284,
     "detail": {
      "time": {
-      "read": 52,
+      "read": 92,
       "find": 1,
       "write": 25,
-      "structure": 41
+      "structure": 53
      },
      "facts": {
       "pages": 1,
@@ -117,7 +117,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 238,
+   "ms": 292,
    "memory": 52964141,
    "result": {
     "output": 100203,
@@ -126,10 +126,10 @@
     "exactSize": 100203,
     "detail": {
      "time": {
-      "read": 67,
+      "read": 113,
       "find": 3,
-      "write": 56,
-      "structure": 54
+      "write": 52,
+      "structure": 53
      },
      "facts": {
       "pages": 3,
@@ -142,6 +142,7 @@
       "signed": false,
       "pdfa": ""
      },
+     "warnings": 2,
      "skipped": {},
      "pictures": 0,
      "megapixels": 0,
@@ -155,7 +156,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 487,
+   "ms": 660,
    "memory": 54402933,
    "result": {
     "output": 495086,
@@ -164,10 +165,10 @@
     "exactSize": 495086,
     "detail": {
      "time": {
-      "read": 222,
+      "read": 108,
       "find": 5,
       "write": 52,
-      "structure": 92
+      "structure": 60
      },
      "facts": {
       "pages": 1,
@@ -196,7 +197,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 1158,
+   "ms": 1201,
    "memory": 71890765,
    "result": {
     "output": 143587,
@@ -205,12 +206,12 @@
     "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
     "detail": {
      "time": {
-      "read": 103,
+      "read": 106,
       "find": 11,
-      "write": 111,
-      "structure": 157,
-      "pictures": 107,
-      "render": 616
+      "write": 143,
+      "structure": 144,
+      "pictures": 153,
+      "render": 592
      },
      "facts": {
       "pages": 2,
@@ -231,6 +232,7 @@
      ],
      "changed": 1,
      "reducedPictures": 1,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 2.4989583333333334,
      "putBack": 0,
@@ -240,42 +242,12 @@
    }
   },
   {
-   "name": "encrypted-128.pdf",
-   "size": 1431888,
-   "options": {
-    "mode": "recommended"
-   },
-   "ms": 94,
-   "memory": 18667856,
-   "failed": "This PDF could not be read: "
-  },
-  {
-   "name": "encrypted-256.pdf",
-   "size": 1432351,
-   "options": {
-    "mode": "recommended"
-   },
-   "ms": 108,
-   "memory": 18668319,
-   "failed": "This PDF could not be read: "
-  },
-  {
-   "name": "encrypted-40.pdf",
-   "size": 1431887,
-   "options": {
-    "mode": "recommended"
-   },
-   "ms": 89,
-   "memory": 18667855,
-   "failed": "This PDF could not be read: "
-  },
-  {
    "name": "firefox_logo.pdf",
    "size": 234678,
    "options": {
     "mode": "recommended"
    },
-   "ms": 479,
+   "ms": 244,
    "memory": 53413086,
    "result": {
     "output": 232774,
@@ -284,10 +256,10 @@
     "exactSize": 232774,
     "detail": {
      "time": {
-      "read": 208,
+      "read": 90,
       "find": 1,
-      "write": 78,
-      "structure": 69
+      "write": 42,
+      "structure": 50
      },
      "facts": {
       "pages": 1,
@@ -316,7 +288,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 8832,
+   "ms": 7080,
    "memory": 112208866,
    "result": {
     "output": 2387377,
@@ -325,12 +297,12 @@
     "exactSize": 2387377,
     "detail": {
      "time": {
-      "read": 397,
-      "find": 264,
-      "write": 698,
-      "structure": 440,
-      "pictures": 5000,
-      "render": 1905
+      "read": 241,
+      "find": 148,
+      "write": 535,
+      "structure": 337,
+      "pictures": 3843,
+      "render": 1880
      },
      "facts": {
       "pages": 352,
@@ -371,6 +343,7 @@
      ],
      "changed": 16,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 13,
      "damage": 0.320019669377652,
      "putBack": 0,
@@ -384,7 +357,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 2498,
+   "ms": 1792,
    "memory": 264871812,
    "result": {
     "output": 1463731,
@@ -393,10 +366,10 @@
     "exactSize": 1463731,
     "detail": {
      "time": {
-      "read": 474,
+      "read": 287,
       "find": 2,
-      "write": 1453,
-      "structure": 490
+      "write": 973,
+      "structure": 382
      },
      "facts": {
       "pages": 1,
@@ -425,7 +398,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 403,
+   "ms": 587,
    "memory": 80975608,
    "result": {
     "output": 5852622,
@@ -434,10 +407,10 @@
     "exactSize": 5852622,
     "detail": {
      "time": {
-      "read": 130,
-      "find": 17,
-      "write": 61,
-      "structure": 101
+      "read": 113,
+      "find": 9,
+      "write": 43,
+      "structure": 93
      },
      "facts": {
       "pages": 1,
@@ -465,7 +438,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 632,
+   "ms": 599,
    "memory": 112569661,
    "result": {
     "output": 301122,
@@ -474,10 +447,10 @@
     "exactSize": 301122,
     "detail": {
      "time": {
-      "read": 163,
-      "find": 4,
-      "write": 247,
-      "structure": 148
+      "read": 148,
+      "find": 2,
+      "write": 182,
+      "structure": 142
      },
      "facts": {
       "pages": 1,
@@ -506,7 +479,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 240,
+   "ms": 337,
    "memory": 52684020,
    "result": {
     "output": 97897,
@@ -515,10 +488,10 @@
     "exactSize": 97897,
     "detail": {
      "time": {
-      "read": 68,
-      "find": 1,
-      "write": 49,
-      "structure": 70
+      "read": 133,
+      "find": 3,
+      "write": 73,
+      "structure": 73
      },
      "facts": {
       "pages": 1,
@@ -544,7 +517,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 245,
+   "ms": 294,
    "memory": 52130183,
    "result": {
     "output": 73267,
@@ -553,10 +526,10 @@
     "exactSize": 73267,
     "detail": {
      "time": {
-      "read": 79,
+      "read": 97,
       "find": 2,
-      "write": 42,
-      "structure": 54
+      "write": 36,
+      "structure": 73
      },
      "facts": {
       "pages": 1,
@@ -584,7 +557,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 27295,
+   "ms": 28252,
    "memory": 236112117,
    "result": {
     "output": 865283,
@@ -593,12 +566,12 @@
     "exactSize": 865283,
     "detail": {
      "time": {
-      "read": 155,
-      "find": 14,
-      "write": 859,
-      "structure": 316,
-      "pictures": 1679,
-      "render": 24214
+      "read": 149,
+      "find": 11,
+      "write": 689,
+      "structure": 280,
+      "pictures": 1427,
+      "render": 25611
      },
      "facts": {
       "pages": 1,
@@ -623,6 +596,7 @@
      ],
      "changed": 2,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 1.124835466594045,
      "putBack": 0,
@@ -636,7 +610,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 11716,
+   "ms": 8993,
    "memory": 229412758,
    "result": {
     "output": 1144494,
@@ -645,12 +619,12 @@
     "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
     "detail": {
      "time": {
-      "read": 205,
-      "find": 267,
-      "write": 661,
-      "structure": 291,
-      "pictures": 8290,
-      "render": 1940
+      "read": 97,
+      "find": 214,
+      "write": 496,
+      "structure": 259,
+      "pictures": 5609,
+      "render": 1790
      },
      "facts": {
       "pages": 6,
@@ -677,6 +651,7 @@
      ],
      "changed": 2,
      "reducedPictures": 2,
+     "entryFaults": 0,
      "pagesChecked": 2,
      "damage": 0.8618797892720307,
      "putBack": 0,
@@ -691,9 +666,9 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 118,
+   "ms": 94,
    "memory": 18389122,
-   "failed": "This PDF could not be read: "
+   "failed": "This PDF could not be read: this.program: file (object 2 0, offset 9): expected 2 0 obj"
   },
   {
    "name": "multiple-filters-length-zero.pdf",
@@ -701,9 +676,9 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 98,
+   "ms": 102,
    "memory": 17254342,
-   "failed": "This PDF could not be read: "
+   "failed": "This PDF could not be read: this.program: file (object 6 0, offset 1006): expected endstream"
   },
   {
    "name": "perf_codecs_jpeg_cmyk.pdf",
@@ -711,7 +686,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 204,
+   "ms": 182,
    "memory": 55860821,
    "result": {
     "badge": "Original kept",
@@ -719,10 +694,10 @@
     "exactSize": 830027,
     "detail": {
      "time": {
-      "read": 77,
+      "read": 37,
       "find": 1,
-      "write": 26,
-      "structure": 49
+      "write": 22,
+      "structure": 44
      },
      "facts": {
       "pages": 1,
@@ -750,7 +725,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7301,
+   "ms": 5546,
    "memory": 274137048,
    "result": {
     "badge": "Original kept",
@@ -758,11 +733,11 @@
     "exactSize": 980960,
     "detail": {
      "time": {
-      "read": 84,
+      "read": 42,
       "find": 4,
-      "write": 33,
-      "structure": 59,
-      "pictures": 7054
+      "write": 36,
+      "structure": 55,
+      "pictures": 5188
      },
      "facts": {
       "pages": 1,
@@ -793,7 +768,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 4505,
+   "ms": 4051,
    "memory": 268503787,
    "result": {
     "output": 91599,
@@ -801,12 +776,12 @@
     "score": 85.93264194547493,
     "detail": {
      "time": {
-      "read": 124,
-      "find": 529,
-      "write": 691,
-      "structure": 192,
-      "pictures": 2201,
-      "render": 706
+      "read": 153,
+      "find": 434,
+      "write": 448,
+      "structure": 160,
+      "pictures": 1762,
+      "render": 773
      },
      "facts": {
       "pages": 1,
@@ -827,6 +802,7 @@
      ],
      "changed": 1,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 0.42718535591766726,
      "putBack": 0,
@@ -841,7 +817,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 8177,
+   "ms": 5618,
    "memory": 321136184,
    "result": {
     "output": 650511,
@@ -850,12 +826,12 @@
     "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
     "detail": {
      "time": {
-      "read": 100,
+      "read": 56,
       "find": 3,
-      "write": 62,
-      "structure": 114,
-      "pictures": 7291,
-      "render": 543
+      "write": 58,
+      "structure": 87,
+      "pictures": 4840,
+      "render": 472
      },
      "facts": {
       "pages": 1,
@@ -876,6 +852,7 @@
      ],
      "changed": 1,
      "reducedPictures": 1,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 0.26181809248141796,
      "putBack": 0,
@@ -890,7 +867,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 1890,
+   "ms": 1551,
    "memory": 124843087,
    "result": {
     "output": 2394347,
@@ -899,11 +876,11 @@
     "exactSize": 2394347,
     "detail": {
      "time": {
-      "read": 96,
+      "read": 87,
       "find": 2,
-      "write": 285,
-      "structure": 96,
-      "pictures": 1351
+      "write": 228,
+      "structure": 75,
+      "pictures": 1104
      },
      "facts": {
       "pages": 1,
@@ -937,7 +914,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 10409,
+   "ms": 6370,
    "memory": 442486763,
    "result": {
     "output": 1583433,
@@ -945,12 +922,12 @@
     "score": 85.34160279652383,
     "detail": {
      "time": {
-      "read": 106,
-      "find": 460,
-      "write": 1373,
-      "structure": 197,
-      "pictures": 7464,
-      "render": 756
+      "read": 86,
+      "find": 414,
+      "write": 1002,
+      "structure": 141,
+      "pictures": 4210,
+      "render": 463
      },
      "facts": {
       "pages": 1,
@@ -971,6 +948,7 @@
      ],
      "changed": 1,
      "reducedPictures": 0,
+     "entryFaults": 0,
      "pagesChecked": 1,
      "damage": 0.0738896333619211,
      "putBack": 0,
@@ -985,9 +963,9 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 90,
+   "ms": 83,
    "memory": 17265800,
-   "failed": "This PDF could not be read: "
+   "failed": "This PDF could not be read: this.program: file: can't find startxref"
   },
   {
    "name": "signed_verified.pdf",
@@ -995,14 +973,14 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 108,
+   "ms": 87,
    "memory": 34503844,
    "result": {
     "badge": "Original kept",
     "reason": "This PDF is digitally signed, and any change would break the signature",
     "detail": {
      "time": {
-      "read": 50
+      "read": 39
      },
      "facts": {
       "pages": 1,
@@ -1024,7 +1002,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 1099,
+   "ms": 558,
    "memory": 65694688,
    "result": {
     "output": 1104235,
@@ -1033,10 +1011,10 @@
     "exactSize": 1104235,
     "detail": {
      "time": {
-      "read": 231,
-      "find": 166,
-      "write": 433,
-      "structure": 189
+      "read": 72,
+      "find": 68,
+      "write": 254,
+      "structure": 115
      },
      "facts": {
       "pages": 14,
@@ -1058,6 +1036,36 @@
      "dpi": []
     }
    }
+  },
+  {
+   "name": "encrypted-128.pdf",
+   "size": 1431888,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 94,
+   "memory": 18667856,
+   "failed": "This PDF could not be read: "
+  },
+  {
+   "name": "encrypted-256.pdf",
+   "size": 1432351,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 108,
+   "memory": 18668319,
+   "failed": "This PDF could not be read: "
+  },
+  {
+   "name": "encrypted-40.pdf",
+   "size": 1431887,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 89,
+   "memory": 18667855,
+   "failed": "This PDF could not be read: "
   }
  ]
 }

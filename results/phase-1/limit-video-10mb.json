@@ -1,11 +1,11 @@
 {
- "measured": "2026-12-30T15:34:54.773Z",
+ "measured": "2026-12-31T01:27:08.132Z",
  "device": "Linux, 4 cores, chrome, 1 at once",
  "options": {
   "mode": "limit",
   "limitBytes": 10000000
  },
- "medianSaving": 88,
+ "medianSaving": 0,
  "files": [
   {
    "name": "one-minute-1080p.mp4",
@@ -14,15 +14,11 @@
     "mode": "limit",
     "limitBytes": 10000000
    },
-   "ms": 30680,
+   "ms": 90128,
    "memory": 142227456,
    "result": {
-    "output": 9731333,
-    "badge": "Visible quality loss",
-    "score": 17.83986055778605,
-    "p10": 0.06526748764743573,
-    "width": 960,
-    "height": 540,
+    "badge": "Original kept",
+    "reason": "Under your limit this clip would look too damaged. Try a larger limit or a shorter clip",
     "detail": {
      "sourceCodec": "avc",
      "sourceRate": 10606121,
@@ -30,23 +26,26 @@
      "frames": 1789,
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [],
-     "encodeSeconds": 23.881100000000558,
+     "encodeSeconds": 24.162899999999908,
      "lost": [],
      "checkedFrames": 30,
      "finished": [
       {
        "bitrate": 1079891.3153935985,
-       "average": 17.83986055778605,
-       "p10": 0.06526748764743573,
+       "average": 48.868651460539475,
+       "p10": 42.02849877298891,
+       "worst": 37.36080844226319,
+       "worstAt": 21.413166,
        "count": 30,
-       "size": 9731333
+       "size": 9591644
       }
      ],
      "structure": [
       "location lost",
       "date changed"
      ],
-     "reducedFrom": "1920 x 1080"
+     "smallest": 9591644,
+     "belowFloor": 48.868651460539475
     }
    }
   }

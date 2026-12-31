@@ -150,9 +150,9 @@ export function compareDocs(a: Doc, b: Doc, changed: Set<string>): { differences
       } else queue.push([ox?.value, oy?.value, at]);
     } else if (isRef(y)) { const oy = b.objects.get(y); if (oy?.stream) note(at, 'a plain value became a stream'); else queue.push([x, oy?.value, at]); }
     else if (Array.isArray(x)) { if (!Array.isArray(y) || x.length !== y.length) note(at, 'lists differ'); else x.forEach((v, i) => queue.push([v, y[i], `${at}[${i}]`])); }
-    else if (isDict(x)) {
+    else if (isDict(x)) { // qpdf notes the PDF version it needs under /Extensions, which changes nothing that is shown
       if (!isDict(y)) { note(at, 'dictionary lost'); continue; }
-      for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if (x[k] !== null || y[k] !== undefined) queue.push([x[k], y[k], at + k]);
+      for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if ((x[k] !== null || y[k] !== undefined) && !(at === '/Root' && k === '/Extensions')) queue.push([x[k], y[k], at + k]);
     } else if ((x ?? null) !== (y ?? null)) note(at, 'the value changed');
   }
   return { differences, moved };

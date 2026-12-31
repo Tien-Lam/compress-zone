@@ -171,7 +171,11 @@ export async function compressPdf(job: Job): Promise<Result> {
       return out;
     };
 
-    if (options.mode === 'limit') return await limitPdf(job, doc, found, exact, finish, detail);
+    if (options.mode === 'limit') {
+      // The file with its pictures emptied shows what everything else takes.
+      const bare = (await write(new Map(found.map((p) => [p.ref, replacement(p, new Uint8Array(1), p.width, p.height)])))).length;
+      return await limitPdf(job, doc, found, exact, bare, finish, detail);
+    }
 
     const made = new Map<string, Made>(), target = options.target ?? settings.target.pdfImage; let shrunk = 0, left = 0;
     for (const [i, p] of found.entries()) {
@@ -199,11 +203,11 @@ export async function compressPdf(job: Job): Promise<Result> {
 }
 
 /** Steps resolution and quality down together until the file fits. */
-async function limitPdf(job: Job, doc: Doc, found: Picture[], exact: Uint8Array<ArrayBuffer> | undefined, finish: (m: Map<string, Made>) => Promise<Uint8Array<ArrayBuffer> | undefined>, detail: Record<string, unknown>): Promise<Result> {
+async function limitPdf(job: Job, doc: Doc, found: Picture[], exact: Uint8Array<ArrayBuffer> | undefined, rest: number, finish: (m: Map<string, Made>) => Promise<Uint8Array<ArrayBuffer> | undefined>, detail: Record<string, unknown>): Promise<Result> {
   const limit = job.options.limitBytes!, floor = settings.sizeLimit.floorScore, kept = (reason: string): Result => ({ badge: 'Original kept', reason, exactSize: exact?.length, detail });
   if (job.bytes.length <= limit) return kept('Already under your limit');
   if (exact && exact.length <= limit) return { output: exact, badge: 'No change', exactSize: exact.length, detail };
-  const rest = (exact ?? job.bytes).length - found.reduce((n, p) => n + p.size, 0); detail.rest = rest;
+  detail.rest = rest;
   if (rest > limit) return kept('Even without its photos, this PDF would be over the limit');
   const levels = settings.pdf.limitLevels, build = async (level: number) => {
     const [top, quality] = levels[level], made = new Map<string, Made>(); let size = rest;
