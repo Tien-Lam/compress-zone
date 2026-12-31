@@ -1,0 +1,619 @@
+{
+ "measured": "2026-12-31T04:04:08.807Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 12.37,
+ "files": [
+  {
+   "name": "Alpha-Lossless-1.webp",
+   "size": 92312,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 409,
+   "memory": 59332928,
+   "result": {
+    "output": 16650,
+    "badge": "Looks the same",
+    "score": 85.20633180300497,
+    "width": 400,
+    "height": 301,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": true,
+     "tried": [
+      [
+       88,
+       85.20633180300497
+      ]
+     ],
+     "quality": 88
+    }
+   }
+  },
+  {
+   "name": "Alpha-Lossy-1.webp",
+   "size": 23404,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 566,
+   "memory": 59332928,
+   "result": {
+    "output": 15192,
+    "badge": "Looks the same",
+    "score": 85.78357836482348,
+    "width": 400,
+    "height": 301,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": true,
+     "tried": [
+      [
+       88,
+       86.49514150745034
+      ],
+      [
+       86,
+       84.79913196972994
+      ],
+      [
+       87,
+       85.78357836482348
+      ]
+     ],
+     "quality": 87
+    }
+   }
+  },
+  {
+   "name": "lossless-1.webp",
+   "size": 1151752,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 7246,
+   "memory": 120885248,
+   "result": {
+    "output": 1118424,
+    "badge": "No change",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 1118424,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       82.52249107014754
+      ],
+      [
+       92,
+       81.75806503594134
+      ],
+      [
+       97,
+       81.94331475648467
+      ],
+      [
+       98,
+       84.43821971483953
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "lossless-2.webp",
+   "size": 245400,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4630,
+   "memory": 120885248,
+   "result": {
+    "output": 219860,
+    "badge": "No change",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 219860,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       86.44256144263458
+      ],
+      [
+       86,
+       85.24349743141583
+      ]
+     ],
+     "quality": 90
+    }
+   }
+  },
+  {
+   "name": "lossless-3.webp",
+   "size": 399456,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 2975,
+   "memory": 120885248,
+   "result": {
+    "output": 149804,
+    "badge": "Looks the same",
+    "score": 86.73721412111762,
+    "width": 1080,
+    "height": 1920,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       87.67776605968112
+      ],
+      [
+       85,
+       84.25720901417307
+      ],
+      [
+       86,
+       84.48140517870912
+      ],
+      [
+       87,
+       87.5330946193212
+      ]
+     ],
+     "quality": 91
+    }
+   }
+  },
+  {
+   "name": "lossless-4.webp",
+   "size": 359174,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4049,
+   "memory": 120885248,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 365530,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       86.66211879601953
+      ],
+      [
+       86,
+       85.85495262779592
+      ],
+      [
+       85,
+       85.09759727694542
+      ]
+     ],
+     "quality": 89
+    }
+   }
+  },
+  {
+   "name": "lossless-5.webp",
+   "size": 598558,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4261,
+   "memory": 120885248,
+   "result": {
+    "output": 578010,
+    "badge": "No change",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 578010,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       82.25423842507996
+      ],
+      [
+       92,
+       83.36089211726355
+      ],
+      [
+       95,
+       84.34456495610581
+      ],
+      [
+       96,
+       84.22484650503762
+      ],
+      [
+       98,
+       84.72277519104611
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "lossy95-Apple-iPhone-5.webp",
+   "size": 1668940,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4679,
+   "memory": 225423360,
+   "result": {
+    "output": 1228366,
+    "badge": "Looks the same",
+    "score": 85.97260523224543,
+    "width": 3264,
+    "height": 2448,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       82.63597569060666
+      ],
+      [
+       92,
+       87.25808385490464
+      ],
+      [
+       89,
+       84.2322163481407
+      ],
+      [
+       90,
+       84.87364241748301
+      ],
+      [
+       91,
+       85.50103010605694
+      ]
+     ],
+     "quality": 91
+    }
+   }
+  },
+  {
+   "name": "lossy95-Apple-iPhone-6.webp",
+   "size": 2016540,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 6121,
+   "memory": 225423360,
+   "result": {
+    "output": 1672396,
+    "badge": "Looks the same",
+    "score": 88.10087607249822,
+    "width": 3264,
+    "height": 2448,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       80.52158557621408
+      ],
+      [
+       95,
+       91.61587457727671
+      ],
+      [
+       89,
+       81.90166344369582
+      ],
+      [
+       94,
+       89.61580255121635
+      ],
+      [
+       90,
+       83.69941731425934
+      ],
+      [
+       92,
+       85.90591514207027
+      ],
+      [
+       91,
+       84.81255094767012
+      ]
+     ],
+     "quality": 92
+    }
+   }
+  },
+  {
+   "name": "lossy95-Google-Pixel-2.webp",
+   "size": 3588896,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 8012,
+   "memory": 334901248,
+   "result": {
+    "output": 3205478,
+    "badge": "Looks the same",
+    "score": 88.5785207480413,
+    "width": 3024,
+    "height": 4032,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       78.40260019438726
+      ],
+      [
+       98,
+       91.4869656594907
+      ],
+      [
+       89,
+       80.96527305579372
+      ],
+      [
+       95,
+       90.01897018444126
+      ],
+      [
+       90,
+       83.37020697110451
+      ],
+      [
+       93,
+       87.10709206362597
+      ],
+      [
+       91,
+       84.89746989467629
+      ]
+     ],
+     "quality": 93
+    }
+   }
+  },
+  {
+   "name": "lossy95-Samsung-SM-G960F-Galaxy-S9.webp",
+   "size": 6893388,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 7603,
+   "memory": 376320000,
+   "result": {
+    "output": 5549702,
+    "badge": "Looks the same",
+    "score": 87.93401780485577,
+    "width": 4032,
+    "height": 3024,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       83.46418411100062
+      ],
+      [
+       91,
+       86.90511424015364
+      ],
+      [
+       89,
+       84.47543441411193
+      ],
+      [
+       90,
+       85.92427711145162
+      ]
+     ],
+     "quality": 90
+    }
+   }
+  },
+  {
+   "name": "Nikon-Coolpix-P7000.webp",
+   "size": 474772,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4801,
+   "memory": 158216192,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       84.95615019186383
+      ],
+      [
+       89,
+       84.12581683393803
+      ],
+      [
+       91,
+       86.62938413311664
+      ],
+      [
+       90,
+       86.1068615036675
+      ]
+     ],
+     "quality": 90
+    }
+   }
+  },
+  {
+   "name": "Photo-1.webp",
+   "size": 176972,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1131,
+   "memory": 158547968,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       84.88514085517299
+      ],
+      [
+       89,
+       85.29677027247229
+      ]
+     ],
+     "quality": 89
+    }
+   }
+  },
+  {
+   "name": "webpvp8.webp",
+   "size": 273410,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 2577,
+   "memory": 118350848,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small: a smaller version would save too little to be worth any loss",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       86.51999566930087
+      ],
+      [
+       86,
+       85.93969409937783
+      ],
+      [
+       85,
+       84.8066796937357
+      ]
+     ],
+     "quality": 86
+    }
+   }
+  },
+  {
+   "name": "webpvp8l.webp",
+   "size": 1205814,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 7102,
+   "memory": 104786688,
+   "result": {
+    "output": 1036212,
+    "badge": "No change",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 1036212,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       81.41899768524091
+      ],
+      [
+       93,
+       84.50669353174223
+      ],
+      [
+       94,
+       84.68554885879703
+      ],
+      [
+       95,
+       85.29880549660241
+      ]
+     ],
+     "quality": 95
+    }
+   }
+  },
+  {
+   "name": "webpvp8x.webp",
+   "size": 1634530,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5923,
+   "memory": 105650688,
+   "result": {
+    "output": 1388902,
+    "badge": "No change",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 1388902,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "tried": [
+      [
+       88,
+       79.41360502042339
+      ],
+      [
+       96,
+       83.00433295927563
+      ],
+      [
+       98,
+       83.43737659554424
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

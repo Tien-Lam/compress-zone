@@ -1,0 +1,400 @@
+{
+ "measured": "2026-12-31T04:05:30.808Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "limit",
+  "limitBytes": 100000
+ },
+ "medianSaving": 81.91,
+ "files": [
+  {
+   "name": "Alpha-Lossless-1.webp",
+   "size": 92312,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 515,
+   "memory": 25516352,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": true
+    }
+   }
+  },
+  {
+   "name": "Alpha-Lossy-1.webp",
+   "size": 23404,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 81,
+   "memory": 16777216,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already under your limit",
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": true
+    }
+   }
+  },
+  {
+   "name": "lossless-1.webp",
+   "size": 1151752,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 6040,
+   "memory": 179081216,
+   "result": {
+    "output": 93112,
+    "badge": "Visible quality loss",
+    "score": 63.435394923537174,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 1118424,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "quality": 61
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossless-2.webp",
+   "size": 245400,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 5524,
+   "memory": 179081216,
+   "result": {
+    "output": 65428,
+    "badge": "High quality",
+    "score": 79.89954564712978,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 219860,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "quality": 95
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossless-3.webp",
+   "size": 399456,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 3859,
+   "memory": 179081216,
+   "result": {
+    "output": 91436,
+    "badge": "Visible quality loss",
+    "score": 69.5676408248398,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 385856,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "quality": 75
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossless-4.webp",
+   "size": 359174,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 4048,
+   "memory": 179081216,
+   "result": {
+    "output": 98910,
+    "badge": "High quality",
+    "score": 82.02055388353446,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 365530,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "quality": 89
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossless-5.webp",
+   "size": 598558,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 3278,
+   "memory": 179081216,
+   "result": {
+    "output": 90752,
+    "badge": "Visible quality loss",
+    "score": 69.37075614443108,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 578010,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "quality": 68
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossy95-Apple-iPhone-5.webp",
+   "size": 1668940,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 20861,
+   "memory": 270839808,
+   "result": {
+    "output": 98866,
+    "badge": "Visible quality loss",
+    "score": 51.49678824705699,
+    "width": 1671,
+    "height": 1253,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "quality": 27,
+     "reducedFrom": "3264 x 2448"
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossy95-Apple-iPhone-6.webp",
+   "size": 2016540,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 29079,
+   "memory": 273068032,
+   "result": {
+    "output": 97524,
+    "badge": "Visible quality loss",
+    "score": 51.07543667469007,
+    "width": 1070,
+    "height": 802,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "quality": 36,
+     "reducedFrom": "3264 x 2448"
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossy95-Google-Pixel-2.webp",
+   "size": 3588896,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 33806,
+   "memory": 350695424,
+   "result": {
+    "output": 95256,
+    "badge": "Visible quality loss",
+    "score": 55.45790010033112,
+    "width": 673,
+    "height": 897,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "quality": 40,
+     "reducedFrom": "3024 x 4032"
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "lossy95-Samsung-SM-G960F-Galaxy-S9.webp",
+   "size": 6893388,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 25783,
+   "memory": 331034624,
+   "result": {
+    "output": 154424,
+    "badge": "Visible quality loss",
+    "score": 51.053196621704096,
+    "width": 800,
+    "height": 600,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "quality": 29,
+     "reducedFrom": "4032 x 3024"
+    },
+    "missed": true,
+    "reason": "Could not get under your limit"
+   }
+  },
+  {
+   "name": "Nikon-Coolpix-P7000.webp",
+   "size": 474772,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 33362,
+   "memory": 277098496,
+   "result": {
+    "output": 99772,
+    "badge": "Visible quality loss",
+    "score": 51.071911350696915,
+    "width": 956,
+    "height": 717,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "quality": 31,
+     "reducedFrom": "3648 x 2736"
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "Photo-1.webp",
+   "size": 176972,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 4638,
+   "memory": 141770752,
+   "result": {
+    "output": 96434,
+    "badge": "Visible quality loss",
+    "score": 62.84464375166148,
+    "width": 819,
+    "height": 618,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "quality": 47,
+     "reducedFrom": "1024 x 772"
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "webpvp8.webp",
+   "size": 273410,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 5695,
+   "memory": 180937728,
+   "result": {
+    "output": 91838,
+    "badge": "Visible quality loss",
+    "score": 63.234112909180155,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "lossless": false,
+     "animated": false,
+     "alpha": false,
+     "quality": 47,
+     "reducedFrom": "1600 x 900"
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "webpvp8l.webp",
+   "size": 1205814,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 4907,
+   "memory": 142273280,
+   "result": {
+    "output": 93020,
+    "badge": "High quality",
+    "score": 71.04241907806714,
+    "width": 1200,
+    "height": 900,
+    "exactSize": 1036212,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "quality": 79
+    },
+    "missed": false
+   }
+  },
+  {
+   "name": "webpvp8x.webp",
+   "size": 1634530,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 100000
+   },
+   "ms": 4162,
+   "memory": 143137280,
+   "result": {
+    "output": 99162,
+    "badge": "Visible quality loss",
+    "score": 54.254235179485484,
+    "width": 1440,
+    "height": 900,
+    "exactSize": 1388902,
+    "detail": {
+     "lossless": true,
+     "animated": false,
+     "alpha": false,
+     "quality": 54
+    },
+    "missed": false
+   }
+  }
+ ]
+}

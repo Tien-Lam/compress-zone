@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-31T03:29:26.603Z",
+ "measured": "2026-12-31T04:00:35.138Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "limit",
@@ -16,7 +16,7 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 99,
+   "ms": 174,
    "memory": 16973824,
    "result": {
     "badge": "No change",
@@ -25,15 +25,17 @@
      "sourceQuality": 96,
      "trailing": 6003,
      "pictures": 2,
+     "hdr": "gain map",
      "motionPhoto": false,
      "time": {
-      "exact": 61,
-      "decode": 17
+      "exact": 97,
+      "decode": 36
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "Apple’s brightness setting for HDR, so HDR may look a little different"
+     ]
     },
-    "output": 48232
+    "output": 48188
    }
   },
   {
@@ -44,7 +46,7 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 126,
+   "ms": 191,
    "memory": 16973824,
    "result": {
     "badge": "No change",
@@ -53,15 +55,17 @@
      "sourceQuality": 96,
      "trailing": 5921,
      "pictures": 2,
+     "hdr": "gain map",
      "motionPhoto": false,
      "time": {
-      "exact": 84,
-      "decode": 17
+      "exact": 117,
+      "decode": 30
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "Apple’s brightness setting for HDR, so HDR may look a little different"
+     ]
     },
-    "output": 48150
+    "output": 48106
    }
   },
   {
@@ -72,35 +76,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9082,
+   "ms": 10436,
    "memory": 221316144,
    "result": {
-    "output": 89769,
+    "output": 89761,
     "badge": "Visible quality loss",
     "score": 57.63370853775869,
     "width": 919,
     "height": 689,
-    "exactSize": 3520760,
+    "exactSize": 3520752,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1616,
-      "decode": 165
+      "exact": 1764,
+      "decode": 181
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       1486,
       1148,
       919
      ],
-     "smallest": 105306,
+     "smallest": 105298,
      "quality": 53,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -113,34 +116,33 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 7118,
+   "ms": 8199,
    "memory": 272223416,
    "result": {
-    "output": 98069,
+    "output": 98061,
     "badge": "Visible quality loss",
     "score": 51.41646998396748,
     "width": 1699,
     "height": 1274,
-    "exactSize": 2158401,
+    "exactSize": 2158393,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1166,
-      "decode": 146
+      "exact": 1229,
+      "decode": 145
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       2123,
       1699
      ],
-     "smallest": 133532,
+     "smallest": 133524,
      "quality": 32,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -153,35 +155,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8755,
-   "memory": 227928728,
+   "ms": 9323,
+   "memory": 228274764,
    "result": {
-    "output": 97015,
+    "output": 96938,
     "badge": "Visible quality loss",
-    "score": 57.6074612076249,
-    "width": 809,
-    "height": 1078,
-    "exactSize": 3265138,
+    "score": 57.47938168540909,
+    "width": 811,
+    "height": 1081,
+    "exactSize": 3264554,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1566,
-      "decode": 185
+      "exact": 1639,
+      "decode": 173
      },
-     "overhead": 3376,
+     "overhead": 2792,
      "sizes": [
       2448,
-      1263,
-      1011,
-      809
+      1267,
+      1014,
+      811
      ],
-     "smallest": 117650,
+     "smallest": 117026,
      "quality": 33,
      "reducedFrom": "2448 x 3264",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -194,35 +195,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8911,
+   "ms": 9351,
    "memory": 238072624,
    "result": {
-    "output": 89015,
+    "output": 89007,
     "badge": "Visible quality loss",
     "score": 58.50391543042575,
     "width": 1116,
     "height": 837,
-    "exactSize": 2336158,
+    "exactSize": 2336150,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1368,
-      "decode": 151
+      "exact": 1394,
+      "decode": 140
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       1743,
       1395,
       1116
      ],
-     "smallest": 116210,
+     "smallest": 116202,
      "quality": 48,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -235,7 +235,7 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 6416,
+   "ms": 7176,
    "memory": 239884448,
    "result": {
     "output": 91868,
@@ -250,8 +250,8 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 807,
-      "decode": 118
+      "exact": 896,
+      "decode": 117
      },
      "overhead": 132,
      "sizes": [
@@ -262,8 +262,9 @@
      "smallest": 119122,
      "quality": 49,
      "reducedFrom": "3264 x 1836",
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (37 KB)"
+     ]
     }
    }
   },
@@ -275,25 +276,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9626,
-   "memory": 229945376,
+   "ms": 11821,
+   "memory": 233290864,
    "result": {
-    "output": 84144,
+    "output": 83990,
     "badge": "Visible quality loss",
-    "score": 60.57012633749481,
+    "score": 60.54240777327677,
     "width": 788,
-    "height": 1050,
-    "exactSize": 3979355,
+    "height": 1051,
+    "exactSize": 3979283,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2188,
-      "decode": 210
+      "exact": 2319,
+      "decode": 271
      },
-     "overhead": 828,
+     "overhead": 756,
      "sizes": [
       3024,
       1231,
@@ -303,7 +304,6 @@
      "belowFloor": 47.45252705754612,
      "quality": 59,
      "reducedFrom": "3024 x 4032",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -316,7 +316,7 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 10492,
+   "ms": 13222,
    "memory": 243446952,
    "result": {
     "output": 88943,
@@ -331,7 +331,7 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2563,
+      "exact": 3214,
       "decode": 276
      },
      "overhead": 86,
@@ -344,7 +344,6 @@
      "smallest": 114780,
      "quality": 58,
      "reducedFrom": "4608 x 3456",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -357,7 +356,7 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9439,
+   "ms": 11168,
    "memory": 248489552,
    "result": {
     "output": 85787,
@@ -372,8 +371,8 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1212,
-      "decode": 170
+      "exact": 1287,
+      "decode": 155
      },
      "overhead": 86,
      "sizes": [
@@ -385,7 +384,6 @@
      "belowFloor": 49.52366964531929,
      "quality": 63,
      "reducedFrom": "4608 x 1976",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -398,35 +396,36 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 6118,
+   "ms": 6249,
    "memory": 232365704,
    "result": {
-    "output": 91378,
+    "output": 91370,
     "badge": "Visible quality loss",
     "score": 53.17275967736574,
     "width": 1590,
     "height": 899,
-    "exactSize": 1293227,
+    "exactSize": 1293219,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 734,
-      "decode": 92
+      "exact": 657,
+      "decode": 75
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       2688,
       1988,
       1590
      ],
-     "smallest": 127281,
+     "smallest": 127273,
      "quality": 43,
      "reducedFrom": "2688 x 1520",
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (1526 KB)"
+     ]
     }
    }
   },
@@ -438,34 +437,33 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 6241,
+   "ms": 6395,
    "memory": 241549064,
    "result": {
-    "output": 90456,
+    "output": 90448,
     "badge": "Visible quality loss",
     "score": 52.12528087550565,
     "width": 1714,
     "height": 969,
-    "exactSize": 1384036,
+    "exactSize": 1384028,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 663,
-      "decode": 84
+      "exact": 735,
+      "decode": 104
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       2688,
       2142,
       1714
      ],
-     "smallest": 126957,
+     "smallest": 126949,
      "quality": 38,
      "reducedFrom": "2688 x 1520",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -478,35 +476,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8332,
+   "ms": 13297,
    "memory": 216410800,
    "result": {
-    "output": 92577,
+    "output": 92569,
     "badge": "Visible quality loss",
     "score": 60.62382899288528,
     "width": 1196,
     "height": 897,
-    "exactSize": 1785335,
+    "exactSize": 1785327,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1083,
-      "decode": 141
+      "exact": 1424,
+      "decode": 211
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       1869,
       1495,
       1196
      ],
-     "smallest": 113430,
+     "smallest": 113422,
      "quality": 45,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -519,34 +516,33 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 7536,
+   "ms": 12468,
    "memory": 305363932,
    "result": {
-    "output": 93253,
+    "output": 93245,
     "badge": "Visible quality loss",
     "score": 55.18731686860929,
     "width": 2089,
     "height": 1567,
-    "exactSize": 1169837,
+    "exactSize": 1169829,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 958,
-      "decode": 150
+      "exact": 1668,
+      "decode": 277
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       2611,
       2089
      ],
-     "smallest": 117251,
+     "smallest": 117243,
      "quality": 43,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -559,35 +555,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 10198,
+   "ms": 10715,
    "memory": 226006080,
    "result": {
-    "output": 94326,
+    "output": 94318,
     "badge": "Visible quality loss",
     "score": 56.05447705458921,
     "width": 1053,
     "height": 592,
-    "exactSize": 4778841,
+    "exactSize": 4778833,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2436,
-      "decode": 203
+      "exact": 2488,
+      "decode": 213
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4160,
       1645,
       1316,
       1053
      ],
-     "smallest": 126972,
+     "smallest": 126964,
      "quality": 43,
      "reducedFrom": "4160 x 2340",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -600,25 +595,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 7109,
+   "ms": 7456,
    "memory": 269108808,
    "result": {
-    "output": 91190,
+    "output": 91182,
     "badge": "Visible quality loss",
     "score": 54.37378212716341,
     "width": 1997,
     "height": 1498,
-    "exactSize": 1612927,
+    "exactSize": 1612919,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1035,
-      "decode": 137
+      "exact": 1131,
+      "decode": 138
      },
-     "overhead": 184,
+     "overhead": 176,
      "sizes": [
       3264,
       2496,
@@ -626,7 +621,6 @@
      ],
      "quality": 45,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -639,35 +633,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8445,
+   "ms": 8641,
    "memory": 206313332,
    "result": {
-    "output": 84203,
+    "output": 84195,
     "badge": "Visible quality loss",
     "score": 62.56653365316951,
     "width": 755,
     "height": 1007,
-    "exactSize": 2522422,
+    "exactSize": 2522414,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1071,
-      "decode": 151
+      "exact": 1306,
+      "decode": 153
      },
-     "overhead": 152,
+     "overhead": 144,
      "sizes": [
       2448,
       1180,
       944,
       755
      ],
-     "smallest": 100250,
+     "smallest": 100242,
      "quality": 48,
      "reducedFrom": "2448 x 3264",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -680,35 +673,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 11606,
+   "ms": 12974,
    "memory": 266310076,
    "result": {
-    "output": 93155,
+    "output": 93147,
     "badge": "Visible quality loss",
     "score": 56.188771871138925,
     "width": 1015,
     "height": 1353,
-    "exactSize": 4483194,
+    "exactSize": 4483186,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2831,
-      "decode": 264
+      "exact": 3016,
+      "decode": 391
      },
-     "overhead": 164,
+     "overhead": 156,
      "sizes": [
       3744,
       1602,
-      1268,
+      1269,
       1015
      ],
-     "smallest": 130439,
+     "smallest": 130304,
      "quality": 56,
      "reducedFrom": "3744 x 4992",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -721,25 +713,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 11108,
+   "ms": 13152,
    "memory": 360429640,
    "result": {
-    "output": 78936,
+    "output": 78352,
     "badge": "Visible quality loss",
     "score": 57.987501891455594,
     "width": 1567,
     "height": 2089,
-    "exactSize": 1158602,
+    "exactSize": 1158018,
     "detail": {
      "sourceQuality": 93,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1082,
-      "decode": 152
+      "exact": 1206,
+      "decode": 148
      },
-     "overhead": 3334,
+     "overhead": 2750,
      "sizes": [
       2448,
       1958,
@@ -748,7 +740,6 @@
      "belowFloor": 49.9606595754046,
      "quality": 69,
      "reducedFrom": "2448 x 3264",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -761,25 +752,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 7718,
+   "ms": 8570,
    "memory": 232024152,
    "result": {
-    "output": 99152,
+    "output": 99144,
     "badge": "Visible quality loss",
     "score": 51.194326864565724,
     "width": 1066,
     "height": 799,
-    "exactSize": 4506825,
+    "exactSize": 4506817,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2210,
-      "decode": 224
+      "exact": 2337,
+      "decode": 226
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4000,
       1332,
@@ -787,8 +778,9 @@
      ],
      "quality": 53,
      "reducedFrom": "4000 x 3000",
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (262 KB)"
+     ]
     }
    }
   },
@@ -800,25 +792,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 7771,
+   "ms": 12698,
    "memory": 227776472,
    "result": {
-    "output": 89732,
+    "output": 89724,
     "badge": "Visible quality loss",
     "score": 50.84757609094183,
     "width": 943,
     "height": 1258,
-    "exactSize": 1794089,
+    "exactSize": 1794081,
     "detail": {
      "sourceQuality": 78,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1228,
-      "decode": 163
+      "exact": 1986,
+      "decode": 187
      },
-     "overhead": 170,
+     "overhead": 162,
      "sizes": [
       3120,
       1179,
@@ -826,7 +818,6 @@
      ],
      "quality": 43,
      "reducedFrom": "3120 x 4160",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -839,34 +830,33 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8022,
-   "memory": 262394872,
+   "ms": 14755,
+   "memory": 262460408,
    "result": {
-    "output": 92742,
+    "output": 92734,
     "badge": "Visible quality loss",
     "score": 52.858171442322984,
     "width": 1565,
     "height": 1174,
-    "exactSize": 2947201,
+    "exactSize": 2947193,
     "detail": {
      "sourceQuality": 98,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1672,
-      "decode": 164
+      "exact": 2664,
+      "decode": 199
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       1957,
       1565
      ],
-     "smallest": 111743,
+     "smallest": 111676,
      "quality": 48,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -879,32 +869,31 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 6715,
+   "ms": 10759,
    "memory": 228057776,
    "result": {
-    "output": 92251,
+    "output": 92243,
     "badge": "Visible quality loss",
     "score": 68.46802205558633,
     "width": 1108,
     "height": 831,
-    "exactSize": 4674387,
+    "exactSize": 4674379,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2393,
-      "decode": 211
+      "exact": 3238,
+      "decode": 279
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       1108
      ],
      "quality": 76,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -917,34 +906,33 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8667,
+   "ms": 13807,
    "memory": 331393264,
    "result": {
-    "output": 96324,
+    "output": 96316,
     "badge": "Visible quality loss",
     "score": 55.4868002513875,
     "width": 2642,
     "height": 1486,
-    "exactSize": 1776173,
+    "exactSize": 1776165,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1392,
-      "decode": 176
+      "exact": 2136,
+      "decode": 198
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4128,
       3302,
       2642
      ],
-     "smallest": 123989,
+     "smallest": 123981,
      "quality": 44,
      "reducedFrom": "4128 x 2322",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -957,36 +945,35 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 10964,
+   "ms": 16652,
    "memory": 263452336,
    "result": {
-    "output": 95906,
+    "output": 95898,
     "badge": "Visible quality loss",
     "score": 64.20076108244385,
     "width": 1264,
     "height": 948,
-    "exactSize": 2959371,
+    "exactSize": 2959363,
     "detail": {
      "sourceQuality": 98,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1789,
-      "decode": 175
+      "exact": 2502,
+      "decode": 523
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       1975,
       1580,
       1264
      ],
-     "smallest": 125756,
+     "smallest": 125856,
      "belowFloor": 48.435123443444695,
      "quality": 67,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -999,25 +986,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9284,
+   "ms": 13794,
    "memory": 253560736,
    "result": {
-    "output": 90117,
+    "output": 90109,
     "badge": "Visible quality loss",
     "score": 59.4329698269391,
     "width": 1672,
     "height": 941,
-    "exactSize": 3940180,
+    "exactSize": 3940172,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2798,
-      "decode": 273
+      "exact": 3697,
+      "decode": 323
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4608,
       2090,
@@ -1025,7 +1012,6 @@
      ],
      "quality": 49,
      "reducedFrom": "4608 x 2592",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1038,35 +1024,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 11834,
+   "ms": 16813,
    "memory": 248027788,
    "result": {
-    "output": 91134,
+    "output": 91126,
     "badge": "Visible quality loss",
     "score": 60.936595458791714,
     "width": 1395,
     "height": 785,
-    "exactSize": 4556275,
+    "exactSize": 4556267,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2552,
-      "decode": 280
+      "exact": 3436,
+      "decode": 345
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       5312,
       2180,
       1744,
       1395
      ],
-     "smallest": 108175,
+     "smallest": 108167,
      "quality": 49,
      "reducedFrom": "5312 x 2988",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1079,25 +1064,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9451,
+   "ms": 15094,
    "memory": 261039720,
    "result": {
-    "output": 97012,
+    "output": 97004,
     "badge": "Visible quality loss",
     "score": 64.1384918748722,
     "width": 1619,
     "height": 1214,
-    "exactSize": 3812146,
+    "exactSize": 3812138,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2791,
-      "decode": 231
+      "exact": 4673,
+      "decode": 341
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4032,
       2024,
@@ -1105,8 +1090,9 @@
      ],
      "quality": 66,
      "reducedFrom": "4032 x 3024",
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (1 KB)"
+     ]
     }
    }
   },
@@ -1118,10 +1104,10 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 10442,
+   "ms": 16047,
    "memory": 204527144,
    "result": {
-    "output": 84777,
+    "output": 84769,
     "badge": "Visible quality loss",
     "score": 62.1222871761815,
     "width": 942,
@@ -1132,21 +1118,22 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "decode": 190
+      "decode": 424
      },
      "exactFailed": "jpegtran: Invalid SOS parameters for sequential JPEG",
-     "overhead": 214,
+     "overhead": 206,
      "sizes": [
       4032,
       1472,
       1178,
       942
      ],
-     "smallest": 112606,
+     "smallest": 112598,
      "quality": 55,
      "reducedFrom": "4032 x 3024",
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (18470 KB)"
+     ]
     }
    }
   },
@@ -1158,36 +1145,37 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 11873,
+   "ms": 17044,
    "memory": 222846976,
    "result": {
-    "output": 89228,
+    "output": 89220,
     "badge": "Visible quality loss",
     "score": 51.110176577071364,
     "width": 800,
     "height": 600,
-    "exactSize": 7539820,
+    "exactSize": 7539812,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3632,
-      "decode": 287
+      "exact": 5346,
+      "decode": 437
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4032,
       1088,
       871,
       800
      ],
-     "smallest": 107128,
+     "smallest": 107120,
      "quality": 53,
      "reducedFrom": "4032 x 3024",
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (1 KB)"
+     ]
     }
    }
   },
@@ -1199,35 +1187,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9980,
-   "memory": 261145296,
+   "ms": 16035,
+   "memory": 267094136,
    "result": {
-    "output": 84533,
+    "output": 84517,
     "badge": "Visible quality loss",
-    "score": 59.24238932573273,
-    "width": 1304,
-    "height": 978,
-    "exactSize": 1200735,
+    "score": 58.91795855053356,
+    "width": 1308,
+    "height": 981,
+    "exactSize": 1200151,
     "detail": {
      "sourceQuality": 89,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1599,
-      "decode": 203
+      "exact": 2126,
+      "decode": 388
      },
-     "overhead": 3358,
+     "overhead": 2774,
      "sizes": [
       4032,
-      2037,
-      1630,
-      1304
+      2043,
+      1635,
+      1308
      ],
-     "belowFloor": 48.03610476813549,
+     "belowFloor": 47.374986721878415,
      "quality": 53,
      "reducedFrom": "4032 x 3024",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1240,25 +1227,25 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 6290,
+   "ms": 8858,
    "memory": 196163576,
    "result": {
-    "output": 94758,
+    "output": 94750,
     "badge": "Visible quality loss",
     "score": 52.22235218388793,
     "width": 1309,
     "height": 982,
-    "exactSize": 893566,
+    "exactSize": 893558,
     "detail": {
      "sourceQuality": 87,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 639,
-      "decode": 90
+      "exact": 821,
+      "decode": 101
      },
-     "overhead": 214,
+     "overhead": 206,
      "sizes": [
       2576,
       1636,
@@ -1266,7 +1253,6 @@
      ],
      "quality": 48,
      "reducedFrom": "2576 x 1932",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1279,34 +1265,33 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 10121,
-   "memory": 222014160,
+   "ms": 15797,
+   "memory": 222279064,
    "result": {
-    "output": 89614,
+    "output": 89558,
     "badge": "Visible quality loss",
-    "score": 51.53854665218768,
-    "width": 1226,
+    "score": 51.583018185578034,
+    "width": 1227,
     "height": 690,
-    "exactSize": 3548764,
+    "exactSize": 3548756,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1744,
-      "decode": 163
+      "exact": 3207,
+      "decode": 356
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4128,
       1946,
       1533,
-      1226
+      1227
      ],
      "quality": 43,
      "reducedFrom": "4128 x 2322",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1319,32 +1304,31 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8196,
+   "ms": 13627,
    "memory": 275796592,
    "result": {
-    "output": 90887,
+    "output": 90879,
     "badge": "Visible quality loss",
     "score": 51.9485805224832,
     "width": 1874,
     "height": 1054,
-    "exactSize": 5950602,
+    "exactSize": 5950594,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3568,
-      "decode": 271
+      "exact": 6407,
+      "decode": 419
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       5312,
       1874
      ],
      "quality": 38,
      "reducedFrom": "5312 x 2988",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1357,33 +1341,32 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8553,
-   "memory": 260662316,
+   "ms": 14754,
+   "memory": 260667056,
    "result": {
-    "output": 93807,
+    "output": 93707,
     "badge": "Visible quality loss",
-    "score": 52.570156517266476,
-    "width": 1579,
+    "score": 52.40876873002331,
+    "width": 1580,
     "height": 1185,
-    "exactSize": 2893003,
+    "exactSize": 2892995,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1877,
-      "decode": 199
+      "exact": 2438,
+      "decode": 411
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       4032,
       1974,
-      1579
+      1580
      ],
      "quality": 48,
      "reducedFrom": "4032 x 3024",
-     "removed": true,
      "leftOut": [
       "the motion clip, because it can hold the location as well"
      ]
@@ -1398,35 +1381,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9773,
+   "ms": 18148,
    "memory": 237708080,
    "result": {
-    "output": 88246,
+    "output": 88238,
     "badge": "Visible quality loss",
     "score": 58.03725525208559,
     "width": 1155,
     "height": 866,
-    "exactSize": 3354717,
+    "exactSize": 3354709,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1899,
-      "decode": 176
+      "exact": 2618,
+      "decode": 199
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
-      1804,
+      1805,
       1444,
       1155
      ],
      "belowFloor": 45.04266408133341,
      "quality": 54,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1439,35 +1421,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9560,
+   "ms": 16998,
    "memory": 173632528,
    "result": {
-    "output": 90574,
+    "output": 90566,
     "badge": "Visible quality loss",
     "score": 55.04260026493591,
     "width": 800,
     "height": 600,
-    "exactSize": 4203505,
+    "exactSize": 4203497,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1814,
-      "decode": 191
+      "exact": 3459,
+      "decode": 240
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       1194,
       955,
       800
      ],
-     "smallest": 114105,
+     "smallest": 114097,
      "quality": 51,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1480,7 +1461,7 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 9,
+   "ms": 12,
    "memory": 0,
    "failed": "Location and camera data could not be removed. Damaged JPEG"
   },
@@ -1492,34 +1473,33 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 7860,
+   "ms": 14117,
    "memory": 298313628,
    "result": {
-    "output": 95078,
+    "output": 95070,
     "badge": "Visible quality loss",
     "score": 55.77487644639873,
     "width": 2011,
     "height": 1509,
-    "exactSize": 1473153,
+    "exactSize": 1473145,
     "detail": {
      "sourceQuality": 93,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1293,
-      "decode": 161
+      "exact": 1836,
+      "decode": 203
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       2514,
       2011
      ],
-     "smallest": 104527,
+     "smallest": 104519,
      "quality": 55,
      "reducedFrom": "3264 x 2448",
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1532,35 +1512,34 @@
     "limitBytes": 100000,
     "removePrivate": true
    },
-   "ms": 8730,
+   "ms": 11953,
    "memory": 233279872,
    "result": {
-    "output": 88048,
+    "output": 88040,
     "badge": "Visible quality loss",
     "score": 57.19409857555615,
     "width": 1309,
     "height": 736,
-    "exactSize": 1222389,
+    "exactSize": 1222381,
     "detail": {
      "sourceQuality": 90,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 904,
-      "decode": 110
+      "exact": 1277,
+      "decode": 134
      },
-     "overhead": 196,
+     "overhead": 188,
      "sizes": [
       3264,
       2045,
       1636,
       1309
      ],
-     "smallest": 109617,
+     "smallest": 109609,
      "quality": 54,
      "reducedFrom": "3264 x 1836",
-     "removed": true,
      "leftOut": []
     }
    }

@@ -286,7 +286,7 @@ Drop / pick / share a file
   Result: download, save, share, or original returned
 ```
 
-- **Stack:** TypeScript, Vite, Preact, vite-plugin-pwa with a custom service worker. Static output, no backend, no accounts.
+- **Stack:** TypeScript, Vite, Preact, our own service worker (first planned with vite-plugin-pwa). Static output, no backend, no accounts.
 - **Engine contract:** every engine implements `probe(file)`, `compress(file, options, onProgress, signal)` and `verify(input, output)`. `verify` returns the promise actually met, or the reason it was not, and the badge comes only from that. Cancelling ends the worker and starts a new one, because a running WebAssembly call cannot be interrupted.
 - **Jobs at once:** one on phones. On desktop, as many as fit a memory budget, never more than half the processor cores, and only one video. A worker is ended after any large job, because WebAssembly memory never shrinks.
 - **Loading:** the page shell stays under 150 KB compressed. Engines load on first use and are cached.
@@ -363,6 +363,8 @@ The owner will be asked to open the page on the phones about three times.
 Linux results are information only for video. Where the targets come from: photos sit between the two measured medians of 9% and 22%. PDF at 12% is the low end of what was measured. The 40% is arithmetic, not a test: going from 400 to 200 DPI removes three quarters of the pixels. PNG at 30% is a cautious step below the 44 to 72% measured on five images. GIF matches the corrected prototype's median. The 80% success rate is a judgement about what users would accept, set before measuring. Video is set below the 38 to 82% a good encoder reached.
 
 ### Phase 2: app shell, images and GIF
+
+**Built.** See [phase-2-results.md](phase-2-results.md). The phone budgets are untested.
 
 - A plain "not supported yet" message for every other file type, including PDF and video. The ZIP offer waits for phase 5.
 - Queue, workers, all three modes, compare slider, offline install, security policy, then GIF last.

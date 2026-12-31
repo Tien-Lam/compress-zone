@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-31T03:25:36.706Z",
+ "measured": "2026-12-31T03:55:37.766Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "recommended"
@@ -12,7 +12,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 8692,
+   "ms": 16685,
    "memory": 222072832,
    "result": {
     "output": 1027274,
@@ -25,11 +25,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 168,
-      "palette": 1568,
-      "score": 1434,
-      "nudge": 385,
-      "pack": 4839
+      "decode": 395,
+      "palette": 2594,
+      "score": 2786,
+      "nudge": 479,
+      "pack": 9828
      },
      "tried": [
       {
@@ -67,7 +67,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 3970,
+   "ms": 6371,
    "memory": 224301056,
    "result": {
     "output": 78871,
@@ -80,10 +80,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 151,
-      "palette": 1202,
-      "score": 915,
-      "pack": 1230
+      "decode": 315,
+      "palette": 1977,
+      "score": 1351,
+      "pack": 1834
      },
      "tried": [
       {
@@ -120,7 +120,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 5330,
+   "ms": 10749,
    "memory": 242966784,
    "result": {
     "output": 366531,
@@ -133,10 +133,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 156,
-      "palette": 1413,
-      "score": 692,
-      "pack": 2187
+      "decode": 246,
+      "palette": 2838,
+      "score": 1568,
+      "pack": 4140
      },
      "tried": [
       {
@@ -168,7 +168,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 3336,
+   "ms": 7421,
    "memory": 242966784,
    "result": {
     "output": 238225,
@@ -181,10 +181,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 178,
-      "palette": 773,
-      "score": 534,
-      "pack": 1449
+      "decode": 551,
+      "palette": 2086,
+      "score": 992,
+      "pack": 2508
      },
      "tried": [
       {
@@ -211,7 +211,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6963,
+   "ms": 14132,
    "memory": 216555776,
    "result": {
     "output": 592038,
@@ -224,11 +224,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 185,
-      "palette": 690,
-      "score": 1259,
-      "nudge": 424,
-      "pack": 4149
+      "decode": 592,
+      "palette": 1986,
+      "score": 2922,
+      "nudge": 529,
+      "pack": 7447
      },
      "tried": [
       {
@@ -266,7 +266,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7933,
+   "ms": 17748,
    "memory": 215310592,
    "result": {
     "output": 567655,
@@ -279,11 +279,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 145,
-      "palette": 785,
-      "score": 1494,
-      "nudge": 873,
-      "pack": 4401
+      "decode": 648,
+      "palette": 1512,
+      "score": 3669,
+      "nudge": 1889,
+      "pack": 9454
      },
      "tried": [
       {
@@ -325,7 +325,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7608,
+   "ms": 15973,
    "memory": 197955584,
    "result": {
     "output": 374462,
@@ -338,12 +338,12 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 143,
-      "palette": 590,
-      "score": 1527,
-      "nudge": 777,
-      "pack": 2556,
-      "exact": 1602
+      "decode": 311,
+      "palette": 1092,
+      "score": 3404,
+      "nudge": 1574,
+      "pack": 5353,
+      "exact": 3483
      },
      "tried": [
       {
@@ -390,7 +390,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6575,
+   "ms": 14286,
    "memory": 196907008,
    "result": {
     "output": 330701,
@@ -403,12 +403,12 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 76,
-      "palette": 553,
-      "score": 1131,
-      "nudge": 276,
-      "pack": 2575,
-      "exact": 1623
+      "decode": 177,
+      "palette": 1148,
+      "score": 2451,
+      "nudge": 462,
+      "pack": 6235,
+      "exact": 3069
      },
      "tried": [
       {
@@ -447,7 +447,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7393,
+   "ms": 17518,
    "memory": 199790592,
    "result": {
     "output": 543907,
@@ -460,12 +460,12 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 98,
-      "palette": 648,
-      "score": 1778,
-      "nudge": 712,
-      "pack": 2202,
-      "exact": 1606
+      "decode": 260,
+      "palette": 1514,
+      "score": 4953,
+      "nudge": 2181,
+      "pack": 4827,
+      "exact": 2848
      },
      "tried": [
       {
@@ -516,7 +516,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 2262,
+   "ms": 3836,
    "memory": 224301056,
    "result": {
     "output": 105569,
@@ -529,10 +529,10 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 81,
-      "palette": 652,
-      "score": 459,
-      "pack": 782
+      "decode": 181,
+      "palette": 1266,
+      "score": 754,
+      "pack": 962
      },
      "tried": [
       {
@@ -559,7 +559,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 5508,
+   "ms": 12448,
    "memory": 196775936,
    "result": {
     "output": 269804,
@@ -572,12 +572,12 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 78,
-      "palette": 538,
-      "score": 1112,
-      "nudge": 209,
-      "pack": 2002,
-      "exact": 1230
+      "decode": 225,
+      "palette": 1294,
+      "score": 2702,
+      "nudge": 613,
+      "pack": 4256,
+      "exact": 2613
      },
      "tried": [
       {
@@ -616,7 +616,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 5639,
+   "ms": 11983,
    "memory": 198217728,
    "result": {
     "output": 348233,
@@ -629,12 +629,12 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 95,
-      "palette": 565,
-      "score": 1188,
-      "nudge": 242,
-      "pack": 2013,
-      "exact": 1150
+      "decode": 209,
+      "palette": 1037,
+      "score": 2664,
+      "nudge": 563,
+      "pack": 4389,
+      "exact": 2113
      },
      "tried": [
       {
@@ -673,7 +673,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6679,
+   "ms": 16084,
    "memory": 204181504,
    "result": {
     "output": 497555,
@@ -686,12 +686,12 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 95,
-      "palette": 830,
-      "score": 1179,
-      "nudge": 271,
-      "pack": 2541,
-      "exact": 1398
+      "decode": 203,
+      "palette": 1718,
+      "score": 2544,
+      "nudge": 405,
+      "pack": 7124,
+      "exact": 3053
      },
      "tried": [
       {
@@ -730,7 +730,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 6476,
+   "ms": 14621,
    "memory": 216623712,
    "result": {
     "output": 485272,
@@ -743,11 +743,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 147,
-      "palette": 673,
-      "score": 1758,
-      "nudge": 810,
-      "pack": 2879
+      "decode": 482,
+      "palette": 775,
+      "score": 3866,
+      "nudge": 2266,
+      "pack": 6470
      },
      "tried": [
       {
@@ -793,7 +793,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 2638,
+   "ms": 6263,
    "memory": 242969184,
    "result": {
     "output": 132713,
@@ -806,10 +806,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 107,
-      "palette": 661,
-      "score": 403,
-      "pack": 1190
+      "decode": 488,
+      "palette": 1775,
+      "score": 1218,
+      "pack": 1983
      },
      "tried": [
       {
@@ -836,7 +836,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7428,
+   "ms": 19111,
    "memory": 231762528,
    "result": {
     "output": 1248369,
@@ -849,11 +849,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 187,
-      "palette": 1359,
-      "score": 1148,
-      "nudge": 395,
-      "pack": 4086
+      "decode": 537,
+      "palette": 4000,
+      "score": 2937,
+      "nudge": 1489,
+      "pack": 9379
      },
      "tried": [
       {
@@ -891,7 +891,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 1775,
+   "ms": 4116,
    "memory": 121541248,
    "result": {
     "output": 175501,
@@ -905,10 +905,10 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "decode": 86,
-      "search": 977,
-      "encode": 349,
-      "check": 31
+      "decode": 176,
+      "search": 2018,
+      "encode": 1031,
+      "check": 98
      },
      "tried": [
       [
@@ -938,7 +938,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 10278,
+   "ms": 21309,
    "memory": 208155648,
    "result": {
     "output": 983091,
@@ -950,12 +950,12 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 101,
-      "palette": 515,
-      "score": 1307,
-      "nudge": 408,
-      "pack": 5027,
-      "exact": 2564
+      "decode": 266,
+      "palette": 1239,
+      "score": 2925,
+      "nudge": 849,
+      "pack": 10040,
+      "exact": 5326
      },
      "tried": [
       {
@@ -993,7 +993,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 3700,
+   "ms": 6633,
    "memory": 238826496,
    "result": {
     "output": 138008,
@@ -1006,10 +1006,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 99,
-      "palette": 918,
-      "score": 657,
-      "pack": 1621
+      "decode": 295,
+      "palette": 1675,
+      "score": 1099,
+      "pack": 2798
      },
      "tried": [
       {
@@ -1041,7 +1041,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 7273,
+   "ms": 16503,
    "memory": 214643712,
    "result": {
     "output": 1181583,
@@ -1054,11 +1054,11 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 122,
-      "palette": 853,
-      "score": 1337,
-      "nudge": 381,
-      "pack": 4326
+      "decode": 423,
+      "palette": 2156,
+      "score": 2606,
+      "nudge": 847,
+      "pack": 9613
      },
      "tried": [
       {
@@ -1096,7 +1096,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 2962,
+   "ms": 5168,
    "memory": 238826496,
    "result": {
     "output": 123802,
@@ -1109,10 +1109,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 79,
-      "palette": 645,
-      "score": 461,
-      "pack": 1444
+      "decode": 277,
+      "palette": 1155,
+      "score": 855,
+      "pack": 2119
      },
      "tried": [
       {
@@ -1139,7 +1139,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 2593,
+   "ms": 7356,
    "memory": 238826496,
    "result": {
     "output": 141314,
@@ -1152,10 +1152,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 94,
-      "palette": 581,
-      "score": 397,
-      "pack": 1201
+      "decode": 322,
+      "palette": 1860,
+      "score": 1111,
+      "pack": 3290
      },
      "tried": [
       {
@@ -1182,7 +1182,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 18436,
+   "ms": 30654,
    "memory": 373112832,
    "result": {
     "output": 818019,
@@ -1195,12 +1195,12 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 453,
-      "palette": 873,
-      "score": 2508,
-      "nudge": 4138,
-      "pack": 6072,
-      "exact": 3627
+      "decode": 947,
+      "palette": 1824,
+      "score": 5022,
+      "nudge": 9098,
+      "pack": 7449,
+      "exact": 5354
      },
      "tried": [
       {
@@ -1255,7 +1255,7 @@
    "options": {
     "mode": "recommended"
    },
-   "ms": 5960,
+   "ms": 9964,
    "memory": 391659520,
    "result": {
     "output": 362929,
@@ -1268,10 +1268,10 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 411,
-      "palette": 2084,
-      "score": 713,
-      "pack": 2080
+      "decode": 708,
+      "palette": 3581,
+      "score": 1172,
+      "pack": 3335
      },
      "tried": [
       {

@@ -1,11 +1,11 @@
 {
- "measured": "2026-12-31T03:27:35.293Z",
+ "measured": "2026-12-31T03:57:58.773Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "exact",
   "removePrivate": true
  },
- "medianSaving": 9.9,
+ "medianSaving": 9.93,
  "files": [
   {
    "name": "apple_gainmap_new.jpg",
@@ -14,23 +14,25 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 81,
+   "ms": 95,
    "memory": 16973824,
    "result": {
-    "output": 45828,
+    "output": 45784,
     "badge": "No change",
-    "exactSize": 45828,
+    "exactSize": 45784,
     "detail": {
      "sourceQuality": 96,
      "trailing": 6003,
      "pictures": 2,
+     "hdr": "gain map",
      "motionPhoto": false,
      "time": {
-      "exact": 39,
-      "verify": 26
+      "exact": 51,
+      "verify": 24
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "Apple’s brightness setting for HDR, so HDR may look a little different"
+     ]
     }
    }
   },
@@ -41,23 +43,25 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 85,
+   "ms": 103,
    "memory": 16973824,
    "result": {
-    "output": 45746,
+    "output": 45702,
     "badge": "No change",
-    "exactSize": 45746,
+    "exactSize": 45702,
     "detail": {
      "sourceQuality": 96,
      "trailing": 5921,
      "pictures": 2,
+     "hdr": "gain map",
      "motionPhoto": false,
      "time": {
-      "exact": 45,
-      "verify": 24
+      "exact": 53,
+      "verify": 29
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "Apple’s brightness setting for HDR, so HDR may look a little different"
+     ]
     }
    }
   },
@@ -68,22 +72,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3448,
+   "ms": 2279,
    "memory": 70254592,
    "result": {
-    "output": 3520760,
+    "output": 3520752,
     "badge": "No change",
-    "exactSize": 3520760,
+    "exactSize": 3520752,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2499,
-      "verify": 846
+      "exact": 1719,
+      "verify": 506
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -95,22 +98,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2486,
+   "ms": 2123,
    "memory": 60489728,
    "result": {
-    "output": 2158401,
+    "output": 2158393,
     "badge": "No change",
-    "exactSize": 2158401,
+    "exactSize": 2158393,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1684,
-      "verify": 721
+      "exact": 1626,
+      "verify": 452
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -122,22 +124,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3682,
+   "ms": 2181,
    "memory": 62652416,
    "result": {
-    "output": 3265138,
+    "output": 3264554,
     "badge": "No change",
-    "exactSize": 3265138,
+    "exactSize": 3264554,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2771,
-      "verify": 802
+      "exact": 1675,
+      "verify": 445
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -149,22 +150,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2507,
+   "ms": 2016,
    "memory": 60817408,
    "result": {
-    "output": 2336158,
+    "output": 2336150,
     "badge": "No change",
-    "exactSize": 2336158,
+    "exactSize": 2336150,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1950,
-      "verify": 492
+      "exact": 1525,
+      "verify": 439
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -176,7 +176,7 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2168,
+   "ms": 1248,
    "memory": 50855936,
    "result": {
     "output": 1327715,
@@ -188,11 +188,12 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1541,
-      "verify": 548
+      "exact": 894,
+      "verify": 307
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (37 KB)"
+     ]
     }
    }
   },
@@ -203,22 +204,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2334,
+   "ms": 2225,
    "memory": 102825984,
    "result": {
-    "output": 2635275,
+    "output": 2635267,
     "badge": "No change",
-    "exactSize": 2635275,
+    "exactSize": 2635267,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1773,
-      "verify": 529
+      "exact": 1565,
+      "verify": 624
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -230,22 +230,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2881,
+   "ms": 3236,
    "memory": 109838336,
    "result": {
-    "output": 4575986,
+    "output": 4575888,
     "badge": "No change",
-    "exactSize": 4575986,
+    "exactSize": 4575888,
     "detail": {
      "sourceQuality": 91,
      "trailing": 290109,
      "pictures": 2,
      "motionPhoto": false,
      "time": {
-      "exact": 2197,
-      "verify": 632
+      "exact": 2531,
+      "verify": 641
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -257,22 +256,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 4591,
+   "ms": 3141,
    "memory": 93519872,
    "result": {
-    "output": 3979355,
+    "output": 3979283,
     "badge": "No change",
-    "exactSize": 3979355,
+    "exactSize": 3979283,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3609,
-      "verify": 898
+      "exact": 2326,
+      "verify": 772
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -284,7 +282,7 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 4597,
+   "ms": 3509,
    "memory": 121241600,
    "result": {
     "output": 4738818,
@@ -296,10 +294,9 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3460,
-      "verify": 1015
+      "exact": 2676,
+      "verify": 788
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -311,7 +308,7 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2860,
+   "ms": 1736,
    "memory": 68222976,
    "result": {
     "output": 2040832,
@@ -323,10 +320,9 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2037,
-      "verify": 751
+      "exact": 1270,
+      "verify": 435
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -338,23 +334,24 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1413,
+   "ms": 966,
    "memory": 31391744,
    "result": {
-    "output": 1293227,
+    "output": 1293219,
     "badge": "No change",
-    "exactSize": 1293227,
+    "exactSize": 1293219,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 909,
-      "verify": 444
+      "exact": 699,
+      "verify": 240
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (1526 KB)"
+     ]
     }
    }
   },
@@ -365,22 +362,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1240,
+   "ms": 1046,
    "memory": 31588352,
    "result": {
-    "output": 1384036,
+    "output": 1384028,
     "badge": "No change",
-    "exactSize": 1384036,
+    "exactSize": 1384028,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 864,
-      "verify": 330
+      "exact": 743,
+      "verify": 268
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -392,22 +388,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1465,
+   "ms": 1434,
    "memory": 59768832,
    "result": {
-    "output": 1785335,
+    "output": 1785327,
     "badge": "No change",
-    "exactSize": 1785335,
+    "exactSize": 1785327,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1084,
-      "verify": 346
+      "exact": 1092,
+      "verify": 318
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -419,22 +414,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1223,
+   "ms": 1255,
    "memory": 58523648,
    "result": {
-    "output": 1169837,
+    "output": 1169829,
     "badge": "No change",
-    "exactSize": 1169837,
+    "exactSize": 1169829,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 874,
-      "verify": 304
+      "exact": 876,
+      "verify": 342
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -446,22 +440,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3839,
+   "ms": 3105,
    "memory": 87228416,
    "result": {
-    "output": 4778841,
+    "output": 4778833,
     "badge": "No change",
-    "exactSize": 4778841,
+    "exactSize": 4778833,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3127,
-      "verify": 635
+      "exact": 2430,
+      "verify": 630
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -473,22 +466,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1945,
+   "ms": 1492,
    "memory": 59375616,
    "result": {
-    "output": 1612927,
+    "output": 1612919,
     "badge": "No change",
-    "exactSize": 1612927,
+    "exactSize": 1612919,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1452,
-      "verify": 437
+      "exact": 1056,
+      "verify": 409
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -500,22 +492,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2143,
+   "ms": 1686,
    "memory": 61210624,
    "result": {
-    "output": 2522422,
+    "output": 2522414,
     "badge": "No change",
-    "exactSize": 2522422,
+    "exactSize": 2522414,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1678,
-      "verify": 422
+      "exact": 1177,
+      "verify": 480
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -527,22 +518,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 4458,
+   "ms": 3408,
    "memory": 140050432,
    "result": {
-    "output": 4483194,
+    "output": 4483186,
     "badge": "No change",
-    "exactSize": 4483194,
+    "exactSize": 4483186,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3081,
-      "verify": 1318
+      "exact": 2512,
+      "verify": 855
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -554,22 +544,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1715,
+   "ms": 1677,
    "memory": 82378752,
    "result": {
-    "output": 1158602,
+    "output": 1158018,
     "badge": "No change",
-    "exactSize": 1158602,
+    "exactSize": 1158018,
     "detail": {
      "sourceQuality": 93,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1256,
-      "verify": 425
+      "exact": 1245,
+      "verify": 401
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -581,23 +570,24 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3795,
+   "ms": 3111,
    "memory": 103284736,
    "result": {
-    "output": 4506825,
+    "output": 4506817,
     "badge": "No change",
-    "exactSize": 4506825,
+    "exactSize": 4506817,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2807,
-      "verify": 908
+      "exact": 2372,
+      "verify": 689
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (262 KB)"
+     ]
     }
    }
   },
@@ -608,22 +598,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2639,
+   "ms": 1977,
    "memory": 94699520,
    "result": {
-    "output": 1794089,
+    "output": 1794081,
     "badge": "No change",
-    "exactSize": 1794089,
+    "exactSize": 1794081,
     "detail": {
      "sourceQuality": 78,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1857,
-      "verify": 735
+      "exact": 1364,
+      "verify": 585
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -635,22 +624,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2822,
+   "ms": 2200,
    "memory": 69992448,
    "result": {
-    "output": 2947201,
+    "output": 2947193,
     "badge": "No change",
-    "exactSize": 2947201,
+    "exactSize": 2947193,
     "detail": {
      "sourceQuality": 98,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2255,
-      "verify": 508
+      "exact": 1677,
+      "verify": 487
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -662,22 +650,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3332,
+   "ms": 2246,
    "memory": 93126656,
    "result": {
-    "output": 4674387,
+    "output": 4674379,
     "badge": "No change",
-    "exactSize": 4674387,
+    "exactSize": 4674379,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2641,
-      "verify": 613
+      "exact": 1731,
+      "verify": 466
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -689,22 +676,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1993,
+   "ms": 1587,
    "memory": 71106560,
    "result": {
-    "output": 1776173,
+    "output": 1776165,
     "badge": "No change",
-    "exactSize": 1776173,
+    "exactSize": 1776165,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1474,
-      "verify": 457
+      "exact": 1212,
+      "verify": 344
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -716,22 +702,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2853,
+   "ms": 2032,
    "memory": 70057984,
    "result": {
-    "output": 2959371,
+    "output": 2959363,
     "badge": "No change",
-    "exactSize": 2959371,
+    "exactSize": 2959363,
     "detail": {
      "sourceQuality": 98,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2019,
-      "verify": 777
+      "exact": 1543,
+      "verify": 453
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -743,22 +728,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3652,
+   "ms": 2921,
    "memory": 108527616,
    "result": {
-    "output": 3940180,
+    "output": 3940172,
     "badge": "No change",
-    "exactSize": 3940180,
+    "exactSize": 3940172,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2884,
-      "verify": 694
+      "exact": 2295,
+      "verify": 590
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -770,22 +754,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3724,
+   "ms": 3288,
    "memory": 120586240,
    "result": {
-    "output": 4556275,
+    "output": 4556267,
     "badge": "No change",
-    "exactSize": 4556275,
+    "exactSize": 4556267,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2916,
-      "verify": 753
+      "exact": 2413,
+      "verify": 830
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -797,23 +780,24 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3350,
+   "ms": 3228,
    "memory": 105381888,
    "result": {
-    "output": 3812146,
+    "output": 3812138,
     "badge": "No change",
-    "exactSize": 3812146,
+    "exactSize": 3812138,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 2669,
-      "verify": 620
+      "exact": 2623,
+      "verify": 571
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (1 KB)"
+     ]
     }
    }
   },
@@ -824,7 +808,7 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1999,
+   "ms": 2085,
    "memory": 85721088,
    "result": {
     "badge": "No change",
@@ -836,10 +820,11 @@
      "motionPhoto": false,
      "time": {},
      "exactFailed": "jpegtran: Invalid SOS parameters for sequential JPEG",
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (18470 KB)"
+     ]
     },
-    "output": 4494943
+    "output": 4494935
    }
   },
   {
@@ -849,23 +834,24 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 3868,
+   "ms": 4446,
    "memory": 136708096,
    "result": {
-    "output": 7539820,
+    "output": 7539812,
     "badge": "No change",
-    "exactSize": 7539820,
+    "exactSize": 7539812,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3038,
-      "verify": 776
+      "exact": 3554,
+      "verify": 840
      },
-     "removed": true,
-     "leftOut": []
+     "leftOut": [
+      "extra pictures or data stored after the photo (1 KB)"
+     ]
     }
    }
   },
@@ -876,22 +862,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1892,
+   "ms": 2015,
    "memory": 124583936,
    "result": {
-    "output": 1200735,
+    "output": 1200151,
     "badge": "No change",
-    "exactSize": 1200735,
+    "exactSize": 1200151,
     "detail": {
      "sourceQuality": 89,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1393,
-      "verify": 478
+      "exact": 1473,
+      "verify": 511
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -903,22 +888,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 841,
+   "ms": 895,
    "memory": 36896768,
    "result": {
-    "output": 893566,
+    "output": 893558,
     "badge": "No change",
-    "exactSize": 893566,
+    "exactSize": 893558,
     "detail": {
      "sourceQuality": 87,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 607,
-      "verify": 210
+      "exact": 614,
+      "verify": 257
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -930,22 +914,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2531,
+   "ms": 2554,
    "memory": 74645504,
    "result": {
-    "output": 3548764,
+    "output": 3548756,
     "badge": "No change",
-    "exactSize": 3548764,
+    "exactSize": 3548756,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1958,
-      "verify": 534
+      "exact": 1939,
+      "verify": 574
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -957,22 +940,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 4487,
+   "ms": 4477,
    "memory": 123404288,
    "result": {
-    "output": 5950602,
+    "output": 5950594,
     "badge": "No change",
-    "exactSize": 5950602,
+    "exactSize": 5950594,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 3579,
-      "verify": 863
+      "exact": 3594,
+      "verify": 839
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -984,22 +966,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2155,
+   "ms": 2279,
    "memory": 91422720,
    "result": {
-    "output": 2893003,
+    "output": 2892995,
     "badge": "No change",
-    "exactSize": 2893003,
+    "exactSize": 2892995,
     "detail": {
      "sourceQuality": 96,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1651,
-      "verify": 468
+      "exact": 1668,
+      "verify": 566
      },
-     "removed": true,
      "leftOut": [
       "the motion clip, because it can hold the location as well"
      ]
@@ -1013,22 +994,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2201,
+   "ms": 2210,
    "memory": 62914560,
    "result": {
-    "output": 3354717,
+    "output": 3354709,
     "badge": "No change",
-    "exactSize": 3354717,
+    "exactSize": 3354709,
     "detail": {
      "sourceQuality": 97,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1673,
-      "verify": 498
+      "exact": 1695,
+      "verify": 484
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1040,22 +1020,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 2252,
+   "ms": 2492,
    "memory": 87097344,
    "result": {
-    "output": 4203505,
+    "output": 4203497,
     "badge": "No change",
-    "exactSize": 4203505,
+    "exactSize": 4203497,
     "detail": {
      "sourceQuality": 95,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1685,
-      "verify": 528
+      "exact": 1905,
+      "verify": 540
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1067,7 +1046,7 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 8,
+   "ms": 15,
    "memory": 0,
    "failed": "Location and camera data could not be removed. Damaged JPEG"
   },
@@ -1078,22 +1057,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1500,
+   "ms": 1522,
    "memory": 67043328,
    "result": {
-    "output": 1473153,
+    "output": 1473145,
     "badge": "No change",
-    "exactSize": 1473153,
+    "exactSize": 1473145,
     "detail": {
      "sourceQuality": 93,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 1146,
-      "verify": 333
+      "exact": 1154,
+      "verify": 338
      },
-     "removed": true,
      "leftOut": []
     }
    }
@@ -1105,22 +1083,21 @@
     "mode": "exact",
     "removePrivate": true
    },
-   "ms": 1176,
+   "ms": 1209,
    "memory": 50659328,
    "result": {
-    "output": 1222389,
+    "output": 1222381,
     "badge": "No change",
-    "exactSize": 1222389,
+    "exactSize": 1222381,
     "detail": {
      "sourceQuality": 90,
      "trailing": 0,
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 861,
-      "verify": 294
+      "exact": 881,
+      "verify": 296
      },
-     "removed": true,
      "leftOut": []
     }
    }

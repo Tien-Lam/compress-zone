@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-31T03:30:48.492Z",
+ "measured": "2026-12-31T04:02:33.627Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "limit",
@@ -14,7 +14,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 12112,
+   "ms": 22035,
    "memory": 273911808,
    "result": {
     "output": 79990,
@@ -28,8 +28,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 233,
-      "exact": 3208
+      "decode": 433,
+      "exact": 5451
      },
      "smallest": 79990,
      "colours": 64,
@@ -44,7 +44,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 3786,
+   "ms": 5058,
    "memory": 256217088,
    "result": {
     "output": 91352,
@@ -58,8 +58,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 143,
-      "exact": 1915
+      "decode": 189,
+      "exact": 2510
      },
      "smallest": 91352,
      "colours": 64
@@ -73,7 +73,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 13408,
+   "ms": 19241,
    "memory": 276390144,
    "result": {
     "output": 86554,
@@ -87,8 +87,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 200,
-      "exact": 5669
+      "decode": 315,
+      "exact": 8257
      },
      "smallest": 86554,
      "colours": 64,
@@ -103,7 +103,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 11264,
+   "ms": 15111,
    "memory": 291397888,
    "result": {
     "output": 91078,
@@ -117,8 +117,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 164,
-      "exact": 3413
+      "decode": 271,
+      "exact": 4718
      },
      "smallest": 105485,
      "colours": 64,
@@ -133,7 +133,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 12049,
+   "ms": 14927,
    "memory": 296575232,
    "result": {
     "output": 93765,
@@ -147,8 +147,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 231,
-      "exact": 4002
+      "decode": 367,
+      "exact": 5672
      },
      "smallest": 93765,
      "colours": 64,
@@ -163,7 +163,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 13839,
+   "ms": 14279,
    "memory": 295461120,
    "result": {
     "output": 93940,
@@ -177,8 +177,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 237,
-      "exact": 4305
+      "decode": 419,
+      "exact": 4652
      },
      "smallest": 93940,
      "colours": 64,
@@ -193,7 +193,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 8687,
+   "ms": 14582,
    "memory": 247894016,
    "result": {
     "output": 95164,
@@ -207,8 +207,8 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 176,
-      "exact": 2235
+      "decode": 275,
+      "exact": 3494
      },
      "smallest": 107813,
      "colours": 64,
@@ -223,7 +223,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 8576,
+   "ms": 16944,
    "memory": 246779904,
    "result": {
     "output": 91912,
@@ -237,8 +237,8 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 109,
-      "exact": 2249
+      "decode": 239,
+      "exact": 3935
      },
      "smallest": 103339,
      "colours": 64,
@@ -253,7 +253,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 7991,
+   "ms": 13101,
    "memory": 248483840,
    "result": {
     "output": 89979,
@@ -267,8 +267,8 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 151,
-      "exact": 2210
+      "decode": 306,
+      "exact": 4118
      },
      "smallest": 101143,
      "colours": 64,
@@ -283,7 +283,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 4056,
+   "ms": 4954,
    "memory": 242126848,
    "result": {
     "output": 86398,
@@ -297,8 +297,8 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 92,
-      "exact": 2313
+      "decode": 209,
+      "exact": 2556
      },
      "smallest": 86398,
      "colours": 64
@@ -312,7 +312,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 8571,
+   "ms": 13502,
    "memory": 245534720,
    "result": {
     "output": 94958,
@@ -326,8 +326,8 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 111,
-      "exact": 1952
+      "decode": 143,
+      "exact": 2982
      },
      "smallest": 94958,
      "colours": 64,
@@ -342,7 +342,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 7052,
+   "ms": 10642,
    "memory": 247042048,
    "result": {
     "output": 92146,
@@ -356,8 +356,8 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 111,
-      "exact": 1889
+      "decode": 162,
+      "exact": 2579
      },
      "smallest": 104481,
      "colours": 64,
@@ -372,7 +372,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 8443,
+   "ms": 12177,
    "memory": 254251008,
    "result": {
     "output": 94547,
@@ -386,8 +386,8 @@
      "colour": 2,
      "animated": false,
      "time": {
-      "decode": 155,
-      "exact": 2239
+      "decode": 186,
+      "exact": 3568
      },
      "smallest": 106314,
      "colours": 64,
@@ -402,7 +402,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 12463,
+   "ms": 20160,
    "memory": 297691744,
    "result": {
     "output": 89570,
@@ -416,8 +416,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 169,
-      "exact": 2719
+      "decode": 365,
+      "exact": 3873
      },
      "smallest": 89570,
      "colours": 64,
@@ -432,7 +432,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 6352,
+   "ms": 8907,
    "memory": 291596896,
    "result": {
     "output": 87700,
@@ -446,8 +446,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 203,
-      "exact": 2647
+      "decode": 224,
+      "exact": 3908
      },
      "smallest": 102753,
      "colours": 64
@@ -461,7 +461,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 13974,
+   "ms": 19828,
    "memory": 301623904,
    "result": {
     "output": 92793,
@@ -475,8 +475,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 213,
-      "exact": 2876
+      "decode": 286,
+      "exact": 3917
      },
      "smallest": 101989,
      "colours": 64,
@@ -491,7 +491,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 2669,
+   "ms": 4874,
    "memory": 218927744,
    "result": {
     "output": 97487,
@@ -506,8 +506,8 @@
      "pictures": 1,
      "motionPhoto": false,
      "time": {
-      "exact": 316,
-      "decode": 82
+      "exact": 835,
+      "decode": 135
      },
      "overhead": 860,
      "leftOut": [
@@ -527,7 +527,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 14356,
+   "ms": 22007,
    "memory": 287519744,
    "result": {
     "output": 95093,
@@ -541,8 +541,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 99,
-      "exact": 3558
+      "decode": 219,
+      "exact": 5250
      },
      "smallest": 105682,
      "colours": 64,
@@ -557,7 +557,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 5881,
+   "ms": 8656,
    "memory": 283587584,
    "result": {
     "output": 94100,
@@ -571,8 +571,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 125,
-      "exact": 2934
+      "decode": 130,
+      "exact": 4563
      },
      "smallest": 94100,
      "colours": 16
@@ -586,7 +586,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 12479,
+   "ms": 21261,
    "memory": 280507392,
    "result": {
     "output": 99197,
@@ -600,8 +600,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 172,
-      "exact": 3150
+      "decode": 253,
+      "exact": 5286
      },
      "smallest": 108256,
      "colours": 64,
@@ -616,7 +616,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 6149,
+   "ms": 9672,
    "memory": 283456512,
    "result": {
     "output": 88190,
@@ -630,8 +630,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 184,
-      "exact": 2422
+      "decode": 143,
+      "exact": 4451
      },
      "smallest": 105645,
      "colours": 64
@@ -645,7 +645,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 6881,
+   "ms": 10321,
    "memory": 283456512,
    "result": {
     "output": 94423,
@@ -659,8 +659,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 88,
-      "exact": 2857
+      "decode": 139,
+      "exact": 3987
      },
      "smallest": 113887,
      "colours": 64
@@ -674,7 +674,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 17613,
+   "ms": 18086,
    "memory": 496779264,
    "result": {
     "output": 94943,
@@ -688,8 +688,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 597,
-      "exact": 5784
+      "decode": 760,
+      "exact": 5615
      },
      "smallest": 108622,
      "colours": 64,
@@ -704,7 +704,7 @@
     "mode": "limit",
     "limitBytes": 100000
    },
-   "ms": 16236,
+   "ms": 17934,
    "memory": 483475456,
    "result": {
     "output": 94734,
@@ -718,8 +718,8 @@
      "colour": 6,
      "animated": false,
      "time": {
-      "decode": 493,
-      "exact": 6015
+      "decode": 684,
+      "exact": 5574
      },
      "smallest": 94734,
      "colours": 64,

@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-31T03:31:46.186Z",
+ "measured": "2026-12-31T04:03:41.842Z",
  "device": "Linux, 4 cores, chrome, 3 at once",
  "options": {
   "mode": "limit",
@@ -14,7 +14,7 @@
     "mode": "limit",
     "limitBytes": 1517923
    },
-   "ms": 6921,
+   "ms": 7807,
    "memory": 143294112,
    "result": {
     "output": 1125339,
@@ -26,7 +26,7 @@
     "detail": {
      "frames": 30,
      "loops": 0,
-     "exactSeconds": 1.8893000000000466,
+     "exactSeconds": 2.335799999999814,
      "tried": [
       {
        "w": 360,
@@ -46,7 +46,7 @@
     "mode": "limit",
     "limitBytes": 957252
    },
-   "ms": 15773,
+   "ms": 24678,
    "memory": 188568448,
    "result": {
     "output": 869300,
@@ -58,7 +58,7 @@
     "detail": {
      "frames": 30,
      "loops": 0,
-     "exactSeconds": 1.0895,
+     "exactSeconds": 1.800899999999907,
      "tried": [
       {
        "w": 480,
@@ -128,7 +128,7 @@
     "mode": "limit",
     "limitBytes": 1293794
    },
-   "ms": 21864,
+   "ms": 31120,
    "memory": 189346048,
    "result": {
     "output": 1183667,
@@ -140,7 +140,7 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 1.7421000000000932,
+     "exactSeconds": 2.3345999999996274,
      "tried": [
       {
        "w": 480,
@@ -210,7 +210,7 @@
     "mode": "limit",
     "limitBytes": 2079728
    },
-   "ms": 11214,
+   "ms": 15121,
    "memory": 205720320,
    "result": {
     "output": 1886678,
@@ -222,7 +222,7 @@
     "detail": {
      "frames": 38,
      "loops": 0,
-     "exactSeconds": 2.4049000000001395,
+     "exactSeconds": 2.3897999999998136,
      "tried": [
       {
        "w": 320,
@@ -249,7 +249,7 @@
     "mode": "limit",
     "limitBytes": 1515400
    },
-   "ms": 5415,
+   "ms": 8444,
    "memory": 137734272,
    "result": {
     "output": 1495282,
@@ -261,7 +261,7 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 1.3931999999999534,
+     "exactSeconds": 2.876399999999907,
      "tried": [
       {
        "w": 400,
@@ -281,7 +281,7 @@
     "mode": "limit",
     "limitBytes": 1962702
    },
-   "ms": 11417,
+   "ms": 13785,
    "memory": 192819456,
    "result": {
     "output": 1535721,
@@ -293,7 +293,7 @@
     "detail": {
      "frames": 36,
      "loops": 0,
-     "exactSeconds": 1.9265999999998602,
+     "exactSeconds": 2.756299999999814,
      "tried": [
       {
        "w": 270,
@@ -320,7 +320,7 @@
     "mode": "limit",
     "limitBytes": 814349
    },
-   "ms": 4553,
+   "ms": 4696,
    "memory": 115344390,
    "result": {
     "output": 565480,
@@ -332,7 +332,7 @@
     "detail": {
      "frames": 41,
      "loops": 0,
-     "exactSeconds": 1.095399999999907,
+     "exactSeconds": 1.247899999999907,
      "tried": [
       {
        "w": 240,
@@ -359,7 +359,7 @@
     "mode": "limit",
     "limitBytes": 138758
    },
-   "ms": 1166,
+   "ms": 1528,
    "memory": 94197699,
    "result": {
     "output": 135216,
@@ -371,7 +371,7 @@
     "detail": {
      "frames": 42,
      "loops": 0,
-     "exactSeconds": 0.3325,
+     "exactSeconds": 0.44539999999990687,
      "tried": [
       {
        "w": 245,
@@ -391,7 +391,7 @@
     "mode": "limit",
     "limitBytes": 505245
    },
-   "ms": 33580,
+   "ms": 33196,
    "memory": 448575936,
    "result": {
     "output": 272695,
@@ -403,7 +403,7 @@
     "detail": {
      "frames": 55,
      "loops": 0,
-     "exactSeconds": 9.324800000000046,
+     "exactSeconds": 8.468399999999907,
      "tried": [
       {
        "w": 1776,
@@ -437,7 +437,7 @@
     "mode": "limit",
     "limitBytes": 131839
    },
-   "ms": 2030,
+   "ms": 2134,
    "memory": 250635280,
    "result": {
     "output": 99096,
@@ -449,7 +449,7 @@
     "detail": {
      "frames": 17,
      "loops": 0,
-     "exactSeconds": 0.5959000000001397,
+     "exactSeconds": 0.6931999999997206,
      "tried": [
       {
        "w": 824,
@@ -469,7 +469,7 @@
     "mode": "limit",
     "limitBytes": 117212
    },
-   "ms": 8641,
+   "ms": 7690,
    "memory": 215333280,
    "result": {
     "output": 76793,
@@ -481,7 +481,7 @@
     "detail": {
      "frames": 37,
      "loops": 0,
-     "exactSeconds": 2.14690000000014,
+     "exactSeconds": 1.8999000000003725,
      "tried": [
       {
        "w": 1776,
@@ -515,7 +515,7 @@
     "mode": "limit",
     "limitBytes": 179917
    },
-   "ms": 2089,
+   "ms": 1943,
    "memory": 306893624,
    "result": {
     "output": 120898,
@@ -527,7 +527,7 @@
     "detail": {
      "frames": 17,
      "loops": 0,
-     "exactSeconds": 0.5719000000001397,
+     "exactSeconds": 0.522,
      "tried": [
       {
        "w": 788,
