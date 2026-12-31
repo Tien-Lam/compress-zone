@@ -15,10 +15,10 @@ def streams(f):
     return d, v, rest, times
 def copied(f, s):  # a fingerprint of every packet of a track, whatever it holds
     out = probe(f, '-select_streams', str(s['index']), '-show_entries', 'packet=pts,data_hash', '-show_data_hash', 'md5').get('packets', []); return [(p.get('pts'), p.get('data_hash')) for p in out]
-def grey(f, w, h):
-    raw = run('ffmpeg', '-v', 'error', '-i', f, '-map', '0:v:0', '-vf', f'scale={w}:{h}:flags=area,format=gray', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-').stdout; return np.frombuffer(raw, 'uint8').reshape(-1, h, w).astype('int16')
-def picture(f, t, size, to, colour):
-    run('ffmpeg', '-y', '-v', 'error', '-i', f, '-map', '0:v:0', '-vf', f"select='gte(t,{t - 0.002})',{colour},scale={size[0]}:{size[1]}:flags=lanczos,setsar=1", '-frames:v', '1', '-update', '1', to)
+def grey(f, w, h, part):
+    raw = run('ffmpeg', '-v', 'error', '-noautorotate', '-i', f, '-map', '0:v:0', '-vf', f'{part}scale={w}:{h}:flags=area,format=gray', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-').stdout; return np.frombuffer(raw, 'uint8').reshape(-1, h, w).astype('int16')
+def picture(f, t, size, to, colour, part):
+    run('ffmpeg', '-y', '-v', 'error', '-noautorotate', '-i', f, '-map', '0:v:0', '-vf', f"select='gte(t,{t - 0.002})',{colour},{part}scale={size[0]}:{size[1]}:flags=lanczos,setsar=1", '-frames:v', '1', '-update', '1', to)
 def turn(s): return next((int(x['rotation']) for x in s.get('side_data_list', []) if 'rotation' in x), 0)
 
 def check(f):
@@ -34,7 +34,7 @@ def check(f):
     if run('ffmpeg', '-v', 'error', '-i', out, '-map', '0:v', '-map', '0:a?', '-f', 'null', '-').stderr and not run('ffmpeg', '-v', 'error', '-i', src, '-map', '0:v', '-map', '0:a?', '-f', 'null', '-').stderr: bad.append('does not decode cleanly')
     # Nothing else in the file may have changed.
     if k.get('sound') is False: ra = [s for s in ra if s['codec_type'] != 'audio']
-    if clean: ra = [s for s in ra if s['codec_type'] in ('video', 'audio') or (a['chapters'] and s['codec_tag_string'] in ('text', 'tx3g') and not s['tags'].get('title'))]; rb_ = rb
+    if clean: ra = [s for s in ra if s['codec_type'] in ('video', 'audio') or (a['chapters'] and s['codec_type'] == 'data' and s['codec_tag_string'] == 'text')]
     what = lambda s: (s['codec_type'], s.get('codec_name'), s['codec_tag_string'], s.get('tags', {}).get('language'), s.get('duration'))
     webm = 'matroska' in a['format']['format_name']
     if [what(s)[:4] for s in ra] != [what(s)[:4] for s in rb]: bad.append(f'tracks {[what(s) for s in ra]} {[what(s) for s in rb]}')
@@ -59,9 +59,10 @@ def check(f):
         if [h for _, h in copied(src, va)] != [h for _, h in copied(out, vb)] and not clean: bad.append('pictures changed')
         return name, f"No change, {100 - 100 * size / os.path.getsize(src):.1f}% smaller", bad
     # Every frame, small and in grey: does brightness pulse, or motion stand still, where the original does not?
-    said = ''
+    # Some files show only a part of each stored frame, and only that part is in the new one.
+    p = d.get('shownPart'); part = f"crop={p['width']}:{p['height']}:{p['x']}:{p['y']}:exact=1," if p else ''; said = ''
     if not k.get('fps'):
-        h = 270; w = 2 * round(va['width'] * h / va['height'] / 2) if turn(va) % 180 == 0 else 2 * round(va['height'] * h / va['width'] / 2); x, y = grey(src, w, h), grey(out, w, h)
+        h = 270; w = 2 * round(vb['width'] * h / vb['height'] / 2); x, y = grey(src, w, h, part), grey(out, w, h, '')
         if len(x) != len(y): bad.append(f'decoded frames {len(x)} {len(y)}')
         else:
             shine = (y - x).mean((1, 2)); jump = np.abs(np.diff(shine)); moved, now = np.abs(np.diff(x, axis=0)).mean((1, 2)), np.abs(np.diff(y, axis=0)).mean((1, 2)); still = moved < np.percentile(moved, 25) + 0.01
@@ -72,9 +73,9 @@ def check(f):
     # Six moments between the ones that are known to be checked, on four areas each.
     # A file that does not say how its colours are stored is read the way the new one says, as browsers do.
     colour = lambda s: 'setparams=colorspace={}:range={}'.format(*(s.get(n) or vb.get(n) or d for n, d in (('color_space', 'bt709'), ('color_range', 'tv'))))
-    tmp = tempfile.mkdtemp(); got, wide, tall = [], *( (vb['width'], vb['height']) if turn(vb) % 180 == 0 else (vb['height'], vb['width']))
+    tmp = tempfile.mkdtemp(); got, wide, tall = [], vb['width'], vb['height']
     for i in range(6):
-        t = tb[min(len(tb) - 1, int((i + 0.4) / 6 * len(tb)))]; pa, pb = f'{tmp}/a.png', f'{tmp}/b.png'; picture(src, t, (wide, tall), pa, colour(va)); picture(out, t, (wide, tall), pb, colour(vb)); p, q = Image.open(pa).convert('RGB'), Image.open(pb).convert('RGB'); n = 512
+        t = tb[min(len(tb) - 1, int((i + 0.4) / 6 * len(tb)))]; pa, pb = f'{tmp}/a.png', f'{tmp}/b.png'; picture(src, t, (wide, tall), pa, colour(va), part); picture(out, t, (wide, tall), pb, colour(vb), ''); p, q = Image.open(pa).convert('RGB'), Image.open(pb).convert('RGB'); n = 512
         for u, v in ((0, 0), (1, 1), (0, 1), (1, 0))[i % 2 * 2:][:2]:
             box = ((wide - min(n, wide)) * u, (tall - min(n, tall)) * v, (wide - min(n, wide)) * u + min(n, wide), (tall - min(n, tall)) * v + min(n, tall)); p.crop(box).save(f'{tmp}/c.png'); q.crop(box).save(f'{tmp}/d.png'); got.append(compute_ssimulacra2(f'{tmp}/c.png', f'{tmp}/d.png'))
     average = sum(got) / len(got)

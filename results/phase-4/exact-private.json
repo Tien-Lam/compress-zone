@@ -1,0 +1,355 @@
+{
+ "measured": "2026-12-31T06:35:22.608Z",
+ "device": "Linux, 4 cores, chrome, 2 at once",
+ "options": {
+  "mode": "exact",
+  "removePrivate": true
+ },
+ "medianSaving": 0.03,
+ "files": [
+  {
+   "name": "clip-vp9.webm",
+   "size": 2756216,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 255,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 2755259
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "5"
+   ]
+  },
+  {
+   "name": "everything.mov",
+   "size": 45803,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 651,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": [
+      "the subtitles, because they can hold a location",
+      "the timecode"
+     ]
+    },
+    "output": 44364
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "6"
+   ]
+  },
+  {
+   "name": "flir-low-bitrate.mp4",
+   "size": 1420777,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 313,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 1420581
+   },
+   "folder": [
+    "myb6w6by-r7c4zfr3ifp",
+    "1"
+   ]
+  },
+  {
+   "name": "hdr-hlg.mov",
+   "size": 207284,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 136,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 207216
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "8"
+   ]
+  },
+  {
+   "name": "iphone-1080p.mov",
+   "size": 13788683,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 556,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": [
+      "measurements recorded with the video"
+     ]
+    },
+    "output": 13766772
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "1"
+   ]
+  },
+  {
+   "name": "iphone-live-photo-h264.mov",
+   "size": 5350573,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 393,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": [
+      "measurements recorded with the video"
+     ]
+    },
+    "output": 5344826
+   },
+   "folder": [
+    "myb6w6by-r7c4zfr3ifp",
+    "2"
+   ]
+  },
+  {
+   "name": "iphone-live-photo-hevc.mov",
+   "size": 5217930,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 296,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": [
+      "measurements recorded with the video"
+     ]
+    },
+    "output": 5201880
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "7"
+   ]
+  },
+  {
+   "name": "nokia-6.1-1080p.mp4",
+   "size": 5549841,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 249,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 5146574
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "2"
+   ]
+  },
+  {
+   "name": "phone-1080p-a.mp4",
+   "size": 9566309,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 476,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 9566056
+   },
+   "folder": [
+    "myb6w6by-r7c4zfr3ifp",
+    "3"
+   ]
+  },
+  {
+   "name": "phone-1080p-portrait.mp4",
+   "size": 9574884,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 459,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 9574730
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "3"
+   ]
+  },
+  {
+   "name": "phone-1440x1080.mp4",
+   "size": 4327588,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 348,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 4327114
+   },
+   "folder": [
+    "myb6w6by-r7c4zfr3ifp",
+    "4"
+   ]
+  },
+  {
+   "name": "phone-720p-a.mp4",
+   "size": 1598332,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 209,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 1598217
+   },
+   "folder": [
+    "myb6w6bo-3m8kijdjray",
+    "4"
+   ]
+  },
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 161,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": []
+    },
+    "output": 1372622
+   },
+   "folder": [
+    "myb6w6by-r7c4zfr3ifp",
+    "5"
+   ]
+  },
+  {
+   "name": "small-with-location.mov",
+   "size": 439391,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 271,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": [
+      "measurements recorded with the video"
+     ]
+    },
+    "output": 426702
+   },
+   "folder": [
+    "myb6w6by-r7c4zfr3ifp",
+    "6"
+   ]
+  },
+  {
+   "name": "two-audio-subtitle-timecode.mov",
+   "size": 1613035,
+   "options": {
+    "mode": "exact",
+    "removePrivate": true
+   },
+   "ms": 1901,
+   "memory": 0,
+   "result": {
+    "badge": "No change",
+    "reason": "Video is already compressed, so without any change there is nothing to save",
+    "detail": {
+     "leftOut": [
+      "the subtitles, because they can hold a location",
+      "the timecode"
+     ]
+    },
+    "output": 1611671
+   },
+   "folder": [
+    "myb6w6by-r7c4zfr3ifp",
+    "7"
+   ]
+  }
+ ]
+}
