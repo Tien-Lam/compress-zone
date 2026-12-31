@@ -1,0 +1,113 @@
+{
+ "measured": "2026-12-31T06:52:24.055Z",
+ "device": "MacBook, Safari",
+ "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+ "cores": 8,
+ "screen": "1728 x 1117 at 2",
+ "encoders": [
+  "H.264 (hardware)",
+  "H.264 (software)",
+  "HEVC (hardware)",
+  "HEVC (software)",
+  "VP9 (hardware)",
+  "VP9 (software)"
+ ],
+ "plainVideo": "works, 0.2 s",
+ "options": {
+  "mode": "recommended"
+ },
+ "files": [
+  {
+   "name": "iphone-live-photo-hevc.mov",
+   "size": 5217930,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 25377,
+   "memory": 52035584,
+   "result": {
+    "output": 2079627,
+    "badge": "High quality",
+    "score": 72.6338765490232,
+    "p10": 68.53479137733369,
+    "width": 1744,
+    "height": 1308,
+    "detail": {
+     "sourceCodec": "hevc",
+     "sourceRate": 13974641,
+     "seconds": 2.8333333333333335,
+     "frames": 85,
+     "times": {
+      "read": 31,
+      "encoder": 313,
+      "scoring": 844,
+      "trials": 18715,
+      "encode": 5971,
+      "check": 320
+     },
+     "shownPart": {
+      "x": 88,
+      "y": 66,
+      "width": 1744,
+      "height": 1308
+     },
+     "encoder": "hvc1.1.6.L153.B0, bitrate, hardware available, prefer-hardware",
+     "tried": [
+      {
+       "bitrate": 8384784.564705873,
+       "average": 76.66890572103428,
+       "p10": 73.35668180072875,
+       "worst": 73.21910793590875,
+       "worstAt": 0.8,
+       "rate": 8030256,
+       "predicted": 3113291
+      },
+      {
+       "bitrate": 5814165.7540010195,
+       "average": 72.94257453104447,
+       "p10": 67.85487054606881,
+       "worst": 67.41620902200077,
+       "worstAt": 1,
+       "rate": 5560744,
+       "predicted": 2238672
+      },
+      {
+       "bitrate": 4773327.921585613,
+       "average": 70.65599419229711,
+       "p10": 64.71719208908787,
+       "worst": 64.64829274503774,
+       "worstAt": 1,
+       "rate": 4623956,
+       "predicted": 1906893
+      },
+      {
+       "bitrate": 5109571.968734231,
+       "average": 71.74875727618166,
+       "p10": 67.3641870436257,
+       "worst": 64.7809878858994,
+       "worstAt": 0.8,
+       "rate": 4927328,
+       "predicted": 2014337
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 5365050.567170942,
+       "average": 72.6338765490232,
+       "p10": 68.53479137733369,
+       "worst": 65.41991219991596,
+       "worstAt": 1,
+       "count": 10,
+       "size": 2079627
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb7hkxm-n475o2uslgh",
+    "1"
+   ],
+   "opened": "plays to the end, 1744 x 1308, 2.83 s"
+  }
+ ]
+}

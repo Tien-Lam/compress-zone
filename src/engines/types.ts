@@ -27,6 +27,8 @@ export interface Knobs {
 }
 export type Badge = 'No change' | 'Looks the same' | 'High quality' | 'Visible quality loss' | 'Original kept';
 export interface Options { mode: Mode; target?: number; limitBytes?: number; knobs?: Knobs; reducePdfImages?: boolean; progressive?: boolean; password?: string;
+  /** Save a GIF as an MP4 video. */
+  toVideo?: boolean;
   /** Take location, camera and other private data out of the file, whatever else happens to it. */
   removePrivate?: boolean;
   /** Tests only: writes PDF pictures wrongly on purpose, to prove that the damage check notices without help from the entry check. */

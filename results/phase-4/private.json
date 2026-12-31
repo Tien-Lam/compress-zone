@@ -1,0 +1,301 @@
+{
+ "measured": "2026-12-31T06:36:30.104Z",
+ "device": "Linux, 4 cores, chrome, 1 at once",
+ "options": {
+  "mode": "recommended",
+  "removePrivate": true
+ },
+ "medianSaving": 15.04,
+ "files": [
+  {
+   "name": "clip-vp9.webm",
+   "size": 2756216,
+   "options": {
+    "mode": "recommended",
+    "removePrivate": true
+   },
+   "ms": 19546,
+   "memory": 73007104,
+   "result": {
+    "output": 2295571,
+    "badge": "High quality",
+    "score": 80.10667419764033,
+    "p10": 77.20481253400789,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "vp9",
+     "sourceRate": 5449558,
+     "seconds": 4,
+     "frames": 120,
+     "times": {
+      "read": 23,
+      "encoder": 81,
+      "scoring": 6378,
+      "trials": 14328,
+      "encode": 2088,
+      "check": 2923
+     },
+     "encoder": "vp09.00.40.08, fixed quality, software only",
+     "tried": [
+      {
+       "quantizer": 33,
+       "average": 85.18489588212705,
+       "p10": 83.5161247172076,
+       "worst": 82.57445909305885,
+       "worstAt": 2.933,
+       "rate": 8009000,
+       "predicted": 3803951
+      },
+      {
+       "quantizer": 52,
+       "average": 82.38677764552538,
+       "p10": 80.50142207690305,
+       "worst": 79.00463662177464,
+       "worstAt": 2.933,
+       "rate": 5942792,
+       "predicted": 2830696
+      },
+      {
+       "quantizer": 62,
+       "average": 80.12515045055332,
+       "p10": 77.85042752147736,
+       "worst": 75.70165731470057,
+       "worstAt": 2.933,
+       "rate": 5015851,
+       "predicted": 2394075
+      }
+     ],
+     "finished": [
+      {
+       "quantizer": 62,
+       "average": 80.10667419764033,
+       "p10": 77.20481253400789,
+       "worst": 75.77202771034283,
+       "worstAt": 2.933,
+       "count": 30,
+       "size": 2295571
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6wbs7-mqhucjd597",
+    "3"
+   ]
+  },
+  {
+   "name": "iphone-1080p.mov",
+   "size": 13788683,
+   "options": {
+    "mode": "recommended",
+    "removePrivate": true
+   },
+   "ms": 38845,
+   "memory": 73007104,
+   "result": {
+    "output": 11944363,
+    "badge": "High quality",
+    "score": 71.79610152483731,
+    "p10": 67.49519829708923,
+    "width": 1920,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15491377,
+     "seconds": 7.065,
+     "frames": 212,
+     "times": {
+      "read": 101,
+      "encoder": 78,
+      "scoring": 9129,
+      "trials": 30072,
+      "encode": 5021,
+      "check": 3450
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 9294825.987261139,
+       "average": 68.89587068467685,
+       "p10": 61.3980031558219,
+       "worst": 54.101356425732696,
+       "worstAt": 0.3,
+       "rate": 9179591,
+       "predicted": 8197621
+      },
+      {
+       "bitrate": 12232162.49565126,
+       "average": 71.22975463513093,
+       "p10": 64.63997472670425,
+       "worst": 58.19504910456777,
+       "worstAt": 0.3,
+       "rate": 12140944,
+       "predicted": 10812866
+      },
+      {
+       "bitrate": 13495125.807896998,
+       "average": 72.29306254317211,
+       "p10": 66.73624586413624,
+       "worst": 59.70111301872838,
+       "worstAt": 0.3,
+       "rate": 13398641,
+       "predicted": 11923570
+      },
+      {
+       "bitrate": 12915696.265169134,
+       "average": 71.90394547736175,
+       "p10": 67.08363287616392,
+       "worst": 59.06391035693456,
+       "worstAt": 0.3,
+       "rate": 12819176,
+       "predicted": 11411830
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 13561481.078427592,
+       "average": 71.79610152483731,
+       "p10": 67.49519829708923,
+       "worst": 59.49037117662196,
+       "worstAt": 0.3,
+       "count": 30,
+       "size": 11944363
+      }
+     ],
+     "leftOut": [
+      "measurements recorded with the video"
+     ]
+    }
+   },
+   "folder": [
+    "myb6wbs7-mqhucjd597",
+    "2"
+   ]
+  },
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "recommended",
+    "removePrivate": true
+   },
+   "ms": 4270,
+   "memory": 52035584,
+   "result": {
+    "output": 802884,
+    "badge": "High quality",
+    "score": 71.82619691213179,
+    "p10": 69.52165652573815,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8433231,
+     "seconds": 1.3,
+     "frames": 39,
+     "times": {
+      "read": 60,
+      "encoder": 17,
+      "scoring": 1834,
+      "trials": 2658,
+      "encode": 611,
+      "check": 796
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5059938.461538457,
+       "average": 71.89074964424091,
+       "p10": 69.18219541768251,
+       "worst": 63.83596714222497,
+       "worstAt": 0.066,
+       "rate": 5024812,
+       "predicted": 819130
+      },
+      {
+       "bitrate": 4727090.12588284,
+       "average": 71.45237495199729,
+       "p10": 68.15033782758393,
+       "worst": 64.3101593659465,
+       "worstAt": 0.066,
+       "rate": 4718400,
+       "predicted": 769338
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 4963444.632176982,
+       "average": 71.82619691213179,
+       "p10": 69.52165652573815,
+       "worst": 64.314346049484,
+       "worstAt": 0.066,
+       "count": 10,
+       "size": 802884
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb6wbs7-mqhucjd597",
+    "1"
+   ]
+  },
+  {
+   "name": "two-audio-subtitle-timecode.mov",
+   "size": 1613035,
+   "options": {
+    "mode": "recommended",
+    "removePrivate": true
+   },
+   "ms": 3022,
+   "memory": 52035584,
+   "result": {
+    "badge": "No change",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3335919,
+     "seconds": 3.6366666666666667,
+     "frames": 109,
+     "times": {
+      "read": 36,
+      "encoder": 22,
+      "scoring": 1018,
+      "trials": 2132
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2001551.1640696628,
+       "average": 20.495293279272754,
+       "p10": 7.3665380648762735,
+       "worst": -2.568946075302545,
+       "worstAt": 0.1,
+       "rate": 1955296,
+       "predicted": 986250
+      },
+      {
+       "bitrate": 2979270.0274977093,
+       "average": 36.5072235962834,
+       "p10": 28.990415395200053,
+       "worst": 19.752204342271735,
+       "worstAt": 0.1,
+       "rate": 2930908,
+       "predicted": 1429747
+      }
+     ],
+     "leftOut": [
+      "the subtitles, because they can hold a location",
+      "the timecode"
+     ]
+    },
+    "output": 1611671
+   },
+   "folder": [
+    "myb6wbs7-mqhucjd597",
+    "4"
+   ]
+  }
+ ]
+}

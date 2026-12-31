@@ -2,6 +2,7 @@ const ua = navigator.userAgent, data = (navigator as { userAgentData?: { mobile:
 /** iPads call themselves Macs, but no Mac has a touch screen. */
 export const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 export const phone = data?.mobile || /Android|Mobile/.test(ua) || ios;
+export const firefox = /Firefox\//.test(ua);
 export const cores = navigator.hardwareConcurrency || 2;
 /** Where a phone keeps "Save to Photos". On computers a plain download is quicker. */
 export const canShare = (files: File[]) => { try { return phone && !!navigator.canShare?.({ files }); } catch { return false; } };

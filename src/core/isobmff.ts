@@ -2,14 +2,14 @@ import { ascii, u16, u32, u64, view, type Source } from './bytes.ts';
 
 export interface Track {
   id: number; kind: string; codec: string; language: string; duration: number; samples: number;
-  width?: number; height?: number; rotation?: number; hdr?: string; bits?: number;
+  width?: number; height?: number; rotation?: number; hdr?: string; bits?: number; /** A second view for the other eye, as headsets and new phones record. */ spatial?: boolean;
   /** Set when only part of the stored picture is meant to be seen. */
   shown?: { x: number; y: number; width: number; height: number };
 }
-export interface Movie { brand: string; duration: number; created: number; tracks: Track[]; location: boolean; chapters?: boolean; model?: string; make?: string; date?: string }
-interface Box { type: string; at: number; end: number }
+export interface Movie { brand: string; duration: number; created: number; tracks: Track[]; location: boolean; chapters?: boolean; /** The pictures are spread over many small parts, as live streams and some recorders write them. */ fragmented?: boolean; /** Something that is not a part of the video follows it. */ stray?: boolean; model?: string; make?: string; date?: string }
+export interface Box { type: string; at: number; end: number }
 
-function* boxes(b: Uint8Array, at: number, end: number): Generator<Box> {
+export function* boxes(b: Uint8Array, at: number, end: number): Generator<Box> {
   while (at + 8 <= end) {
     let size = u32(b, at), head = 8;
     if (size === 1) { size = u64(b, at + 8); head = 16; }
@@ -19,10 +19,10 @@ function* boxes(b: Uint8Array, at: number, end: number): Generator<Box> {
     at += size;
   }
 }
-const child = (b: Uint8Array, p: Box | undefined, type: string) => { if (p) for (const x of boxes(b, p.at, p.end)) if (x.type === type) return x; };
-const path = (b: Uint8Array, p: Box | undefined, ...types: string[]) => types.reduce<Box | undefined>((x, t) => child(b, x, t), p);
+export const child = (b: Uint8Array, p: Box | undefined, type: string) => { if (p) for (const x of boxes(b, p.at, p.end)) if (x.type === type) return x; };
+export const path = (b: Uint8Array, p: Box | undefined, ...types: string[]) => types.reduce<Box | undefined>((x, t) => child(b, x, t), p);
 
-const KINDS: Record<string, string> = { vide: 'video', soun: 'audio', tmcd: 'timecode', meta: 'timed metadata', sbtl: 'subtitle', subt: 'subtitle', text: 'subtitle', clcp: 'captions' };
+export const KINDS: Record<string, string> = { vide: 'video', soun: 'audio', tmcd: 'timecode', meta: 'timed metadata', sbtl: 'subtitle', subt: 'subtitle', text: 'subtitle', clcp: 'captions' };
 
 /** QuickTime files may use these older numbers in place of three letters. */
 const MAC_LANGUAGES = ['eng', 'fra', 'deu', 'ita', 'nld', 'swe', 'spa', 'dan', 'por', 'nor', 'heb', 'jpn', 'ara', 'fin'];
@@ -39,9 +39,11 @@ export async function readMovie(src: Source): Promise<Movie | undefined> {
     if (size === 1) size = u64(h, 8);
     if (size === 0) size = src.size - at;
     if (size < 8) return found;
-    if (at + size > src.size) throw new Error('The file is cut short');
+    // Some software leaves a few bytes of its own at the end, which are no part of the video.
+    if (at + size > src.size) { if (found && !['mdat', 'moov', 'moof'].includes(type)) return { ...found, stray: true }; throw new Error('The file is cut short'); }
+    if (type === 'moov' && size > 400e6) throw new Error('The index of this file is far too large');
     if (type === 'ftyp') brand = ascii(await src.read(at + 8, 4), 0, 4).trim();
-    if (type === 'moov') found = movie(await src.read(at, size), brand);
+    if (type === 'moov') { const b = await src.read(at, size); try { found = movie(b, brand); } catch { throw new Error('The index of this file is damaged'); } }
     at += size;
   }
   return found;
@@ -56,6 +58,7 @@ function movie(b: Uint8Array, brand: string): Movie {
     out.duration = (long ? u64(b, mvhd.at + 24) : u32(b, mvhd.at + 16)) / scale;
   }
   for (const x of boxes(b, moov.at, moov.end)) if (x.type === 'trak') out.tracks.push(track(b, x));
+  if (child(b, moov, 'mvex')) out.fragmented = true;
   tags(b, moov, out);
   return out;
 }
@@ -81,6 +84,7 @@ function track(b: Uint8Array, trak: Box): Track {
         const at = (k: number) => d.getInt32(x.at + k * 8) / d.getInt32(x.at + k * 8 + 4), w = at(0), h = at(1), cx = (t.width - w) / 2 + at(2), cy = (t.height - h) / 2 + at(3);
         if (w > 0 && h > 0 && cx >= 0 && cy >= 0 && cx + w <= t.width && cy + h <= t.height && (w < t.width || h < t.height)) t.shown = { x: Math.round(cx), y: Math.round(cy), width: Math.round(w), height: Math.round(h) };
       }
+      if (x.type === 'lhvC' || x.type === 'vexu') t.spatial = true;
       if (x.type === 'hvcC') t.bits = (b[x.at + 17] & 7) + 8;
       if (x.type === 'dvcC' || x.type === 'dvvC') t.hdr = `Dolby Vision, profile ${b[x.at + 2] >> 1}`;
     }

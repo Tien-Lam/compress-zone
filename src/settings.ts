@@ -29,11 +29,25 @@ export const settings = {
     maxDrawingBytes: 50 * MB, maxFileBytes: 100 * MB, maxPixels: 100e6, maxPicturePixels: 25e6,
     /** Steps for "Under a size limit", from gentlest to strongest. */
     limitLevels: [[300, 85], [200, 80], [200, 65], [150, 65], [150, 45], [120, 45], [100, 40], [100, 25]] as [dpi: number, quality: number][] },
-  video: { askAgainMs: 2_000, tryOutMs: 10_000, stallMs: 20_000, sections: 3, sectionSeconds: 2, framesPerSection: 10, maxSteps: 4, startFactor: 0.6, limitGain: 1, stopAboveOriginal: 0.9, minSaving: 0.1, oddFrame: 60 },
+  video: { askAgainMs: 2_000, tryOutMs: 10_000, stallMs: 20_000, sections: 3, sectionSeconds: 2, /** Enough where every frame gets the same quality, because no bitrate has to settle first. */ steadySeconds: 1, /** Larger frames are scored on one area each. */ wholeBelowPixels: 400_000, framesPerSection: 10, maxSteps: 4, startFactor: 0.6, limitGain: 1, stopAboveOriginal: 0.9, minSaving: 0.1, oddFrame: 60,
+    /** After this long, the best setting found so far is used. */
+    chooseMs: 40_000,
+    /** Trials use the hardest parts, so they say too much about the size. Only a prediction this far over the most that is worth it ends the job at once. */
+    sureTooBig: 1.4,
+    /** Under a size limit, a file that leaves room is made a second time, unless making it took longer than this. */
+    refillMs: 45_000,
+    /** This far above the lowest score allowed, a picture is good enough not to try fewer pixels. */
+    clearlyFine: 10,
+    /** Results expected to be smaller than this are always made in memory. */
+    smallBytes: 50 * MB, smallBytesPhone: 30 * MB,
+    /** Longest result to hold in memory, where the browser has no private storage. */
+    memoryBytes: 500 * MB, memoryBytesPhone: 150 * MB, maxFileBytes: 4000 * MB, maxFileBytesPhone: 500 * MB,
+    /** A result that was removed is deleted after this long, in case it is still being saved. */
+    discardMs: 120_000 },
   /** Colour tolerance is a weighted squared distance; see core/gif.ts. */
   gif: { maxPixels: 25e6, maxTotalPixels: 200e6, first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
   /** How the app shares out the device. Phones get one job at a time and smaller limits, because no real phone has been measured yet. */
-  app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPdfBytes: 40 * MB, maxPixels: 24e6, maxGifPixels: 60e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, maxComparePixels: 100e6 },
+  app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPdfBytes: 40 * MB, maxPixels: 24e6, maxGifPixels: 60e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, /** Seconds times pixels. One minute of full HD. */ slowVideo: 60 * 1920 * 1080, maxComparePixels: 100e6 },
   sizeLimit: {
     floorScore: 50,
     /** After this long, a picture or GIF goes straight to its smallest allowed size. */

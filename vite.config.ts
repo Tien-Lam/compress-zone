@@ -21,8 +21,8 @@ const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSyn
 const fixedNames = [...walk(join(root, 'public/engines')).filter((f) => /\.(js|wasm)$/.test(f)), join(root, 'public/pdfjs/pdf.worker.min.mjs')].filter(existsSync);
 const engineVersions = Object.fromEntries(fixedNames.map((f) => [relative(join(root, 'public'), f).replaceAll('\\', '/'), hash(readFileSync(f)).slice(0, 8)]));
 
-/** Parts that only the test page or video need, and what pdf.js would only use for scripts or without WebAssembly. The app leaves them out of its offline copy until it uses them. */
-const NOT_IN_APP = /^(test\/|pdfjs\/wasm\/(quickjs|LICENSE|.*nowasm)|_headers$|sw\.js$|assets\/(test|video|stress|mediabunny|webm-|isobmff))/;
+/** Parts that only the test page needs, and what pdf.js would only use for scripts or without WebAssembly. The app leaves them out of its offline copy until it uses them. */
+const NOT_IN_APP = /^(test\/|pdfjs\/wasm\/(quickjs|LICENSE|.*nowasm)|_headers$|sw\.js$|assets\/(test|stress))/;
 /** Writes sw.js with a list of the app's files, so that the app works without a connection. */
 const offline = { name: 'offline', apply: 'build' as const, writeBundle(o: { dir?: string }, bundle: object) {
   const dir = o.dir!; if (!('index.html' in bundle)) return;

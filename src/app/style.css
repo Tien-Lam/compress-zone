@@ -73,8 +73,9 @@ dialog { border: 0; padding: 0; border-radius: 4px; background: var(--page); col
 .sides { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; } .sides span + span { text-align: right; }
 .window { position: relative; overflow: hidden; border-radius: 2px; } .stage { overflow: auto; height: min(62dvh, 46rem); display: grid; place-items: safe center; background: repeating-conic-gradient(#8a8a8a 0 25%, #a5a5a5 0 50%) 0 0 / 20px 20px; }
 .stage .wait { position: absolute; z-index: 1; padding: .5rem 1rem; background: var(--page); border-radius: 4px; } .pages { align-items: center; justify-content: center; } .pages button[aria-disabled=true] { opacity: .5; cursor: default; }
-.pair { position: relative; display: grid; } .pair img { grid-area: 1 / 1; display: block; max-width: none; user-select: none; }
+.pair { position: relative; display: grid; } .pair img, .pair video { grid-area: 1 / 1; display: block; max-width: none; user-select: none; }
 .divider { position: absolute; top: 0; width: 4px; margin-left: -2px; background: var(--zone); box-shadow: 0 0 0 1px #2a1533; pointer-events: none; }
+.player { align-items: center; flex-wrap: nowrap; } .player .slide { flex: 1; min-width: 0; }
 .slide { width: 100%; min-height: 2.75rem; margin: 0; }
 
 @media (max-width: 40rem) { .pressed h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .row.ready .acts, .row.refused .acts, .row.looking .acts { margin-top: -.25rem; } .acts .link { padding-left: 0; } .place { margin-left: 0; display: block; } }

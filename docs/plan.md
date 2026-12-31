@@ -381,6 +381,8 @@ Linux results are information only for video. Where the targets come from: photo
 
 ### Phase 4: video
 
+**Built.** See [phase-4-results.md](phase-4-results.md). The phone parts of the gate are untested. HDR is deferred to phase 6, and saving MOV or WebM as MP4 is not offered yet.
+
 - All three containers, the structure check, the size-limit mode, self-test, prediction, cancel, wake lock, storage clean-up, the HDR choice.
 - *Gate:* the phase 1 savings hold. Tracks, date and location survive, and no delivered video contains a location when "Remove location" is on. Copied audio is byte-identical and plays. The 80% size-limit success rate holds. A 2 GB file completes on a laptop, with memory growing by less than 200 MB between 10% and 90% of the job. A 500 MB clip completes on both phones within a time set from phase 1 (starting point: twice the clip's length). iPhone HDR clips behave as decided in phase 1. Private windows work or explain why not. Opt-in GIF to MP4 works.
 

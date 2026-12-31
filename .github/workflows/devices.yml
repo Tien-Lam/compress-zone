@@ -49,3 +49,19 @@ jobs:
             screen.png
             emulator.log
           if-no-files-found: ignore
+  # ffmpeg reads the new videos and compares them with the originals. It shares no code with the app.
+  check-videos:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: node scripts/fetch-testfiles.ts video/
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow==13.0.0 numpy==2.5.3 ssimulacra2==0.3.0
+      - uses: actions/download-artifact@v7
+        with: { path: devices }
+      - run: |
+          bad=0; for d in devices/*/; do n=$(basename "$d"); [ -f "$d/results/phase-1/$n.json" ] || continue; echo "== $n"; /tmp/venv/bin/python -I scripts/check-videos.py "$d/results/phase-1/$n.json" "$d/out" testfiles/large/video --details || bad=1; done; exit $bad

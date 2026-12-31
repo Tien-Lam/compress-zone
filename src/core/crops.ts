@@ -33,6 +33,16 @@ export function chooseCrops(p: Pixels, wholeBelowPixels = settings.crops.wholeBe
   return { search: search.map((f) => f.rect), check: check.map((f) => f.rect) };
 }
 
+/** Areas that together cover a whole frame, in an order that jumps about, so that any few in a row are spread out. A video is scored on one of them per frame. */
+export function cover(width: number, height: number, wholeBelowPixels: number): Rect[] {
+  if (width * height <= wholeBelowPixels) return [{ x: 0, y: 0, width, height }];
+  const { size, align } = settings.crops, w = Math.min(size, width), h = Math.min(size, height), out: Rect[] = [];
+  const spots = (length: number, part: number) => { const n = Math.ceil(length / part); return Array.from({ length: n }, (_, i) => (n < 2 ? 0 : Math.floor(((length - part) * i) / (n - 1) / align) * align)); };
+  for (const y of spots(height, h)) for (const x of spots(width, w)) out.push({ x, y, width: w, height: h });
+  const n = out.length; let step = Math.max(1, Math.round(n * 0.38)); const shared = (a: number, b: number): number => (b ? shared(b, a % b) : a); while (shared(step, n) > 1) step++;
+  return out.map((_, i) => out[(i * step) % n]);
+}
+
 export function crop(p: Pixels, r: Rect): Pixels {
   const out = new Uint8ClampedArray(r.width * r.height * 4);
   for (let y = 0; y < r.height; y++) { const at = ((r.y + y) * p.width + r.x) * 4; out.set(p.data.subarray(at, at + r.width * 4), y * r.width * 4); }

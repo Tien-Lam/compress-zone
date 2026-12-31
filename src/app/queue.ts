@@ -1,6 +1,6 @@
 import type { Facts } from '../core/inspect.ts';
 import type { Options } from '../engines/types.ts';
-import { inspectFile, runJob, type Outcome } from '../jobs/run.ts';
+import { discard, inspectFile, runJob, type Outcome } from '../jobs/run.ts';
 import { cores, phone } from './device.ts';
 import { lookForUpdate } from './offline.ts';
 import { mayStart, refusal, resultName } from './plan.ts';
@@ -24,7 +24,7 @@ async function look() {
     const { id, file } = i; set(id, { began: performance.now() });
     const { picture, ...facts } = await inspectFile(file, 128); if (!get(id)) { picture?.close(); continue; }
     if (facts.notLoaded) { set(id, { began: undefined, status: 'failed', why: facts.error }); lookForUpdate(); continue; }
-    const why = refusal(facts, phone); set(id, { facts, picture, began: undefined, status: why ? 'refused' : 'ready', why });
+    const why = refusal(facts, phone, 'VideoEncoder' in window); set(id, { facts, picture, began: undefined, status: why ? 'refused' : 'ready', why });
   }
   lookingAt--;
 }
@@ -34,6 +34,7 @@ export function lookAgain(id: number) { set(id, { status: 'looking', why: undefi
 
 /** Settings are taken as they are when the button is pressed, so changing one midway does not split the batch. */
 export function start(ids: number[], options: (f: Facts) => Options) {
+  for (const i of items) if (ids.includes(i.id) && i.facts && i.status !== 'refused' && i.status !== 'working') discard(i.outcome);
   items = items.map((i) => (ids.includes(i.id) && i.facts && i.status !== 'refused' && i.status !== 'working' ? { ...i, status: 'waiting', options: { ...options(i.facts), ...(i.password ? { password: i.password } : {}) }, outcome: undefined, why: undefined, progress: undefined } : i)); tell(); pump();
 }
 /** Tries a PDF again with its password. */
@@ -41,7 +42,7 @@ export function unlock(id: number, password: string, options: (f: Facts) => Opti
 export function stop(ids = items.map((i) => i.id)) {
   for (const i of items.filter((x) => ids.includes(x.id))) { if (i.status === 'waiting') set(i.id, { status: 'stopped' }); if (i.status === 'working') i.stop?.abort(); }
 }
-export function remove(ids: number[]) { stop(ids); for (const i of items) if (ids.includes(i.id)) i.picture?.close(); items = items.filter((i) => !ids.includes(i.id)); tell(); }
+export function remove(ids: number[]) { stop(ids); for (const i of items) if (ids.includes(i.id)) { i.picture?.close(); discard(i.outcome); } items = items.filter((i) => !ids.includes(i.id)); tell(); }
 
 const running = () => items.filter((i) => i.status === 'working');
 function pump() {
@@ -51,6 +52,7 @@ function pump() {
 async function work(i: Item) {
   const stop = new AbortController(); set(i.id, { status: 'working', stop, began: performance.now(), progress: undefined }); mark();
   const o = await runJob(i.file, i.options!, (progress) => set(i.id, { progress }), undefined, stop.signal);
+  if (!get(i.id)) discard(o);
   if (o.notLoaded) lookForUpdate();
   set(i.id, { status: o.stopped ? 'stopped' : o.locked ? 'locked' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump();
 }
@@ -72,5 +74,5 @@ export const closedDuring = (() => { try { const s = sessionStorage.getItem(MARK
 /** The file a person gets for this row: the compressed one, or their own when nothing smaller was good enough. */
 export function resultFile(i: Item): File | undefined {
   const r = i.outcome?.result; if (!r) return;
-  return r.output ? new File([r.output], resultName(i.file.name), { type: r.output.type, lastModified: i.file.lastModified }) : i.file;
+  return r.output ? new File([r.output], resultName(i.file.name, r.detail.converted ? '.mp4' : undefined), { type: r.output.type, lastModified: i.file.lastModified }) : i.file;
 }

@@ -1,0 +1,791 @@
+{
+ "measured": "2026-12-31T07:11:55.135Z",
+ "device": "Linux, 4 cores, chrome, 1 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 0,
+ "files": [
+  {
+   "name": "clip-vp9.webm",
+   "size": 2756216,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 13406,
+   "memory": 73007104,
+   "result": {
+    "output": 2296165,
+    "badge": "High quality",
+    "score": 80.10667419764033,
+    "p10": 77.20481253400789,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "vp9",
+     "sourceRate": 5449558,
+     "seconds": 4,
+     "frames": 120,
+     "times": {
+      "read": 11,
+      "encoder": 49,
+      "scoring": 6280,
+      "trials": 9722,
+      "encode": 1219,
+      "check": 2299
+     },
+     "encoder": "vp09.00.40.08, fixed quality, software only",
+     "tried": [
+      {
+       "quantizer": 33,
+       "average": 85.18489588212705,
+       "p10": 83.5161247172076,
+       "worst": 82.57445909305885,
+       "worstAt": 2.933,
+       "rate": 8009000,
+       "predicted": 3803951
+      },
+      {
+       "quantizer": 39,
+       "average": 84.43860543976515,
+       "p10": 82.91072220992167,
+       "worst": 81.35167348623042,
+       "worstAt": 2.933,
+       "rate": 7345453,
+       "predicted": 3491398
+      },
+      {
+       "quantizer": 62,
+       "average": 80.12515045055332,
+       "p10": 77.85042752147736,
+       "worst": 75.70165731470057,
+       "worstAt": 2.933,
+       "rate": 5015851,
+       "predicted": 2394075
+      }
+     ],
+     "finished": [
+      {
+       "quantizer": 62,
+       "average": 80.10667419764033,
+       "p10": 77.20481253400789,
+       "worst": 75.77202771034283,
+       "worstAt": 2.933,
+       "count": 30,
+       "size": 2296165
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb85f8c-dtks5g9ibpu",
+    "12"
+   ]
+  },
+  {
+   "name": "flir-low-bitrate.mp4",
+   "size": 1420777,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5119,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 934925,
+     "seconds": 11.353333333333333,
+     "frames": 84,
+     "times": {
+      "read": 42,
+      "encoder": 26,
+      "scoring": 3265,
+      "trials": 4970
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 560954.832648267,
+       "average": 27.800735675245562,
+       "p10": 13.164484946445594,
+       "worst": 5.7502172244113225,
+       "worstAt": 8.471666,
+       "rate": 732399,
+       "predicted": 1133987
+      },
+      {
+       "bitrate": 834368.73752202,
+       "average": 47.041205306019414,
+       "p10": 33.12329097072998,
+       "worst": 17.784044120171387,
+       "worstAt": 7.673333,
+       "rate": 1067825,
+       "predicted": 1610013
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "iphone-1080p.mov",
+   "size": 13788683,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 13528,
+   "memory": 73007104,
+   "result": {
+    "output": 11595909,
+    "badge": "High quality",
+    "score": 71.94175147265766,
+    "p10": 66.45455544162229,
+    "width": 1920,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15491377,
+     "seconds": 7.065,
+     "frames": 212,
+     "times": {
+      "read": 39,
+      "encoder": 28,
+      "scoring": 4455,
+      "trials": 8566,
+      "encode": 2656,
+      "check": 2172
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 9294825.987261139,
+       "average": 68.84045787200598,
+       "p10": 61.07367707523874,
+       "worst": 54.27488158466056,
+       "worstAt": 0.3,
+       "rate": 9190041,
+       "predicted": 8225476
+      },
+      {
+       "bitrate": 12482170.508383606,
+       "average": 71.51560835166964,
+       "p10": 65.7892149919514,
+       "worst": 58.103786698642736,
+       "worstAt": 0.3,
+       "rate": 12377648,
+       "predicted": 11040531
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 13106279.033802787,
+       "average": 71.94175147265766,
+       "p10": 66.45455544162229,
+       "worst": 59.85947324871653,
+       "worstAt": 0.3,
+       "count": 30,
+       "size": 11595909
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb85f8c-dtks5g9ibpu",
+    "8"
+   ]
+  },
+  {
+   "name": "iphone-live-photo-h264.mov",
+   "size": 5350573,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 3331,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15526633,
+     "seconds": 2.6333333333333333,
+     "frames": 64,
+     "times": {
+      "read": 71,
+      "encoder": 19,
+      "scoring": 1015,
+      "trials": 3145
+     },
+     "shownPart": {
+      "x": 66,
+      "y": 50,
+      "width": 1308,
+      "height": 980
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 9315979.746835453,
+       "average": 57.43741803541657,
+       "p10": 53.22394701865299,
+       "worst": 45.959904560029294,
+       "worstAt": 0.1,
+       "rate": 8506224,
+       "predicted": 3040084
+      },
+      {
+       "bitrate": 13899939.341772143,
+       "average": 68.72616423812691,
+       "p10": 63.10160349570205,
+       "worst": 62.00200047084446,
+       "worstAt": 0.733333,
+       "rate": 12645532,
+       "predicted": 4402607
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "iphone-live-photo-hevc.mov",
+   "size": 5217930,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 44,
+   "memory": 0,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This browser cannot read this video. Another browser may be able to",
+    "detail": {
+     "cannot": true
+    }
+   }
+  },
+  {
+   "name": "nokia-6.1-1080p.mp4",
+   "size": 5549841,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5563,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 23066441,
+     "seconds": 1.763288888888889,
+     "frames": 52,
+     "times": {
+      "read": 27,
+      "encoder": 26,
+      "scoring": 2109,
+      "trials": 3955,
+      "encode": 723,
+      "check": 774
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 13839864.898926238,
+       "average": 53.546261059751885,
+       "p10": 38.21944218357311,
+       "worst": -28.949968870968288,
+       "worstAt": 0.271244,
+       "rate": 15232417,
+       "predicted": 3420425
+      },
+      {
+       "bitrate": 22375577.506679453,
+       "average": 71.28980604198425,
+       "p10": 69.7220697010035,
+       "worst": 35.168156230139886,
+       "worstAt": 0.271244,
+       "rate": 23519790,
+       "predicted": 5247054
+      }
+     ],
+     "repeated": [
+      {
+       "bitrate": 13839864.898926238,
+       "average": 51.7327303569161,
+       "p10": 37.765753448187915,
+       "worst": -46.947944330854284,
+       "worstAt": 0.271244
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 23494356.382013425,
+       "average": 74.25349411470569,
+       "p10": 71.90614092688426,
+       "worst": 52.69727272458826,
+       "worstAt": 0.271244,
+       "count": 10,
+       "size": 5548046
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1080p-a.mp4",
+   "size": 9566309,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 8148,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 10672298,
+     "seconds": 7.040366666666666,
+     "frames": 211,
+     "times": {
+      "read": 32,
+      "encoder": 29,
+      "scoring": 3085,
+      "trials": 8028
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 6403378.536155789,
+       "average": 38.725105693411884,
+       "p10": 14.39931747255672,
+       "worst": -15.771223349212491,
+       "worstAt": 5.4054,
+       "rate": 6469833,
+       "predicted": 5869604
+      },
+      {
+       "bitrate": 9583391.887733117,
+       "average": 54.84581180581967,
+       "p10": 30.544251352457792,
+       "worst": 11.985472709177625,
+       "worstAt": 4.6046,
+       "rate": 9577083,
+       "predicted": 8604126
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1080p-portrait.mp4",
+   "size": 9574884,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 7627,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8010273,
+     "seconds": 9.333333333333334,
+     "frames": 280,
+     "times": {
+      "read": 30,
+      "encoder": 29,
+      "scoring": 3174,
+      "trials": 7514
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 4806164.057142855,
+       "average": 45.57139409070649,
+       "p10": 13.77653275668873,
+       "worst": 9.791613113184034,
+       "worstAt": 2.3,
+       "rate": 4806269,
+       "predicted": 5839087
+      },
+      {
+       "bitrate": 7187676.514285712,
+       "average": 58.58941680338374,
+       "p10": 44.64495269375038,
+       "worst": 15.779707940232015,
+       "worstAt": 2.3,
+       "rate": 7202737,
+       "predicted": 8634967
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1440x1080.mp4",
+   "size": 4327588,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 3830,
+   "memory": 52035584,
+   "result": {
+    "output": 3653193,
+    "badge": "High quality",
+    "score": 71.11486964837161,
+    "p10": 69.08231475806215,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "times": {
+      "read": 48,
+      "encoder": 22,
+      "scoring": 1635,
+      "trials": 2242,
+      "encode": 716,
+      "check": 736
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 7130741.666666659,
+       "average": 65.92506855521259,
+       "p10": 63.41152991436968,
+       "worst": 61.2222794755676,
+       "worstAt": 0.52,
+       "rate": 7047168,
+       "predicted": 2586331
+      },
+      {
+       "bitrate": 9665175.766393268,
+       "average": 70.7914784446806,
+       "p10": 68.90727685362967,
+       "worst": 68.55998960317203,
+       "worstAt": 0.52,
+       "rate": 9656560,
+       "predicted": 3525713
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 10148434.554712933,
+       "average": 71.11486964837161,
+       "p10": 69.08231475806215,
+       "worst": 68.93498072034409,
+       "worstAt": 0.52,
+       "count": 10,
+       "size": 3653193
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb85f8c-dtks5g9ibpu",
+    "2"
+   ]
+  },
+  {
+   "name": "phone-720p-a.mp4",
+   "size": 1598332,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1919,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3337448,
+     "seconds": 3.635,
+     "frames": 109,
+     "times": {
+      "read": 33,
+      "encoder": 19,
+      "scoring": 1074,
+      "trials": 1807
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2002468.8858321884,
+       "average": 20.490153797123828,
+       "p10": 4.635536044703983,
+       "worst": -3.929974932890694,
+       "worstAt": 0.1,
+       "rate": 1963420,
+       "predicted": 974836
+      },
+      {
+       "bitrate": 2983860.907840441,
+       "average": 34.82706181044152,
+       "p10": 19.3510880958309,
+       "worst": 19.32690734155928,
+       "worstAt": 0.1,
+       "rate": 2924348,
+       "predicted": 1411458
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 2962,
+   "memory": 52035584,
+   "result": {
+    "output": 804944,
+    "badge": "High quality",
+    "score": 71.84903174700992,
+    "p10": 68.76527229955607,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8433231,
+     "seconds": 1.3,
+     "frames": 39,
+     "times": {
+      "read": 46,
+      "encoder": 19,
+      "scoring": 1786,
+      "trials": 1856,
+      "encode": 272,
+      "check": 687
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5059938.461538457,
+       "average": 71.88551844630707,
+       "p10": 68.16436091510543,
+       "worst": 64.50687923482474,
+       "worstAt": 0.066,
+       "rate": 5024837,
+       "predicted": 819134
+      },
+      {
+       "bitrate": 4728633.01200052,
+       "average": 71.28729428438655,
+       "p10": 69.07190954206355,
+       "worst": 64.33934104360875,
+       "worstAt": 0.066,
+       "rate": 4731514,
+       "predicted": 771469
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 4965064.662600546,
+       "average": 71.84903174700992,
+       "p10": 68.76527229955607,
+       "worst": 64.17850512936096,
+       "worstAt": 0.066,
+       "count": 10,
+       "size": 804944
+      }
+     ]
+    }
+   },
+   "folder": [
+    "myb85f8c-dtks5g9ibpu",
+    "1"
+   ]
+  },
+  {
+   "name": "screen-recording-1.mp4",
+   "size": 6915797,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 6726,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 4607217,
+     "seconds": 12,
+     "frames": 360,
+     "times": {
+      "read": 50,
+      "encoder": 28,
+      "scoring": 2931,
+      "trials": 6592
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2764330.3999999976,
+       "average": 47.11254209953501,
+       "p10": 9.013892951017102,
+       "worst": -10.45558500663697,
+       "worstAt": 7,
+       "rate": 2487693,
+       "predicted": 3739343
+      },
+      {
+       "bitrate": 4144276.2000000016,
+       "average": 55.16708892751184,
+       "p10": 16.408589532026028,
+       "worst": 3.319162400260822,
+       "worstAt": 10.8,
+       "rate": 3523819,
+       "predicted": 5293531
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen-recording-2.mp4",
+   "size": 5717242,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 6506,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3808165,
+     "seconds": 12,
+     "frames": 360,
+     "times": {
+      "read": 31,
+      "encoder": 27,
+      "scoring": 3090,
+      "trials": 6391
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2284898.7999999984,
+       "average": 53.63748508227977,
+       "p10": 15.287713962761522,
+       "worst": -6.999788115593759,
+       "worstAt": 7,
+       "rate": 2723904,
+       "predicted": 4093683
+      },
+      {
+       "bitrate": 3425127.200000004,
+       "average": 61.89387454631042,
+       "p10": 35.16022412423874,
+       "worst": 10.280956947615554,
+       "worstAt": 3.2,
+       "rate": 3373732,
+       "predicted": 5068425
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen-recording-3.mp4",
+   "size": 5732481,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 6740,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3818271,
+     "seconds": 12,
+     "frames": 360,
+     "times": {
+      "read": 30,
+      "encoder": 27,
+      "scoring": 3043,
+      "trials": 6625
+     },
+     "encoder": "avc1.640033, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2290962.400000002,
+       "average": 57.27545373832498,
+       "p10": 37.07584383270887,
+       "worst": 22.16061503620744,
+       "worstAt": 7.4,
+       "rate": 2205587,
+       "predicted": 3316287
+      },
+      {
+       "bitrate": 3434217.2666666633,
+       "average": 67.2295187503088,
+       "p10": 38.273275800312405,
+       "worst": 24.75508635857338,
+       "worstAt": 10.6,
+       "rate": 2335220,
+       "predicted": 3510737
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "small-with-location.mov",
+   "size": 439391,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1022,
+   "memory": 35188736,
+   "result": {
+    "badge": "Original kept",
+    "reason": "The video encoder of this browser or device cannot make this clip smaller without visible loss",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 749810,
+     "seconds": 4.001666666666667,
+     "frames": 120,
+     "times": {
+      "read": 11,
+      "encoder": 7,
+      "scoring": 734,
+      "trials": 951
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 449885.74760516436,
+       "average": 57.805719555811905,
+       "p10": 54.113971092948894,
+       "worst": 50.37595783632255,
+       "worstAt": 1,
+       "rate": 449172,
+       "predicted": 289934
+      },
+      {
+       "bitrate": 660120.7496876298,
+       "average": 64.09763398907558,
+       "p10": 59.73444669833399,
+       "worst": 56.04988656129419,
+       "worstAt": 1,
+       "rate": 658560,
+       "predicted": 394671
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

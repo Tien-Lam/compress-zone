@@ -3,12 +3,12 @@ import type { Kind } from '../core/inspect.ts';
 import type { Mode } from '../engines/types.ts';
 import { settings } from '../settings.ts';
 import { tellKnobs } from '../testpage/knobs.ts';
-import { canShare, once, phone, save, share } from './device.ts';
-import { familyOf, notes } from './plan.ts';
+import { canShare, firefox, once, phone, save, share } from './device.ts';
+import { familyOf, isVideo, notes } from './plan.ts';
 import { remove, resultFile, stop, type Item } from './queue.ts';
 import { size, text } from './text.ts';
 
-const TYPE: Partial<Record<Kind, string>> = { jpeg: 'JPEG', png: 'PNG', webp: 'WebP', gif: 'GIF', pdf: 'PDF', heic: 'HEIC' };
+const TYPE: Partial<Record<Kind, string>> = { jpeg: 'JPEG', png: 'PNG', webp: 'WebP', gif: 'GIF', pdf: 'PDF', heic: 'HEIC', mp4: 'MP4', mov: 'MOV', webm: 'WebM', mkv: 'MKV' };
 function Picture({ item }: { item: Item }) {
   const c = useRef<HTMLCanvasElement>(null), p = item.picture;
   useEffect(() => { if (p && c.current) { c.current.width = p.width; c.current.height = p.height; c.current.getContext('2d')!.drawImage(p, 0, 0); } }, [p]);
@@ -28,14 +28,14 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
     <Picture item={item} />
     <div class="what">
       <h2 title={file.name} ref={name} tabIndex={-1}>{file.name}</h2>
-      <p class="facts">{[size(file.size), f && TYPE[f.kind], f?.width && `${f.width} x ${f.height}`, f && (f.frames ?? 0) > 1 && text.frames(f.frames!)].filter(Boolean).join(', ')}{kept && <span class="place">{text.hasLocation}</span>}</p>
+      <p class="facts">{[size(file.size), f && TYPE[f.kind], f?.width && `${f.width} x ${f.height}`, f && !isVideo(f.kind) && (f.frames ?? 0) > 1 && text.frames(f.frames!), f?.duration && isVideo(f.kind) && text.length(f.duration)].filter(Boolean).join(', ')}{kept && <span class="place">{text.hasLocation}</span>}</p>
       {status === 'looking' && <p>{text.looking}</p>}
       {status === 'refused' && <p class="problem">{item.why}</p>}
       {status === 'waiting' && <p>{text.waiting}</p>}
       {status === 'stopped' && <p>{text.stopped}</p>}
       {status === 'failed' && <p class="problem">{item.why}</p>}
       {status === 'locked' && <Unlock item={item} open={(p) => { if (open(p)) name.current?.focus({ preventScroll: true }); }} name={name} />}
-      {ready && f && notes(f, mode).map((n) => <p class="note">{n}</p>)}
+      {ready && f && notes(f, mode, firefox).map((n) => <p class="note">{n}</p>)}
       {status === 'working' && <><p class="now">{item.progress ?? text.working}<Clock from={item.began!} /></p><div class="press" role="progressbar" aria-label={text.forFile(text.working, file.name)}><i /></div></>}
       {r && status === 'done' && <>{cleaning && !item.outcome!.options.removePrivate && <p class="problem">{text.beforeRemoval}</p>}<Result item={item} /></>}
     </div>
@@ -63,14 +63,14 @@ function Unlock({ item, open, name }: { item: Item; open(password: string): void
 
 function Result({ item }: { item: Item }) {
   const { file, facts: f, outcome: o } = item, r = o!.result!, after = r.output?.size ?? file.size, percent = Math.round(100 - (100 * after) / file.size), limit = o!.options.limitBytes, family = familyOf(f!.kind);
-  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[]; pictures?: number; attachmentsKept?: boolean; repacked?: { fonts: number }; facts?: { signed?: boolean } }, pdf = f!.kind === 'pdf', bar = useRef<HTMLElement>(null);
+  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[]; pictures?: number; attachmentsKept?: boolean; repacked?: { fonts: number }; converted?: string; codecChanged?: string; cannot?: boolean; facts?: { signed?: boolean } }, pdf = f!.kind === 'pdf', bar = useRef<HTMLElement>(null);
   useEffect(() => { bar.current?.style.setProperty('--left', String(after / file.size)); }, [after]);
   // A reason of its own explains more than advice that could not help.
   const own = r.reason?.replace(/^Could not get under your limit(\. )?/, ''), kept = !r.output && own && `${own}.`;
   const lines = [
     limit && (r.missed ? (r.output ? text.over(after, limit) : text.overKept(limit)) + ' ' + (kept || text.tipOver[family]) : r.output && text.fits(after, limit)),
-    r.reason && !r.missed && `${r.reason}.`, r.badge === 'Original kept' && !limit && f!.kind !== 'png' && !(pdf && !d.pictures) && text.tipSmaller,
-    d.reducedFrom && text.reduced(d.reducedFrom, `${r.width} x ${r.height}`), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
+    r.reason && !r.missed && `${r.reason}.`, r.badge === 'Original kept' && !limit && !d.cannot && !(isVideo(f!.kind) && o!.options.mode === 'exact') && f!.kind !== 'png' && !(pdf && !d.pictures) && text.tipSmaller,
+    d.converted && text.converted, r.output && r.badge !== 'No change' && d.codecChanged && text.codecChanged, d.reducedFrom && text.reduced(d.reducedFrom, `${r.width} x ${r.height}`), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
     pdf && r.output && !!d.repacked?.fonts && text.fontParts, pdf && r.output && o!.options.password && text.stillLocked,
     after > file.size && text.grew, o!.options.removePrivate && (pdf ? text.removedPdf : text.removed), d.attachmentsKept && text.attachmentsKept,
   ].filter(Boolean);
@@ -79,6 +79,6 @@ function Result({ item }: { item: Item }) {
     <div class="squash" aria-hidden="true"><i ref={bar} /></div>
     <p class={`badge ${r.badge === 'Visible quality loss' || r.missed ? 'warn' : r.badge === 'Original kept' ? 'kept' : ''}`} data-badge={r.badge}>{r.badge}</p>
     {lines.map((l) => <p class="line">{l}</p>)}
-    <details><summary>{text.details}</summary><p>{pdf && r.badge === 'No change' ? text.sameLook : text.badge[r.badge]}</p>{r.score !== undefined && <p>{text.score(r.score)}</p>}{tellKnobs(o!.options) && <p>{text.settingsUsed(tellKnobs(o!.options)!)}</p>}{r.exactSize && r.badge !== 'No change' && <p>{text.noChangeSize(r.exactSize)}</p>}<p>{text.took(o!.ms / 1000)}</p></details>
+    <details><summary>{text.details}</summary><p>{pdf && r.badge === 'No change' ? text.sameLook : text.badge[r.badge]}</p>{r.score !== undefined && <p>{r.p10 !== undefined ? text.scoreVideo(r.score, r.p10) : text.score(r.score)}</p>}{tellKnobs(o!.options) && <p>{text.settingsUsed(tellKnobs(o!.options)!)}</p>}{r.exactSize && r.badge !== 'No change' && <p>{text.noChangeSize(r.exactSize)}</p>}<p>{text.took(o!.ms / 1000)}</p></details>
   </div>;
 }

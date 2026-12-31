@@ -1,0 +1,609 @@
+{
+ "measured": "2026-12-31T06:42:39.577Z",
+ "device": "Linux, 4 cores, chrome, 1 at once",
+ "options": {
+  "mode": "recommended",
+  "toVideo": true
+ },
+ "medianSaving": 80.68,
+ "files": [
+  {
+   "name": "iss634.gif",
+   "size": 277517,
+   "options": {
+    "mode": "recommended",
+    "toVideo": true
+   },
+   "ms": 820,
+   "memory": 12342912,
+   "result": {
+    "output": 49069,
+    "badge": "High quality",
+    "score": 71.46657804108136,
+    "p10": 68.14385043017343,
+    "width": 244,
+    "height": 244,
+    "detail": {
+     "sourceCodec": "gif",
+     "sourceRate": 690968,
+     "seconds": 2.83,
+     "frames": 42,
+     "times": {
+      "read": 0,
+      "encoder": 9,
+      "scoring": 451,
+      "trials": 226,
+      "encode": 122,
+      "check": 353
+     },
+     "shownPart": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 244
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 106028.77738515903,
+       "average": 70.04515175644289,
+       "p10": 66.8287253652677,
+       "worst": 64.98152567325282,
+       "worstAt": 0.17,
+       "rate": 105920,
+       "predicted": 38973
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 111330.21625441698,
+       "average": 69.94964788961913,
+       "p10": 66.87719814639246,
+       "worst": 64.98152567325282,
+       "worstAt": 0.17,
+       "count": 10,
+       "size": 39640
+      },
+      {
+       "bitrate": 139162.77031802124,
+       "average": 71.46657804108136,
+       "p10": 68.14385043017343,
+       "worst": 64.98152567325282,
+       "worstAt": 0.17,
+       "count": 10,
+       "size": 49069
+      }
+     ],
+     "converted": "MP4"
+    }
+   },
+   "folder": [
+    "myb7531o-kive48s5y9",
+    "1"
+   ]
+  },
+  {
+   "name": "local-palettes-loop3.gif",
+   "size": 36597,
+   "options": {
+    "mode": "recommended",
+    "toVideo": true
+   },
+   "ms": 242,
+   "memory": 4293632,
+   "result": {
+    "output": 15411,
+    "badge": "High quality",
+    "score": 76.36648469460278,
+    "p10": 73.91498588969226,
+    "width": 120,
+    "height": 160,
+    "detail": {
+     "sourceCodec": "gif",
+     "sourceRate": 571520,
+     "seconds": 0.5,
+     "frames": 4,
+     "times": {
+      "read": 0,
+      "encoder": 2,
+      "scoring": 95,
+      "trials": 119,
+      "encode": 30,
+      "check": 47
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 18431.999999999996,
+       "average": 31.595135115792477,
+       "p10": 18.784474507229554,
+       "worst": 18.784474507229554,
+       "worstAt": 0.3,
+       "rate": 45008,
+       "predicted": 3861
+      },
+      {
+       "bitrate": 346218.2612086305,
+       "average": 83.11922684811749,
+       "p10": 80.34672199222427,
+       "worst": 80.34672199222427,
+       "worstAt": 0.05,
+       "rate": 349008,
+       "predicted": 22861
+      },
+      {
+       "bitrate": 188315.10618649484,
+       "average": 75.59623381864444,
+       "p10": 72.7159791252942,
+       "worst": 72.7159791252942,
+       "worstAt": 0.3,
+       "rate": 225328,
+       "predicted": 15131
+      },
+      {
+       "bitrate": 127725.43494640266,
+       "average": 68.85416037027657,
+       "p10": 64.21737749123663,
+       "worst": 64.21737749123663,
+       "worstAt": 0.3,
+       "rate": 162336,
+       "predicted": 11194
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 197730.86149581958,
+       "average": 76.36648469460278,
+       "p10": 73.91498588969226,
+       "worst": 73.91498588969226,
+       "worstAt": 0.3,
+       "count": 3,
+       "size": 15411
+      }
+     ],
+     "converted": "MP4"
+    }
+   },
+   "folder": [
+    "myb7531o-kive48s5y9",
+    "6"
+   ]
+  },
+  {
+   "name": "play-once-interlaced.gif",
+   "size": 36910,
+   "options": {
+    "mode": "recommended",
+    "toVideo": true
+   },
+   "ms": 278,
+   "memory": 4293632,
+   "result": {
+    "output": 15387,
+    "badge": "High quality",
+    "score": 76.36648469460278,
+    "p10": 73.91498588969226,
+    "width": 120,
+    "height": 160,
+    "detail": {
+     "sourceCodec": "gif",
+     "sourceRate": 901300,
+     "seconds": 0.32,
+     "frames": 4,
+     "times": {
+      "read": 0,
+      "encoder": 14,
+      "scoring": 94,
+      "trials": 127,
+      "encode": 32,
+      "check": 43
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 28800.000000000007,
+       "average": 31.595135115792477,
+       "p10": 18.784474507229554,
+       "worst": 18.784474507229554,
+       "worstAt": 0.24,
+       "rate": 70325,
+       "predicted": 3861
+      },
+      {
+       "bitrate": 540966.0331384861,
+       "average": 83.11922684811749,
+       "p10": 80.34672199222427,
+       "worst": 80.34672199222427,
+       "worstAt": 0.08,
+       "rate": 545325,
+       "predicted": 22861
+      },
+      {
+       "bitrate": 294242.353416398,
+       "average": 75.59623381864444,
+       "p10": 72.7159791252942,
+       "worst": 72.7159791252942,
+       "worstAt": 0.24,
+       "rate": 352075,
+       "predicted": 15131
+      },
+      {
+       "bitrate": 199570.9921037535,
+       "average": 68.85416037027657,
+       "p10": 64.21737749123663,
+       "worst": 64.21737749123663,
+       "worstAt": 0.24,
+       "rate": 253650,
+       "predicted": 11194
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 308954.4710872179,
+       "average": 76.36648469460278,
+       "p10": 73.91498588969226,
+       "worst": 73.91498588969226,
+       "worstAt": 0.24,
+       "count": 3,
+       "size": 15387
+      }
+     ],
+     "converted": "MP4"
+    }
+   },
+   "folder": [
+    "myb7531o-kive48s5y9",
+    "7"
+   ]
+  },
+  {
+   "name": "terminalizer-demo.gif",
+   "size": 1010491,
+   "options": {
+    "mode": "recommended",
+    "toVideo": true
+   },
+   "ms": 14803,
+   "memory": 64618496,
+   "result": {
+    "output": 277962,
+    "badge": "High quality",
+    "score": 87.17316538045047,
+    "p10": 76.2334843911473,
+    "width": 1776,
+    "height": 764,
+    "detail": {
+     "sourceCodec": "gif",
+     "sourceRate": 622710,
+     "seconds": 12.450000000000003,
+     "frames": 55,
+     "times": {
+      "read": 0,
+      "encoder": 25,
+      "scoring": 6158,
+      "trials": 10297,
+      "encode": 1078,
+      "check": 1518
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 373626.2168674702,
+       "average": 86.06054767904283,
+       "p10": 73.89591575229807,
+       "worst": 68.76214113990397,
+       "worstAt": 6.22,
+       "rate": 329636,
+       "predicted": 514656
+      },
+      {
+       "bitrate": 225474.34239656705,
+       "average": 80.68189186511185,
+       "p10": 69.4862041943097,
+       "worst": 64.74465698959816,
+       "worstAt": 6.22,
+       "rate": 237257,
+       "predicted": 370892
+      },
+      {
+       "bitrate": 147823.79997937512,
+       "average": 77.53075972938075,
+       "p10": 60.025487967500354,
+       "worst": 54.56250572701001,
+       "worstAt": 9.22,
+       "rate": 180936,
+       "predicted": 283242
+      },
+      {
+       "bitrate": 191274.42253982235,
+       "average": 80.96450687443065,
+       "p10": 69.3847914397549,
+       "worst": 64.71231708285792,
+       "worstAt": 6.22,
+       "rate": 236504,
+       "predicted": 369719
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 200838.14366681347,
+       "average": 87.17316538045047,
+       "p10": 76.2334843911473,
+       "worst": 75.22122506583348,
+       "worstAt": 10.45,
+       "count": 22,
+       "size": 277962
+      }
+     ],
+     "converted": "MP4"
+    }
+   },
+   "folder": [
+    "myb7531o-kive48s5y9",
+    "2"
+   ]
+  },
+  {
+   "name": "terminalizer-floating.gif",
+   "size": 263679,
+   "options": {
+    "mode": "recommended",
+    "toVideo": true
+   },
+   "ms": 3727,
+   "memory": 54196864,
+   "result": {
+    "output": 16108,
+    "badge": "High quality",
+    "score": 81.91069184927878,
+    "p10": 80.87456172882115,
+    "width": 824,
+    "height": 334,
+    "detail": {
+     "sourceCodec": "gif",
+     "sourceRate": 905944,
+     "seconds": 2.210000000000001,
+     "frames": 17,
+     "times": {
+      "read": 0,
+      "encoder": 8,
+      "scoring": 2982,
+      "trials": 2953,
+      "encode": 89,
+      "check": 530
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 254045.53846153832,
+       "average": 82.24880624359828,
+       "p10": 81.96888643507964,
+       "worst": 80.722340883551,
+       "worstAt": 0.31,
+       "rate": 59360,
+       "predicted": 17602
+      },
+      {
+       "bitrate": 124374.83104716057,
+       "average": 81.91069184927878,
+       "p10": 80.87456172882115,
+       "worst": 77.68158753421741,
+       "worstAt": 0.31,
+       "rate": 61096,
+       "predicted": 18082
+      },
+      {
+       "bitrate": 2644.8846991704913,
+       "average": 69.36243759546268,
+       "p10": 68.8638104353094,
+       "worst": 68.2181482872036,
+       "worstAt": 1.21,
+       "rate": 18344,
+       "predicted": 6272
+      },
+      {
+       "bitrate": 4111.430633337096,
+       "average": 69.36243759546268,
+       "p10": 68.8638104353094,
+       "worst": 68.2181482872036,
+       "worstAt": 1.21,
+       "rate": 18344,
+       "predicted": 6272
+      }
+     ],
+     "atLimit": true,
+     "finished": [
+      {
+       "bitrate": 130593.5725995186,
+       "average": 81.91069184927878,
+       "p10": 80.87456172882115,
+       "worst": 77.68158753421741,
+       "worstAt": 0.31,
+       "count": 10,
+       "size": 16108
+      }
+     ],
+     "converted": "MP4"
+    }
+   },
+   "folder": [
+    "myb7531o-kive48s5y9",
+    "3"
+   ]
+  },
+  {
+   "name": "terminalizer-install.gif",
+   "size": 234425,
+   "options": {
+    "mode": "recommended",
+    "toVideo": true
+   },
+   "ms": 4065,
+   "memory": 28590080,
+   "result": {
+    "output": 45280,
+    "badge": "High quality",
+    "score": 87.94625050524662,
+    "p10": 80.92935963735928,
+    "width": 1776,
+    "height": 270,
+    "detail": {
+     "sourceCodec": "gif",
+     "sourceRate": 300983,
+     "seconds": 5.65,
+     "frames": 37,
+     "times": {
+      "read": 0,
+      "encoder": 12,
+      "scoring": 1818,
+      "trials": 2981,
+      "encode": 297,
+      "check": 445
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 180589.59292035396,
+       "average": 86.66293501449736,
+       "p10": 72.84870363164403,
+       "worst": 72.50780607733867,
+       "worstAt": 1.67,
+       "rate": 116502,
+       "predicted": 83724
+      },
+      {
+       "bitrate": 116338.72741201085,
+       "average": 86.82811316487162,
+       "p10": 74.87418757022354,
+       "worst": 72.45144295479872,
+       "worstAt": 1.67,
+       "rate": 111256,
+       "predicted": 80019
+      },
+      {
+       "bitrate": 66051.10246388573,
+       "average": 85.91939859510164,
+       "p10": 73.35475712151856,
+       "worst": 71.01063488088393,
+       "worstAt": 1.67,
+       "rate": 108320,
+       "predicted": 77945
+      },
+      {
+       "bitrate": 4816.990824762365,
+       "average": 71.27963619312963,
+       "p10": 64.50936391571288,
+       "worst": 31.87583882156222,
+       "worstAt": 3.26,
+       "rate": 41208,
+       "predicted": 30547
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 69353.65758708003,
+       "average": 87.94625050524662,
+       "p10": 80.92935963735928,
+       "worst": 63.52219956594757,
+       "worstAt": 3.56,
+       "count": 12,
+       "size": 45280
+      }
+     ],
+     "converted": "MP4"
+    }
+   },
+   "folder": [
+    "myb7531o-kive48s5y9",
+    "4"
+   ]
+  },
+  {
+   "name": "terminalizer-window.gif",
+   "size": 359835,
+   "options": {
+    "mode": "recommended",
+    "toVideo": true
+   },
+   "ms": 2898,
+   "memory": 42448064,
+   "result": {
+    "output": 20427,
+    "badge": "High quality",
+    "score": 79.72564064794244,
+    "p10": 78.77567019694895,
+    "width": 788,
+    "height": 278,
+    "detail": {
+     "sourceCodec": "gif",
+     "sourceRate": 1254020,
+     "seconds": 2.210000000000001,
+     "frames": 17,
+     "times": {
+      "read": 0,
+      "encoder": 14,
+      "scoring": 2257,
+      "trials": 2188,
+      "encode": 89,
+      "check": 486
+     },
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 202212.9230769228,
+       "average": 81.4464186511852,
+       "p10": 81.23169205475341,
+       "worst": 78.63384185785799,
+       "worstAt": 0.31,
+       "rate": 83572,
+       "predicted": 24291
+      },
+      {
+       "bitrate": 104080.33579248295,
+       "average": 79.6744378232523,
+       "p10": 78.88717624271361,
+       "worst": 77.36375784348941,
+       "worstAt": 0.31,
+       "rate": 77444,
+       "predicted": 22598
+      },
+      {
+       "bitrate": 4804.328499875509,
+       "average": 62.38704603901724,
+       "p10": 59.81902397798158,
+       "worst": 59.6461345987235,
+       "worstAt": 1.09,
+       "rate": 18328,
+       "predicted": 6267
+      },
+      {
+       "bitrate": 21462.092978610275,
+       "average": 64.51776483080724,
+       "p10": 63.5612895637357,
+       "worst": 63.25913479422375,
+       "worstAt": 0.73,
+       "rate": 25456,
+       "predicted": 8236
+      }
+     ],
+     "finished": [
+      {
+       "bitrate": 109284.3525821071,
+       "average": 79.72564064794244,
+       "p10": 78.77567019694895,
+       "worst": 77.36375784348941,
+       "worstAt": 0.31,
+       "count": 10,
+       "size": 20427
+      }
+     ],
+     "converted": "MP4"
+    }
+   },
+   "folder": [
+    "myb7531o-kive48s5y9",
+    "5"
+   ]
+  }
+ ]
+}

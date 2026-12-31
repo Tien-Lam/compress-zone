@@ -6,15 +6,15 @@ import { groupOf, showKnobs } from '../testpage/knobs.ts';
 import { familyOf, readLimit, type Family } from './plan.ts';
 import { size, text } from './text.ts';
 
-export interface Choice { mode: Mode; limits: Partial<Record<Family, number>>; removePrivate: boolean }
-const KEY = 'settings', usual: Choice = { mode: 'recommended', limits: { picture: 200 * KB, gif: 5 * MB, pdf: 1 * MB }, removePrivate: false };
+export interface Choice { mode: Mode; limits: Partial<Record<Family, number>>; removePrivate: boolean; gifToVideo: boolean }
+const KEY = 'settings', usual: Choice = { mode: 'recommended', limits: { picture: 200 * KB, gif: 5 * MB, pdf: 1 * MB, video: 10 * MB }, removePrivate: false, gifToVideo: false };
 /** The last used settings, if this browser kept them. */
 export function readSettings(): Choice {
-  try { const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Choice>, n = (v: unknown, d: number) => (typeof v === 'number' && v > 0 ? v : d); return { mode: text.modeOrder.includes(s.mode!) && s.mode !== 'custom' ? s.mode! : usual.mode, limits: { picture: n(s.limits?.picture, 200 * KB), gif: n(s.limits?.gif, 5 * MB), pdf: n(s.limits?.pdf, 1 * MB) }, removePrivate: s.removePrivate === true }; } catch { return usual; }
+  try { const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Choice>, n = (v: unknown, d: number) => (typeof v === 'number' && v > 0 ? v : d); return { mode: text.modeOrder.includes(s.mode!) && s.mode !== 'custom' ? s.mode! : usual.mode, limits: { picture: n(s.limits?.picture, 200 * KB), gif: n(s.limits?.gif, 5 * MB), pdf: n(s.limits?.pdf, 1 * MB), video: n(s.limits?.video, 10 * MB) }, removePrivate: s.removePrivate === true, gifToVideo: s.gifToVideo === true }; } catch { return usual; }
 }
 
 export function Settings({ choice, change, kinds }: { choice: Choice; change(c: Choice): void; kinds: Kind[] }) {
-  const effects = [...new Set(kinds.map(groupOf))].map((g) => (g ? (text.effect as Record<string, string>)[g] : undefined)).filter(Boolean), families = (['picture', 'gif', 'pdf'] as Family[]).filter((f) => kinds.some((k) => familyOf(k) === f));
+  const effects = [...new Set(kinds.map(groupOf))].map((g) => (g ? (text.effect as Record<string, string>)[g] : undefined)).filter(Boolean), families = (['picture', 'gif', 'pdf', 'video'] as Family[]).filter((f) => kinds.some((k) => familyOf(k) === f));
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch { /* not allowed here */ } }, [choice]);
   useEffect(() => showKnobs(kinds), [kinds.join()]);
   return <section class="settings" aria-label={text.settings}>
@@ -27,6 +27,7 @@ export function Settings({ choice, change, kinds }: { choice: Choice; change(c: 
         {m === 'custom' && <div id="knobs" hidden={choice.mode !== m} />}
       </div>)}
     </fieldset>
+    {kinds.includes('gif') && choice.mode !== 'exact' && 'VideoEncoder' in window && <label class="check"><input type="checkbox" id="gif-video" checked={choice.gifToVideo} onChange={(e) => change({ ...choice, gifToVideo: e.currentTarget.checked })} /><span>{text.gifToVideo}<small>{text.gifToVideoHint}</small></span></label>}
     <label class="check"><input type="checkbox" id="private" checked={choice.removePrivate} onChange={(e) => change({ ...choice, removePrivate: e.currentTarget.checked })} /><span>{text.removePrivate}<small>{text.removePrivateHint}</small></span></label>
   </section>;
 }

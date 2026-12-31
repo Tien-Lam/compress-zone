@@ -2,13 +2,32 @@ import type { Facts } from '../core/inspect.ts';
 import { NotLoaded, startWorker } from '../engines/asset.ts';
 import type { Options, Result } from '../engines/types.ts';
 import { settings } from '../settings.ts';
+import { ROOM } from '../engines/storage.ts';
 import workerUrl from './worker.ts?worker&url';
 
-export interface Outcome { name: string; size: number; options: Options; ms: number; memory: number; result?: Omit<Result, 'output'> & { output?: Blob }; failed?: string; stopped?: boolean; /** It needs its password. */ locked?: boolean; notLoaded?: boolean; /** Which part, for a problem report. */ what?: string }
+export interface Outcome { name: string; size: number; options: Options; ms: number; memory: number; result?: Omit<Result, 'output'> & { output?: Blob }; failed?: string; stopped?: boolean; /** It needs its password. */ locked?: boolean; notLoaded?: boolean; /** Which part, for a problem report. */ what?: string; /** Where a large result is kept until it is thrown away. */ folder?: string[] }
 
 const notLoaded = new NotLoaded().message;
 /** What browsers say when a part of the page could not be fetched: offline, or the page was published again while open. */
 const loading = /dynamically imported module|importing a module script|failed to fetch|load failed|networkerror/i;
+
+/** Large results stay in the browser's private storage. Each open page has a folder there, and a lock that says it is still open. */
+const room = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`, lockName = (r: string) => `${ROOM}-${r}`; let jobs = 0, ours: Promise<void> | undefined;
+type Folder = FileSystemDirectoryHandle & { keys(): AsyncIterable<string> };
+/** Takes our lock, then removes what pages that are gone have left behind. */
+const settleIn = () => (ours ??= (async () => {
+  if (!navigator.locks || !navigator.storage?.getDirectory) return;
+  await new Promise<void>((ok) => { navigator.locks.request(lockName(room), () => { ok(); return new Promise<void>(() => {}); }).catch(() => ok()); });
+  try { const all = (await (await navigator.storage.getDirectory()).getDirectoryHandle(ROOM)) as Folder, open = new Set((await navigator.locks.query()).held?.map((l) => l.name)); for await (const r of all.keys()) if (!open.has(lockName(r))) await all.removeEntry(r, { recursive: true }).catch(() => {}); } catch { /* nothing there, or not allowed */ }
+})());
+/** Called when the app starts, so that a crash does not leave gigabytes behind. */
+export const tidy = () => void settleIn();
+/** Removes a job's files. A worker that was just ended may hold them a little longer. */
+async function clear(folder: string[], tries = 5): Promise<void> {
+  try { const all = await (await (await navigator.storage.getDirectory()).getDirectoryHandle(ROOM)).getDirectoryHandle(folder[0]); await all.removeEntry(folder[1], { recursive: true }); } catch (e) { if ((e as Error).name !== 'NotFoundError' && tries > 0) { await new Promise((ok) => setTimeout(ok, 1000)); return clear(folder, tries - 1); } }
+}
+/** For a result nobody needs any more. It waits, because the browser may still be saving it. */
+export function discard(o: Outcome | undefined) { if (o?.folder) setTimeout(() => void clear(o.folder!), settings.video.discardMs); }
 
 const pause = () => new Promise((ok) => setTimeout(ok, 300));
 /** Runs a job in a worker of its own. Loading a part can fail once for no lasting reason (Safari does it without a connection, although the part is stored), so that is tried again. */
@@ -17,22 +36,24 @@ export async function runJob(file: File, options: Options, onProgress: (t: strin
   await pause(); if (stop?.aborted) return { ...first, failed: 'Stopped', stopped: true, notLoaded: undefined };
   const again = await runOnce(file, options, onProgress, limitMs, stop); return { ...again, what: again.what ?? `second try, after ${first.what}` };
 }
-function runOnce(file: File, options: Options, onProgress: (t: string) => void, limitMs?: number, stop?: AbortSignal): Promise<Outcome> {
+async function runOnce(file: File, options: Options, onProgress: (t: string) => void, limitMs?: number, stop?: AbortSignal): Promise<Outcome> {
+  await settleIn(); if (stop?.aborted) return { name: file.name, size: file.size, options, ms: 0, memory: 0, failed: 'Stopped', stopped: true };
   return new Promise((resolve) => {
-    const w = startWorker(workerUrl), base = { name: file.name, size: file.size, options }, began = performance.now(); let started = false;
-    const tooLong = () => end({ failed: 'This took too long, so it was ended' }), whole = /^video\//.test(file.type) ? undefined : setTimeout(tooLong, settings.hardStop.jobMs); let silence = setTimeout(tooLong, settings.hardStop.silenceMs);
-    const end = (o: Partial<Outcome>) => { if (o.result && /^video\//.test(file.type)) setTimeout(() => w.terminate(), 300); else w.terminate(); clearTimeout(whole); clearTimeout(silence); stop?.removeEventListener('abort', cancel); resolve({ ...base, ms: Math.round(performance.now() - began), memory: 0, ...o }); };
+    const folder = [room, String(++jobs)], w = startWorker(workerUrl), base = { name: file.name, size: file.size, options }, began = performance.now(); let started = false;
+    const tooLong = () => end({ failed: 'This took too long, so it was ended' }), whole = setTimeout(tooLong, settings.hardStop.jobMs); let long = false, silence = setTimeout(tooLong, settings.hardStop.silenceMs);
+    const end = (o: Partial<Outcome>) => { const keep = !!o.result?.output && (long || options.toVideo); if (keep) setTimeout(() => w.terminate(), 300); else { w.terminate(); if (long || options.toVideo) void clear(folder); } clearTimeout(whole); clearTimeout(silence); stop?.removeEventListener('abort', cancel); resolve({ ...base, ms: Math.round(performance.now() - began), memory: 0, ...o, ...(keep ? { folder } : {}) }); };
     const cancel = () => end({ failed: 'Stopped', stopped: true });
     stop?.addEventListener('abort', cancel);
     w.onmessage = ({ data }) => {
       clearTimeout(silence); silence = setTimeout(tooLong, settings.hardStop.silenceMs);
       if (data.started) started = true;
+      else if (data.long) { long = true; clearTimeout(whole); }
       else if (data.progress) onProgress(data.progress);
       else end({ ms: Math.round(data.ms), memory: data.memory, result: data.done, ...(data.failed && (data.failed === notLoaded || loading.test(data.failed)) ? { failed: notLoaded, notLoaded: true, what: data.what ?? data.failed } : { failed: data.failed, locked: data.locked }) });
     };
     // A worker that never started was not loaded. One that started and then died without a word most likely ran out of memory.
     w.onerror = (e) => end(started ? { failed: e.message || 'The engine stopped, probably because it ran out of memory' } : { failed: notLoaded, notLoaded: true });
-    w.postMessage({ file, options, limitMs });
+    w.postMessage({ file, options, limitMs, folder });
   });
 }
 

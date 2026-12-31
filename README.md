@@ -5,10 +5,11 @@ Compress Zone (compress.zone): a web app that compresses files on your own devic
 - [Phase 1 results](docs/phase-1-results.md): what was measured, and which gates passed
 - [Phase 2 results](docs/phase-2-results.md): the same for the app
 - [Phase 3 results](docs/phase-3-results.md): the same for PDFs
+- [Phase 4 results](docs/phase-4-results.md): the same for video
 
-The app is at https://tien-lam.github.io/compress-zone/. It handles JPEG, PNG, WebP, GIF and PDF, works offline, and never sends your files anywhere. It is an early version, and search engines are asked not to list it.
+The app is at https://tien-lam.github.io/compress-zone/. It handles JPEG, PNG, WebP, GIF, PDF, MP4, MOV and WebM, works offline, and never sends your files anywhere. It is an early version, and search engines are asked not to list it.
 
-The phase 1 test page, which also handles video, is at https://tien-lam.github.io/compress-zone/test/. Both are published by `.github/workflows/pages.yml`.
+The test page, which shows every measurement, is at https://tien-lam.github.io/compress-zone/test/. Both are published by `.github/workflows/pages.yml`.
 
 ## Run it
 
@@ -42,7 +43,7 @@ scripts/make-testfiles.sh && node scripts/make-pdfs.ts
 npm run measure -- photos recommended testfiles/large/photos/*
 ```
 
-Results go to `results/phase-1/`, or elsewhere with `--phase phase-2`. Add `--keep folder` to keep the output files, then `scripts/check-results.py`, or `scripts/check-pdfs.py` for PDFs, checks them with programs that share no code with the app. `npm run firefox` does the same job in Firefox.
+Results go to `results/phase-1/`, or elsewhere with `--phase phase-2`. Add `--keep folder` to keep the output files, then `scripts/check-results.py`, `scripts/check-pdfs.py` for PDFs or `scripts/check-videos.py` for videos, checks them with programs that share no code with the app. `npm run firefox` does the same job in Firefox.
 
 To try the page in any other browser, including Safari and phone emulators:
 
