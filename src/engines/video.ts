@@ -113,7 +113,7 @@ function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
 export async function compressVideo(job: Job, atMost = Infinity): Promise<Result> {
   const once = () => { const open: M.Input[] = []; return compress(job, atMost, open).finally(() => { for (const i of open) i.dispose(); }); };
   // A device's video support can stop halfway, when it runs out of room or crashes. It is often back a moment later.
-  const stopped = (e: unknown) => e instanceof DOMException && ['EncodingError', 'OperationError', 'InvalidStateError'].includes(e.name);
+  const stopped = (e: unknown) => e instanceof DOMException && ['EncodingError', 'OperationError', 'InvalidStateError', 'DataError'].includes(e.name);
   try { return await once().catch(async (e) => { if (!stopped(e)) throw e; await new Promise((r) => setTimeout(r, settings.video.askAgainMs)); return once(); }); } catch (e) {
     if (stopped(e) || (e instanceof DOMException && e.name === 'TimeoutError')) throw new Error(`This device's video support stopped working. Close other apps and try again (${(e as Error).message})`);
     // Some devices accept a clip and give up later. Say so in plain words.
@@ -215,7 +215,7 @@ async function compress(job: Job, atMost: number, open: M.Input[]): Promise<Resu
     for (const [k, s] of sections.entries()) {
       let failed: unknown;
       const dec = new VideoDecoder({ error: (e) => { failed = e; }, output: (f) => { const i = s.picks.indexOf(f.timestamp); if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close(); } });
-      const enc = new Encode(chosen!, setting, shape, (c, m) => { size += c.byteLength; if (failed) return; if (m?.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); });
+      const enc = new Encode(chosen!, setting, shape, (c, m) => { size += c.byteLength; if (failed) return; try { if (m?.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); } catch (e) { failed = e; } });
       for await (const sample of steady(sink.samples(s.from, s.to))) { if (!wanted(sample.microsecondTimestamp)) { sample.close(); continue; } const f = prepare(sample, shape); sample.close(); await enc.add(f); f.close(); }
       await enc.end(); if (failed) throw failed; await within(dec.flush()); dec.close(); seconds += s.to - s.from;
     }
