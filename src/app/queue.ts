@@ -2,8 +2,9 @@ import type { Facts } from '../core/inspect.ts';
 import type { Options } from '../engines/types.ts';
 import { discard, inspectFile, pack, runJob, type Outcome } from '../jobs/run.ts';
 import { cores, phone } from './device.ts';
-import { lookForUpdate } from './offline.ts';
+import { lookForUpdate, replaced } from './offline.ts';
 import { mayStart, refusal, resultName, zippable } from './plan.ts';
+import { text } from './text.ts';
 import { settings } from '../settings.ts';
 
 export type Status = 'looking' | 'refused' | 'ready' | 'waiting' | 'working' | 'done' | 'failed' | 'stopped' | 'locked';
@@ -24,7 +25,7 @@ async function look() {
   for (let i; (i = items.find((x) => x.status === 'looking' && !x.began));) {
     const { id, file } = i; set(id, { began: performance.now() });
     const { picture, ...facts } = await inspectFile(file, 128); if (!get(id)) { picture?.close(); continue; }
-    if (facts.notLoaded) { set(id, { began: undefined, status: 'failed', why: facts.error }); lookForUpdate(); continue; }
+    if (facts.notLoaded) { set(id, { began: undefined, status: 'failed', why: (await replaced()) ? text.replaced : facts.error }); lookForUpdate(); continue; }
     const why = refusal(facts, phone, 'VideoEncoder' in window); set(id, { facts, picture, began: undefined, status: why ? 'refused' : 'ready', why, zip: why && zippable(facts, phone) ? 'trying' : undefined }); void packNext();
   }
   lookingAt--;
@@ -68,7 +69,7 @@ async function work(i: Item) {
   const stop = new AbortController(); set(i.id, { status: 'working', stop, began: performance.now(), progress: undefined }); mark();
   const o = await runJob(i.file, i.options!, (progress) => set(i.id, { progress }), undefined, stop.signal);
   if (!get(i.id)) discard(o);
-  if (o.notLoaded) lookForUpdate();
+  if (o.notLoaded) { if (await replaced()) o.failed = text.replaced; lookForUpdate(); }
   set(i.id, { status: o.stopped ? 'stopped' : o.locked ? 'locked' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump(); void packNext();
 }
 

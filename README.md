@@ -62,6 +62,7 @@ It prints an address to open. `.github/workflows/devices.yml` runs it on Android
 | `src/app` | The app: queue, results, compare, saving, offline. All its words are in `text.ts` |
 | `src/pages` | The words of the home page and of the page for each type. Numbers are read from `results/` |
 | `site.json` | The address the site is built for, and whether search engines may list it |
+| `scripts/keep-published.ts` | Keeps the parts of earlier versions on the site for a week, for pages that are still open |
 | `src/jobs` | Runs each file in a worker of its own |
 | `src/core` | Readers and writers for each format, with no browser needed |
 | `src/engines` | One module per file type, plus scoring and memory counting |
