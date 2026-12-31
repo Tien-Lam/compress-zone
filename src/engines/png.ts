@@ -6,7 +6,7 @@ import { chooseCrops, crop, shrink, type Pixels, type Rect } from '../core/crops
 import { compile, hold, release, watch } from './meter.ts';
 import { fingerprint, quantize, Reference } from './pixels.ts';
 import { settle } from './settle.ts';
-import type { Job, Result } from './types.ts';
+import { Unsupported, type Job, type Result } from './types.ts';
 
 let ready: Promise<unknown> | undefined;
 export async function oxipng(b: Uint8Array, level: number): Promise<Uint8Array<ArrayBuffer>> {
@@ -54,6 +54,7 @@ function nudge(p: Pixels, step: number, alpha: boolean): { rows: Uint8Array; res
 
 export async function compressPng(job: Job): Promise<Result> {
   const { bytes, options, progress } = job, info = parsePng(bytes), detail: Record<string, unknown> = { bits: info.bits, colour: info.colour, animated: info.animated };
+  if (info.width * info.height > settings.image.maxPixels) throw new Unsupported('This picture has too many pixels for this version');
   const time: Record<string, number> = {}; detail.time = time;
   const timed = async <T>(name: string, f: () => Promise<T> | T) => { const t = performance.now(), v = await f(); time[name] = Math.round(performance.now() - t + (time[name] ?? 0)); return v; };
   const late = () => performance.now() > job.deadline;
@@ -67,8 +68,10 @@ export async function compressPng(job: Job): Promise<Result> {
     const back = parsePng(out), again = print ? decodePng(back) : undefined;
     if (print ? again && fingerprint(again) === print : frames(back) === frames(info)) exact = out; else detail.exactFailed = 'Pixels changed';
   };
-  if (options.mode !== 'recommended' || !source) await lossless();
-  if (options.mode === 'exact' || !source) return settle(bytes.length, exact, undefined, info.animated ? 'Animated PNGs are only shrunk without change' : 'Already small', detail, options.mode === 'exact');
+  // Rewriting grey as colour would leave a grey colour profile that no longer fits, and browsers then ignore it.
+  const greyProfile = (info.colour === 0 || info.colour === 4) && info.chunks.some((c) => c.type === 'iCCP');
+  if (options.mode !== 'recommended' || !source || greyProfile) await lossless();
+  if (options.mode === 'exact' || !source || greyProfile) return settle(bytes.length, exact, undefined, info.animated ? 'Animated PNGs are only shrunk without change' : greyProfile ? 'Grey pictures with a colour profile are only shrunk without change' : 'Already small', detail, options.mode === 'exact');
   hold(source.length);
 
   const pixels: Pixels = { data: source, width: info.width, height: info.height };
@@ -117,7 +120,9 @@ async function limitPng(job: Job, info: PngInfo, source: Pixels, exact: Uint8Arr
   if (job.bytes.length <= limit) return { badge: 'Original kept', reason: 'Already under your limit', detail };
   if (exact && exact.length <= limit) return { output: exact, badge: 'No change', exactSize: exact.length, detail };
   const scales: number[] = []; for (let s = 1; s > smallest; s *= 0.8) scales.push(s); scales.push(smallest);
+  const late = () => performance.now() > job.deadline;
   for (const scale of scales) {
+    if (late() && scale !== scales.at(-1)) continue;
     const p = shrink(source, Math.round(source.width * scale), Math.round(source.height * scale)), areas = chooseCrops(p), ref = await Reference.of(p, [...areas.search, ...(areas.check === areas.search ? [] : areas.check)]);
     const target = { ...info, width: p.width, height: p.height };
     let first = Infinity;

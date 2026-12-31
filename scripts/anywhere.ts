@@ -94,6 +94,9 @@ const server = createServer((q, a) => {
     } catch { a.writeHead(404); a.end(); }
   });
 });
+// A browser that tries HTTPS first, or that cannot get through, shows up here.
+server.on('clientError', (e, s) => { console.log(`Unreadable request: ${e.message.slice(0, 80)}`); s.destroy(); });
+let calls = 0; server.on('connection', (s) => { if (calls++ < 3) console.log(`Connection from ${s.remoteAddress}`); });
 await new Promise<void>((ok) => server.listen(Number(v.port), ok));
 const open = () => { if (!v.open) return void console.log(`Open ${url}`); const p = spawn(v.open.replaceAll('URL', url), { shell: true, stdio: ['ignore', 'ignore', 'inherit'], detached: process.platform !== 'win32' }); started.push(p.pid!); };
 const started: number[] = []; let retries = 0; open();

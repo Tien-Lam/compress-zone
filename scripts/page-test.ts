@@ -19,7 +19,7 @@ await Promise.all([
   (async () => {
     const p = await open(); await p.setInputFiles('#media', clip); await p.click('#run'); await p.waitForFunction(() => /Testing quality/.test(document.getElementById('status')!.textContent!));
     const at = Date.now(); await p.click('#stop'); await done(p); ok('stop works at once', Date.now() - at < 1500 && (await status(p)) === 'Stopped'); ok('and can start again', await p.isEnabled('#run') && await p.isHidden('#stop'));
-    await p.click('#run'); await p.waitForFunction(() => /Testing quality/.test(document.getElementById('status')!.textContent!)); await p.reload(); ok('a page closed midway names the file', /while working on iphone-1080p.mov/.test(await p.textContent('#earlier')), await p.textContent('#earlier'));
+    await p.click('#run'); await p.waitForFunction(() => /Testing quality/.test(document.getElementById('status')!.textContent!)); await p.reload(); ok('a page closed midway names the file', /while working on File 1 .mov./.test(await p.textContent('#earlier')), await p.textContent('#earlier'));
   })(),
   (async () => {
     const p = await open(); await p.context().setOffline(true); await p.setInputFiles('#media', photo); await p.click('#run'); await done(p); const t = await p.textContent('.outcome'); ok('offline is not called a memory failure', /Could not load the compressor/.test(t), t);

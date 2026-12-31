@@ -1,3 +1,4 @@
+import { settings } from '../settings.ts';
 import { same } from './bytes.ts';
 
 /** qpdf's JSON form of a PDF: names as "/Name", references as "4 0 R", text as "u:..." and bytes as "b:...". */
@@ -41,9 +42,26 @@ export type Matrix = [number, number, number, number, number, number];
 const multiply = (m: Matrix, n: Matrix): Matrix => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
 export interface Placement { page: number; image: string; matrix: Matrix }
 
+/**
+ * Pictures that something other than the walked drawing commands refers to: a stamp, a pattern, a mask, a thumbnail.
+ * How large those show it is not known, so such a picture must stay as it is. `walked` holds the name lists the walk used.
+ */
+function usedElsewhere(doc: Doc, walked: Set<Dict>): Set<string> {
+  const out = new Set<string>(), image = (v: Value) => isRef(v) && doc.objects.get(v)?.stream?.dict['/Subtype'] === '/Image';
+  const queue: Value[] = [doc.trailer]; for (const o of doc.objects.values()) queue.push(o.stream ? o.stream.dict : o.value ?? null);
+  while (queue.length) {
+    const v = queue.pop()!;
+    if (Array.isArray(v)) for (const x of v) { if (image(x)) out.add(x as string); else if (typeof x === 'object') queue.push(x); }
+    else if (isDict(v)) { const known = walked.has(v) || v['/Type'] === '/OBJR'; for (const x of Object.values(v)) { if (image(x)) { if (!known) out.add(x as string); } else if (typeof x === 'object') queue.push(x); } }
+  }
+  return out;
+}
+
 /** Finds where every image is drawn by walking the drawing commands, into nested forms too. */
-export function placements(doc: Doc, all: Page[]): Placement[] {
-  const out: Placement[] = [];
+export function placements(doc: Doc, all: Page[], elsewhere = new Set<string>()): Placement[] {
+  const walked = new Set<Dict>();
+  // Forms can draw each other, so a tiny file can ask for billions of steps.
+  const out: Placement[] = []; let left = settings.pdf.maxDrawingBytes;
   all.forEach((page, index) => {
     const parts = list(doc, page.dict['/Contents']), refs = isRef(page.dict['/Contents']) && doc.objects.get(page.dict['/Contents'])?.stream ? [page.dict['/Contents']] : parts;
     const chunks: Uint8Array[] = []; for (const r of refs) if (isRef(r)) { const d = doc.data(r); if (d) chunks.push(d, new Uint8Array([10])); }
@@ -51,7 +69,8 @@ export function placements(doc: Doc, all: Page[]): Placement[] {
     draw(joined, page.resources, [1, 0, 0, 1, 0, 0], 0);
     function draw(code: Uint8Array, resources: Dict, start: Matrix, depth: number) {
       if (depth > 12) return;
-      const names = dict(doc, resources['/XObject']); let m = start; const stack: Matrix[] = [];
+      if ((left -= code.length + 50) < 0) throw new Error('This PDF is too complex for this version');
+      const names = dict(doc, resources['/XObject']); walked.add(names); let m = start; const stack: Matrix[] = [];
       operators(code, (op, args) => {
         if (op === 'q') stack.push(m);
         else if (op === 'Q') m = stack.pop() ?? m;
@@ -68,6 +87,7 @@ export function placements(doc: Doc, all: Page[]): Placement[] {
       });
     }
   });
+  for (const ref of usedElsewhere(doc, walked)) elsewhere.add(ref);
   return out;
 }
 
@@ -133,7 +153,7 @@ export function compareDocs(a: Doc, b: Doc, changed: Set<string>): { differences
     else if (isDict(x)) {
       if (!isDict(y)) { note(at, 'dictionary lost'); continue; }
       for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if (x[k] !== null || y[k] !== undefined) queue.push([x[k], y[k], at + k]);
-    } else if ((x ?? null) !== (y ?? null)) note(at, `${JSON.stringify(x)} became ${JSON.stringify(y)}`);
+    } else if ((x ?? null) !== (y ?? null)) note(at, 'the value changed');
   }
   return { differences, moved };
 }

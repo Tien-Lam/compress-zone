@@ -1,3 +1,4 @@
+import { settings } from '../settings.ts';
 import { ascii, concat } from './bytes.ts';
 
 export interface GifFrame {
@@ -24,6 +25,8 @@ const le = (b: Uint8Array, at: number) => b[at] | (b[at + 1] << 8);
 export function parseGif(b: Uint8Array): Gif {
   if (!/^GIF8[79]a$/.test(ascii(b, 0, 6))) throw new Error('Not a GIF');
   const gif: Gif = { width: le(b, 6), height: le(b, 8), background: b[11], aspect: b[12], extras: [], frames: [] };
+  let pixels = 0; const tooBig = () => { throw new Error('This GIF is too large for this version'); };
+  if (gif.width * gif.height > settings.gif.maxPixels) tooBig();
   let at = 13;
   const table = (flags: number) => { const n = 3 * (2 << (flags & 7)), t = b.slice(at, at + n); at += n; return t; };
   const blocks = () => { const from = at; while (b[at]) { at += b[at] + 1; if (at >= b.length) throw new Error('Damaged GIF'); } at++; return [from, at] as const; };
@@ -38,7 +41,7 @@ export function parseGif(b: Uint8Array): Gif {
       else if (label !== 0x01) gif.extras.push(b.slice(start, to));
     } else if (kind === 0x2c) {
       const f = { x: le(b, at), y: le(b, at + 2), width: le(b, at + 4), height: le(b, at + 6), interlaced: !!(b[at + 8] & 0x40), ...control } as GifFrame, flags = b[at + 8];
-      at += 9;
+      at += 9; if ((pixels += Math.max(f.width * f.height, gif.width * gif.height)) > settings.gif.maxTotalPixels) tooBig();
       if (flags & 0x80) f.palette = table(flags);
       const min = b[at++], [from, to] = blocks();
       const raw = unlzw(b, from, to, min, f.width * f.height);

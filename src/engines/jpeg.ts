@@ -71,6 +71,7 @@ export async function compressJpeg(job: Job): Promise<Result> {
   const time: Record<string, number> = detail.time = {} as Record<string, number>;
   const timed = async <T>(name: string, f: () => Promise<T>) => { const t = performance.now(), v = await f(); time[name] = Math.round(performance.now() - t + (time[name] ?? 0)); return v; };
   const late = () => performance.now() > job.deadline;
+  if (info.width * info.height > settings.image.maxPixels) throw new Unsupported('This picture has too many pixels for this version');
   if (info.bits !== 8) throw new Unsupported('This JPEG uses more than 8 bits per colour');
   let exact: Uint8Array<ArrayBuffer> | undefined;
   const lossless = async () => {
@@ -152,7 +153,7 @@ async function limitJpeg(job: Job, info: JpegInfo, source: Pixels, exact: Uint8A
     const base = high;
     const atFloor = await measure(base); sizes.push(w);
     // Aim for the size that should just fit, instead of stepping down through every size.
-    next = Math.max(smallest, Math.min(scale * 0.8, scale * Math.sqrt(Math.max(0.01, (limit - overhead) / Math.max(1, atFloor.size - overhead))) * 1.1));
+    next = performance.now() > job.deadline ? smallest : Math.max(smallest, Math.min(scale * 0.8, scale * Math.sqrt(Math.max(0.01, (limit - overhead) / Math.max(1, atFloor.size - overhead))) * 1.1));
     if (atFloor.size * 0.7 <= limit || final) { // detailed crops overstate the size of the whole
       let lo = base, hi = 95, q = base, fits: { bytes: Uint8Array<ArrayBuffer>; q: number } | undefined;
       for (let i = 0; i < 4 && lo <= hi; i++) {

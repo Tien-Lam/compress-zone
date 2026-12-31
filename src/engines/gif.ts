@@ -89,12 +89,14 @@ async function limitGif(job: Job, gif: Gif, exact: Uint8Array<ArrayBuffer> | und
   if (exact && exact.length <= limit) return { output: exact, badge: 'No change', exactSize: exact.length, detail };
   const smallest = Math.min(1, settings.sizeLimit.minGifWidth / gif.width), original = pictures(gif, frames), scales: number[] = [];
   for (let s = 1; s > smallest; s *= 0.8) scales.push(s); scales.push(smallest);
-  let least = Infinity;
+  let least = Infinity; const late = () => performance.now() > job.deadline;
   for (const scale of scales) {
+    const last = scale === scales.at(-1); if (late() && !last) continue;
     const w = Math.round(gif.width * scale), h = Math.round(gif.height * scale), refs = await references(original.map((p) => shrink(p, w, h)));
     for (const [colours, tolerances] of (scale === 1 ? [[0, [400, 1200, 3000]], [128, [1200, 3000]], [64, [3000]]] : [[256, [100, 1200, 3000]], [64, [3000]]]) as [number, number[]][]) {
       const g = colours ? await redraw(gif, w, h, colours) : gif; let over = 0;
       for (const tolerance of tolerances) {
+        if (late() && !last) break;
         job.progress(`Trying ${w} x ${h}`);
         const file = encodeGif(g, tolerance), score = await judge(refs, parseGif(file), frames); tried.push({ w, colours, tolerance, score, size: file.length });
         least = Math.min(least, score >= floor ? file.length : Infinity);

@@ -1,7 +1,8 @@
 import { zip } from 'fflate';
-import { inspect, type Facts } from '../core/inspect.ts';
+import type { Facts } from '../core/inspect.ts';
+import { startWorker } from '../engines/asset.ts';
 import type { Mode, Options } from '../engines/types.ts';
-import { runJob, type Outcome } from './run.ts';
+import { inspectFile, runJob, type Outcome } from './run.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 interface Row { file: File; via: string; facts: Facts; li: HTMLLIElement; outcomes: Outcome[] }
@@ -17,7 +18,7 @@ const save = (data: Blob, name: string) => { const a = element('a'); a.href = UR
 async function add(files: Iterable<File>, via: string) {
   const before = rows.length;
   for (const file of files) {
-    const facts = await inspect(file), li = element('li'), t = facts.tracks;
+    const facts = await inspectFile(file), li = element('li'), t = facts.tracks;
     li.append(element('h2', file.name), list([
       ['Size', `${size(facts.size)} (${facts.size.toLocaleString('en')} bytes)`], ['Type', facts.codec ? `${facts.kind.toUpperCase()}: ${facts.codec}` : facts.kind === 'unknown' ? 'Not recognised' : facts.kind.toUpperCase()],
       ['Browser says', facts.claimed || 'nothing'], ['Dimensions', facts.width && `${facts.width} x ${facts.height}`], ['Length', facts.duration && `${facts.duration.toFixed(2)} s`], ['Frames', facts.frames],
@@ -39,17 +40,19 @@ function options(): Options {
 function show(o: Outcome): HTMLElement {
   const box = element('div', '', 'outcome'), r = o.result;
   if (!r) { box.append(element('strong', 'Did not finish', 'warn'), list([['Reason', o.failed], ['Time', `${(o.ms / 1000).toFixed(1)} s`]])); return box; }
-  const after = r.output?.size ?? o.size, d = r.detail as { reducedFrom?: string; encoder?: string };
+  const after = r.output?.size ?? o.size, d = r.detail as { reducedFrom?: string; encoder?: string; structure?: string[]; leftOut?: string[] };
   const badge = r.badge + (d.reducedFrom && r.badge === 'High quality' ? ` at ${r.width} x ${r.height}` : '');
   box.append(element('strong', badge, r.badge === 'Original kept' || r.badge === 'Visible quality loss' ? 'warn' : ''), list([
     ['Size', r.output ? `${size(o.size)} to ${size(after)}, ${Math.round(100 - (100 * after) / o.size)}% smaller` : size(o.size)], ['Reason', r.reason],
     ['Score', r.score !== undefined ? `${r.score.toFixed(1)}${r.p10 !== undefined ? ` average, ${r.p10.toFixed(1)} for the weakest tenth` : ' on the weakest checked area'}` : undefined],
-    ['No change alone', r.exactSize && size(r.exactSize)], ['Reduced from', d.reducedFrom], ['Encoder', d.encoder], ['Time', `${(o.ms / 1000).toFixed(1)} s`], ['Memory', size(o.memory)],
+    ['No change alone', r.exactSize && size(r.exactSize)], ['Reduced from', d.reducedFrom], ['Not carried over', r.output && [...(d.leftOut ?? []), ...(r.p10 !== undefined ? d.structure ?? [] : [])].join('; ')], ['Encoder', d.encoder], ['Time', `${(o.ms / 1000).toFixed(1)} s`], ['Memory', size(o.memory)],
   ]));
   return box;
 }
 
-const record = () => rows.map((r) => ({ via: r.via, ...r.facts, outcomes: r.outcomes.map((o) => ({ ...o, result: o.result && { ...o.result, output: o.result.output?.size } })) }));
+/** Saved results carry no file names, because a name can say a lot about a person. */
+const label = (r: Row) => `File ${rows.indexOf(r) + 1} (${r.facts.kind})`;
+const record = () => rows.map((r) => ({ via: r.via, ...r.facts, name: label(r), outcomes: r.outcomes.map((o) => ({ ...o, name: undefined, result: o.result && { ...o.result, output: o.result.output?.size } })) }));
 /** Results outlive a reload, and so does the name of the file being worked on, because a phone may close a page that uses too much memory. */
 const KEY = 'phase-1-results';
 let earlier: { files: object[]; during?: string }[] = [];
@@ -75,7 +78,7 @@ $('run').onclick = async () => {
   for (const [i, row] of rows.entries()) {
     if (signal.aborted) break;
     const status = (t: string) => { $('status').textContent = `File ${i + 1} of ${rows.length}: ${t}`; };
-    status('Starting'); keep(row.file.name);
+    status('Starting'); keep(label(row));
     const outcome = await runJob(row.file, o, status, undefined, signal);
     if (outcome.failed && !outcome.stopped) failed++;
     row.outcomes.push(outcome); row.li.append(show(outcome)); keep();
@@ -120,4 +123,4 @@ $('stress').onclick = async () => {
 void device().then((d) => $('device').append(...list([['Browser', d.browser], ['Screen', d.screen], ['Processor cores', d.cores], ['Memory', d.memoryGB && `${d.memoryGB} GB or more`], ['Video encoders', d.videoEncoders.join(', ') || 'None']]).children));
 
 /** Used by scripts/measure.ts, which drives this same page. */
-(self as unknown as { testpage: object }).testpage = { runJob, inspect };
+(self as unknown as { testpage: object }).testpage = { runJob, inspect: inspectFile, startWorker };

@@ -38,8 +38,8 @@ function imageData(doc: Doc, ref: string): { kind: 'jpeg' | 'raw'; data: Uint8Ar
 }
 
 function findPictures(doc: Doc, skipped: Record<string, number>): Picture[] {
-  const all = pages(doc), where = new Map<string, Placement[]>(), masks = new Set<string>(), out: Picture[] = [], skip = (why: string) => { skipped[why] = (skipped[why] ?? 0) + 1; };
-  for (const p of placements(doc, all)) where.set(p.image, [...(where.get(p.image) ?? []), p]);
+  const all = pages(doc), where = new Map<string, Placement[]>(), masks = new Set<string>(), elsewhere = new Set<string>(), out: Picture[] = [], skip = (why: string) => { skipped[why] = (skipped[why] ?? 0) + 1; };
+  for (const p of placements(doc, all, elsewhere)) where.set(p.image, [...(where.get(p.image) ?? []), p]);
   for (const o of doc.objects.values()) for (const k of ['/SMask', '/Mask']) { const m = o.stream?.dict[k]; if (isRef(m)) masks.add(m); }
   for (const [ref, o] of doc.objects) {
     const d = o.stream?.dict; if (d?.['/Subtype'] !== '/Image') continue;
@@ -49,6 +49,7 @@ function findPictures(doc: Doc, skipped: Record<string, number>): Picture[] {
     if (d['/Decode']) { skip('has its own colour mapping'); continue; }
     if (width * height > settings.pdf.maxPicturePixels) { skip('too large to change safely'); continue; }
     if (!placed) { skip('not found drawn on a page'); continue; }
+    if (elsewhere.has(ref)) { skip('also used outside the page itself, as in a stamp or a pattern'); continue; }
     if (get(doc, d['/BitsPerComponent']) !== 8 || !n) { skip('not 8-bit colour or grey'); continue; }
     let found: ReturnType<typeof imageData>; try { found = imageData(doc, ref); } catch { found = undefined; }
     if (!found) { skip('a format this version leaves alone'); continue; }

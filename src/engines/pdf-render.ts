@@ -1,5 +1,5 @@
-import { asset } from './asset.ts';
-import * as pdfjs from 'pdfjs-dist';
+import { asset, startWorker } from './asset.ts';
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { settings } from '../settings.ts';
 import type { Matrix } from '../core/pdf.ts';
 import { hold, release } from './meter.ts';
@@ -14,8 +14,9 @@ class CanvasFactory {
 class FilterFactory { addFilter() { return 'none'; } addHCMFilter() { return 'none'; } addAlphaFilter() { return 'none'; } addLuminosityFilter() { return 'none'; } addKnockoutFilter() { return 'none'; } addHighlightHCMFilter() { return 'none'; } destroy() {} }
 
 export async function openForDrawing(bytes: Uint8Array, password = '') {
+  // The "legacy" build also runs in browsers from before 2025, such as the Chrome that Android 15 came with.
   // pdf.js can only start its own worker from a page, so it is handed one. Its messages then stay apart from ours.
-  const port = new Worker(asset('pdfjs/pdf.worker.min.mjs'), { type: 'module' }), worker = new pdfjs.PDFWorker({ port } as never);
+  const port = startWorker(asset('pdfjs/pdf.worker.min.mjs')), worker = new pdfjs.PDFWorker({ port } as never);
   // pdf.js takes ownership of what it is given, so it gets a copy.
   const task = pdfjs.getDocument({ data: bytes.slice(), worker, password, CanvasFactory, FilterFactory, disableFontFace: true, useSystemFonts: false, useWorkerFetch: true, isEvalSupported: false,
     cMapUrl: asset('pdfjs/cmaps/'), cMapPacked: true, standardFontDataUrl: asset('pdfjs/standard_fonts/'), wasmUrl: asset('pdfjs/wasm/'), iccUrl: asset('pdfjs/iccs/'), verbosity: 0 } as never);

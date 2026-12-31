@@ -1,14 +1,16 @@
 /**
  * Proves in a real browser that picked files stay on the device: node scripts/leak-test.ts [url]
+ * The built page is served without any headers, as GitHub Pages does, so only the policy inside the page protects it.
  * Runs a photo and a PDF through the built page and records every request, then acts like hostile code inside the page and tries to send data out.
  */
-import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 
 const root = join(import.meta.dirname, '..'), pw = createRequire(import.meta.url)('playwright'), given = process.argv[2], base = given ?? 'http://localhost:4199/';
-const server = given ? undefined : spawn(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', '4199', '--strictPort', '--bypass-lock'], { cwd: root, stdio: 'ignore' });
+const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm' };
+const server = given ? undefined : createServer((q, r) => { try { const p = new URL(q.url!, base).pathname, f = p === '/' ? '/index.html' : p, d = readFileSync(join(root, 'dist', f)); r.setHeader('Content-Type', types[extname(f)] ?? 'application/octet-stream'); r.end(d); } catch { r.statusCode = 404; r.end(); } }).listen(4199);
 for (let i = 0; !(await fetch(base).then((r) => r.ok, () => false)); i++) { if (i > 100) throw new Error('No server: run npm run build first'); await new Promise((r) => setTimeout(r, 100)); }
 const arrived: string[] = [], outside = createServer((q, r) => { arrived.push(q.url!); r.setHeader('Access-Control-Allow-Origin', '*'); r.end('x'); }).listen(4198);
 const browser = await pw.chromium.launch(), problems: string[] = [];
@@ -37,10 +39,24 @@ try {
   await page.evaluate(attack); problems.length = before; const escaped = [...arrived]; arrived.length = 0;
   // The same attack from a page without the policy must get through, or the test above proves nothing.
   const open = createServer((_, r) => { r.setHeader('Content-Type', 'text/html'); r.end('<body>'); }).listen(4197), plain = await browser.newPage();
-  await plain.goto('http://localhost:4197/'); await plain.evaluate(attack); open.close(); console.log(`Without the policy, ${new Set(arrived).size} of them get out`);
+  await plain.goto('http://localhost:4197/'); await plain.evaluate(attack); console.log(`Without the policy, ${new Set(arrived).size} of them get out`);
   if (new Set(arrived).size < 10) problems.push('The control did not work');
+  // And from inside the workers, which are the parts that read the files.
+  const inWorker = async () => {
+    const to = 'http://localhost:4198/w-', quiet = (f: () => unknown) => { try { const r = f(); if (r instanceof Promise) r.catch(() => {}); } catch { /* blocked */ } };
+    quiet(() => fetch(to + 'fetch', { method: 'POST', body: 'secret', mode: 'no-cors' })); quiet(() => { const x = new XMLHttpRequest(); x.open('GET', to + 'xhr'); x.send(); }); quiet(() => new WebSocket('ws://localhost:4198/w-socket')); quiet(() => new EventSource(to + 'events'));
+    quiet(() => import(/* @vite-ignore */ to + 'import')); quiet(() => new Worker(to + 'worker')); quiet(() => new Worker(URL.createObjectURL(new Blob([`fetch('${to}nested', { mode: 'no-cors' })`]))));
+    await new Promise((r) => setTimeout(r, 1500));
+  };
+  arrived.length = 0;
+  const reached = new Set<string>(), quietBefore = problems.length; let left = 3; page.on('worker', (w: { evaluate(f: () => Promise<void>): Promise<void>; url(): string }) => { if (left-- > 0) w.evaluate(inWorker).then(() => reached.add(w.url()), () => {}); });
+  await page.evaluate(() => { const t = (self as unknown as { testpage: { startWorker(u: string): Worker } }).testpage; t.startWorker('/pdfjs/pdf.worker.min.mjs'); }); await new Promise((r) => setTimeout(r, 3000));
+  problems.length = quietBefore; const fromWorkers = [...arrived]; console.log(`${reached.size} workers attacked from inside: ${fromWorkers.length ? `GOT OUT ${fromWorkers.join(' ')}` : 'all 7 ways stopped'}`);
+  if (!reached.size) problems.push('No worker could be attacked'); if (fromWorkers.length) problems.push('Data got out of a worker');
+  arrived.length = 0; const [bare] = await Promise.all([plain.waitForEvent('worker'), plain.evaluate(() => { new Worker(URL.createObjectURL(new Blob(['onmessage = () => {}']))); })]); await bare.evaluate(inWorker); console.log(`Without the policy, ${new Set(arrived).size} of 7 get out of a worker`); if (new Set(arrived).size < 5) problems.push('The worker control did not work');
   console.log(escaped.length ? `GOT OUT: ${escaped.join(' ')}` : 'All 15 attempts to send data out were stopped');
   if (escaped.length) problems.push('Data got out');
-} finally { await browser.close(); outside.close(); outside.closeAllConnections(); server?.kill(); }
+  open.close(); open.closeAllConnections();
+} finally { await browser.close(); outside.close(); outside.closeAllConnections(); server?.close(); server?.closeAllConnections(); }
 for (const p of problems) console.log(p);
 process.exit(problems.length ? 1 : 0);

@@ -1,12 +1,13 @@
 import { settings } from '../settings.ts';
-import { detect } from '../core/inspect.ts';
+import { detect, inspect } from '../core/inspect.ts';
 import { peakMemory, resetPeak } from '../engines/meter.ts';
 import type { Job, Options, Result } from '../engines/types.ts';
 
 /** One worker runs one file and is then ended, because WebAssembly memory never shrinks. */
-self.onmessage = async (e: MessageEvent<{ file: File; options: Options; limitMs?: number }>) => {
-  const { file, options, limitMs } = e.data, began = performance.now();
+self.onmessage = async (e: MessageEvent<{ file: File; options: Options; limitMs?: number; look?: boolean }>) => {
+  const { file, options, limitMs, look } = e.data, began = performance.now();
   self.postMessage({ started: true });
+  if (look) return void inspect(file).then((facts) => self.postMessage({ facts }));
   try {
     const kind = detect(new Uint8Array(await file.slice(0, 1024).arrayBuffer()));
     resetPeak();
@@ -20,7 +21,7 @@ self.onmessage = async (e: MessageEvent<{ file: File; options: Options; limitMs?
     if (!run) throw new Error('Not supported yet');
     const media = kind === 'mp4' || kind === 'mov' || kind === 'webm';
     const bytes = new Uint8Array(media ? new ArrayBuffer(0) : await file.arrayBuffer());
-    const result = await run({ file, bytes, options, deadline: began + (limitMs ?? (kind === 'pdf' ? settings.pdf.limitMs : settings.image.hardLimitMs)), progress: (text) => self.postMessage({ progress: text }) });
+    const result = await run({ file, bytes, options, deadline: began + (limitMs ?? (kind === 'pdf' ? settings.pdf.limitMs : options.mode === 'limit' ? settings.sizeLimit.limitMs : settings.image.hardLimitMs)), progress: (text) => self.postMessage({ progress: text }) });
     const output = result.output && new Blob([result.output], { type: file.type });
     self.postMessage({ done: { ...result, output }, ms: performance.now() - began, memory: peakMemory() });
   } catch (err) {

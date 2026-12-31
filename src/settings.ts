@@ -9,8 +9,10 @@ export const settings = {
   badge: { looksSame: 85, high: 70 },
   /** Recommended must save this much more of the original than "No change" does, or "No change" wins. */
   minExtraSaving: 0.05,
+  /** The page ends a job that is still running after `job`, or a video that reports nothing for `silence`. */
+  hardStop: { jobMs: 240_000, silenceMs: 180_000, inspectMs: 20_000 },
   crops: { size: 512, count: 4, align: 16, wholeBelowPixels: 1_000_000 },
-  image: { maxSteps: 6, retryQualityStep: 4, minQuality: 30, maxQuality: 97, hardLimitMs: 30_000, memoryBudget: 300 * MB,
+  image: { maxSteps: 6, retryQualityStep: 4, minQuality: 30, maxQuality: 97, hardLimitMs: 30_000, maxPixels: 100e6, memoryBudget: 300 * MB,
     /** When Recommended saves more than this, the lossless route is not even tried. */
     skipExactAbove: 0.3 },
   /** When Recommended saves more than this, the lossless route is not even tried. */
@@ -18,14 +20,16 @@ export const settings = {
   /** The one filter used whenever pixels are reduced. */
   shrinkFilter: 'lanczos3' as const,
   pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB, minImageSaving: 0.05, maxRenderSide: 4096, limitMs: 120_000,
-    maxFileBytes: 100 * MB, maxPixels: 100e6, maxPicturePixels: 25e6,
+    maxDrawingBytes: 50 * MB, maxFileBytes: 100 * MB, maxPixels: 100e6, maxPicturePixels: 25e6,
     /** Steps for "Under a size limit", from gentlest to strongest. */
     limitLevels: [[300, 85], [200, 80], [200, 65], [150, 65], [150, 45], [120, 45], [100, 40], [100, 25]] as [dpi: number, quality: number][] },
   video: { sections: 3, sectionSeconds: 2, framesPerSection: 10, maxSteps: 4, startFactor: 0.6, limitGain: 1, stopAboveOriginal: 0.9, minSaving: 0.1, oddFrame: 60 },
   /** Colour tolerance is a weighted squared distance; see core/gif.ts. */
-  gif: { first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
+  gif: { maxPixels: 25e6, maxTotalPixels: 200e6, first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
   sizeLimit: {
     floorScore: 50,
+    /** After this long, a picture or GIF goes straight to its smallest allowed size. */
+    limitMs: 60_000,
     minLongSide: 800,
     minPdfDpi: 100,
     minGifWidth: 240,

@@ -26,7 +26,7 @@ export function chooseCrops(p: Pixels, wholeBelowPixels = settings.crops.wholeBe
   found.sort((a, b) => b.detail - a.detail);
   // Fine texture hides damage and smooth areas show it, so search both: two busy areas, one middling, one smooth.
   // Nearly flat areas (sky, blank paper) say little and are left to the final check.
-  const lively = found.filter((f) => f.detail > found[0].detail * 0.03), n = lively.length;
+  const lively = found.filter((f, i) => i === 0 || f.detail > found[0].detail * 0.03), n = lively.length;
   const picks = [...new Set(n <= count ? lively : [lively[0], lively[n >> 3], lively[n >> 1], lively[n - 1]])];
   const search = picks, rest = found.filter((f) => !picks.includes(f)), step = Math.max(1, Math.floor(rest.length / count));
   const check = rest.length ? Array.from({ length: Math.min(count, rest.length) }, (_, i) => rest[i * step]) : search;

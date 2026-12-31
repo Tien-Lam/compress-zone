@@ -1,6 +1,7 @@
 import factory from '@neslinesli93/qpdf-wasm';
 import wasmUrl from '@neslinesli93/qpdf-wasm/dist/qpdf.wasm?url';
 import { readDoc, type Doc } from '../core/pdf.ts';
+import { own } from './asset.ts';
 import { hold, release } from './meter.ts';
 
 interface Qpdf { HEAPU8: Uint8Array; callMain(a: string[]): number; FS: { writeFile(p: string, d: Uint8Array | string): void; readFile(p: string): Uint8Array<ArrayBuffer>; mkdir(p: string): void; readdir(p: string): string[]; stat(p: string): { size: number } } }
@@ -12,7 +13,7 @@ export async function qpdf(args: string[], files: Record<string, Uint8Array | st
   // This build prints only to the console it finds when it starts, so it is given ours for that moment.
   const { log, error, warn } = console; let engine: Qpdf;
   console.log = console.error = console.warn = note;
-  try { const starting = (factory as unknown as (o: object) => Promise<Qpdf>)({ noInitialRun: true, locateFile: () => wasmUrl }); Object.assign(console, { log, error, warn }); engine = await starting; } finally { Object.assign(console, { log, error, warn }); }
+  try { const starting = (factory as unknown as (o: object) => Promise<Qpdf>)({ noInitialRun: true, locateFile: () => own(wasmUrl) }); Object.assign(console, { log, error, warn }); engine = await starting; } finally { Object.assign(console, { log, error, warn }); }
   let heap = 0; const stop = () => release(heap);
   engine.FS.mkdir('/w');
   for (const [k, v] of Object.entries(files)) engine.FS.writeFile(`/w/${k}`, v);

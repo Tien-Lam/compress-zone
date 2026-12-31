@@ -1,15 +1,12 @@
-import { asset } from './asset.ts';
 import * as M from 'mediabunny';
 import { settings } from '../settings.ts';
 import { fromBlob } from '../core/bytes.ts';
 import { chooseCrops, type Pixels, type Rect } from '../core/crops.ts';
 import { readMovie, type Movie } from '../core/isobmff.ts';
+import { readWebm } from '../core/webm.ts';
 import { hold, release } from './meter.ts';
 import { Reference } from './pixels.ts';
 import { Unsupported, type Job, type Result } from './types.ts';
-
-// The security policy blocks the worker Mediabunny would make for itself, so point it at our copy.
-(globalThis as Record<symbol, unknown>)[Symbol.for('mediabunny:workerUrl')] = asset('engines/mediabunny.worker.js');
 
 /** How hard to compress: a target bitrate, or a fixed quality step where the encoder offers one. */
 type Setting = { bitrate: number } | { quantizer: number };
@@ -62,7 +59,7 @@ function grab(f: VideoFrame | OffscreenCanvas, r: Rect, s: Shape): Pixels {
 function prepare(sample: M.VideoSample, s: Shape): VideoFrame {
   sample.setRotation(0); sample.setFlip(false);
   const f = sample.toVideoFrame();
-  if (f.displayWidth === s.width && f.displayHeight === s.height) return f;
+  if (f.displayWidth === s.width && f.displayHeight === s.height && f.visibleRect?.width === s.width && f.visibleRect.height === s.height) return f;
   const c = new OffscreenCanvas(s.width, s.height), x = c.getContext('2d')!; x.imageSmoothingQuality = 'high'; x.drawImage(f, 0, 0, s.width, s.height); f.close();
   return new VideoFrame(c, { timestamp: sample.microsecondTimestamp, duration: sample.microsecondDuration });
 }
@@ -78,12 +75,20 @@ export async function compressVideo(job: Job): Promise<Result> {
   if (!(await video.canDecode())) throw new Unsupported('This browser cannot read this video');
   if ((await input.getVideoTracks()).length > 1) throw new Unsupported('Files with more than one video track are not supported yet');
 
+  if (await video.canBeTransparent()) throw new Unsupported('Transparent video is not supported yet');
+  // Sound and subtitles are never dropped quietly: if one can't be carried over, the file stays as it is.
+  const kinds = webm ? (await readWebm(fromBlob(file))).tracks.map((t) => t.kind) : (movie?.tracks ?? []).map((t) => t.kind), sounds = (await input.getFormat()) instanceof M.QuickTimeInputFormat ? new M.MovOutputFormat() : webm ? new M.WebMOutputFormat() : new M.Mp4OutputFormat();
+  if (kinds.some((k) => /subtitle|text|caption/.test(k))) return { badge: 'Original kept', reason: 'This version would lose the subtitles in this video', detail };
+  for (const t of await input.getAudioTracks()) { const c = await t.getCodec(); if (!c || !sounds.getSupportedAudioCodecs().includes(c)) return { badge: 'Original kept', reason: 'This version would lose the sound of this video', detail }; }
+
   const packets: { t: number; size: number; key: boolean }[] = [];
   for await (const p of new M.EncodedPacketSink(video).packets(undefined, undefined, { metadataOnly: true })) packets.push({ t: p.timestamp, size: p.byteLength, key: p.type === 'key' });
   packets.sort((a, b) => a.t - b.t);
   const first = packets[0].t, bytes = packets.reduce((n, p) => n + p.size, 0), length = (await video.computeDuration()) - first, sourceRate = (bytes * 8) / length, other = file.size - bytes;
   const codec = await video.getCodec();
-  let shape: Shape = { width: await video.getCodedWidth(), height: await video.getCodedHeight(), fps: packets.length / length, codec: webm ? 'vp9' : codec === 'hevc' ? 'hevc' : 'avc' };
+  // Some clips store narrow pixels and stretch them when shown. The new file gets ordinary square ones at the size that is shown.
+  const even = (n: number) => 2 * Math.round(n / 2), shown = [await video.getSquarePixelWidth(), await video.getSquarePixelHeight()];
+  let shape: Shape = { width: even(shown[0]), height: even(shown[1]), fps: packets.length / length, codec: webm ? 'vp9' : codec === 'hevc' ? 'hevc' : 'avc' };
   const full = { ...shape };
   Object.assign(detail, { sourceCodec: codec, sourceRate: Math.round(sourceRate), seconds: length, frames: packets.length });
 
@@ -202,6 +207,9 @@ export async function compressVideo(job: Job): Promise<Result> {
       const t = sample.microsecondTimestamp, i = near(s.picks, t); sample.setRotation(0); const f = sample.toVideoFrame(); sample.close();
       if (i >= 0) got.push({ section: k, i, p: grab(f, s.areas[i], shape) }); f.close();
     }
+    const expected = sections.reduce((n, s) => n + s.picks.length, 0), count = (await v.computePacketStats()).packetCount;
+    if (got.length < expected || Math.abs(count - packets.length) > 1) return { badge: 'Original kept', reason: "This device's encoder left out frames", detail: { ...detail, framesNow: count, checkedFrames: got.length, expected } };
+    const ratio = (await v.getDisplayWidth()) / (await v.getDisplayHeight()) / ((await video.getDisplayWidth()) / (await video.getDisplayHeight())); if (Math.abs(ratio - 1) > 0.02) return { badge: 'Original kept', reason: 'The new file had a different shape', detail };
     verdict = await judge(got); detail.checkedFrames = verdict.count; detail.finished = [...((detail.finished as unknown[]) ?? []), { ...setting, ...verdict, size: output.size }];
     const st = webm ? undefined : await readMovie(fromBlob(output)); detail.structure = movie && st && compare(movie, st);
     if (limit || passes(verdict)) break;
