@@ -2,7 +2,7 @@
 
 31 December 2026. This answers the gates in [the plan](plan.md), section 8. Every measurement is in `results/phase-1/`, by file and device.
 
-**In short:** photos, screenshots, PDF and GIF pass their savings targets on a computer, by a wide margin. Video does not pass here, and could not: this computer has no hardware video encoder, and the plan counts Linux as information only. Nothing has been tried on a phone or in Safari yet, so no gate that names a phone is fully passed.
+**In short:** photos, screenshots, PDF and GIF pass their savings targets on a computer, by a wide margin. Video passes on a Windows laptop with a hardware encoder, though only 6 of 11 camera clips got smaller there. Nothing has been tried on a phone or in Safari yet, so no gate that names a phone is fully passed.
 
 ## The gates
 
@@ -13,7 +13,8 @@
 | Ultra HDR and motion photos | HDR layer and motion clip intact | The HDR layer in 3 files, and the motion clip in 1, came out identical byte for byte in both modes. Two of the HDR files are small samples and one was made by us | **Pass on 4 files.** The plan wants more from real phones |
 | PDF, photos up to 300 DPI | 12% median, checks pass on all | **20.6%** over 10 files. Checks passed on all | **Pass** |
 | PDF, photos above 300 DPI | 40% median, checks pass on all | **75.2%** over 10 files. Checks passed on all | **Pass** |
-| Video, per device | Half the clips reach the marks, with a 25% median among them | With Chrome's software encoder: 0 of 13 clips at the first marks of 80 and 70. At the chosen marks of 70 and 65, 5 of 14, saving 24 to 47% with a median of 38% | **Not tested** on any device that counts |
+| Video, Windows laptop (Surface Pro 7+, Edge, hardware H.264) | Half the clips reach the marks, with a 25% median among them | **9 of 14**, saving 16 to 89% with a median of 46% (43% if the first run of one clip counts, see below). That is 6 of 11 camera clips and all 3 screen recordings, which we made from screenshots | **Pass on this device**, narrowly for camera clips. Slow: up to 170 seconds a clip |
+| Video, Linux, information only | The same | With Chrome's software encoder: 0 of 13 clips at the first marks of 80 and 70. At the chosen marks of 70 and 65, 5 of 14, saving 24 to 47% with a median of 38% | Does not count. Phones and a Mac are **not tested** |
 | HDR and HEVC video | 15% | No work started, as the plan orders | **Not tested** |
 | GIF | 8% median, every frame decodes in three browsers | **34.5%** over 12 files. Every frame decodes in Chrome and Firefox | **Savings pass. Safari not tested** |
 | Under a size limit | 80% of files fit | See below. Every photo, screenshot, PDF and GIF fitted | **Pass** for images, PDF and GIF. The one video fitted too, at half the width and height and with clear loss |
@@ -37,7 +38,7 @@ A limit of 100 KB nearly always shows on a 12-megapixel photo. That is honest fo
 
 1. **Video marks: settled at 70 average and 65 for the weakest tenth.** See the next section.
 2. **Phones.** One Android phone and one iPhone have to open the page. The page is published on GitHub Pages for this, at https://tien-lam.github.io/compress-zone/.
-3. **A Windows or Mac computer** for video, since a hardware encoder decides that gate.
+3. **A Mac**, if one is available, for video. The Windows laptop is done.
 
 ## Why the video mark is 70
 
@@ -78,7 +79,7 @@ All values live in `src/settings.ts`.
 | PDF file size | 100 MB | The file is held several times over while it is read, written and compared |
 | PDF decoded pixels | 100 megapixels in all, 25 in one picture | 100 megapixels is about 120 seconds of work here. One picture of 8 megapixels already peaks near 320 MB |
 | Time to look inside a PDF before starting (phase 3) | 3 seconds | Reading took under 0.7 seconds for all but the largest file |
-| Time to choose a video bitrate | 30 seconds | It took 5 to 24 seconds here for clips of 1 to 12 seconds, and does not grow with length, because only three short sections are tried |
+| Time to choose a video bitrate | 30 seconds | **Not met on the Surface.** It took 5 to 24 seconds here, but whole runs on the Surface took 9 to 170 seconds, most of it choosing and checking rather than writing the file. Phase 4 has to make this faster. It does not grow with length, because only three short sections are tried |
 | Test clip before the first video (phase 4) | 2 seconds | Judgement, to be checked on phones |
 
 **"Typical effect" text for Recommended**
@@ -108,6 +109,10 @@ All values live in `src/settings.ts`.
 **Video**
 - Mediabunny lost the location and marked an "English" sound track as undetermined. Phase 4 should replace only the picture track and keep the rest of the file's own structure.
 
+- **Clips that are already compressed well stay as they are.** On the Surface, 5 of 11 camera clips would not shrink at the marks, and it took 12 to 170 seconds to find that out. Phase 4 should stop as soon as the first trials show it.
+- Location was lost in 2 of the finished files there without being named in the list of dropped parts, only in the structure comparison. The page must tell people until that is fixed.
+- In one run on the Surface, a single frame of ten scored hundreds of points too low, so that file came out at 974 KB. The same setting passed in a second run, at 379 KB. The cause is not known. A trial with such a frame is now repeated once. The repeat was tested by forcing it, not on a real case.
+
 **Everything**
 - The quality score was compared with a separate implementation on 12 pictures. From a score of 80 up they agree within 0.6 points. Below 65 ours reads up to 1.7 points higher.
 - Files stay on the device: 15 ways of sending data out were tried from inside the page, and the page's policy stopped all of them. Without the policy, 14 got through. A policy cannot stop a page from navigating to another address, so our own code still has to be reviewed for that.
@@ -123,6 +128,6 @@ All values live in `src/settings.ts`.
 ## Not done, and why
 
 - **Comparison with compress1mb and a PDF site.** This work environment is not allowed to reach those sites. It needs that access, or someone to run ten files by hand.
-- **What an iPhone hands over, all phone timings, Safari, hardware video.** These wait for phones, and a computer.
+- **What an iPhone hands over, all phone timings, Safari, video on a Mac.** These wait for the devices.
 - **HDR.** Not started, as ordered.
 - **WebP.** Recognised but not compressed yet. It has no gate, and it is part of phase 2.

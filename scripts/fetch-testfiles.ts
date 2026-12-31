@@ -4,7 +4,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -18,11 +18,20 @@ for (const [name, { repo, commit }] of Object.entries(manifest.repositories)) {
   if (!wanted.length) continue;
   const dir = mkdtempSync(join(tmpdir(), 'testfiles-')), git = (...a: string[]) => execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'ignore', 'inherit'] });
   try {
-    git('init', '-q'); git('remote', 'add', 'origin', `https://github.com/${repo}`);
-    // Without these, newer versions of git do not know that missing files may be fetched when they are needed.
-    git('config', 'remote.origin.promisor', 'true'); git('config', 'remote.origin.partialclonefilter', 'blob:none');
-    git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', commit);
-    git('checkout', '-q', commit, '--', ...wanted.map((f) => f.path));
+    try {
+      git('init', '-q'); git('remote', 'add', 'origin', `https://github.com/${repo}`);
+      git('config', 'remote.origin.promisor', 'true'); git('config', 'remote.origin.partialclonefilter', 'blob:none');
+      git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', commit);
+      git('checkout', '-q', commit, '--', ...wanted.map((f) => f.path));
+    } catch {
+      // Git 2.55 on Windows can't check out from a partial fetch. The checksums below hold for either way.
+      console.log(`${repo}: git failed, downloading the files one by one`);
+      for (const f of wanted) {
+        const url = `https://raw.githubusercontent.com/${repo}/${commit}/${f.path.split('/').map(encodeURIComponent).join('/')}`, answer = await fetch(url);
+        if (!answer.ok) throw new Error(`${answer.status} for ${url}`);
+        mkdirSync(dirname(join(dir, f.path)), { recursive: true }); writeFileSync(join(dir, f.path), Buffer.from(await answer.arrayBuffer()));
+      }
+    }
     for (const f of wanted) {
       const to = join(root, 'large', f.file); mkdirSync(dirname(to), { recursive: true });
       copyFileSync(join(dir, f.path), to);

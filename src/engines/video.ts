@@ -136,7 +136,7 @@ export async function compressVideo(job: Job): Promise<Result> {
     scores.sort((a, b) => a - b);
     return { average: scores.reduce((a, b) => a + b, 0) / scores.length, p10: scores[Math.floor(scores.length * 0.1)], worst: scores[0], worstAt: at, count: scores.length };
   };
-  const trial = async (setting: Setting) => {
+  const trialOnce = async (setting: Setting) => {
     const got: { section: number; i: number; p: Pixels }[] = []; let size = 0, seconds = 0;
     for (const [k, s] of sections.entries()) {
       let failed: unknown;
@@ -146,6 +146,14 @@ export async function compressVideo(job: Job): Promise<Result> {
       await enc.end(); await dec.flush(); dec.close(); if (failed) throw failed; seconds += s.to - s.from;
     }
     return { ...await judge(got), rate: (size * 8) / seconds };
+  };
+  // Seen once on a real device: one frame of ten scored hundreds of points too low, and the same setting was fine the next
+  // time. Such a frame would make the file larger for nothing, so the trial is run again, once, and the second one counts.
+  const trial = async (setting: Setting) => {
+    const r = await trialOnce(setting);
+    if (r.worst > r.p10 - settings.video.oddFrame || r.count < 10) return r;
+    detail.repeated = [...((detail.repeated as unknown[]) ?? []), { ...setting, average: r.average, p10: r.p10, worst: r.worst, worstAt: r.worstAt }];
+    return trialOnce(setting);
   };
   const passes = (r: { average: number; p10: number }) => r.average >= settings.target.videoAverage && r.p10 >= settings.target.videoP10;
 
