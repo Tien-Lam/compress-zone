@@ -4,7 +4,7 @@ import { groupOf, readKnobs } from '../testpage/knobs.ts';
 import { canShare, ios, once, save, share } from './device.ts';
 import { Compare } from './compare.tsx';
 import { familyOf, type Family } from './plan.ts';
-import { add, closedDuring, list, lookAgain, remove, resultFile, start, stop, subscribe, type Item } from './queue.ts';
+import { add, closedDuring, list, lookAgain, remove, resultFile, start, stop, subscribe, unlock, type Item } from './queue.ts';
 import { Foot, Report } from './foot.tsx';
 import { register } from './offline.ts';
 import { Row } from './row.tsx';
@@ -62,7 +62,7 @@ export function App() {
       <p class="brand">Compress Zone</p>
       <h1>{text.title}</h1>
       <div class="pick">
-        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
+        <label class="button big">{items.length ? text.addMore : text.choose}<input ref={input} id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { bring(e.currentTarget.files); e.currentTarget.value = ''; }} /></label>
         <span class="drop">{text.drop}</span>
       </div>
       <p class="promise">{text.privacy} <span>{text.types}</span></p>
@@ -83,7 +83,7 @@ export function App() {
           </div>
           <p class="status" role="status" id="status" tabIndex={-1} ref={status}>{said}</p>
           {problem && <p class="problem" role="alert">{problem}</p>}
-          <ol class="rows">{items.map((i) => <Row key={i.id} item={i} limited={choice.mode === 'limit'} cleaning={choice.removePrivate} retry={() => (i.facts ? go([i]) : lookAgain(i.id))} compare={() => setCompared(i.id)} />)}</ol>
+          <ol class="rows">{items.map((i) => <Row key={i.id} item={i} mode={choice.mode} cleaning={choice.removePrivate} retry={() => (i.facts ? go([i]) : lookAgain(i.id))} compare={() => setCompared(i.id)} open={(password) => unlock(i.id, password, options)} />)}</ol>
         </section>
       </div>
     </main>

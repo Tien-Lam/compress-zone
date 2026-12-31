@@ -3,7 +3,7 @@ import { loaded, NotLoaded } from './asset.ts';
 import { same } from '../core/bytes.ts';
 import { detect, type Kind } from '../core/inspect.ts';
 import { removePrivate } from '../core/private.ts';
-import type { Job, Options, Result } from './types.ts';
+import { PasswordNeeded, type Job, type Options, type Result } from './types.ts';
 
 export const MIME: Partial<Record<Kind, string>> = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', pdf: 'application/pdf', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
 const engines: Partial<Record<Kind, () => Promise<(j: Job) => Promise<Result>>>> = {
@@ -28,13 +28,13 @@ export async function compressFile(file: File, options: Options, began: number, 
   let bytes = new Uint8Array(media ? new ArrayBuffer(0) : await file.arrayBuffer()), cleaned: { bytes: Uint8Array<ArrayBuffer>; leftOut: string[] } | undefined;
   if (options.removePrivate) {
     progress('Taking out location and camera data');
-    try { cleaned = removePrivate(kind, bytes); } catch (e) { throw new Error(`Location and camera data could not be removed. ${(e as Error).message}`); }
+    try { cleaned = kind === 'pdf' ? await (await loaded(import('./pdf-private.ts'))).cleanPdf(bytes, options.password) : removePrivate(kind, bytes); } catch (e) { if (e instanceof NotLoaded || e instanceof PasswordNeeded) throw e; throw new Error(`Location and camera data could not be removed. ${(e as Error).message}`); }
     // Every engine, and every way back when one fails, works from the cleaned file. The picked one is not used again.
     bytes = cleaned.bytes;
   }
   let result: Result;
   try { result = await (await load())({ file, bytes, options, deadline: began + ms, progress }); }
-  catch (e) { if (!cleaned || e instanceof NotLoaded) throw e; result = { badge: 'Original kept', reason: (e as Error).message || String(e), detail: {} }; }
+  catch (e) { if (!cleaned || e instanceof NotLoaded || e instanceof PasswordNeeded) throw e; result = { badge: 'Original kept', reason: (e as Error).message || String(e), detail: {} }; }
   // Types that cannot be made any smaller than "No change" can still end up over the limit. The result says so.
   if ((sizeOf(result) ?? bytes.length) > limit && !result.missed) result = { ...result, reason: `Could not get under your limit${result.reason ? `. ${result.reason}` : ''}`, missed: true };
   if (cleaned) {

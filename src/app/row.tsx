@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Kind } from '../core/inspect.ts';
+import type { Mode } from '../engines/types.ts';
 import { settings } from '../settings.ts';
 import { tellKnobs } from '../testpage/knobs.ts';
 import { canShare, once, phone, save, share } from './device.ts';
@@ -15,7 +16,7 @@ function Picture({ item }: { item: Item }) {
 }
 function Clock({ from }: { from: number }) { const [now, set] = useState(performance.now()); useEffect(() => { const t = setInterval(() => set(performance.now()), 1000); return () => clearInterval(t); }, []); const s = Math.max(0, Math.floor((now - from) / 1000)); return s > 2 ? <span class="clock"> {text.seconds(s)}</span> : null; }
 
-export function Row({ item, limited, cleaning, retry, compare }: { item: Item; limited: boolean; cleaning: boolean; retry(): void; compare(): void }) {
+export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item; mode: Mode; cleaning: boolean; retry(): void; compare(): void; open(password: string): void }) {
   const { file, facts: f, status } = item, r = item.outcome?.result, ready = status === 'ready' || status === 'stopped' || status === 'failed';
   const say = (what: string) => ({ 'aria-label': text.forFile(what, file.name) }), out = status === 'done' ? resultFile(item) : undefined;
   // When a button goes away while it has the focus, the focus moves to the file's name, not to a button that does something else.
@@ -33,14 +34,15 @@ export function Row({ item, limited, cleaning, retry, compare }: { item: Item; l
       {status === 'waiting' && <p>{text.waiting}</p>}
       {status === 'stopped' && <p>{text.stopped}</p>}
       {status === 'failed' && <p class="problem">{item.why}</p>}
-      {ready && f && notes(f, limited).map((n) => <p class="note">{n}</p>)}
+      {status === 'locked' && <Unlock item={item} open={open} />}
+      {ready && f && notes(f, mode).map((n) => <p class="note">{n}</p>)}
       {status === 'working' && <><p class="now">{item.progress ?? text.working}<Clock from={item.began!} /></p><div class="press" role="progressbar" aria-label={text.forFile(text.working, file.name)}><i /></div></>}
       {r && status === 'done' && <>{cleaning && !item.outcome!.options.removePrivate && <p class="problem">{text.beforeRemoval}</p>}<Result item={item} /></>}
     </div>
     <div class="acts" ref={acts}>
       {out && r && <>
         {canShare([out]) ? <><button class="button small" {...say(text.share)} onClick={() => share([out])}>{text.share}</button><button class="button plain small" {...say(text.save)} onClick={() => save(out, out.name)}>{text.save}</button></> : r.output && <button class="button small save" {...say(text.save)} onClick={() => save(out, out.name)}>{text.save}</button>}
-        {r.output && r.badge !== 'No change' && (f!.width! * f!.height! <= (phone ? settings.app.phone.maxComparePixels : settings.app.maxComparePixels) ? <button class="button plain small" {...say(text.compare)} onClick={compare}>{text.compare}</button> : <p class="hint">{text.compareTooBig}</p>)}
+        {r.output && r.badge !== 'No change' && ((f!.width ?? 0) * (f!.height ?? 0) <= (phone ? settings.app.phone.maxComparePixels : settings.app.maxComparePixels) ? <button class="button plain small" {...say(text.compare)} onClick={compare}>{text.compare}</button> : <p class="hint">{text.compareTooBig}</p>)}
       </>}
       {(status === 'failed' || status === 'stopped') && <button key="retry" class="button plain small" {...say(text.retry)} onClick={once(retry)}>{text.retry}</button>}
       {status === 'working' || status === 'waiting' ? <button key="stop" class="link" {...say(text.stop)} onClick={once(() => stop([item.id]))}>{text.stop}</button> : <button key="remove" class="link" {...say(text.remove)} onClick={once(leave)}>{text.remove}</button>}
@@ -48,21 +50,31 @@ export function Row({ item, limited, cleaning, retry, compare }: { item: Item; l
   </li>;
 }
 
+/** Asks for the password of a PDF. It goes to the worker that opens the file and nowhere else. */
+function Unlock({ item, open }: { item: Item; open(password: string): void }) {
+  const [typed, setTyped] = useState(''), id = `password-${item.id}`;
+  return <form class="unlock" onSubmit={(e) => { e.preventDefault(); if (typed) open(typed); }}>
+    <p id={`${id}-why`} class={item.password ? 'problem' : ''}>{item.why}.</p>
+    <label for={id}>{text.password}</label><input id={id} class="field" type="password" autocomplete="off" aria-describedby={`${id}-why`} value={typed} onInput={(e) => setTyped(e.currentTarget.value)} /><button class="button small" disabled={!typed}>{text.unlock}</button>
+  </form>;
+}
+
 function Result({ item }: { item: Item }) {
   const { file, facts: f, outcome: o } = item, r = o!.result!, after = r.output?.size ?? file.size, percent = Math.round(100 - (100 * after) / file.size), limit = o!.options.limitBytes, family = familyOf(f!.kind);
-  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[] }, bar = useRef<HTMLElement>(null);
+  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[]; pictures?: number; repacked?: { fonts: number }; facts?: { signed?: boolean } }, pdf = f!.kind === 'pdf', bar = useRef<HTMLElement>(null);
   useEffect(() => { bar.current?.style.setProperty('--left', String(after / file.size)); }, [after]);
   const lines = [
     limit && (r.missed ? (r.output ? text.over(after, limit) : text.overKept(limit)) + ' ' + text.tipOver[family] : r.output && text.fits(after, limit)),
-    r.reason && !r.missed && `${r.reason}.`, r.badge === 'Original kept' && !limit && f!.kind !== 'png' && text.tipSmaller,
+    r.reason && !r.missed && `${r.reason}.`, r.badge === 'Original kept' && !limit && f!.kind !== 'png' && !(pdf && !d.pictures) && text.tipSmaller,
     d.reducedFrom && text.reduced(d.reducedFrom, `${r.width} x ${r.height}`), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
-    o!.options.removePrivate && text.removed,
+    pdf && r.output && !!d.repacked?.fonts && text.fontParts, pdf && r.output && o!.options.password && text.stillLocked,
+    o!.options.removePrivate && (pdf ? text.removedPdf : text.removed),
   ].filter(Boolean);
   return <div class="result">
     <p class="sum"><strong>{percent > 0 ? text.smaller(percent) : r.output ? text.fromTo(file.size, after) : text.same}</strong>{percent > 0 && <span>{text.fromTo(file.size, after)}</span>}</p>
     <div class="squash" aria-hidden="true"><i ref={bar} /></div>
     <p class={`badge ${r.badge === 'Visible quality loss' || r.missed ? 'warn' : r.badge === 'Original kept' ? 'kept' : ''}`} data-badge={r.badge}>{r.badge}</p>
     {lines.map((l) => <p class="line">{l}</p>)}
-    <details><summary>{text.details}</summary><p>{text.badge[r.badge]}</p>{r.score !== undefined && <p>{text.score(r.score)}</p>}{tellKnobs(o!.options) && <p>{text.settingsUsed(tellKnobs(o!.options)!)}</p>}{r.exactSize && r.badge !== 'No change' && <p>{text.noChangeSize(r.exactSize)}</p>}<p>{text.took(o!.ms / 1000)}</p></details>
+    <details><summary>{text.details}</summary><p>{pdf && r.badge === 'No change' ? text.sameLook : text.badge[r.badge]}</p>{r.score !== undefined && <p>{text.score(r.score)}</p>}{tellKnobs(o!.options) && <p>{text.settingsUsed(tellKnobs(o!.options)!)}</p>}{r.exactSize && r.badge !== 'No change' && <p>{text.noChangeSize(r.exactSize)}</p>}<p>{text.took(o!.ms / 1000)}</p></details>
   </div>;
 }

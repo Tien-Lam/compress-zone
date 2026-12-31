@@ -38,7 +38,7 @@ export const groups: Record<Group, { title: string; knobs: Knob[] }> = {
   ] },
   pdf: { title: 'PDF', knobs: [
     quality(target.pdfImage, 'Text and drawings never change.', 'Quality of photos to keep'),
-    { key: 'dpi', label: 'Sharpness of photos', hint: 'Fewer dots per inch (DPI) means less detail when zoomed or printed large.', choices: [[`Recommended: ${pdf.reduceToDpi} DPI if above ${pdf.reduceAboveDpi}`, undefined], ['Never reduce', 0], ...[300, 200, 150, 100, 72].map((v): Choice => [`At most ${v} DPI`, v])] },
+    { key: 'dpi', label: 'Sharpness of photos', hint: 'Fewer dots per inch (DPI) means less detail when zoomed or printed large.', choices: [[`${pdf.reduceToDpi} DPI if above ${pdf.reduceAboveDpi} (usual)`, undefined], ['Never reduce', 0], ...[300, 200, 150, 100, 72].map((v): Choice => [`At most ${v} DPI`, v])] },
   ] },
   video: { title: 'Video', knobs: [
     quality(target.videoAverage, 'Video is scored more gently than pictures: 70 is already high quality.'),

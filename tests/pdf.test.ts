@@ -45,16 +45,17 @@ describe('finding how large pictures are shown', () => {
 describe('comparing two PDFs', () => {
   it('accepts a repacked copy with new object numbers', async () => {
     const source = picture(), q = await run(source, ['--object-streams=generate', '/w/in.pdf', '/w/out.pdf']);
-    expect(compareDocs(await open(source), await open(q.FS.readFile('/w/out.pdf').slice()), new Set()).differences).toEqual([]);
+    expect(compareDocs(await open(source), await open(q.FS.readFile('/w/out.pdf').slice()), new Map()).differences).toEqual([]);
   });
   it('notices a changed title, a changed picture entry and changed drawing', async () => {
     const a = await open(picture());
-    for (const [change, where] of [[{ title: 'Other' }, '/Title'], [{ space: '/DeviceRGB' }, '/ColorSpace'], [{ draw: '/F Do' }, '/Contents']] as const) expect(compareDocs(a, await open(picture(change)), new Set()).differences.join(), where).toContain(where);
+    for (const [change, where] of [[{ title: 'Other' }, '/Title'], [{ space: '/DeviceRGB' }, '/ColorSpace'], [{ draw: '/F Do' }, '/Contents']] as const) expect(compareDocs(a, await open(picture(change)), new Map()).differences.join(), where).toContain(where);
   });
   it('allows new data and size for a picture that was meant to change, and nothing else', async () => {
+    const may = new Map([['6 0 R', { keys: ['/Width', '/Height'], ok: () => true }]]);
     const a = await open(picture()), b = await open(picture({ space: '/DeviceRGB' }));
-    expect(compareDocs(a, a, new Set(['6 0 R'])).moved.get('6 0 R')).toBe('6 0 R');
-    expect(compareDocs(a, b, new Set(['6 0 R'])).differences.join()).toContain('/ColorSpace');
+    expect(compareDocs(a, a, may).moved.get('6 0 R')).toBe('6 0 R');
+    expect(compareDocs(a, b, may).differences.join()).toContain('/ColorSpace');
   });
 });
 describe('facts about real files', () => {

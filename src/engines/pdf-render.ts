@@ -59,3 +59,15 @@ export function damage(a: Blocks, b: Blocks, m: Matrix): number {
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) for (let k = 0; k < 3; k++) { const o = (y * a.width + x) * 3 + k; sum += Math.abs(a.data[o] - b.data[o]); count++; }
   return count ? sum / count : 0;
 }
+
+/** One page as a picture for a person to look at, sharp enough to show what 200 DPI photos lose when enlarged. */
+export async function pageImage(bytes: Uint8Array, number: number, password?: string): Promise<{ image: Blob; pages: number }> {
+  const d = await openForDrawing(bytes, password);
+  try {
+    const page = await within('Reading a page', Promise.race([d.doc.getPage(number), d.died])), one = page.getViewport({ scale: 1 }), { compareDpi, maxCompareSide } = settings.pdf;
+    const viewport = page.getViewport({ scale: Math.min(compareDpi / 72, maxCompareSide / Math.max(one.width, one.height)) }), canvas = new OffscreenCanvas(Math.max(1, Math.floor(viewport.width)), Math.max(1, Math.floor(viewport.height))), context = canvas.getContext('2d')!;
+    context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height);
+    await within('Drawing a page', Promise.race([page.render({ canvas: null, canvasContext: context as never, viewport }).promise, d.died]));
+    return { image: await canvas.convertToBlob({ type: 'image/png' }), pages: d.doc.numPages };
+  } finally { await d.close(); }
+}

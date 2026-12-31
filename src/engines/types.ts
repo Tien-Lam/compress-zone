@@ -45,3 +45,5 @@ export interface Result {
   detail: Record<string, unknown>;
 }
 export class Unsupported extends Error {}
+/** The file opens only with a password, and none was given or it was wrong. */
+export class PasswordNeeded extends Error {}

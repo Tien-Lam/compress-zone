@@ -21,7 +21,9 @@ export const settings = {
   png: { skipExactAbove: 0.4 },
   /** The one filter used whenever pixels are reduced. */
   shrinkFilter: 'lanczos3' as const,
-  pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB, minImageSaving: 0.05, maxRenderSide: 4096, limitMs: 120_000,
+  pdf: { reduceAboveDpi: 300, reduceToDpi: 200, damageLimit: 5, damageRenderDpi: 200, damageBlock: 8, minImageBytes: 5 * KB, minImageSaving: 0.05,
+    /** Packing a part again must save this share of it. Parts larger than `maxRepackBytes` stay packed as they are. */
+    minRepack: 0.01, maxRepackBytes: 80 * MB, maxScanPixels: 80e6, maxRenderSide: 4096, compareDpi: 200, maxCompareSide: 3000, limitMs: 120_000,
     /** How long one page may take to draw, or a file to open for drawing, before it is started afresh. */
     drawMs: 40_000,
     maxDrawingBytes: 50 * MB, maxFileBytes: 100 * MB, maxPixels: 100e6, maxPicturePixels: 25e6,
@@ -31,7 +33,7 @@ export const settings = {
   /** Colour tolerance is a weighted squared distance; see core/gif.ts. */
   gif: { maxPixels: 25e6, maxTotalPixels: 200e6, first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
   /** How the app shares out the device. Phones get one job at a time and smaller limits, because no real phone has been measured yet. */
-  app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPixels: 24e6, maxGifPixels: 60e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, maxComparePixels: 100e6 },
+  app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPdfBytes: 40 * MB, maxPixels: 24e6, maxGifPixels: 60e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, maxComparePixels: 100e6 },
   sizeLimit: {
     floorScore: 50,
     /** After this long, a picture or GIF goes straight to its smallest allowed size. */
