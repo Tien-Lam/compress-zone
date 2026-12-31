@@ -4,7 +4,7 @@ export const MB = 1000 * KB;
 
 export const settings = {
   /** SSIMULACRA2 pass marks for Recommended mode. */
-  target: { image: 85, strict: 90, pdfImage: 85, gif: 85, videoAverage: 80, videoP10: 70 },
+  target: { image: 85, strict: 90, pdfImage: 85, gif: 85, videoAverage: 70, videoP10: 65 },
   /** At or above `high` a size-limit result is "High quality"; below it, "Visible quality loss". */
   badge: { looksSame: 85, high: 70 },
   /** Recommended must save this much more of the original than "No change" does, or "No change" wins. */

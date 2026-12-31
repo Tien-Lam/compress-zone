@@ -1,6 +1,6 @@
 # Phase 1 results
 
-30 December 2026. This answers the gates in [the plan](plan.md), section 8. Every measurement is in `results/phase-1/`, by file and device.
+31 December 2026. This answers the gates in [the plan](plan.md), section 8. Every measurement is in `results/phase-1/`, by file and device.
 
 **In short:** photos, screenshots, PDF and GIF pass their savings targets on a computer, by a wide margin. Video does not pass here, and could not: this computer has no hardware video encoder, and the plan counts Linux as information only. Nothing has been tried on a phone or in Safari yet, so no gate that names a phone is fully passed.
 
@@ -13,7 +13,7 @@
 | Ultra HDR and motion photos | HDR layer and motion clip intact | The HDR layer in 3 files, and the motion clip in 1, came out identical byte for byte in both modes. Two of the HDR files are small samples and one was made by us | **Pass on 4 files.** The plan wants more from real phones |
 | PDF, photos up to 300 DPI | 12% median, checks pass on all | **20.6%** over 10 files. Checks passed on all | **Pass** |
 | PDF, photos above 300 DPI | 40% median, checks pass on all | **75.2%** over 10 files. Checks passed on all | **Pass** |
-| Video, per device | Half the clips reach 80 and 70, with a 25% median among them | 0 of 13 clips here, with Chrome's software encoder | **Not tested** on any device that counts |
+| Video, per device | Half the clips reach the marks, with a 25% median among them | With Chrome's software encoder: 0 of 13 clips at the first marks of 80 and 70. At the chosen marks of 70 and 65, 5 of 14, saving 24 to 47% with a median of 38% | **Not tested** on any device that counts |
 | HDR and HEVC video | 15% | No work started, as the plan orders | **Not tested** |
 | GIF | 8% median, every frame decodes in three browsers | **34.5%** over 12 files. Every frame decodes in Chrome and Firefox | **Savings pass. Safari not tested** |
 | Under a size limit | 80% of files fit | See below. Every photo, screenshot, PDF and GIF fitted | **Pass** for images, PDF and GIF. The one video fitted too, at half the width and height and with clear loss |
@@ -35,9 +35,26 @@ A limit of 100 KB nearly always shows on a 12-megapixel photo. That is honest fo
 
 ## What needs a decision or a device
 
-1. **The video marks look too strict for ordinary phone clips.** A good encoder (x264, "medium", not usable in the product) was searched to the same marks. At the plan's 80 and 70, it made 3 of 6 phone clips smaller and the others larger. At 75 and 65 it saved 25 to 70% on 4 of 7. At 70 and 60 it saved 21 to 78% on 7 of 8. The clips were already compressed once by the phone, and matching that noise exactly costs more than the first compression did. Screen recordings are different: 79 to 89% at 80 and 70. The plan asks the owner to judge by eye, so sample clips at each mark are part of the handover. Until then the marks stay as they are.
+1. **Video marks: settled at 70 average and 65 for the weakest tenth.** See the next section.
 2. **Phones.** One Android phone and one iPhone have to open the page. The page needs a private address first, which needs approval.
 3. **A Windows or Mac computer** for video, since a hardware encoder decides that gate.
+
+## Why the video mark is 70
+
+The owner asked Claude to judge this. Claude compared still frames of two phone clips, saved at 80, 75 and 70, with their originals. The frames were the fastest-moving, the stillest and one more from each clip. Each was viewed at double size, in the area that changed most and in the darkest area. Three clips made by the page itself at the new marks were checked the same way, at three times size.
+
+| Mark | What could be seen | Size, good encoder (x264) |
+|---|---|---|
+| 80 | No difference found | 58% larger on one clip, 9% larger on the other |
+| 75 | No difference found without hunting for it | 2% and 25% smaller |
+| 70 | Slight softening of soil, wood grain and dark mesh at double size. No blocks, smearing or banding seen, in motion or in the dark | 30% and 41% smaller |
+
+- **Why not 80 or 75:** they mostly pay to copy the phone's own compression noise. On ordinary phone clips that leaves little or no saving.
+- **Why not lower:** 70 is where the score's own scale puts "high quality", which is what the badge says. Nothing below it was looked at.
+- **Why 65 for the weakest tenth:** the frames that were looked at came from clips whose weakest tenth scored 67 to 73. A mark of 60 would have allowed frames worse than any seen.
+- At 70 and 65, x264 made 7 of 8 short clips smaller, by 12 to 78%.
+
+**What this could not judge:** flicker, shimmer, pulsing at regular points and jerky motion, because stills do not show them. Hardware encoders on phones may also fail in ways x264 does not. Play some results on a phone before launch. The dark areas checked were small, and no night clip was included.
 
 ## Settings after phase 1
 
@@ -46,7 +63,7 @@ All values live in `src/settings.ts`.
 | Setting | Value | Status |
 |---|---|---|
 | Photo, PDF photo and GIF score | 85 | Confirmed. Savings are well above the targets at this mark |
-| Video marks | 80 average, 70 for the weakest tenth | **Open**, see above |
+| Video marks | 70 average, 65 for the weakest tenth | **Chosen by eye**, see "Why the video mark is 70" |
 | Size-limit floor | Score of 50, and the smallest dimensions in the plan | Confirmed. Everything fitted without going lower |
 | PDF damage limit | 5 | **Confirmed.** Correct files gave 0.07 to 2.5. Files broken on purpose gave 33 to 123 |
 | Reduce PDF photos above | 300 DPI, to 200 DPI | Confirmed |

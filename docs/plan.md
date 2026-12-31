@@ -75,7 +75,7 @@ The image metric is SSIMULACRA2, whose [scale](https://manpages.ubuntu.com/manpa
 |---|---|---|
 | JPEG, PNG, WebP | Score of 85 or more on every checked crop. Transparent images are scored on a dark and a light background, and the worse result counts | Looks the same |
 | Photos inside a PDF | Score of 85 on crops of **each changed image**, under the scoring rule below; damage check on every page with a changed image; structure unchanged | Looks the same |
-| Video | Crops of sampled frames: average of 80 and 10th percentile of 70, as starting marks | High quality |
+| Video | Crops of sampled frames: average of 70 and 10th percentile of 65, chosen in phase 1 | High quality |
 | GIF | Worst sampled frame scores 85 or more | High quality |
 | Audio, Office | Defined when they are built | High quality |
 
@@ -94,7 +94,7 @@ Every result carries exactly one of these badges, and size-limit results also sh
 |---|---|
 | No change | Pixels, samples and pages are identical |
 | Looks the same | Differences are very hard to see at normal size. Never used for a file reduced in dimensions or DPI under a size limit |
-| High quality | Very good quality, small differences possible. Also used for size-limit results scoring 70 to 84, and for reduced ones scoring 70 or more. A reduced file's badge names its new size, such as "High quality at 800 x 600". Video must meet its Recommended marks (average 80, 10th percentile 70) to earn this badge in any mode |
+| High quality | Very good quality, small differences possible. Also used for size-limit results scoring 70 to 84, and for reduced ones scoring 70 or more. A reduced file's badge names its new size, such as "High quality at 800 x 600". Video must meet its Recommended marks (average 70, 10th percentile 65) to earn this badge in any mode |
 | Visible quality loss | Scored below 70, or video below its Recommended marks. Only possible under a size limit |
 | Original kept | The file was returned untouched, with the reason |
 
@@ -382,7 +382,7 @@ Linux results are information only for video. Where the targets come from: photo
 ## 9. What is needed from the owner
 
 1. **Two phones and a computer:** the models of one modest Android phone and one iPhone they can test with, and one ordinary Windows or Mac computer. Needed during phase 1. Without the computer, the app makes no public claim about video on computers.
-2. **A hosting account** and approval to publish. Needed for the phase 1 test page and the quiet release after phase 2. The repository exists: [Tien-Lam/compress-zone](https://github.com/Tien-Lam/compress-zone), private for now. It must be public, with the owner's approval, by the time the app is.
+2. **A hosting account** and approval to publish. Needed for the phase 1 test page and the quiet release after phase 2. The repository exists: [Tien-Lam/compress-zone](https://github.com/Tien-Lam/compress-zone), public since 31 December 2026 with the owner's approval.
 3. **The name.** The owner bought the domain **compress.zone** on 30 December 2026. "Compress Zone" is the app's working name, assumed from the domain and not yet confirmed. The project was first called "Conpressor".
 
 Already decided on 30 December 2026: AGPL-3.0-or-later with public source, linked from the app at the version it is running; and a default image score of 85.
