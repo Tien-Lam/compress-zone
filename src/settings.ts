@@ -47,7 +47,7 @@ export const settings = {
   /** Colour tolerance is a weighted squared distance; see core/gif.ts. */
   gif: { /** Large animations need it: one that stopped at 17% smaller after 30 seconds reached 69% with more time. */ limitMs: 90_000, maxPixels: 25e6, maxTotalPixels: 200e6, first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
   /** How the app shares out the device. Phones get one job at a time and smaller limits, because no real phone has been measured yet. */
-  app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPdfBytes: 40 * MB, maxPixels: 24e6, /** All frames together. 75 million needed 449 MB on a computer, less than the largest photo allowed here is expected to need. */ maxGifPixels: 80e6, /** Clips of 3 to 5 million pixels take 11 to 20 seconds on a computer. */ slowGifPixels: 3e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, /** Seconds times pixels. One minute of full HD. */ slowVideo: 60 * 1920 * 1080, maxComparePixels: 100e6 },
+  app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPdfBytes: 40 * MB, maxPixels: 24e6, /** All frames together. For 75 million we counted 449 MB on a computer, and the frames held for the check come on top. Up to eight are whole at once, so one frame has a limit too. */ maxGifPixels: 80e6, maxGifFrame: 4e6, /** Clips of 3 to 5 million pixels take 11 to 20 seconds on a computer. */ slowGifPixels: 3e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, /** Seconds times pixels. One minute of full HD. */ slowVideo: 60 * 1920 * 1080, maxComparePixels: 100e6 },
   /** For types without an engine: a ZIP is offered when it saves at least this share. */
   zip: { minSaving: 0.05, maxBytes: 500 * MB, maxBytesPhone: 100 * MB },
   sizeLimit: {

@@ -86,7 +86,7 @@ Three things came out of it and the comparison:
 
 - **Videos filmed upright were described on their side,** as 1280 x 720. MP4 and MOV videos now say 720 x 1280, and photos that are stored turned are right too. A turned WebM is still described on its side.
 - **Large GIFs were cut short on slower computers.** The search for a smaller file stopped after 30 seconds, so one GIF saved 17% here and 69% on the MacBook. It may now take 90 seconds, and the app says before the start that a large animation can be slow, on phones also for smaller ones. Over the 12 test GIFs the middle saving went from 28% to **31%**, and the slowest took 59 seconds on 4 cores ([`gif.json`](../results/phase-5/gif.json)). That one GIF made the difference: the rest finish within the old limit when they run alone, as they did here.
-- **That GIF is no longer refused on phones.** It has 75 million pixels in all its frames, and the limit for phones was 60 million. It needed 449 MB, less than the 590 MB we expect for the largest photo that a phone may already open, so the limit is now 80 million. In Chrome set to the size of a phone it now finishes. Whether a real phone manages it is **untested**.
+- **That GIF is no longer refused on phones.** It has 75 million pixels in all its frames, and the limit for phones was 60 million. The limit is now 80 million, and 4 million for a single frame. We counted 449 MB of memory for this GIF on a computer, which leaves out some of what the browser uses, so this is a careful try and not a measured limit. In Chrome set to the size of a phone it now finishes. Whether a real phone manages it is **untested**.
 
 ## What was built
 

@@ -17,5 +17,5 @@ describe('a ZIP for types without an engine', () => {
     expect([f({ kind: 'jpeg' }), f({ kind: 'webp' }), f({ size: 0 }), f({ error: 'It may be a folder' }), f({ size: 5e9 })]).toEqual([false, false, false, false, false]);
   });
   it('says earlier on a phone that a GIF can be slow', () => { const g = { kind: 'gif', width: 500, height: 400, frames: 30, notes: [] } as unknown as Facts; expect(notes(g, 'recommended', false, true)).toHaveLength(1); expect(notes(g, 'recommended')).toHaveLength(0); });
-  it('lets a phone try an ordinary screen recording, but not a huge one', () => { const g = (frames: number) => ({ kind: 'gif', width: 1776, height: 764, frames, size: 1e6, notes: [] }) as unknown as Facts; expect(refusal(g(55), true)).toBeUndefined(); expect(refusal(g(60), true)).toBeTruthy(); expect(refusal(g(60), false)).toBeUndefined(); });
+  it('lets a phone try an ordinary screen recording, but not a huge one', () => { const g = (frames: number) => ({ kind: 'gif', width: 1776, height: 764, frames, size: 1e6, notes: [] }) as unknown as Facts; expect(refusal(g(55), true)).toBeUndefined(); expect(refusal(g(60), true)).toBeTruthy(); expect(refusal(g(60), false)).toBeUndefined(); expect(refusal({ ...g(8), width: 3840, height: 2160 }, true)).toBeTruthy(); });
 });
