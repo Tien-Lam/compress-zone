@@ -2,7 +2,7 @@
 
 31 December 2026. This answers the phase 3 gate in [the plan](plan.md), section 8. Every measurement is in `results/phase-3/`, by file.
 
-**In short:** Compress Zone now handles PDFs in every mode. It passes every part of the gate that a computer can test. Real PDFs get about **14% smaller** in the middle, and half of them between 6% and 43%. Before this phase that was 3%. PDFs made of large photos still save much more. No real phone has been tried, so that part is **untested**.
+**In short:** Compress Zone now handles PDFs in every mode. It passes every part of the gate that a computer can test. Real PDFs get about **14% smaller** in the middle, and half of them between 6% and 42%. Before this phase that was 3%. PDFs made of large photos still save much more. No real phone has been tried, so that part is **untested**.
 
 ## The gate
 
@@ -22,7 +22,7 @@ The real files are PDFs that a web crawl found on public sites: 120 of them, 300
 
 | Files, Recommended | Quarter, middle, three quarters | Save 10% or more |
 |---|---|---|
-| Real, kept aside | 6%, **14%**, 43% | 36 of 60 |
+| Real, kept aside | 6%, **14%**, 42% | 36 of 60 |
 | The same files before phase 3 | 2%, 3%, 14% | 18 of 60 |
 | Real, used while building | 12%, 24%, 48% | 46 of 60 |
 | Test files of the pdf.js project | 0%, 9%, 24% | 12 of 26 |

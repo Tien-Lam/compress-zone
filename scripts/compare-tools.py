@@ -1,5 +1,6 @@
 """Puts what several tools made of the same files side by side, scored by a program that is part of none of them.
 python3 -I scripts/compare-tools.py <originals> <out.json> <tool name>=<folder>...   Needs: pip install pillow numpy ssimulacra2
+sqz makes several versions of a PNG. The one to put in its folder is the smallest that reaches the score.
 A folder holds one file for each original, with the same name. Scores are the worst of four areas of a megapixel, and for GIFs the worst of three frames."""
 import json, os, statistics, sys, tempfile
 import multiprocessing as mp

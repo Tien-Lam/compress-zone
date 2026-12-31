@@ -68,11 +68,11 @@ function inspectOnce(file: File, picture?: number): Promise<Facts & { picture?: 
   });
 }
 
-/** Puts a file in a ZIP, in a worker. Gives nothing back when that fails, because it is only an offer. */
-export function pack(file: File, stop: AbortSignal): Promise<Blob | undefined> {
+/** Puts a file in a ZIP, in a worker. Null when it is no use, and nothing when it fails, because it is only an offer. */
+export function pack(file: File, stop: AbortSignal): Promise<Blob | null | undefined> {
   return new Promise((resolve) => {
-    const w = startWorker(workerUrl), end = (b?: Blob) => { clearTimeout(timer); w.terminate(); stop.removeEventListener('abort', cancel); resolve(b); }, cancel = () => end(), timer = setTimeout(cancel, settings.hardStop.jobMs);
-    stop.addEventListener('abort', cancel); w.onmessage = ({ data }) => { if (data.packed) end(data.packed); else if (data.failed) end(); }; w.onerror = cancel; w.postMessage({ file, pack: true });
+    const w = startWorker(workerUrl), end = (b?: Blob | null) => { clearTimeout(timer); w.terminate(); stop.removeEventListener('abort', cancel); resolve(b); }, cancel = () => end(), timer = setTimeout(cancel, settings.hardStop.jobMs);
+    stop.addEventListener('abort', cancel); w.onmessage = ({ data }) => { if (data.packed !== undefined) end(data.packed); else if (data.failed) end(); }; w.onerror = cancel; w.postMessage({ file, pack: true });
   });
 }
 

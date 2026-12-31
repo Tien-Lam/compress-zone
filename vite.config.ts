@@ -25,11 +25,18 @@ const engineVersions = Object.fromEntries(fixedNames.map((f) => [relative(join(r
 
 /** Parts that only the test page needs, and what pdf.js would only use for scripts or without WebAssembly. The app leaves them out of its offline copy until it uses them. */
 const NOT_IN_APP = /^(test\/|pdfjs\/wasm\/(quickjs|LICENSE|.*nowasm)|_headers$|robots\.txt$|sitemap\.xml$|sw\.js$|assets\/(test|stress))/;
+/**
+ * Lets Android's share menu send files to the installed app. Off until the owner decides, because Android sends them as a form to
+ * this site's address. Our service worker takes the form before it leaves the device, but if the service worker is gone, for example
+ * after the site's data was cleared, the browser sends the files to the host.
+ */
+const shareTarget = { action: './share', method: 'POST', enctype: 'multipart/form-data', params: { files: [{ name: 'files', accept: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf', 'video/mp4', 'video/quicktime', 'video/webm', '.jpg', '.jpeg', '.png', '.webp', '.gif', '.pdf', '.mp4', '.mov', '.webm'] }] } };
 /** Writes the page for each type of file, and sw.js with a list of the app's files, so that the app works without a connection. */
 const offline = { name: 'offline', apply: 'build' as const, writeBundle(o: { dir?: string }, bundle: object) {
   const dir = o.dir!; if (!('index.html' in bundle)) return;
   const page = readFileSync(join(dir, 'index.html'), 'utf8'), folders = pages.map((p) => join(p.path, 'index.html').replaceAll('\\', '/'));
   for (const p of pages) { mkdirSync(join(dir, p.path), { recursive: true }); writeFileSync(join(dir, p.path, 'index.html'), fill(page, p, site)); }
+  if (site.sharing) { const m = join(dir, 'manifest.webmanifest'); writeFileSync(m, JSON.stringify({ ...JSON.parse(readFileSync(m, 'utf8')), share_target: shareTarget })); }
   // Only a site that is open to search engines tells them what there is.
   if (site.listed) {
     writeFileSync(join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
@@ -39,7 +46,7 @@ const offline = { name: 'offline', apply: 'build' as const, writeBundle(o: { dir
   const files = walk(dir).map((f) => relative(dir, f).replaceAll('\\', '/')).filter((f) => !NOT_IN_APP.test(f));
   const list = files.map((f) => { const data = readFileSync(join(dir, f)); return { path: folders.includes(f) ? f.slice(0, -'index.html'.length) : f + (engineVersions[f] ? `?${engineVersions[f]}` : ''), hash: hash(data), bytes: data.length, shell: folders.includes(f) || page.includes(f) || /\.(woff2|webmanifest)$|^icons\/|^assets\/worker-/.test(f) }; });
   const code = readFileSync(join(root, 'src/app/sw.js'), 'utf8');
-  writeFileSync(join(dir, 'sw.js'), `const APP = ${JSON.stringify({ version: hash(JSON.stringify(list) + code + policy).slice(0, 12), headers, files: list })};\n${code}`);
+  writeFileSync(join(dir, 'sw.js'), `const APP = ${JSON.stringify({ version: hash(JSON.stringify(list) + code + policy).slice(0, 12), headers, sharing: site.sharing, files: list })};\n${code}`);
 } };
 
 export default defineConfig({

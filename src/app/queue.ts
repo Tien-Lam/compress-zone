@@ -33,12 +33,14 @@ async function look() {
 let packing = false;
 /** One at a time, and only as an offer: the person decides whether to take the ZIP. */
 async function packNext() {
-  if (packing) return; packing = true;
-  for (let i; (i = items.find((x) => x.zip === 'trying'));) {
+  // A phone does one thing at a time.
+  const wait = () => phone && items.some((x) => x.status === 'working' || x.status === 'waiting');
+  if (packing || wait()) return; packing = true;
+  for (let i; !wait() && (i = items.find((x) => x.zip === 'trying'));) {
     const { id, file } = i, stop = new AbortController(); set(id, { stop });
-    const zip = await pack(file, stop.signal); set(id, { stop: undefined, zip: zip && zip.size <= file.size * (1 - settings.zip.minSaving) ? new File([zip], `${file.name}.zip`, { type: zip.type, lastModified: file.lastModified }) : zip ? 'useless' : undefined });
+    const zip = await pack(file, stop.signal); set(id, { stop: undefined, zip: zip && zip.size <= file.size * (1 - settings.zip.minSaving) ? new File([zip], `${file.name}.zip`, { type: zip.type, lastModified: file.lastModified }) : zip === undefined ? undefined : 'useless' });
   }
-  packing = false;
+  packing = false; pump();
 }
 
 /** For a file that could not be looked at because part of the app was missing. */
@@ -58,6 +60,7 @@ export function remove(ids: number[]) { stop(ids); for (const i of items) if (id
 
 const running = () => items.filter((i) => i.status === 'working');
 function pump() {
+  if (phone && packing) return;
   for (;;) { const i = items.find((x) => x.status === 'waiting'); if (!i || !mayStart(running().map((r) => r.facts!), i.facts!, phone, cores)) break; void work(i); }
   void stayAwake();
 }
@@ -66,7 +69,7 @@ async function work(i: Item) {
   const o = await runJob(i.file, i.options!, (progress) => set(i.id, { progress }), undefined, stop.signal);
   if (!get(i.id)) discard(o);
   if (o.notLoaded) lookForUpdate();
-  set(i.id, { status: o.stopped ? 'stopped' : o.locked ? 'locked' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump();
+  set(i.id, { status: o.stopped ? 'stopped' : o.locked ? 'locked' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump(); void packNext();
 }
 
 let lock: Promise<WakeLockSentinel | undefined> | undefined;

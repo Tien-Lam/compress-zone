@@ -31,7 +31,7 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
       <p class="facts">{[size(file.size), f && TYPE[f.kind], f?.width && `${f.width} x ${f.height}`, f && !isVideo(f.kind) && (f.frames ?? 0) > 1 && text.frames(f.frames!), f?.duration && isVideo(f.kind) && text.length(f.duration)].filter(Boolean).join(', ')}{kept && <span class="place">{text.hasLocation}</span>}</p>
       {status === 'looking' && <p>{text.looking}</p>}
       {status === 'refused' && <p class="problem">{item.why}</p>}
-      {status === 'refused' && item.zip && <p class="line" role="status">{item.zip === 'trying' ? text.zip.trying : item.zip === 'useless' ? text.zip.useless : <>{text.zip.offer(file.size, item.zip.size)}{cleaning && ` ${text.zip.keepsData}`}</>}</p>}
+      {status === 'refused' && item.zip && <p class="line">{item.zip === 'trying' ? text.zip.trying : item.zip === 'useless' ? text.zip.useless : <>{text.zip.offer(file.size, item.zip.size)}{cleaning && ` ${text.zip.keepsData}`}</>}</p>}
       {status === 'waiting' && <p>{text.waiting}</p>}
       {status === 'stopped' && <p>{text.stopped}</p>}
       {status === 'failed' && <p class="problem">{item.why}</p>}

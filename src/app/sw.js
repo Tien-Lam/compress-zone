@@ -43,17 +43,17 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
 })()));
 
 /** Files that another app shared, by Android's share menu. They are held in memory for the page that opens next, and never stored. */
-let shared = [], taken = () => {};
-async function receive(request) {
+const shared = new Map();
+async function receive(request, id) {
   let files = []; try { files = (await request.formData()).getAll('files').filter((f) => typeof f !== 'string'); } catch { /* the page says that nothing came */ }
-  shared = [...shared, ...files]; return Response.redirect(`${scope}?shared`, 303);
+  shared.set(id, { files, taken: () => {} }); return Response.redirect(`${scope}?shared=${id}`, 303);
 }
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.method === 'POST' && e.request.url === `${scope}share`) {
-    const answer = receive(e.request); e.respondWith(answer);
+  if (APP.sharing && e.request.method === 'POST' && e.request.url === `${scope}share`) {
+    const id = crypto.randomUUID(), answer = receive(e.request, id); e.respondWith(answer);
     // Without this the browser may end the service worker, and the files with it, before the page has opened.
-    return void e.waitUntil(answer.then(() => new Promise((ok) => { taken(); taken = ok; setTimeout(ok, 60_000); })));
+    return void e.waitUntil(answer.then(() => new Promise((ok) => { const s = shared.get(id); if (!s) return ok(); s.taken = ok; setTimeout(ok, 60_000); })).then(() => shared.delete(id)));
   }
   const { request } = e; if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   const url = new URL(request.url), path = (url.origin + url.pathname).slice(scope.length), plain = path.replace(/(^|\/)index\.html$/, '$1'), page = plain === '' || plain.endsWith('/'), f = byPath.get(page ? plain : path + url.search);
@@ -67,7 +67,7 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('message', (e) => {
   const say = (m) => e.ports[0]?.postMessage(m), sum = (l) => l.reduce((n, f) => n + f.bytes, 0);
   if (e.data === 'activate') return void self.skipWaiting();
-  if (e.data === 'shared') { say({ files: shared }); shared = []; return void taken(); }
+  if (e.data?.shared) { const s = shared.get(e.data.shared); shared.delete(e.data.shared); say({ files: s?.files ?? [] }); return void s?.taken(); }
   // An empty page may switch to the new version by itself, but only when no other tab would be disturbed.
   if (e.data === 'activate-if-alone') return void e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((all) => { const alone = all.length < 2; if (alone) void self.skipWaiting(); say({ alone }); }));
   e.waitUntil((async () => {

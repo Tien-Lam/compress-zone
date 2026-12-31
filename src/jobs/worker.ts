@@ -11,7 +11,7 @@ self.onmessage = async (e: MessageEvent<{ file: File; options: Options; limitMs?
   const { file, options, limitMs, look, pack, picture, page, folder } = e.data, began = performance.now();
   self.postMessage({ started: true });
   if (look) { const facts = await inspect(file), small = picture ? await thumbnail(file, facts, picture) : undefined; return void self.postMessage({ facts, picture: small }, { transfer: small ? [small] : [] }); }
-  if (pack) { try { const { packFile } = await loaded(import('../core/pack.ts')); self.postMessage({ packed: await packFile(file, file.name, file.lastModified) }); } catch (err) { self.postMessage({ failed: (err as Error).message || String(err) }); } return; }
+  if (pack) { try { const { packFile } = await loaded(import('../core/pack.ts')); self.postMessage({ packed: (await packFile(file, file.name, file.lastModified)) ?? null }); } catch (err) { self.postMessage({ failed: (err as Error).message || String(err) }); } return; }
   if (page) { try { const { pageImage } = await loaded(import('../engines/pdf-render.ts')), done = await pageImage(new Uint8Array(await file.arrayBuffer()), page.number, page.password); self.postMessage({ page: done }); } catch (err) { self.postMessage({ failed: (err as Error).message || String(err) }); } return; }
   resetPeak(); useFolder(folder);
   // A video can take as long as it needs, provided that it goes on reporting.

@@ -18,10 +18,10 @@ const useItems = () => { const [items, set] = useState(list); useEffect(() => su
 const hasFiles = (e: DragEvent) => !!e.dataTransfer?.types.includes('Files');
 
 /** What the page itself says, written when the site was built: its heading, the types it is for, and the words below the tool. */
-export interface Around { title: string; accept?: string; mode?: Choice['mode']; about: HTMLElement | null; home: boolean }
+export interface Around { title: string; accept?: string; about: HTMLElement | null; home: boolean }
 
 export function App({ around }: { around: Around }) {
-  const items = useItems(), [choice, setChoice] = useState<Choice>(() => ({ ...readSettings(), ...(around.mode ? { mode: around.mode } : {}) })), [over, setOver] = useState(false), [said, say] = useState(''), [problem, setProblem] = useState('');
+  const items = useItems(), [choice, setChoice] = useState<Choice>(readSettings), [over, setOver] = useState(false), [said, say] = useState(''), [problem, setProblem] = useState('');
   const [compared, setCompared] = useState<number>(), [reporting, setReporting] = useState(false), [zipping, setZipping] = useState(false), [update, setUpdate] = useState<{ go: () => void }>(), [online, setOnline] = useState(false), [lost, setLost] = useState(false);
   const input = useRef<HTMLInputElement>(null), bar = useRef<HTMLDivElement>(null);
 
@@ -38,7 +38,7 @@ export function App({ around }: { around: Around }) {
   // With nothing on the page yet, a new version can take over without anyone noticing.
   useEffect(tidy, []);
   // Shared files are fetched first, because a new version taking over would lose them.
-  useEffect(() => { void (async () => { if (wasShared) { const files = await sharedFiles(); if (files.length) bring(files); else setLost(true); } setOnline(await register(() => !list().length, (go) => setUpdate({ go }))); })(); }, []);
+  useEffect(() => { void (async () => { if (wasShared) { const files = await sharedFiles(); if (files.length) { bring(files); say(text.sharedIn(files.length)); } else setLost(true); } setOnline(await register(() => !list().length, (go) => setUpdate({ go }))); })(); }, []);
 
   /** The words that came with the page move in here, once. */
   const words = useCallback((e: HTMLElement | null) => { if (e && around.about) e.append(around.about); }, []);
@@ -63,7 +63,11 @@ export function App({ around }: { around: Around }) {
   const go = (which: Item[]) => { if (ready(which)) start(which.map((i) => i.id), options); };
   const saveAll = async () => { setZipping(true); try { save(await zipFiles(results), 'compress-zone.zip'); } catch (e) { setProblem((e as Error).message); } setZipping(false); };
   // The summary is read out by screen readers when a batch ends, and when files come in.
-  const wasBusy = useRef(false); useEffect(() => { if (busy.length) { wasBusy.current = true; say(text.progress(done.length, done.length + busy.length)); } else if (wasBusy.current) { wasBusy.current = false; say(text.finished(saved, left, locked)); } }, [busy.length, done.length]);
+  const wasBusy = useRef(false); useEffect(() => { if (busy.length) { wasBusy.current = true; say(text.progress(done.length, done.length + busy.length)); } else if (wasBusy.current) { wasBusy.current = false; say(text.finished(saved, left, locked, items.filter((i) => i.status === 'failed').length)); } }, [busy.length, done.length]);
+
+  // So are files that cannot be compressed, and the ZIPs offered for them: their rows only show it.
+  const refused = items.filter((i) => i.status === 'refused').length, zips = items.filter((i) => i.zip instanceof File).length, told = useRef({ refused: 0, zips: 0 });
+  useEffect(() => { if (looking) return; const t = told.current, more = refused > t.refused, zip = zips > t.zips; told.current = { refused, zips }; if (more || zip) say([more && text.cannot(refused), zip && text.zip.ready(zips)].filter(Boolean).join(' ')); }, [looking, refused, zips]);
 
   // A button that had the focus and is gone leaves it on the summary, never on a button that does something else.
   const status = useRef<HTMLParagraphElement>(null), held = !!bar.current?.contains(document.activeElement);
