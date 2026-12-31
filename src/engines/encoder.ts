@@ -19,8 +19,7 @@ function names({ codec, width, height, fps }: Shape): string[] {
 export async function choose(s: Shape, bitrateOnly: boolean): Promise<Chosen | undefined> {
   if (!('VideoEncoder' in self)) return;
   // The chip may refuse small or odd pictures that the browser's own encoder takes.
-  // Safari on a fast Mac made HEVC at 14 frames a second when nothing was said, so the chip is asked for by name first.
-  for (const more of [...(s.codec === 'hevc' ? [{ hardwareAcceleration: 'prefer-hardware' as const }] : []), {}, { hardwareAcceleration: 'prefer-software' as const }]) for (const codec of names(s)) for (const quantizer of bitrateOnly ? [false] : [true, false]) {
+  for (const more of [{}, { hardwareAcceleration: 'prefer-software' as const }]) for (const codec of names(s)) for (const quantizer of bitrateOnly ? [false] : [true, false]) {
     const config: VideoEncoderConfig = { codec, width: s.width, height: s.height, framerate: s.fps, latencyMode: 'quality', bitrateMode: quantizer ? 'quantizer' : 'variable', ...more, ...(quantizer ? {} : { bitrate: 4e6 }), ...(s.codec === 'avc' ? { avc: { format: 'avc' as const } } : {}) };
     try {
       if (!(await VideoEncoder.isConfigSupported(config)).supported) continue;
@@ -57,7 +56,7 @@ export class Encode {
   constructor(c: Chosen, s: Setting, shape: Shape, sink: Sink) {
     this.s = s; this.key = shape.codec; this.gap = Math.round(shape.fps * 4);
     this.e = new VideoEncoder({ output: sink, error: (x) => { this.error = x; } });
-    this.e.configure({ ...c.config, ...('bitrate' in s ? { bitrate: Math.round(s.bitrate) } : {}) });
+    this.e.configure({ ...c.config, ...('bitrate' in s ? { bitrate: Math.max(20_000, Math.round(s.bitrate)) /* some encoders do not start below this */ } : {}) });
   }
   async add(f: VideoFrame) {
     if (this.error) throw this.error;

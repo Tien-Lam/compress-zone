@@ -63,14 +63,14 @@ function Unlock({ item, open, name }: { item: Item; open(password: string): void
 
 function Result({ item }: { item: Item }) {
   const { file, facts: f, outcome: o } = item, r = o!.result!, after = r.output?.size ?? file.size, percent = Math.round(100 - (100 * after) / file.size), limit = o!.options.limitBytes, family = familyOf(f!.kind);
-  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[]; pictures?: number; attachmentsKept?: boolean; repacked?: { fonts: number }; converted?: string; cannot?: boolean; facts?: { signed?: boolean } }, pdf = f!.kind === 'pdf', bar = useRef<HTMLElement>(null);
+  const d = r.detail as { reducedFrom?: string; fewerFrames?: string; leftOut?: string[]; pictures?: number; attachmentsKept?: boolean; repacked?: { fonts: number }; converted?: string; codecChanged?: string; cannot?: boolean; facts?: { signed?: boolean } }, pdf = f!.kind === 'pdf', bar = useRef<HTMLElement>(null);
   useEffect(() => { bar.current?.style.setProperty('--left', String(after / file.size)); }, [after]);
   // A reason of its own explains more than advice that could not help.
   const own = r.reason?.replace(/^Could not get under your limit(\. )?/, ''), kept = !r.output && own && `${own}.`;
   const lines = [
     limit && (r.missed ? (r.output ? text.over(after, limit) : text.overKept(limit)) + ' ' + (kept || text.tipOver[family]) : r.output && text.fits(after, limit)),
     r.reason && !r.missed && `${r.reason}.`, r.badge === 'Original kept' && !limit && !d.cannot && !(isVideo(f!.kind) && o!.options.mode === 'exact') && f!.kind !== 'png' && !(pdf && !d.pictures) && text.tipSmaller,
-    d.converted && text.converted, d.reducedFrom && text.reduced(d.reducedFrom, `${r.width} x ${r.height}`), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
+    d.converted && text.converted, r.output && r.badge !== 'No change' && d.codecChanged && text.codecChanged, d.reducedFrom && text.reduced(d.reducedFrom, `${r.width} x ${r.height}`), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
     pdf && r.output && !!d.repacked?.fonts && text.fontParts, pdf && r.output && o!.options.password && text.stillLocked,
     after > file.size && text.grew, o!.options.removePrivate && (pdf ? text.removedPdf : text.removed), d.attachmentsKept && text.attachmentsKept,
   ].filter(Boolean);

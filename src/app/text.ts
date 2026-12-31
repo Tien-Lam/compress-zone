@@ -59,6 +59,7 @@ export const text = {
   frames: (k: number) => n(k, 'frame'),
 
   length: (s: number) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`,
+  codecChanged: 'Saved in the older H.264 format, because this browser cannot make HEVC. It plays everywhere.',
   converted: 'Converted to MP4. It may not start or repeat by itself everywhere.',
 
   badge: {

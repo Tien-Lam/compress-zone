@@ -16,6 +16,7 @@ const engines: Partial<Record<Kind, () => Promise<(j: Job) => Promise<Result>>>>
   mov: async () => (await loaded(import('./video.ts'))).compressVideo,
   webm: async () => (await loaded(import('./video.ts'))).compressVideo,
 };
+const sentence = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const sizeOf = (r: Result) => (r.output instanceof Blob ? r.output.size : r.output?.length);
 
 /** Runs one file through the engine for its type, and holds the result to the rules that every type shares. */
@@ -31,7 +32,7 @@ export async function compressFile(file: File, options: Options, began: number, 
   // A video is far too large to hold, so its engine leaves the data out while it writes, and a copy without it is made only when the engine gives nothing back.
   if (options.removePrivate && !media) {
     progress('Taking out location and camera data');
-    try { cleaned = kind === 'pdf' ? await (await loaded(import('./pdf-private.ts'))).cleanPdf(bytes, options.password) : removePrivate(kind, bytes); } catch (e) { if (e instanceof NotLoaded || e instanceof PasswordNeeded) throw e; throw new Error(`Location and camera data could not be removed. ${(e as Error).message}`); }
+    try { cleaned = kind === 'pdf' ? await (await loaded(import('./pdf-private.ts'))).cleanPdf(bytes, options.password) : removePrivate(kind, bytes); } catch (e) { if (e instanceof NotLoaded || e instanceof PasswordNeeded) throw e; throw new Error(`Location and camera data could not be removed. ${sentence((e as Error).message)}`); }
     // Every engine, and every way back when one fails, works from the cleaned file. The picked one is not used again.
     bytes = cleaned.bytes;
   }
@@ -39,7 +40,7 @@ export async function compressFile(file: File, options: Options, began: number, 
   try { result = await (await load())({ file, bytes, options, deadline: began + ms, progress }); }
   catch (e) { if (!(cleaned || (media && options.removePrivate)) || e instanceof NotLoaded || e instanceof PasswordNeeded) throw e; result = { badge: 'Original kept', reason: (e as Error).message || String(e), detail: {} }; }
   if (media && options.removePrivate && !result.output) {
-    progress('Taking out location and camera data'); const { cleanCopy } = await loaded(import('./clips.ts')), copy = await cleanCopy(file, progress).catch((e) => { throw new Error(`Location and camera data could not be removed. ${(e as Error).message}`); });
+    progress('Taking out location and camera data'); const { cleanCopy } = await loaded(import('./clips.ts')), copy = await cleanCopy(file, progress).catch((e) => { throw new Error(`Location and camera data could not be removed. ${sentence((e as Error).message)}`); });
     result = { ...result, output: copy.file, badge: 'No change', detail: { ...result.detail, leftOut: copy.leftOut } };
   }
   // Types that cannot be made any smaller than "No change" can still end up over the limit. The result says so.

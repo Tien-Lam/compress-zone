@@ -39,9 +39,11 @@ export async function readMovie(src: Source): Promise<Movie | undefined> {
     if (size === 1) size = u64(h, 8);
     if (size === 0) size = src.size - at;
     if (size < 8) return found;
-    if (at + size > src.size) throw new Error('The file is cut short');
+    // Some software leaves a few bytes of its own at the end, which are no part of the video.
+    if (at + size > src.size) { if (found && !['mdat', 'moov', 'moof'].includes(type)) return found; throw new Error('The file is cut short'); }
+    if (type === 'moov' && size > 400e6) throw new Error('The index of this file is far too large');
     if (type === 'ftyp') brand = ascii(await src.read(at + 8, 4), 0, 4).trim();
-    if (type === 'moov') found = movie(await src.read(at, size), brand);
+    if (type === 'moov') { const b = await src.read(at, size); try { found = movie(b, brand); } catch { throw new Error('The index of this file is damaged'); } }
     at += size;
   }
   return found;

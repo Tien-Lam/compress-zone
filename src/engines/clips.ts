@@ -3,7 +3,7 @@ import { fromBlob } from '../core/bytes.ts';
 import type { Rect } from '../core/crops.ts';
 import { moments, type Gif } from '../core/gif.ts';
 import { readMovie, setShownWidth, type Movie } from '../core/isobmff.ts';
-import { describe, frame, readLayout, revealing, scrub, unitLength, type Changes, type Layout, type Picture } from '../core/remux.ts';
+import { describe, frame, readLayout, revealing, scrub, scrubber, type Changes, type Chunk, type Layout, type Part, type Picture } from '../core/remux.ts';
 import { readWebm } from '../core/webm.ts';
 import { phone, prepare, redraw, steady, type Codec, type Shape } from './encoder.ts';
 import { openStore, type Store } from './storage.ts';
@@ -34,6 +34,7 @@ export class LeaveAlone extends Error { override name = 'LeaveAlone'; }
 
 const LEFT: Record<string, string> = { subtitle: 'the subtitles, because they can hold a location', captions: 'the captions, because they can hold a location', timecode: 'the timecode', 'timed metadata': 'measurements recorded with the video' };
 export const leaving = (kinds: string[]) => [...new Set(kinds.map((k) => LEFT[k] ?? 'other data recorded with the video'))];
+const extras = (w?: { extras: string[] }) => (w?.extras ?? []).map((x) => `the ${x}`);
 const span = (n: number) => 0.5 * n;
 
 /** Any video file. `open` collects what has to be closed afterwards. */
@@ -64,15 +65,16 @@ type Base = Omit<Clip, 'write' | 'other' | 'missing' | 'leftOut'>;
 /** An MP4 or MOV of the usual kind: only the picture track is made anew, and all else is copied byte for byte. */
 function copied(file: File, base: Base, layout: Layout, id: number, movie: Movie, wide: { num: number; den: number }, { mute, clean }: Wishes): Clip {
   const gone = clean ? revealing(layout) : [], drop = new Set([...gone, ...(mute ? layout.parts.filter((p) => p.kind === 'audio') : [])].map((p) => p.id)), others = layout.parts.filter((p) => p.id !== id && !drop.has(p.id)), changes: Changes = { drop, clean };
+  const looks = new Map(clean ? others.map((p) => [p.id, scrubber(layout, p)]) : []), read = reader(file); changes.date = clean ? sinceMac(movie) : undefined;
   const whole = { width: base.part?.width ?? base.width, height: base.part?.height ?? base.height };
-  return { ...base, other: others.reduce((n, p) => n + p.bytes, 0) + layout.moov.length + base.frames.length * 8, leftOut: [...(movie.tracks.some((t) => t.kind === 'audio') && mute ? ['the sound'] : []), ...leaving(gone.map((p) => p.kind))],
+  return { ...base, other: others.reduce((n, p) => n + p.bytes, 0) + layout.moov.length + base.frames.length * 8, leftOut: [...(movie.tracks.some((t) => t.kind === 'audio') && mute ? ['the sound'] : []), ...leaving(gone.map((p) => p.kind)), ...undated(movie, clean)],
     async write(s, kept, expected) {
       const store = await openStore(expected + others.reduce((n, p) => n + p.bytes, 0), phone), places = new Map<number, number[]>([[id, []], ...others.map((p): [number, number[]] => [p.id, []])]), me = layout.parts.find((p) => p.id === id)!;
       const queue = others.flatMap((p) => p.chunks.map((c) => ({ c, p }))).sort((a, b) => a.c.time - b.c.time); let next = 0;
       const pic: Picture = { id, entry: new Uint8Array(0), sizes: [], keys: [], frames: [], counts: [], width: s.width, height: s.height, wasWidth: whole.width, wasHeight: whole.height };
       let waiting: Uint8Array[] = [], config: VideoDecoderConfig | undefined;
       const flush = () => { if (!waiting.length) return; places.get(id)!.push(store.size); pic.counts.push(waiting.length); for (const w of waiting) store.write(w); waiting = []; };
-      const until = async (time: number) => { for (; next < queue.length && queue[next].c.time <= time; next++) { const { c, p } = queue[next]; places.get(p.id)!.push(store.size); await copy(file, store, c.at, c.length); } };
+      const until = async (time: number) => { for (; next < queue.length && queue[next].c.time <= time; next++) { const { c, p } = queue[next]; places.get(p.id)!.push(store.size); await copyChunk(read, store, p, c, looks.get(p.id)); } };
       return {
         async add(chunk, data, meta, n) {
           config ??= meta?.decoderConfig; if (chunk.type === 'key') pic.keys.push(pic.sizes.length);
@@ -89,8 +91,23 @@ function copied(file: File, base: Base, layout: Layout, id: number, movie: Movie
     },
     async missing(b, kept) { const now = await readMovie(fromBlob(b)); return now ? differences(movie, now, kept, drop, clean) : ['the index']; } };
 }
-/** Copies a stretch of the original, a few megabytes at a time. */
-async function copy(file: Blob, to: Store, at: number, length: number, change?: (b: Uint8Array) => void) { for (let done = 0; done < length;) { const n = Math.min(length - done, 8e6), b = new Uint8Array(await file.slice(at + done, at + done + n).arrayBuffer()); if (b.length !== n) throw new Error('The file changed while it was being read'); change?.(b); to.write(b); done += n; } }
+/** Reads stretches of the original. Small ones that lie close together come from one read. */
+type Read = (at: number, length: number) => Promise<Uint8Array<ArrayBuffer>>;
+function reader(file: Blob): Read {
+  let from = 0, have = new Uint8Array(0);
+  return async (at, length) => {
+    if (at < from || at + length > from + have.length) { from = at; have = new Uint8Array(await file.slice(at, at + Math.max(length, 1e6)).arrayBuffer()); if (have.length < length) throw new Error('The file changed while it was being read'); }
+    return have.slice(at - from, at - from + length);
+  };
+}
+/** Copies one chunk, a few megabytes at a time. To change it, whole samples are taken, because no piece of a picture may be cut in two. */
+async function copyChunk(read: Read, store: Store, p: Part, c: Chunk, change?: (b: Uint8Array) => void) {
+  if (!change) { for (let done = 0; done < c.length;) { const b = await read(c.at + done, Math.min(c.length - done, 8e6)); store.write(b); done += b.length; } return; }
+  for (let i = 0, at = c.at; i < c.count;) { let size = 0; do size += p.sizeOf(c.first + i++); while (i < c.count && size < 4e6); const b = await read(at, size); change(b); store.write(b); at += size; }
+}
+/** The date from a tag, for files whose own header has none. Seconds since 1904, as the header counts. */
+export function sinceMac(m: Movie): number | undefined { const t = m.created || !m.date ? NaN : Date.parse(m.date.trim().replace(/([+-]\d\d)(\d\d)$/, '$1:$2')), s = Math.round(t / 1000) + 2082844800; return s > 0 && s < 2 ** 32 ? s : undefined; }
+const undated = (m: Movie | undefined, clean: boolean) => (clean && m?.date && !m.created && !sinceMac(m) ? ['the date, because it is written in an unknown way'] : []);
 
 /** What should have survived and did not. Things left out on purpose are not listed. */
 export function differences(a: Movie, b: Movie, kept: number, drop = new Set<number>(), clean = false): string[] {
@@ -105,7 +122,7 @@ export function differences(a: Movie, b: Movie, kept: number, drop = new Set<num
     if (k === 'video' && x.rotation !== y.rotation) out.push('its rotation');
   }
   if (!b.tracks.some((t) => t.kind === 'video' && t.samples === kept)) out.push('some frames');
-  if (a.created !== b.created) out.push('its date');
+  if (a.created !== b.created && !(clean && !a.created && b.created === sinceMac(a))) out.push('its date');
   if (clean) { if (b.location || b.model || b.make) throw new Error('The location is still in the new file'); } else { if (a.location !== b.location) out.push('its location'); if (a.model !== b.model || a.make !== b.make) out.push('the camera name'); if (a.date !== b.date) out.push('its date'); }
   if (a.chapters && !b.chapters) out.push('its chapters');
   return [...new Set(out)];
@@ -116,7 +133,9 @@ const stretch = async (v: M.InputVideoTrack) => { const r = await v.getPixelAspe
 /** A writer of whole new files goes back to fill in sizes, so it is given the place of every piece. */
 const streamed = (store: Store) => new M.StreamTarget(new WritableStream({ write(c: M.StreamTargetChunk) { store.write(c.data, c.position); } }), { chunked: true, chunkSize: 4e6 });
 
-/** WebM, and MP4 files in many small parts: written from scratch, with everything the original is known to hold. Anything else it holds is a reason to leave it alone. */
+/** Notes that a new file cannot take along when it is written from scratch. What a program wrote about itself does not count. */
+const notes = async (i: M.Input) => { const t = await i.getMetadataTags(); return Object.keys(t.raw ?? {}).filter((k) => !/^(encoder|duration|creation_?time|handler_name|vendor_id|major_brand|minor_version|compatible_brands|\u00a9too)$/i.test(k)); };
+/** WebM, and MP4 files in many small parts: written from scratch, with everything the original is known to hold. Known parts that would be lost are a reason to leave it alone, and smaller notes that are lost are listed. */
 async function rebuilt(file: File, base: Base, input: M.Input, video: M.InputVideoTrack, movie: Movie | undefined, { mute, clean }: Wishes): Promise<Clip> {
   const mov = (await input.getFormat()) instanceof M.QuickTimeInputFormat, webm = !movie, old = webm ? await readWebm(fromBlob(file)) : undefined, audio = await input.getAudioTracks(), wide = await stretch(video), kinds = (movie?.tracks ?? old!.tracks).map((t) => t.kind);
   const make = (inMemory: boolean) => webm ? new M.WebMOutputFormat() : mov ? new M.MovOutputFormat({ metadataFormat: 'mdta', fastStart: inMemory && 'in-memory' }) : new M.Mp4OutputFormat({ fastStart: inMemory && 'in-memory' });
@@ -125,14 +144,14 @@ async function rebuilt(file: File, base: Base, input: M.Input, video: M.InputVid
   if (kinds.filter((k) => k === 'video').length > 1) throw new LeaveAlone('This version would lose the second picture');
   if (!mute) for (const t of audio) { const c = await t.getCodec(); if (!c || !make(false).getSupportedAudioCodecs().includes(c)) throw new LeaveAlone('This version would lose the sound of this video'); }
   if (!mute && audio.length !== kinds.filter((k) => k === 'audio').length) throw new LeaveAlone('This version would lose the sound of this video');
-  const picture = base.frames.reduce((n, f) => n + f.size, 0);
-  return { ...base, other: mute ? 0 : Math.max(0, file.size - picture), leftOut: [...(mute && audio.length ? ['the sound'] : []), ...(clean ? leaving(lost) : [])],
+  const picture = base.frames.reduce((n, f) => n + f.size, 0), leftOut = [...(mute && audio.length ? ['the sound'] : []), ...(clean ? [...leaving(lost), ...extras(old)] : [])], had = clean ? [] : await notes(input);
+  return { ...base, other: mute ? 0 : Math.max(0, file.size - picture), leftOut,
     async write(s, kept, expected) {
       const store = await openStore(expected + file.size - picture, phone), output = new M.Output({ format: make(expected < 50e6), target: streamed(store) }), out = new M.EncodedVideoPacketSource(s.codec);
-      output.addVideoTrack(out, { languageCode: await video.getLanguageCode(), ...(webm ? { rotation: await video.getRotation() } : { transformationMatrix: await video.getTransformationMatrix() }) });
+      output.addVideoTrack(out, { languageCode: await video.getLanguageCode(), disposition: await video.getDisposition(), ...(clean ? {} : { name: (await video.getName()) ?? undefined }), ...(webm ? { rotation: await video.getRotation() } : { transformationMatrix: await video.getTransformationMatrix() }) });
       const copies: { source: M.EncodedAudioPacketSource; track: M.InputAudioTrack }[] = [];
-      for (const track of mute ? [] : audio) { const source = new M.EncodedAudioPacketSource((await track.getCodec())!); output.addAudioTrack(source, { languageCode: await track.getLanguageCode(), ...(clean ? {} : { name: (await track.getName()) ?? undefined }) }); copies.push({ source, track }); }
-      const created = movie?.created ? new Date((movie.created - 2082844800) * 1000) : undefined, tags = clean ? {} : await input.getMetadataTags(), date = webm ? (await input.getMetadataTags()).creationTime : created; output.setMetadataTags({ ...tags, creationTime: date ?? null });
+      for (const track of mute ? [] : audio) { const source = new M.EncodedAudioPacketSource((await track.getCodec())!); output.addAudioTrack(source, { languageCode: await track.getLanguageCode(), disposition: await track.getDisposition(), ...(clean ? {} : { name: (await track.getName()) ?? undefined }) }); copies.push({ source, track }); }
+      const created = movie?.created ? new Date((movie.created - 2082844800) * 1000) : undefined, tags = clean ? {} : await input.getMetadataTags(), date = webm ? (await input.getMetadataTags()).creationTime : created; output.setMetadataTags({ ...tags, title: clean ? undefined : tags.title ?? old?.title, creationTime: date ?? null });
       await output.start(); let over = false, wrong: unknown;
       const sound = Promise.all(copies.map(async ({ source, track }) => {
         const config = await track.getDecoderConfig(); let head = true;
@@ -153,9 +172,14 @@ async function rebuilt(file: File, base: Base, input: M.Input, video: M.InputVid
       };
     },
     async missing(b, kept) {
+      const again = new M.Input({ source: new M.BlobSource(b), formats: M.ALL_FORMATS });
+      try {
+        const count = async (list: M.InputAudioTrack[]) => (await Promise.all(list.map(async (t) => (await t.computePacketStats()).packetCount))).join(); if (!mute && (await count(audio)) !== (await count(await again.getAudioTracks()))) return ['part of the sound'];
+        if (!clean) { const has = await notes(again); if (had.some((k) => !has.includes(k))) leftOut.push('some notes stored with the video'); if (old?.title && (await again.getMetadataTags()).title !== old.title) return ['its title']; }
+      } finally { again.dispose(); }
       const drop = new Set((movie?.tracks ?? []).filter((t) => (mute && t.kind === 'audio') || !['video', 'audio'].includes(t.kind)).map((t) => t.id));
       if (movie) { const now = await readMovie(fromBlob(b)); return now ? differences({ ...movie, tracks: movie.tracks.map((t) => ({ ...t, samples: 0, duration: 0 })) }, now, kept, drop, clean) : ['the index']; }
-      const now = await readWebm(fromBlob(b)), sounds = (w: typeof now) => w.tracks.filter((t) => t.kind === 'audio').map((t) => `${t.codec} ${t.language || 'eng'}`).join(); return [...(!mute && sounds(now) !== sounds(old!) ? ['the sound'] : []), ...(!clean && old!.title && now.title !== old!.title ? ['its title'] : [])];
+      const now = await readWebm(fromBlob(b)), sounds = (w: typeof now) => w.tracks.filter((t) => t.kind === 'audio').map((t) => `${t.codec} ${t.language || 'eng'}`).join(); return [...(!mute && sounds(now) !== sounds(old!) ? ['the sound'] : [])];
     } };
 }
 
@@ -182,31 +206,29 @@ export async function cleanCopy(file: File, progress: (text: string) => void): P
   if (layout) {
     const gone = revealing(layout), drop = new Set(gone.map((p) => p.id)), store = await openStore(file.size, phone), places = new Map<number, number[]>(layout.parts.filter((p) => !drop.has(p.id)).map((p) => [p.id, []]));
     try {
-      const all = layout.parts.filter((p) => !drop.has(p.id)).flatMap((p) => { const unit = p.kind === 'video' ? unitLength(layout, p) : undefined; return p.chunks.map((c) => ({ c, p, unit })); }).sort((a, b) => a.c.at - b.c.at); let n = 0;
-      for (const { c, p, unit } of all) {
+      const all = layout.parts.filter((p) => !drop.has(p.id)).flatMap((p) => { const change = scrubber(layout, p); return p.chunks.map((c) => ({ c, p, change })); }).sort((a, b) => a.c.at - b.c.at); let n = 0; const read = reader(file);
+      for (const { c, p, change } of all) {
         places.get(p.id)!.push(store.size); if (n++ % 50 === 0) said(n, all.length);
-        if (!unit) await copy(file, store, c.at, c.length);
-        // Whole samples at a time, because a unit must not be cut in two.
-        else for (let i = 0, at = c.at; i < c.count;) { let size = 0; do size += p.sizeOf(c.first + i++); while (i < c.count && size < 4e6); const b = new Uint8Array(await file.slice(at, at + size).arrayBuffer()); if (b.length !== size) throw new Error('The file changed while it was being read'); scrub(b, unit.hevc, unit.bytes); store.write(b); at += size; }
+        await copyChunk(read, store, p, c, change);
       }
-      const f = frame(layout, places, store.size, undefined, { drop, clean: true }), b = new Blob([f.head, await store.done(), f.tail]), now = await readMovie(fromBlob(b)), wrong = now ? differences(movie!, now, movie!.tracks.find((t) => t.kind === 'video')?.samples ?? 0, drop, true) : ['the index'];
-      if (wrong.length) throw new Error(`The copy lost ${wrong.join(' and ')}`); return { file: b, leftOut: leaving(gone.map((p) => p.kind)) };
+      const f = frame(layout, places, store.size, undefined, { drop, clean: true, date: sinceMac(movie!) }), b = new Blob([f.head, await store.done(), f.tail]), now = await readMovie(fromBlob(b)), wrong = now ? differences(movie!, now, movie!.tracks.find((t) => t.kind === 'video')?.samples ?? 0, drop, true) : ['the index'];
+      if (wrong.length) throw new Error(`The copy lost ${wrong.join(' and ')}`); return { file: b, leftOut: [...leaving(gone.map((p) => p.kind)), ...undated(movie, true)] };
     } catch (e) { await store.drop(); throw e; }
   }
   const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS });
   try {
     const video = await input.getPrimaryVideoTrack(), webm = !movie; if (!video) throw new Error('This file has no video'); if (await video.canBeTransparent()) throw new Error('Transparent video is not supported yet');
-    const mov = (await input.getFormat()) instanceof M.QuickTimeInputFormat, tracks = await input.getTracks(), kinds = (movie?.tracks ?? (await readWebm(src)).tracks).map((t) => t.kind).filter((k) => !['video', 'audio'].includes(k)); if (tracks.filter((t) => t.isVideoTrack()).length > 1) throw new Error('It has more than one picture');
+    const mov = (await input.getFormat()) instanceof M.QuickTimeInputFormat, tracks = await input.getTracks(), old = movie ? undefined : await readWebm(src), kinds = (movie?.tracks ?? old!.tracks).map((t) => t.kind).filter((k) => !['video', 'audio'].includes(k)); if (tracks.filter((t) => t.isVideoTrack()).length > 1) throw new Error('It has more than one picture');
     const store = await openStore(file.size, phone), output = new M.Output({ format: webm ? new M.WebMOutputFormat() : mov ? new M.MovOutputFormat({ fastStart: false }) : new M.Mp4OutputFormat({ fastStart: false }), target: streamed(store) }), jobs: (() => Promise<void>)[] = [];
     try {
       for (const t of tracks) {
-        if (t.isVideoTrack()) { const c = (await t.getCodec())!, s = new M.EncodedVideoPacketSource(c), config = (await t.getDecoderConfig()) ?? undefined, length = await t.computeDuration(); output.addVideoTrack(s, { languageCode: await t.getLanguageCode(), ...(webm ? { rotation: await t.getRotation() } : { transformationMatrix: await t.getTransformationMatrix() }) });
+        if (t.isVideoTrack()) { const c = (await t.getCodec())!, s = new M.EncodedVideoPacketSource(c), config = (await t.getDecoderConfig()) ?? undefined, length = await t.computeDuration(); output.addVideoTrack(s, { languageCode: await t.getLanguageCode(), disposition: await t.getDisposition(), ...(webm ? { rotation: await t.getRotation() } : { transformationMatrix: await t.getTransformationMatrix() }) });
           const d = config?.description, setup = d && new Uint8Array(d instanceof ArrayBuffer ? d : (d as Uint8Array).buffer.slice((d as Uint8Array).byteOffset, (d as Uint8Array).byteOffset + d.byteLength) as ArrayBuffer), bytes = setup && (c === 'avc' ? (setup[4] & 3) + 1 : c === 'hevc' ? (setup[21] & 3) + 1 : 0);
           jobs.push(async () => { let n = 0; for await (const p of new M.EncodedPacketSink(t).packets()) { let q = p; if (bytes) { const copy = p.data.slice(); scrub(copy, c === 'hevc', bytes); q = p.clone({ data: copy }); } await s.add(q, n ? undefined : { decoderConfig: config }); if (n++ % 60 === 0) said(p.timestamp, length); } s.close(); }); }
-        else if (t.isAudioTrack()) { const c = await t.getCodec(); if (!c || !output.format.getSupportedAudioCodecs().includes(c)) throw new Error('This version would lose the sound of this video'); const s = new M.EncodedAudioPacketSource(c), config = (await t.getDecoderConfig()) ?? undefined; output.addAudioTrack(s, { languageCode: await t.getLanguageCode() }); jobs.push(async () => { let n = 0; for await (const p of new M.EncodedPacketSink(t).packets()) await s.add(p, n++ ? undefined : { decoderConfig: config }); s.close(); }); }
+        else if (t.isAudioTrack()) { const c = await t.getCodec(); if (!c || !output.format.getSupportedAudioCodecs().includes(c)) throw new Error('This version would lose the sound of this video'); const s = new M.EncodedAudioPacketSource(c), config = (await t.getDecoderConfig()) ?? undefined; output.addAudioTrack(s, { languageCode: await t.getLanguageCode(), disposition: await t.getDisposition() }); jobs.push(async () => { let n = 0; for await (const p of new M.EncodedPacketSink(t).packets()) await s.add(p, n++ ? undefined : { decoderConfig: config }); s.close(); }); }
       }
       output.setMetadataTags({ creationTime: (webm ? (await input.getMetadataTags()).creationTime : movie.created ? new Date((movie.created - 2082844800) * 1000) : undefined) ?? null });
-      await output.start(); await Promise.all(jobs.map((j) => j())); await output.finalize(); return { file: await store.done(), leftOut: leaving(kinds) };
+      await output.start(); await Promise.all(jobs.map((j) => j())); await output.finalize(); return { file: await store.done(), leftOut: [...leaving(kinds), ...extras(old)] };
     } catch (e) { await output.cancel().catch(() => {}); await store.drop(); throw e; }
   } finally { input.dispose(); }
 }

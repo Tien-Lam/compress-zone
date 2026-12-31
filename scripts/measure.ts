@@ -37,7 +37,7 @@ try {
       console.log(`${basename(f).slice(0, 40).padEnd(40)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x.badge}${x.reason ? ` (${x.reason})` : ''}  score ${x.score?.toFixed(1) ?? '-'}${x.p10 !== undefined ? `/${x.p10.toFixed(1)}` : ''}  exact ${x.exactSize ? (100 - (100 * x.exactSize) / r.size).toFixed(1) : '-'}%`}  ${(r.ms / 1000).toFixed(1)} s  ${(r.memory / 1e6).toFixed(0)} MB`);
     }
   }));
-} finally { await browser.close(); if (server) process.kill(-server.pid!); }
+} finally { await browser.close(); if (server) { if (process.platform === 'win32') server.kill(); else process.kill(-server.pid!); } }
 results.sort((a, b) => String(a.name).localeCompare(String(b.name)));
 const saving = results.filter((r) => !r.failed).map((r) => { const x = r.result as { output?: number }; return 100 - (100 * (x.output ?? Number(r.size))) / Number(r.size); }).sort((a, b) => a - b);
 const median = saving.length ? (saving[(saving.length - 1) >> 1] + saving[saving.length >> 1]) / 2 : NaN;

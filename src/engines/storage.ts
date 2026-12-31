@@ -15,10 +15,13 @@ export async function openStore(expected: number, phone: boolean): Promise<Store
   // The finished file and the copy that is saved have to fit.
   const e = await navigator.storage.estimate?.().catch(() => undefined); if (e?.quota !== undefined && e.quota - (e.usage ?? 0) < expected * 2) throw new Unsupported(`Not enough free space on this device. This needs about ${Math.ceil((expected * 2) / 1e6)} MB`);
   const name = `${++made}`, file = await dir.getFileHandle(name, { create: true }), h = (await (file as unknown as { createSyncAccessHandle(): Promise<Handle> }).createSyncAccessHandle()); let open = true;
+  // Files hold tens of thousands of small pieces, and each write takes a moment of its own, so pieces that follow each other are written together.
+  const put = (b: Uint8Array, at: number) => { for (let from = 0; from < b.length;) { let n = 0; try { n = h.write(from ? b.subarray(from) : b, { at: at + from }); } catch (err) { throw full(err); } if (!n) throw full(); from += n; } };
+  const waiting = new Uint8Array(1 << 20); let held = 0, start = 0; const empty = () => { if (held) { const n = held; held = 0; put(waiting.subarray(0, n), start); } };
   const close = () => { if (open) { open = false; try { h.flush(); } finally { h.close(); } } };
   const s: Store = { size: 0,
-    write(b, at = s.size) { for (let from = 0; from < b.length;) { let n = 0; try { n = h.write(from ? b.subarray(from) : b, { at: at + from }); } catch (err) { throw full(err); } if (!n) throw full(); from += n; } s.size = Math.max(s.size, at + b.length); },
-    async done() { try { close(); } catch (err) { throw full(err); } return file.getFile(); }, async drop() { try { close(); } catch { /* it goes anyway */ } await dir.removeEntry(name).catch(() => {}); } };
+    write(b, at = s.size) { if (at !== start + held || held + b.length > waiting.length) empty(); if (b.length > waiting.length / 2) put(b, at); else { if (!held) start = at; waiting.set(b, held); held += b.length; } s.size = Math.max(s.size, at + b.length); },
+    async done() { try { empty(); close(); } catch (err) { throw full(err); } return file.getFile(); }, async drop() { try { close(); } catch { /* it goes anyway */ } await dir.removeEntry(name).catch(() => {}); } };
   return s;
 }
 const full = (e?: unknown) => (!e || /quota|space/i.test(`${(e as Error).name} ${(e as Error).message}`) ? new Unsupported('This device ran out of free space') : e);

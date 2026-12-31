@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ascii, fromBytes, u32 } from '../src/core/bytes.ts';
 import { boxes, path, readMovie } from '../src/core/isobmff.ts';
-import { frame, readLayout, scrub, type Changes, type Layout, type Picture } from '../src/core/remux.ts';
+import { frame, readLayout, scrub, scrubJpeg, scrubMarked, type Changes, type Layout, type Picture } from '../src/core/remux.ts';
 
 const file = (f: string) => join(import.meta.dirname, '../testfiles', f), small = file('small/video/everything.mov');
 /** Writes the file again the way the engine does, with its own pictures as the new ones, in pieces of a different length. */
@@ -50,4 +50,19 @@ describe('data hidden inside the pictures', () => {
     expect(ascii(out, 0, out.length)).not.toContain('GPS'); expect(out[4]).toBe(12); expect([...out.subarray(12)]).toEqual([...d.subarray(12)]); expect(u32(out, 0)).toBe(8);
   });
   it('is found after other notes, in HEVC too', () => { const d = Uint8Array.from(unit(39 << 1, 1, 1, 1, 9, 5, 3, 71, 80, 83, 128)); scrub(d, true); expect(ascii(d, 0, d.length)).not.toContain('GPS'); });
+  it('writes tables of any length', async () => {
+    const b = readFileSync(small), l = (await readLayout(fromBytes(b)))!, v = l.parts.find((p) => p.kind === 'video')!, n = 300_000; v.shown = Array.from({ length: n }, (_, i) => i * 100 + (i % 3)); v.last = 100;
+    const places = new Map(l.parts.map((p) => [p.id, p === v ? Array.from({ length: n }, (_, i) => i) : p.chunks.map(() => 0)])), one = Array.from({ length: n }, (_, i) => i);
+    const f = frame(l, places, n, { id: v.id, entry: new Uint8Array(100), sizes: one.map(() => 1), keys: one.filter((i) => i % 2), frames: one, counts: one.map(() => 1), width: 2, height: 2, wasWidth: 2, wasHeight: 2 }, {});
+    const m = await readMovie(fromBytes(f.head.subarray(0, u32(f.head, 0) + u32(f.head, u32(f.head, 0))))); expect(m!.tracks.find((t) => t.kind === 'video')!.samples).toBe(n);
+  });
+  it('refuses tables that claim more than the file holds', async () => {
+    for (const type of ['stts', 'stsz', 'stco', 'stsc']) { const b = new Uint8Array(readFileSync(small)), at = Buffer.from(b).indexOf(type); b.fill(255, at + (type === 'stsz' ? 12 : 8), at + (type === 'stsz' ? 16 : 12)); await expect(readLayout(fromBytes(b)), type).rejects.toThrow('damaged'); }
+  });
+  it('reads a video that has a few stray bytes at its end', async () => { const b = new Uint8Array(Buffer.concat([readFileSync(small), Buffer.from('\x7f\x00\x00\x00TRAILERS')])); expect((await readMovie(fromBytes(b)))!.tracks.length).toBeGreaterThan(1); await readLayout(fromBytes(b)); });
+  it('blanks what cameras write into JPEG and MPEG-4 pictures', () => {
+    const j = Uint8Array.from([255, 0xd8, 255, 0xe0, 0, 7, 0x4a, 0x46, 0x49, 0x46, 0, 255, 0xe1, 0, 8, 1, 2, 3, 4, 5, 6, 255, 0xda, 0, 2, 9, 9, 255, 0xd9]), was = j.slice(); scrubJpeg(j);
+    expect([...j.subarray(15, 21)]).toEqual([0, 0, 0, 0, 0, 0]); j.set(was.subarray(15, 21), 15); expect(j).toEqual(was);
+    const m = Uint8Array.from([0, 0, 1, 0xb2, 65, 66, 67, 0, 0, 1, 0xb6, 65]); scrubMarked(m); expect([...m]).toEqual([0, 0, 1, 0xb2, 32, 32, 32, 0, 0, 1, 0xb6, 65]);
+  });
 });

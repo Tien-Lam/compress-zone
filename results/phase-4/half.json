@@ -1,69 +1,12 @@
 {
- "measured": "2026-12-31T06:48:23.186Z",
- "device": "Linux, 4 cores, chrome, 3 at once",
+ "measured": "2026-12-31T07:07:43.393Z",
+ "device": "Linux, 4 cores, chrome, 2 at once",
  "options": {
   "mode": "limit",
-  "limitBytes": 1378108
+  "limitBytes": 2675286
  },
- "medianSaving": 52.11,
+ "medianSaving": 52.14,
  "files": [
-  {
-   "name": "clip-vp9.webm",
-   "size": 2756216,
-   "options": {
-    "mode": "limit",
-    "limitBytes": 1378108
-   },
-   "ms": 4835,
-   "memory": 52035584,
-   "result": {
-    "output": 1311922,
-    "badge": "Visible quality loss",
-    "score": 69.05051110545946,
-    "p10": 62.15786995880172,
-    "width": 1280,
-    "height": 720,
-    "detail": {
-     "sourceCodec": "vp9",
-     "sourceRate": 5449558,
-     "seconds": 4,
-     "frames": 120,
-     "times": {
-      "read": 24,
-      "encoder": 89,
-      "scoring": 1243,
-      "trials": 1786,
-      "encode": 1787,
-      "check": 1034
-     },
-     "encoder": "vp09.00.40.08, bitrate, software only",
-     "tried": [
-      {
-       "bitrate": 2583093.36,
-       "width": 1280,
-       "average": 63.368370999929404,
-       "p10": 57.354312185502664,
-       "rate": 1992148
-      }
-     ],
-     "finished": [
-      {
-       "bitrate": 3349335.1430095,
-       "average": 69.05051110545946,
-       "p10": 62.15786995880172,
-       "worst": 61.82553682400949,
-       "worstAt": 1.3,
-       "count": 10,
-       "size": 1311922
-      }
-     ]
-    }
-   },
-   "folder": [
-    "myb7cevz-4zqu1e7vrir",
-    "2"
-   ]
-  },
   {
    "name": "flir-low-bitrate.mp4",
    "size": 1420777,
@@ -71,61 +14,75 @@
     "mode": "limit",
     "limitBytes": 710388
    },
-   "ms": 14473,
-   "memory": 107145728,
+   "ms": 22800,
+   "memory": 138603008,
    "result": {
-    "output": 678767,
+    "output": 680008,
     "badge": "Visible quality loss",
-    "score": 54.282275543131476,
-    "p10": 46.90790095844968,
-    "width": 540,
-    "height": 720,
+    "score": 69.78630473602614,
+    "p10": 64.48977514108249,
+    "width": 360,
+    "height": 480,
     "detail": {
      "sourceCodec": "avc",
      "sourceRate": 934925,
      "seconds": 11.353333333333333,
      "frames": 84,
      "times": {
-      "read": 79,
-      "encoder": 28,
-      "scoring": 7981,
-      "trials": 9280,
-      "encode": 1661,
-      "check": 3242
+      "read": 66,
+      "encoder": 20,
+      "scoring": 12920,
+      "trials": 19146,
+      "encode": 1416,
+      "check": 1890
      },
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [
       {
        "bitrate": 413891.8238402818,
        "width": 720,
-       "average": 40.15916237495019,
-       "p10": 26.645405724948965,
-       "rate": 533353
+       "average": 39.68436411428171,
+       "p10": 26.770559954280824,
+       "rate": 530919
       },
       {
        "bitrate": 413891.8238402818,
        "width": 540,
-       "average": 50.07683392629572,
-       "p10": 33.54060561295949,
-       "rate": 529623
+       "average": 50.11290343813098,
+       "p10": 33.43402899681729,
+       "rate": 530388
+      },
+      {
+       "bitrate": 413891.8238402818,
+       "width": 480,
+       "average": 58.99308980508159,
+       "p10": 49.66142048590788,
+       "rate": 528983
+      },
+      {
+       "bitrate": 413891.8238402818,
+       "width": 360,
+       "average": 69.65671514711853,
+       "p10": 64.27591277519763,
+       "rate": 524983
       }
      ],
      "finished": [
       {
        "bitrate": 413891.8238402818,
-       "average": 54.282275543131476,
-       "p10": 46.90790095844968,
-       "worst": 33.20747871594848,
-       "worstAt": 2.548333,
+       "average": 69.78630473602614,
+       "p10": 64.48977514108249,
+       "worst": 55.36452248789503,
+       "worstAt": 8.945,
        "count": 30,
-       "size": 678767
+       "size": 680008
       }
      ],
      "reducedFrom": "1080 x 1440"
     }
    },
    "folder": [
-    "myb7cevu-12pl55ijr5u",
+    "myb80wgs-exvtt20qap",
     "2"
    ]
   },
@@ -136,13 +93,13 @@
     "mode": "limit",
     "limitBytes": 2675286
    },
-   "ms": 13591,
-   "memory": 52035584,
+   "ms": 12460,
+   "memory": 62521344,
    "result": {
-    "output": 2569109,
+    "output": 2570871,
     "badge": "Visible quality loss",
-    "score": 62.99618676945613,
-    "p10": 56.67018733040817,
+    "score": 62.90357704834253,
+    "p10": 56.82325415600601,
     "width": 960,
     "height": 720,
     "detail": {
@@ -151,12 +108,12 @@
      "seconds": 2.6333333333333333,
      "frames": 64,
      "times": {
-      "read": 122,
-      "encoder": 33,
-      "scoring": 3012,
-      "trials": 5820,
-      "encode": 5980,
-      "check": 1404
+      "read": 168,
+      "encoder": 36,
+      "scoring": 2628,
+      "trials": 7774,
+      "encode": 3572,
+      "check": 687
      },
      "shownPart": {
       "x": 66,
@@ -169,116 +126,107 @@
       {
        "bitrate": 7072877.650632911,
        "width": 1308,
-       "average": 47.86586670015306,
-       "p10": 42.051084090946134,
-       "rate": 6434208
+       "average": 47.46303162751492,
+       "p10": 41.329266159625355,
+       "rate": 6429052
       },
       {
-       "bitrate": 7774942.659737225,
+       "bitrate": 7781178.043173789,
        "width": 1308,
-       "average": 51.66283233784236,
-       "p10": 47.64555108547122,
-       "rate": 7050368
+       "average": 51.87188369777988,
+       "p10": 47.84527020732531,
+       "rate": 7104812
       },
       {
        "bitrate": 7072877.650632911,
        "width": 960,
-       "average": 62.59734958513118,
-       "p10": 57.75914381036876,
-       "rate": 6458120
+       "average": 63.26401736607537,
+       "p10": 57.77726265356803,
+       "rate": 6476688
       }
      ],
      "finished": [
       {
-       "bitrate": 7139779.527296455,
-       "average": 47.43824156844376,
-       "p10": 39.68404102877088,
-       "worst": 36.33647132860345,
-       "worstAt": 0.1,
-       "count": 10,
-       "size": 2574842
-      },
-      {
-       "bitrate": 7129755.749935415,
-       "average": 62.99618676945613,
-       "p10": 56.67018733040817,
-       "worst": 55.992322977715894,
+       "bitrate": 7130293.930300032,
+       "average": 62.90357704834253,
+       "p10": 56.82325415600601,
+       "worst": 56.19508054304692,
        "worstAt": 0.233333,
        "count": 10,
-       "size": 2569109
+       "size": 2570871
       }
      ],
      "reducedFrom": "1308 x 980"
     }
    },
    "folder": [
-    "myb7cevm-35oaspult75",
-    "4"
+    "myb80wgv-dg6e3guow0q",
+    "5"
    ]
   },
   {
-   "name": "nokia-6.1-1080p.mp4",
-   "size": 5549841,
+   "name": "phone-1080p-portrait.mp4",
+   "size": 9574884,
    "options": {
     "mode": "limit",
-    "limitBytes": 2774920
+    "limitBytes": 4787442
    },
-   "ms": 9004,
-   "memory": 52035584,
+   "ms": 23131,
+   "memory": 104464384,
    "result": {
-    "output": 2725443,
+    "output": 4526141,
     "badge": "Visible quality loss",
-    "score": 70.58694570615617,
-    "p10": 62.47163839214851,
-    "width": 1280,
-    "height": 720,
+    "score": 63.80627977470253,
+    "p10": 57.525248847206896,
+    "width": 720,
+    "height": 1280,
     "detail": {
      "sourceCodec": "avc",
-     "sourceRate": 23066441,
-     "seconds": 1.763288888888889,
-     "frames": 52,
+     "sourceRate": 8010273,
+     "seconds": 9.333333333333334,
+     "frames": 280,
      "times": {
-      "read": 31,
-      "encoder": 35,
-      "scoring": 2142,
-      "trials": 4725,
-      "encode": 3236,
-      "check": 836
+      "read": 42,
+      "encoder": 36,
+      "scoring": 6245,
+      "trials": 12984,
+      "encode": 6737,
+      "check": 3138
      },
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [
       {
-       "bitrate": 11800186.419317435,
-       "width": 1920,
-       "average": 44.91339123914677,
-       "p10": 12.341107342013,
-       "rate": 13293921
+       "bitrate": 3740718.2742857137,
+       "width": 1080,
+       "average": 36.791746518328814,
+       "p10": 7.184184487256129,
+       "rate": 3753309
       },
       {
-       "bitrate": 11800186.419317435,
-       "width": 1280,
-       "average": 72.43176250719952,
-       "p10": 66.4459537012815,
-       "rate": 12586825
+       "bitrate": 3740718.2742857137,
+       "width": 720,
+       "average": 60.52374450995118,
+       "p10": 42.65518900598545,
+       "rate": 3736481
       }
      ],
      "finished": [
       {
-       "bitrate": 11110548.597017752,
-       "average": 70.58694570615617,
-       "p10": 62.47163839214851,
-       "worst": 61.08551468884625,
-       "worstAt": 0.440744,
-       "count": 10,
-       "size": 2725443
+       "bitrate": 3740718.2742857137,
+       "average": 63.80627977470253,
+       "p10": 57.525248847206896,
+       "worst": 34.53965015695008,
+       "worstAt": 0.3,
+       "count": 30,
+       "size": 4526141
       }
      ],
-     "reducedFrom": "1920 x 1080"
+     "reducedFrom": "1080 x 1920"
     }
    },
    "folder": [
-    "myb7cevm-35oaspult75",
-    "2"
+    "myb80wgv-dg6e3guow0q",
+    "3"
    ]
   },
   {
@@ -288,13 +236,13 @@
     "mode": "limit",
     "limitBytes": 2163794
    },
-   "ms": 5231,
+   "ms": 4923,
    "memory": 52035584,
    "result": {
-    "output": 2045339,
+    "output": 2040172,
     "badge": "Visible quality loss",
-    "score": 62.447449480001104,
-    "p10": 58.47034809633945,
+    "score": 62.29263963874877,
+    "p10": 58.48325052622039,
     "width": 1440,
     "height": 1080,
     "detail": {
@@ -303,38 +251,38 @@
      "seconds": 2.88,
      "frames": 72,
      "times": {
-      "read": 66,
-      "encoder": 38,
-      "scoring": 1747,
-      "trials": 1979,
-      "encode": 1525,
-      "check": 1511
+      "read": 63,
+      "encoder": 36,
+      "scoring": 1433,
+      "trials": 2042,
+      "encode": 1488,
+      "check": 1159
      },
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [
       {
        "bitrate": 5633031.222222222,
        "width": 1440,
-       "average": 62.35340435836504,
-       "p10": 58.58321314327259,
-       "rate": 5611624
+       "average": 62.14352641498069,
+       "p10": 58.52147031087078,
+       "rate": 5638708
       }
      ],
      "finished": [
       {
        "bitrate": 5633031.222222222,
-       "average": 62.447449480001104,
-       "p10": 58.47034809633945,
-       "worst": 52.25776244982903,
+       "average": 62.29263963874877,
+       "p10": 58.48325052622039,
+       "worst": 51.86454774878899,
        "worstAt": 0.32,
        "count": 10,
-       "size": 2045339
+       "size": 2040172
       }
      ]
     }
    },
    "folder": [
-    "myb7cevu-12pl55ijr5u",
+    "myb80wgv-dg6e3guow0q",
     "1"
    ]
   },
@@ -345,8 +293,8 @@
     "mode": "limit",
     "limitBytes": 799166
    },
-   "ms": 18408,
-   "memory": 52035584,
+   "ms": 19663,
+   "memory": 62521344,
    "result": {
     "output": 832342,
     "badge": "Visible quality loss",
@@ -362,35 +310,35 @@
      "seconds": 3.635,
      "frames": 109,
      "times": {
-      "read": 66,
-      "encoder": 25,
-      "scoring": 6813,
-      "trials": 13724,
-      "encode": 2804,
-      "check": 1601
+      "read": 81,
+      "encoder": 29,
+      "scoring": 8584,
+      "trials": 13961,
+      "encode": 2915,
+      "check": 2401
      },
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [
       {
        "bitrate": 1506448.1100412656,
        "width": 1280,
-       "average": 12.20363736816135,
-       "p10": -3.7579091849584856,
-       "rate": 1484516
+       "average": 12.01676777019012,
+       "p10": -2.479016968319776,
+       "rate": 1477868
       },
       {
        "bitrate": 1506448.1100412656,
        "width": 960,
-       "average": 30.143536247209777,
-       "p10": 21.140691077677587,
-       "rate": 1464980
+       "average": 31.33431481940495,
+       "p10": 21.491590562895997,
+       "rate": 1475176
       },
       {
        "bitrate": 1506448.1100412656,
        "width": 854,
-       "average": 35.858002163643036,
-       "p10": 24.36902834647362,
-       "rate": 1476856
+       "average": 35.26662249205518,
+       "p10": 24.071015519823966,
+       "rate": 1471556
       },
       {
        "bitrate": 1506448.1100412656,
@@ -461,7 +409,7 @@
     }
    },
    "folder": [
-    "myb7cevz-4zqu1e7vrir",
+    "myb80wgs-exvtt20qap",
     "1"
    ]
   },
@@ -472,13 +420,13 @@
     "mode": "limit",
     "limitBytes": 686363
    },
-   "ms": 4015,
+   "ms": 3187,
    "memory": 52035584,
    "result": {
-    "output": 659457,
-    "badge": "Visible quality loss",
-    "score": 69.83262190724777,
-    "p10": 66.7066524639728,
+    "output": 657600,
+    "badge": "High quality",
+    "score": 70.05020531546577,
+    "p10": 67.20132811746367,
     "width": 1280,
     "height": 720,
     "detail": {
@@ -487,39 +435,39 @@
      "seconds": 1.3,
      "frames": 39,
      "times": {
-      "read": 65,
-      "encoder": 21,
-      "scoring": 1703,
-      "trials": 1901,
-      "encode": 808,
-      "check": 1114
+      "read": 78,
+      "encoder": 17,
+      "scoring": 1554,
+      "trials": 1413,
+      "encode": 581,
+      "check": 984
      },
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [
       {
        "bitrate": 4038833.723076923,
        "width": 1280,
-       "average": 70.08679754976613,
-       "p10": 67.97855874395287,
-       "rate": 4038843
+       "average": 70.07123855141157,
+       "p10": 67.98962735014129,
+       "rate": 4043563
       }
      ],
      "finished": [
       {
        "bitrate": 4038833.723076923,
-       "average": 69.83262190724777,
-       "p10": 66.7066524639728,
-       "worst": 63.91613107963645,
+       "average": 70.05020531546577,
+       "p10": 67.20132811746367,
+       "worst": 64.29082531698961,
        "worstAt": 0.066,
        "count": 10,
-       "size": 659457
+       "size": 657600
       }
      ]
     }
    },
    "folder": [
-    "myb7cevm-35oaspult75",
-    "1"
+    "myb80wgv-dg6e3guow0q",
+    "2"
    ]
   },
   {
@@ -529,7 +477,7 @@
     "mode": "limit",
     "limitBytes": 219695
    },
-   "ms": 1806,
+   "ms": 2002,
    "memory": 35188736,
    "result": {
     "output": 209406,
@@ -544,12 +492,12 @@
      "seconds": 4.001666666666667,
      "frames": 120,
      "times": {
-      "read": 17,
-      "encoder": 11,
-      "scoring": 974,
-      "trials": 656,
-      "encode": 500,
-      "check": 545
+      "read": 27,
+      "encoder": 13,
+      "scoring": 1245,
+      "trials": 963,
+      "encode": 245,
+      "check": 615
      },
      "encoder": "avc1.640028, bitrate, software only",
      "tried": [
@@ -575,8 +523,8 @@
     }
    },
    "folder": [
-    "myb7cevm-35oaspult75",
-    "3"
+    "myb80wgv-dg6e3guow0q",
+    "4"
    ]
   }
  ]
