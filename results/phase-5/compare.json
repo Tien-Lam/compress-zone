@@ -1,0 +1,215 @@
+{
+ "files": {
+  "Apple-iPhone-6.jpg": {
+   "size": 2590700,
+   "Compress Zone": {
+    "output": 1362243,
+    "saved": 47.4,
+    "score": 85.7
+   },
+   "Squoosh, its defaults": {
+    "output": 717070,
+    "saved": 72.3,
+    "score": 75.0
+   },
+   "sqz, set to 85": {
+    "output": 1362261,
+    "saved": 47.4,
+    "score": 85.7
+   }
+  },
+  "Google-Pixel-2.jpg": {
+   "size": 4360452,
+   "Compress Zone": {
+    "output": 3311220,
+    "saved": 24.1,
+    "score": 89.5
+   },
+   "Squoosh, its defaults": {
+    "output": 1242014,
+    "saved": 71.5,
+    "score": 69.4
+   },
+   "sqz, set to 85": {
+    "output": 2405092,
+    "saved": 44.8,
+    "score": 85.2
+   }
+  },
+  "NewPipe-00.png": {
+   "size": 611172,
+   "Compress Zone": {
+    "output": 374462,
+    "saved": 38.7,
+    "score": 91.0
+   },
+   "Squoosh, its defaults": {
+    "output": 545555,
+    "saved": 10.7,
+    "score": 100.0
+   },
+   "sqz, set to 85": {
+    "output": 365032,
+    "saved": 40.3,
+    "score": 90.9
+   }
+  },
+  "NewPipe-03.png": {
+   "size": 268316,
+   "Compress Zone": {
+    "output": 105569,
+    "saved": 60.7,
+    "score": 88.9
+   },
+   "Squoosh, its defaults": {
+    "output": 240282,
+    "saved": 10.4,
+    "score": 100.0
+   },
+   "sqz, set to 85": {
+    "output": 93892,
+    "saved": 65.0,
+    "score": 84.6
+   }
+  },
+  "Omni-Notes-1.png": {
+   "size": 954507,
+   "Compress Zone": {
+    "output": 485272,
+    "saved": 49.2,
+    "score": 89.1
+   },
+   "Squoosh, its defaults": {
+    "output": 781672,
+    "saved": 18.1,
+    "score": 100.0
+   },
+   "sqz, set to 85": {
+    "output": 470322,
+    "saved": 50.7,
+    "score": 89.4
+   }
+  },
+  "OnePlus8.jpg": {
+   "size": 5528597,
+   "Compress Zone": {
+    "output": 3470384,
+    "saved": 37.2,
+    "score": 85.0
+   },
+   "Squoosh, its defaults": {
+    "output": 1744393,
+    "saved": 68.4,
+    "score": 70.4
+   },
+   "sqz, set to 85": {
+    "output": 2972789,
+    "saved": 46.2,
+    "score": 84.6
+   }
+  },
+  "Samsung-SM-G960F-Galaxy-S9.jpg": {
+   "size": 8950694,
+   "Compress Zone": {
+    "output": 4772837,
+    "saved": 46.7,
+    "score": 85.3
+   },
+   "Squoosh, its defaults": {
+    "output": 2882722,
+    "saved": 67.8,
+    "score": 75.5
+   },
+   "sqz, set to 85": {
+    "output": 4758670,
+    "saved": 46.8,
+    "score": 85.3
+   }
+  },
+  "Sony-D6603-Xperia-Z3.jpg": {
+   "size": 4946346,
+   "Compress Zone": {
+    "output": 3199314,
+    "saved": 35.3,
+    "score": 87.0
+   },
+   "Squoosh, its defaults": {
+    "output": 1823158,
+    "saved": 63.1,
+    "score": 76.0
+   },
+   "sqz, set to 85": {
+    "output": 2680500,
+    "saved": 45.8,
+    "score": 84.3
+   }
+  },
+  "StreetComplete-3_surface.png": {
+   "size": 2565922,
+   "Compress Zone": {
+    "output": 1181583,
+    "saved": 54.0,
+    "score": 91.2
+   },
+   "Squoosh, its defaults": {
+    "output": 1681464,
+    "saved": 34.5,
+    "score": 100.0
+   },
+   "sqz, set to 85": {
+    "output": 710936,
+    "saved": 72.3,
+    "score": 85.0
+   }
+  },
+  "iPhone-5s.jpg": {
+   "size": 1247708,
+   "Compress Zone": {
+    "output": 754469,
+    "saved": 39.5,
+    "score": 89.3
+   },
+   "Squoosh, its defaults": {
+    "output": 325996,
+    "saved": 73.9,
+    "score": 77.7
+   },
+   "sqz, set to 85": {
+    "output": 530314,
+    "saved": 57.5,
+    "score": 85.2
+   }
+  },
+  "mastodon-android-3.png": {
+   "size": 1093884,
+   "Compress Zone": {
+    "output": 592038,
+    "saved": 45.9,
+    "score": 90.6
+   },
+   "Squoosh, its defaults": {
+    "output": 864135,
+    "saved": 21.0,
+    "score": 100.0
+   },
+   "sqz, set to 85": {
+    "output": 466515,
+    "saved": 57.4,
+    "score": 88.1
+   }
+  },
+  "thunderbird-android-4.png": {
+   "size": 1299324,
+   "Compress Zone": {
+    "output": 362929,
+    "saved": 72.1,
+    "score": 90.3
+   },
+   "Squoosh, its defaults": {
+    "output": 1056218,
+    "saved": 18.7,
+    "score": 100.0
+   }
+  }
+ }
+}

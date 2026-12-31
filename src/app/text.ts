@@ -32,6 +32,12 @@ export const text = {
   removePrivateHint: 'Also removes captions, comments and the moving part of motion photos. The date, rotation and colours stay.',
   gifToVideo: 'Save GIFs as MP4 video', gifToVideoHint: 'Usually much smaller. A video may not start or repeat by itself everywhere.',
 
+  zip: { trying: 'Checking whether a ZIP would make it smaller', useless: 'A ZIP would not make it much smaller either.', save: 'Save as ZIP', ready: (k: number) => `A ZIP is offered for ${n(k, 'file')}.`,
+    offer: (a: number, b: number) => `Put it in a ZIP instead? That is ${Math.floor(Math.min(99, 100 - (100 * b) / a))}% smaller, ${size(a)} to ${size(b)}. The file inside stays exactly the same.`,
+    keepsData: 'Any location or camera data in the file stays in the ZIP.' },
+  sharedIn: (k: number) => `${n(k, 'file')} shared from another app`,
+  sharedLost: 'The shared files did not arrive. Choose them here instead.',
+
   start: (k: number) => `Compress ${n(k, 'file')}`,
   again: (k: number) => `Compress ${n(k, 'file')} again`,
   stopAll: 'Stop all', clear: 'Remove all files',
@@ -104,7 +110,8 @@ export const text = {
   drawing: 'Drawing the page', page: (p: number, all: number) => `Page ${p} of ${all}`, before: 'Previous page', after: 'Next page',
 
   progress: (done: number, all: number) => `${done} of ${n(all, 'file')} finished`,
-  finished: (saved: number, bytes: number, locked: number) => (saved > 0 ? `Finished. ${size(saved)} saved, ${size(bytes)} left.` : 'Finished.') + (locked ? ` ${n(locked, 'PDF')} ${locked === 1 ? 'needs its' : 'need their'} password.` : ''),
+  finished: (saved: number, bytes: number, locked: number, failed: number) => (saved > 0 ? `Finished. ${size(saved)} saved, ${size(bytes)} left.` : 'Finished.') + (locked ? ` ${n(locked, 'PDF')} ${locked === 1 ? 'needs its' : 'need their'} password.` : '') + (failed ? ` ${n(failed, 'file')} could not be compressed.` : ''),
+  cannot: (k: number) => `${n(k, 'file')} cannot be compressed here. The reason is beside each one.`,
   added: (k: number) => `${n(k, 'file')} added`,
 
   offline: { get: (b: number) => `Make available offline (${size(b)})`, getting: (p: number) => `Downloading, ${p}%`, ready: 'Works offline', failed: 'The download stopped. Try again.', lost: (b: number) => `Part of the offline copy is missing. Download it (${size(b)})` },

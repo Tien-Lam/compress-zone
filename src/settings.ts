@@ -48,6 +48,8 @@ export const settings = {
   gif: { maxPixels: 25e6, maxTotalPixels: 200e6, first: 150, maxSteps: 6, frames: 8, wholeBelowPixels: 512 * 512 },
   /** How the app shares out the device. Phones get one job at a time and smaller limits, because no real phone has been measured yet. */
   app: { maxJobs: 4, memoryBudget: 1500 * MB, phone: { maxPdfBytes: 40 * MB, maxPixels: 24e6, maxGifPixels: 60e6, maxComparePixels: 24e6 }, slowGifPixels: 40e6, /** Seconds times pixels. One minute of full HD. */ slowVideo: 60 * 1920 * 1080, maxComparePixels: 100e6 },
+  /** For types without an engine: a ZIP is offered when it saves at least this share. */
+  zip: { minSaving: 0.05, maxBytes: 500 * MB, maxBytesPhone: 100 * MB },
   sizeLimit: {
     floorScore: 50,
     /** After this long, a picture or GIF goes straight to its smallest allowed size. */

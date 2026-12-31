@@ -1,12 +1,13 @@
 import type { Facts } from '../core/inspect.ts';
 import type { Options } from '../engines/types.ts';
-import { discard, inspectFile, runJob, type Outcome } from '../jobs/run.ts';
+import { discard, inspectFile, pack, runJob, type Outcome } from '../jobs/run.ts';
 import { cores, phone } from './device.ts';
 import { lookForUpdate } from './offline.ts';
-import { mayStart, refusal, resultName } from './plan.ts';
+import { mayStart, refusal, resultName, zippable } from './plan.ts';
+import { settings } from '../settings.ts';
 
 export type Status = 'looking' | 'refused' | 'ready' | 'waiting' | 'working' | 'done' | 'failed' | 'stopped' | 'locked';
-export interface Item { id: number; file: File; status: Status; facts?: Facts; picture?: ImageBitmap; why?: string; options?: Options; /** Kept only while the page is open. */ password?: string; progress?: string; began?: number; outcome?: Outcome; stop?: AbortController }
+export interface Item { id: number; file: File; status: Status; facts?: Facts; picture?: ImageBitmap; why?: string; options?: Options; /** Kept only while the page is open. */ password?: string; progress?: string; began?: number; /** For a type that has no engine: a ZIP of the file, or whether one is being tried or was no use. */ zip?: File | 'trying' | 'useless'; outcome?: Outcome; stop?: AbortController }
 
 /** The list of files and what is happening to them. It knows nothing about how they are shown. */
 let items: Item[] = [], next = 1, lookingAt = 0;
@@ -24,9 +25,22 @@ async function look() {
     const { id, file } = i; set(id, { began: performance.now() });
     const { picture, ...facts } = await inspectFile(file, 128); if (!get(id)) { picture?.close(); continue; }
     if (facts.notLoaded) { set(id, { began: undefined, status: 'failed', why: facts.error }); lookForUpdate(); continue; }
-    const why = refusal(facts, phone, 'VideoEncoder' in window); set(id, { facts, picture, began: undefined, status: why ? 'refused' : 'ready', why });
+    const why = refusal(facts, phone, 'VideoEncoder' in window); set(id, { facts, picture, began: undefined, status: why ? 'refused' : 'ready', why, zip: why && zippable(facts, phone) ? 'trying' : undefined }); void packNext();
   }
   lookingAt--;
+}
+
+let packing = false;
+/** One at a time, and only as an offer: the person decides whether to take the ZIP. */
+async function packNext() {
+  // A phone does one thing at a time.
+  const wait = () => phone && items.some((x) => x.status === 'working' || x.status === 'waiting');
+  if (packing || wait()) return; packing = true;
+  for (let i; !wait() && (i = items.find((x) => x.zip === 'trying'));) {
+    const { id, file } = i, stop = new AbortController(); set(id, { stop });
+    const zip = await pack(file, stop.signal); set(id, { stop: undefined, zip: zip && zip.size <= file.size * (1 - settings.zip.minSaving) ? new File([zip], `${file.name}.zip`, { type: zip.type, lastModified: file.lastModified }) : zip === undefined ? undefined : 'useless' });
+  }
+  packing = false; pump();
 }
 
 /** For a file that could not be looked at because part of the app was missing. */
@@ -42,10 +56,11 @@ export function unlock(id: number, password: string, options: (f: Facts) => Opti
 export function stop(ids = items.map((i) => i.id)) {
   for (const i of items.filter((x) => ids.includes(x.id))) { if (i.status === 'waiting') set(i.id, { status: 'stopped' }); if (i.status === 'working') i.stop?.abort(); }
 }
-export function remove(ids: number[]) { stop(ids); for (const i of items) if (ids.includes(i.id)) { i.picture?.close(); discard(i.outcome); } items = items.filter((i) => !ids.includes(i.id)); tell(); }
+export function remove(ids: number[]) { stop(ids); for (const i of items) if (ids.includes(i.id)) { if (i.zip === 'trying') i.stop?.abort(); i.picture?.close(); discard(i.outcome); } items = items.filter((i) => !ids.includes(i.id)); tell(); }
 
 const running = () => items.filter((i) => i.status === 'working');
 function pump() {
+  if (phone && packing) return;
   for (;;) { const i = items.find((x) => x.status === 'waiting'); if (!i || !mayStart(running().map((r) => r.facts!), i.facts!, phone, cores)) break; void work(i); }
   void stayAwake();
 }
@@ -54,7 +69,7 @@ async function work(i: Item) {
   const o = await runJob(i.file, i.options!, (progress) => set(i.id, { progress }), undefined, stop.signal);
   if (!get(i.id)) discard(o);
   if (o.notLoaded) lookForUpdate();
-  set(i.id, { status: o.stopped ? 'stopped' : o.locked ? 'locked' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump();
+  set(i.id, { status: o.stopped ? 'stopped' : o.locked ? 'locked' : o.failed ? 'failed' : 'done', outcome: o, why: o.failed, stop: undefined, began: undefined, progress: undefined }); mark(); pump(); void packNext();
 }
 
 let lock: Promise<WakeLockSentinel | undefined> | undefined;

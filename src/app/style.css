@@ -17,6 +17,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pick label:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .zone { background: var(--zone); color: var(--on-zone); --ink: var(--on-zone); border-radius: 4px; padding: clamp(1.25rem, 4vw, 3rem); flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
+.zone:not(.pressed) { min-height: calc(100vh - 7rem); min-height: calc(100svh - 7rem); }
+.brand a { text-decoration: none; }
 .brand { font-weight: 700; font-stretch: 75%; font-size: 1.25rem; line-height: 1; }
 .zone h1 { font-weight: 700; font-stretch: 125%; font-size: clamp(2.25rem, 9.2vw, 8.5rem); line-height: .98; letter-spacing: -.02em; max-width: 10ch; text-wrap: balance; transition: font-stretch .45s cubic-bezier(.7, 0, .2, 1); }
 .zone.over { box-shadow: inset 0 0 0 8px var(--on-zone); } .zone.over h1 { font-stretch: 88%; }
@@ -31,6 +33,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .button.plain { background: transparent; color: var(--ink); border-color: var(--control); } .acts .button.small { padding-inline: min(.875rem, 4vw); } .button.small { min-height: 2.75rem; padding-inline: .875rem; font-size: .9375rem; }
 .button:hover { text-decoration: underline; text-underline-offset: .2em; } .button:disabled { opacity: .55; cursor: default; text-decoration: none; }
 .link { border: 0; background: none; padding: .5rem .25rem; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+html { scroll-padding-top: 5rem; }
 a { color: inherit; text-underline-offset: .2em; }
 
 .hint, .note, .facts, .line { overflow-wrap: anywhere; } .hint, .note, .facts, .line { color: var(--soft); font-size: .9375rem; } main > .hint { padding: .75rem .25rem 0; }
@@ -65,6 +68,14 @@ input:not([type]), .field, select, textarea { min-height: 2.75rem; padding: .375
 .unlock { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .375rem; } .unlock p { width: 100%; } .unlock label { font-weight: 600; font-size: .9375rem; } .unlock .field { flex: 1 1 8rem; min-width: 0; max-width: 16rem; }
 .badge { font-weight: 700; color: var(--good); } .badge.warn { color: var(--bad); } .badge.kept { color: var(--ink); } .clock { color: var(--soft); }
 summary { cursor: pointer; min-height: 2.75rem; display: list-item; align-content: center; text-decoration: underline; text-underline-offset: .2em; font-size: .9375rem; } details p { color: var(--soft); font-size: .9375rem; }
+
+/* What the page says about itself, below the tool. Plain, so that the zone stays the only loud thing. */
+#about { max-width: 80rem; width: 100%; margin-inline: auto; padding: 3rem .25rem 2rem; display: grid; gap: 2.5rem 3rem; grid-template-columns: minmax(0, 1fr); } body > #about { padding-inline: 1rem; }
+#about h2 { font-size: 1.375rem; font-stretch: 88%; line-height: 1.2; margin-bottom: .625rem; } #about p, #about li { max-width: 65ch; } #about p + p, #about table + p, #about p + ul { margin-top: .75rem; } #about li + li { margin-top: .375rem; }
+#about section ul { list-style: disc; padding-left: 1.25rem; } #about ol { list-style: decimal; padding-left: 1.25rem; } .figure strong { display: block; font-size: 3.5rem; font-weight: 700; font-stretch: 75%; line-height: 1; }
+#about table { border-collapse: collapse; width: 100%; } #about caption { text-align: left; color: var(--soft); font-size: .9375rem; padding-bottom: .25rem; } #about th, #about td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; } #about thead th { font-size: .9375rem; } #about tbody th { font-weight: 400; } #about td { font-variant-numeric: tabular-nums; }
+#about nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; } #about nav li + li { margin: 0; } #about nav a { display: inline-block; padding: .625rem 0; }
+@media (min-width: 60rem) { #about { grid-template-columns: repeat(2, minmax(0, 1fr)); } #about nav { grid-column: 1 / -1; } }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; padding: .75rem .25rem 0; font-size: .9375rem; } footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; } footer nav a { padding: .5rem 0; min-height: 2.75rem; align-content: center; } @media (min-width: 40rem) { footer nav { margin-left: auto; } }
 

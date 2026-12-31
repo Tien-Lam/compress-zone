@@ -74,7 +74,7 @@ export function readKnobs(group: Group): Knobs {
 const make = <K extends keyof HTMLElementTagNameMap>(tag: K, set: Record<string, unknown> = {}, ...inside: (Node | string)[]) => { const e = Object.assign(document.createElement(tag), set); e.append(...inside); return e; };
 function build(group: Group): HTMLElement {
   const box = make('section', { className: 'knobs' }), refresh: (() => void)[] = [];
-  const reset = make('button', { type: 'button', className: 'plain small', textContent: 'Back to usual' }); reset.setAttribute('aria-label', `Back to the usual settings for ${groups[group].title}`);
+  const reset = make('button', { type: 'button', className: 'plain small', textContent: 'Back to usual' }); reset.setAttribute('aria-label', `Back to usual: ${groups[group].title}`);
   box.append(make('div', { className: 'knobs-head' }, make('h2', { textContent: groups[group].title }), reset)); box.id = `knobs-${group}`;
   for (const k of groups[group].knobs) {
     const name = id(group, k), row = make('div', { className: 'knob' }, make('label', { htmlFor: name, textContent: k.label }));

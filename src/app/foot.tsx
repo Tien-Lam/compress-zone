@@ -18,7 +18,7 @@ export function Foot({ offline, report }: { offline: boolean; report(): void }) 
     {state && <p class="offline" id="offline" role="status">{state.ready ? text.offline.ready : share !== undefined ? text.offline.getting(Math.round(share * 100)) : <button class="button plain small" onClick={get}>{state.wanted && !failed ? text.offline.lost(state.bytes) : text.offline.get(state.bytes)}</button>}{failed && share === undefined && <span class="problem"> {text.offline.failed}</span>}</p>}
     {install && <p><button class="button plain small" onClick={() => { void install.prompt(); setInstall(undefined); }}>{text.install}</button></p>}
     <nav aria-label="About">
-      <a href={`${REPOSITORY}/tree/${COMMIT}`} target="_blank" rel="noopener">{text.source}</a><a href="./licences.txt" target="_blank" rel="noopener">{text.licences}</a><a href="./test/">{text.testPage}</a><button class="link" onClick={report}>{text.report}</button>
+      <a href={`${REPOSITORY}/tree/${COMMIT}`} target="_blank" rel="noopener">{text.source}</a><a href={`${import.meta.env.BASE_URL}licences.txt`} target="_blank" rel="noopener">{text.licences}</a><a href={`${import.meta.env.BASE_URL}test/`}>{text.testPage}</a><button class="link" onClick={report}>{text.report}</button>
     </nav>
   </footer>;
 }

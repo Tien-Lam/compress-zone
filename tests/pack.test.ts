@@ -1,0 +1,18 @@
+import { unzipSync } from 'fflate';
+import { describe, expect, it } from 'vitest';
+import { packFile } from '../src/core/pack.ts';
+import type { Facts } from '../src/core/inspect.ts';
+import { zippable } from '../src/app/plan.ts';
+
+describe('a ZIP for types without an engine', () => {
+  it('holds the file unchanged, across several reads', async () => {
+    const data = new Uint8Array(9_000_001).map((_, i) => (i % 97) ^ (i >> 13)), zip = (await packFile(new Blob([data]), 'a/b.csv', Date.UTC(2020, 1)))!, files = unzipSync(new Uint8Array(await zip.arrayBuffer()));
+    expect(Object.keys(files)).toEqual(['a-b.csv']); expect(Buffer.from(files['a-b.csv']).equals(Buffer.from(data))).toBe(true); expect(zip.size).toBeLessThan(data.length / 2);
+  });
+  it('is given up early for a large file that will not pack', async () => { const noise = new Uint8Array(40e6); for (let i = 0, x = 1; i < noise.length; i++) { x = Math.imul(x ^ (x >>> 15), 2246822519) + i | 0; noise[i] = x >>> 11; } expect(await packFile(new Blob([noise]), 'n', 0)).toBeUndefined(); });
+  it('is offered only for sound files that nothing else here can shrink', () => {
+    const f = (o: Partial<Facts>) => zippable({ name: 'x', size: 1000, claimed: '', kind: 'unknown', notes: [], ...o }, false);
+    expect([f({}), f({ kind: 'heic' }), f({ kind: 'mkv' }), f({ kind: 'webp', animated: true })]).toEqual([true, true, true, true]);
+    expect([f({ kind: 'jpeg' }), f({ kind: 'webp' }), f({ size: 0 }), f({ error: 'It may be a folder' }), f({ size: 5e9 })]).toEqual([false, false, false, false, false]);
+  });
+});

@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import site from '../site.json' with { type: 'json' };
 
 const url = process.argv[2], pw = createRequire(import.meta.url)('playwright'), root = join(import.meta.dirname, '..'), commit = process.argv[3];
 const files = [join(root, 'testfiles/small/gif/local-palettes-loop3.gif'), join(mkdtempSync(join(tmpdir(), 'live-')), 'photo.pdf'), join(root, 'testfiles/small/video/everything.mov')], browser = await pw.chromium.launch(), context = await browser.newContext(), page = await context.newPage(), outside: string[] = [], missing: string[] = [], errors: string[] = [];
@@ -27,6 +28,7 @@ try {
   await page.goto(url); await photoPdf(); ok('compresses a GIF, a PDF and a video', await compress(), await page.locator('.rows').innerText());
   await page.locator('#offline button').click(); await page.waitForFunction(() => document.querySelector('#offline')!.textContent === 'Works offline'); ok('can be kept for use offline', true);
   await context.setOffline(true); await page.reload(); ok('compresses them without a connection', await compress(), await page.locator('.rows').innerText()); await context.setOffline(false);
+  const type = await page.goto(`${url}compress-pdf`); ok('the page for a type is there', !!type?.ok() && (await page.textContent('h1')) === 'Compress PDF files' && await page.locator('#pick').count() > 0, page.url()); ok('search engines are asked to stay away until the launch', site.listed || (await page.locator('meta[name=robots][content=noindex]').count()) === 1);
   await page.goto(`${url}test/`); ok('the test page is there', await page.locator('input[type=file]').count() > 0);
   ok('nothing was asked of another site', !outside.length, outside.join()); ok('nothing was missing', !missing.length, missing.join()); ok('no errors on the page', !errors.length, errors.join());
 } catch (e) { ok('the test ran to its end', false, (e as Error).message); }

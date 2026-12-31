@@ -15,6 +15,14 @@ export async function download(progress: (share: number) => void): Promise<Offli
   void navigator.storage?.persist?.().catch(() => {});
   return ask(await active(), 'download', (a) => { if (a.total) progress(a.done! / a.total); });
 }
+/** Whether another app has just shared files with this one. The service worker holds them until the page asks. */
+const share = new URLSearchParams(location.search).get('shared');
+export const wasShared = share !== null;
+export async function sharedFiles(): Promise<File[]> {
+  history.replaceState(null, '', location.pathname);
+  const w = navigator.serviceWorker?.controller; if (!w) return [];
+  return new Promise((ok) => { const c = new MessageChannel(), timer = setTimeout(() => ok([]), 10_000); c.port1.onmessage = ({ data }) => { clearTimeout(timer); ok(data.files); }; w.postMessage({ shared: share }, [c.port2]); });
+}
 /** Looks for a new version. Called when a part of the app is missing, which is what an old page sees after the site was published again. */
 export const lookForUpdate = () => void navigator.serviceWorker?.getRegistration(import.meta.env.BASE_URL).then((r) => r?.update()).catch(() => {});
 

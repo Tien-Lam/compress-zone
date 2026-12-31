@@ -17,7 +17,7 @@
 | A 500 MB clip finishes on both phones | No phones here | **Untested** |
 | iPhone HDR clips behave as decided | HDR is not supported yet, and the app says so. The original is kept | **As decided** |
 | Private windows work or explain why not | Smaller results are held in memory. Larger ones are refused with the reason. Tried by switching the storage off, not in a real private window | **Pass, by simulation** |
-| GIF to MP4 | 7 of 7 converted, 82% smaller in the middle | **Pass** |
+| GIF to MP4 | 7 of 7 converted, 81% smaller in the middle | **Pass** |
 
 Emulated Android phones and an iPhone simulator were also tried. Their video parts break down by themselves, so they show only that the app fails politely there.
 
