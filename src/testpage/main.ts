@@ -6,7 +6,8 @@ import { runJob, type Outcome } from './run.ts';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 interface Row { file: File; via: string; facts: Facts; li: HTMLLIElement; outcomes: Outcome[] }
 const rows: Row[] = [];
-let stopped = false;
+let running: AbortController | undefined;
+const supported = ['jpeg', 'png', 'gif', 'pdf', 'mp4', 'mov', 'webm'];
 
 const size = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n < 1e7 ? 2 : 1)} MB` : n >= 1000 ? `${(n / 1000).toFixed(n < 1e4 ? 1 : 0)} KB` : `${n} bytes`);
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') => { const e = document.createElement(tag); e.textContent = text; if (className) e.className = className; return e; };
@@ -14,6 +15,7 @@ const list = (pairs: [string, unknown][]) => { const dl = element('dl'); for (co
 const save = (data: Blob, name: string) => { const a = element('a'); a.href = URL.createObjectURL(data); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000); };
 
 async function add(files: Iterable<File>, via: string) {
+  const before = rows.length;
   for (const file of files) {
     const facts = await inspect(file), li = element('li'), t = facts.tracks;
     li.append(element('h2', file.name), list([
@@ -21,11 +23,12 @@ async function add(files: Iterable<File>, via: string) {
       ['Browser says', facts.claimed || 'nothing'], ['Dimensions', facts.width && `${facts.width} x ${facts.height}`], ['Length', facts.duration && `${facts.duration.toFixed(2)} s`], ['Frames', facts.frames],
       ['HDR', facts.kind === 'pdf' || facts.kind === 'gif' ? undefined : facts.hdr ?? 'No'], ['Location inside', facts.location === undefined ? undefined : facts.location ? 'Yes' : 'No'], ['Camera', facts.camera], ['Taken', facts.date],
       ['Tracks', t?.map((x) => [x.kind, x.codec, x.language, x.bits && x.bits > 8 && `${x.bits}-bit`, x.rotation && `turned ${x.rotation} degrees`].filter(Boolean).join(' ')).join('; ')],
-      ['Notes', facts.notes.join('; ')], ['Problem', facts.error],
+      ['Compression', supported.includes(facts.kind) ? undefined : 'Not supported yet'], ['Notes', facts.notes.join('; ')], ['Problem', facts.error],
     ]));
     rows.push({ file, via, facts, li, outcomes: [] }); $('files').append(li);
   }
   $('controls').hidden = rows.length === 0;
+  const n = rows.length - before; if (n && !running) $('status').textContent = `${n} ${n === 1 ? 'file' : 'files'} added`;
 }
 
 function options(): Options {
@@ -46,21 +49,47 @@ function show(o: Outcome): HTMLElement {
   return box;
 }
 
+const record = () => rows.map((r) => ({ via: r.via, ...r.facts, outcomes: r.outcomes.map((o) => ({ ...o, result: o.result && { ...o.result, output: o.result.output?.size } })) }));
+/** Results outlive a reload, and so does the name of the file being worked on, because a phone may close a page that uses too much memory. */
+const KEY = 'phase-1-results';
+let earlier: { files: object[]; during?: string }[] = [];
+try { const s = JSON.parse(localStorage.getItem(KEY) ?? '[]'); if (Array.isArray(s)) earlier = s; } catch { /* unreadable: start afresh */ }
+const keep = (during?: string) => { try { localStorage.setItem(KEY, JSON.stringify([...earlier, { files: record(), during }])); } catch { /* full or not allowed: the results are still on the page */ } };
+const showEarlier = () => {
+  const n = earlier.reduce((k, e) => k + e.files.length, 0), lost = earlier.flatMap((e) => e.during ?? []); $('earlier').hidden = !n;
+  $('earlier').textContent = `Results of ${n} earlier ${n === 1 ? 'file' : 'files'} are kept and will be saved too.${lost.length ? ` The page closed while working on ${lost.join(', ')}.` : ''}`;
+  if (n) $('controls').hidden = false;
+};
+showEarlier();
+
+const wanted = () => { (document.querySelector('input[value=limit]') as HTMLInputElement).checked = true; };
+for (const id of ['limit', 'unit']) for (const e of ['input', 'change', 'click']) $(id).addEventListener(e, wanted);
+
 $('run').onclick = async () => {
-  const o = options(); stopped = false; $<HTMLButtonElement>('run').disabled = true; $('stop').hidden = false;
+  const o = options(); if (running) return;
+  if (o.mode === 'limit' && !(o.limitBytes! > 0)) { $('status').textContent = 'Type a size limit above zero'; $('limit').focus(); return; }
+  if (!rows.length) { $('status').textContent = 'Pick some files first'; return; }
+  running = new AbortController(); const { signal } = running; let failed = 0;
+  $<HTMLButtonElement>('run').disabled = $<HTMLButtonElement>('clear').disabled = true; $('stop').hidden = false; $('stop').focus();
   let wake: WakeLockSentinel | undefined; try { wake = await navigator.wakeLock?.request('screen'); } catch { /* not available */ }
   for (const [i, row] of rows.entries()) {
-    if (stopped) break;
+    if (signal.aborted) break;
     const status = (t: string) => { $('status').textContent = `File ${i + 1} of ${rows.length}: ${t}`; };
-    status('Starting');
-    const outcome = await runJob(row.file, o, status);
-    row.outcomes.push(outcome); row.li.append(show(outcome));
+    status('Starting'); keep(row.file.name);
+    const outcome = await runJob(row.file, o, status, undefined, signal);
+    if (outcome.failed && !outcome.stopped) failed++;
+    row.outcomes.push(outcome); row.li.append(show(outcome)); keep();
     $('outputs').hidden = !rows.some((r) => r.outcomes.some((x) => x.result?.output));
   }
-  $('status').textContent = stopped ? 'Stopped' : 'Finished. Save the results and send them back.';
-  $<HTMLButtonElement>('run').disabled = false; $('stop').hidden = true; void wake?.release();
+  $('status').textContent = signal.aborted ? 'Stopped' : failed ? `Finished. ${failed} of ${rows.length} did not work, see below` : 'Finished';
+  running = undefined; void wake?.release();
+  $<HTMLButtonElement>('run').disabled = $<HTMLButtonElement>('clear').disabled = false; $('run').focus(); $('stop').hidden = true;
 };
-$('stop').onclick = () => { stopped = true; $('status').textContent = 'Stopping after this file'; };
+$('stop').onclick = () => running?.abort();
+$('clear').onclick = () => {
+  rows.length = 0; earlier = []; try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ }
+  $('files').replaceChildren(); showEarlier(); $('controls').hidden = $('outputs').hidden = true; $('status').textContent = 'Cleared'; $('media').focus();
+};
 for (const id of ['media', 'any']) $<HTMLInputElement>(id).onchange = async (e) => { const t = e.target as HTMLInputElement; await add(t.files ?? [], id === 'media' ? 'photos or videos picker' : 'files picker'); t.value = ''; };
 
 const device = async () => {
@@ -74,15 +103,20 @@ const device = async () => {
   return { browser: navigator.userAgent, screen: `${screen.width} x ${screen.height} at ${devicePixelRatio}`, cores: navigator.hardwareConcurrency, memoryGB: (navigator as { deviceMemory?: number }).deviceMemory, videoEncoders: video };
 };
 $('export').onclick = async () => {
-  const data = { page: 'phase 1', saved: new Date().toISOString(), device: await device(), files: rows.map((r) => ({ via: r.via, ...r.facts, outcomes: r.outcomes.map((o) => ({ ...o, result: o.result && { ...o.result, output: o.result.output?.size } })) })) };
+  const data = { page: 'phase 1', saved: new Date().toISOString(), device: await device(), files: record(), earlier };
   save(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }), 'compress-zone-results.json');
 };
 $('outputs').onclick = async () => {
   const out: Record<string, Uint8Array> = {};
-  for (const [i, r] of rows.entries()) for (const [k, o] of r.outcomes.entries()) if (o.result?.output) out[`${i + 1}-${k + 1}-${r.file.name}`] = new Uint8Array(await o.result.output.arrayBuffer());
+  for (const [i, r] of rows.entries()) for (const [k, o] of r.outcomes.entries()) if (o.result?.output) out[`${i + 1}-${k + 1}-${o.options.mode === 'limit' ? `limit-${o.options.limitBytes! / 1000}KB` : o.options.mode}-${r.file.name}`] = new Uint8Array(await o.result.output.arrayBuffer());
   zip(out, { level: 0 }, (e, z) => { if (e) $('status').textContent = 'Could not save the files'; else save(new Blob([z as Uint8Array<ArrayBuffer>]), 'compress-zone-files.zip'); });
 };
-$('stress').onclick = async () => { $('status').textContent = 'Making test files'; const m = await import('./stress.ts'); await add(await m.makeStressFiles(), 'made on this device'); $('status').textContent = 'Test files added'; };
+$('stress').onclick = async () => {
+  const b = $<HTMLButtonElement>('stress'); b.disabled = true; $('status').textContent = 'Making test files';
+  try { const m = await import('./stress.ts'); await add(await m.makeStressFiles(), 'made on this device'); $('status').textContent = 'Test files added'; }
+  catch (e) { $('status').textContent = `Could not make the test files. Check your connection and reload the page (${(e as Error).message})`; }
+  b.disabled = false;
+};
 void device().then((d) => $('device').append(...list([['Browser', d.browser], ['Screen', d.screen], ['Processor cores', d.cores], ['Memory', d.memoryGB && `${d.memoryGB} GB or more`], ['Video encoders', d.videoEncoders.join(', ') || 'None']]).children));
 
 /** Used by scripts/measure.ts, which drives this same page. */

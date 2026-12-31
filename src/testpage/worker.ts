@@ -6,6 +6,7 @@ import type { Job, Options, Result } from '../engines/types.ts';
 /** One worker runs one file and is then ended, because WebAssembly memory never shrinks. */
 self.onmessage = async (e: MessageEvent<{ file: File; options: Options; limitMs?: number }>) => {
   const { file, options, limitMs } = e.data, began = performance.now();
+  self.postMessage({ started: true });
   try {
     const kind = detect(new Uint8Array(await file.slice(0, 1024).arrayBuffer()));
     resetPeak();

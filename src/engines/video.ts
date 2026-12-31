@@ -211,6 +211,7 @@ export async function compressVideo(job: Job): Promise<Result> {
   for (const s of sections) for (const o of s.originals) release(o.data.length);
   if (!output || !verdict) return { badge: 'Original kept', reason: limit ? 'Could not get under your limit' : 'The finished file did not pass the quality check', detail: { ...detail, smallest: small?.size } };
   if (!limit && output.size > file.size * (1 - settings.video.minSaving)) return { badge: 'Original kept', reason: 'Already small', detail };
+  if (limit && verdict.average < settings.sizeLimit.floorScore) return { badge: 'Original kept', reason: 'Under your limit this clip would look too damaged. Try a larger limit or a shorter clip', detail: { ...detail, smallest: output.size, belowFloor: verdict.average } };
   const reduced = shape.width !== full.width;
   return { output, badge: !limit || passes(verdict) ? 'High quality' : 'Visible quality loss', score: verdict.average, p10: verdict.p10, width: shape.width, height: shape.height, detail: { ...detail, reducedFrom: reduced ? `${full.width} x ${full.height}` : undefined } };
 }

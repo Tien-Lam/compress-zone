@@ -64,10 +64,12 @@ const drive = async (limitMs: number, keep: boolean) => {
 };
 
 interface Report { name: string; size: number; ms?: number; memory?: number; failed?: string; opened?: string; result?: { output?: number; badge: string; reason?: string; score?: number; p10?: number; detail?: object } }
+/** A browser without HEVC says so. That is the right answer, not a fault. */
+const refused = (r: Report) => /cannot read this video|not supported/i.test(r.failed ?? ''), isBad = (r: Report) => (!!r.failed && !refused(r)) || !!r.opened?.startsWith('BAD');
 const reports: Report[] = []; let current = -1, at = -1, heard = Date.now(), device: object | undefined, lastWord = 'opening the page', opened = 0;
 const add = (r: Report) => {
   reports.push(r); current = -1; const x = r.result, out = x?.output ?? r.size;
-  console.log(`${r.failed || r.opened?.startsWith('BAD') ? 'BAD' : 'ok '} ${r.name.slice(0, 36).padEnd(36)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x!.badge}${x!.reason ? ` (${x!.reason})` : ''}  score ${x!.score?.toFixed(1) ?? '-'}${x!.p10 !== undefined ? `/${x!.p10.toFixed(1)}` : ''}  ${(r.ms! / 1000).toFixed(1)} s  ${(r.memory! / 1e6).toFixed(0)} MB${r.opened ? `  ${r.opened}` : ''}`}`);
+  console.log(`${isBad(r) ? 'BAD' : refused(r) ? 'no ' : 'ok '} ${r.name.slice(0, 36).padEnd(36)} ${(r.size / 1e6).toFixed(2).padStart(6)} MB  ${r.failed ? `FAILED ${r.failed}` : `${(100 - (100 * out) / r.size).toFixed(1).padStart(5)}%  ${x!.badge}${x!.reason ? ` (${x!.reason})` : ''}  score ${x!.score?.toFixed(1) ?? '-'}${x!.p10 !== undefined ? `/${x!.p10.toFixed(1)}` : ''}  ${(r.ms! / 1000).toFixed(1)} s  ${(r.memory! / 1e6).toFixed(0)} MB${r.opened ? `  ${r.opened}` : ''}`}`);
 };
 /** The page was reloaded, or went silent, while it had a file: count that file as lost and go on with the next. */
 const lose = (why: string) => { if (current >= 0) add({ name: basename(files[current]), size: statSync(files[current]).size, failed: `${why}. Last heard: ${lastWord}` }); };
@@ -102,7 +104,7 @@ const watch = setInterval(() => {
 }, 2000);
 await finished; clearInterval(watch); server.closeAllConnections(); server.close();
 for (const p of started) try { if (process.platform !== 'win32') process.kill(-p); else spawn('taskkill', ['/pid', String(p), '/t', '/f']); } catch { /* it has ended already */ }
-const bad = reports.filter((r) => r.failed || r.opened?.startsWith('BAD')).length;
+const bad = reports.filter(isBad).length;
 console.log(`${reports.length} of ${files.length} files done, ${bad} bad`);
 mkdirSync(join(root, 'results/phase-1'), { recursive: true });
 writeFileSync(join(root, 'results/phase-1', `${name}.json`), JSON.stringify({ measured: new Date().toISOString(), device: v.device, ...device, options, files: reports }, null, 1));

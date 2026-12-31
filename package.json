@@ -17,6 +17,7 @@
     "testfiles": "node scripts/fetch-testfiles.ts",
     "measure": "node scripts/measure.ts",
     "firefox": "node scripts/firefox.ts",
+    "page-test": "node scripts/page-test.ts",
     "leak-test": "node scripts/leak-test.ts",
     "licences": "node scripts/licences.ts"
   },

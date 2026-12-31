@@ -30,12 +30,15 @@
       <button id="stop" class="plain" hidden>Stop</button>
       <button id="export" class="plain">Save results</button>
       <button id="outputs" class="plain" hidden>Save compressed files</button>
+      <button id="clear" class="plain">Clear all</button>
     </div>
   </section>
+  <p class="hint">Saved results hold file names, sizes, camera names and dates, and whether a file has a location, but not the location itself. This browser keeps them until you clear them, in case the page closes.</p>
   <p id="status" role="status"></p>
+  <p id="earlier" hidden></p>
   <ol id="files"></ol>
   <details><summary>This device</summary><dl id="device"></dl><button id="stress" class="plain">Make large test files</button></details>
-  <p class="foot"><a href="./licences.txt">Open source licences</a></p>
+  <p class="foot"><a href="./licences.txt" target="_blank" rel="noopener">Open source licences</a></p>
 </main>
 <script type="module" src="/src/testpage/main.ts"></script>
 </body>
