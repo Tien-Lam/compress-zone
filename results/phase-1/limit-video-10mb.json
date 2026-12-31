@@ -1,0 +1,52 @@
+{
+ "measured": "2026-12-31T01:44:48.153Z",
+ "device": "Linux, 4 cores, chrome, 1 at once",
+ "options": {
+  "mode": "limit",
+  "limitBytes": 10000000
+ },
+ "medianSaving": 0,
+ "files": [
+  {
+   "name": "one-minute-1080p.mp4",
+   "size": 81078755,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 10000000
+   },
+   "ms": 67264,
+   "memory": 142227456,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Under your limit this clip would look too damaged. Try a larger limit or a shorter clip",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 10606121,
+     "seconds": 60.0269,
+     "frames": 1789,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [],
+     "encodeSeconds": 16.911700000000188,
+     "lost": [],
+     "checkedFrames": 30,
+     "finished": [
+      {
+       "bitrate": 1079891.3153935985,
+       "average": 48.868651460539475,
+       "p10": 42.02849877298891,
+       "worst": 37.36080844226319,
+       "worstAt": 21.413166,
+       "count": 30,
+       "size": 9591644
+      }
+     ],
+     "structure": [
+      "location lost"
+     ],
+     "smallest": 9591644,
+     "belowFloor": 48.868651460539475
+    }
+   }
+  }
+ ]
+}

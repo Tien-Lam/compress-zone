@@ -1,0 +1,115 @@
+{
+ "measured": "2026-12-30T15:39:17.680Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "exact"
+ },
+ "medianSaving": 7.33,
+ "files": [
+  {
+   "name": "animated.png",
+   "size": 382035,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 411,
+   "memory": 17235968,
+   "result": {
+    "output": 371521,
+    "badge": "No change",
+    "exactSize": 371521,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": true,
+     "time": {
+      "decode": 0,
+      "exact": 397
+     }
+    }
+   }
+  },
+  {
+   "name": "broken.jpg",
+   "size": 1183473,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 33,
+   "memory": 0,
+   "failed": "Damaged JPEG"
+  },
+  {
+   "name": "cmyk.jpg",
+   "size": 1443967,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 423,
+   "memory": 24510464,
+   "result": {
+    "output": 1336294,
+    "badge": "No change",
+    "exactSize": 1336294,
+    "detail": {
+     "sourceQuality": 90,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 385
+     }
+    }
+   }
+  },
+  {
+   "name": "grey.jpg",
+   "size": 517242,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 632,
+   "memory": 16973824,
+   "result": {
+    "output": 479982,
+    "badge": "No change",
+    "exactSize": 479982,
+    "detail": {
+     "sourceQuality": 92,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 448,
+      "verify": 146
+     }
+    }
+   }
+  },
+  {
+   "name": "ultra-hdr-style.jpg",
+   "size": 4163368,
+   "options": {
+    "mode": "exact"
+   },
+   "ms": 3521,
+   "memory": 93323264,
+   "result": {
+    "output": 3851402,
+    "badge": "No change",
+    "exactSize": 3851402,
+    "detail": {
+     "sourceQuality": 93,
+     "trailing": 265424,
+     "pictures": 2,
+     "hdr": "gain map",
+     "motionPhoto": false,
+     "time": {
+      "exact": 2826,
+      "verify": 641
+     }
+    }
+   }
+  }
+ ]
+}

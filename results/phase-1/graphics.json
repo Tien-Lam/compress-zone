@@ -1,0 +1,365 @@
+{
+ "measured": "2026-12-30T15:34:23.139Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 57.77,
+ "files": [
+  {
+   "name": "0839d93f8e77e21acd0ac40a80b14b7b.png",
+   "size": 527417,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1367,
+   "memory": 34764720,
+   "result": {
+    "output": 430716,
+    "badge": "Looks the same",
+    "score": 86.97495468412264,
+    "width": 350,
+    "height": 490,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 48,
+      "palette": 226,
+      "score": 69,
+      "pack": 307,
+      "exact": 485
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 89.29983004242604,
+       "size": 451664
+      },
+      {
+       "colours": 128,
+       "score": 86.97495468412264,
+       "size": 445663
+      },
+      {
+       "colours": 64,
+       "score": 82.22241792063608
+      },
+      {
+       "packed": 445663,
+       "oxipng": 430716
+      }
+     ],
+     "how": "128 colours"
+    },
+    "exactSize": 493802
+   }
+  },
+  {
+   "name": "18288f761922f9b9b00e927eaeb9e707.png",
+   "size": 522636,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 2049,
+   "memory": 31000832,
+   "result": {
+    "output": 476343,
+    "badge": "Looks the same",
+    "score": 85.90143325431947,
+    "width": 748,
+    "height": 176,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 69,
+      "palette": 713,
+      "score": 682,
+      "nudge": 36,
+      "pack": 447
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 55.861808193138614
+      },
+      {
+       "step": 4,
+       "score": 94.30950411815418
+      },
+      {
+       "step": 6,
+       "score": 93.34936886030559
+      },
+      {
+       "step": 8,
+       "score": 92.03664059084772
+      },
+      {
+       "step": 12,
+       "score": 88.81980713114496
+      },
+      {
+       "step": 20,
+       "score": 82.44579436429838
+      },
+      {
+       "step": 16,
+       "score": 85.90143325431947
+      },
+      {
+       "step": 16,
+       "whole": 85.90143325431947
+      },
+      {
+       "packed": 498821,
+       "oxipng": 476343
+      }
+     ],
+     "how": "step 16",
+     "exactFailed": "The packer refused this file"
+    }
+   }
+  },
+  {
+   "name": "BlazRobar-Thinking-Head-Icon-Set.png",
+   "size": 89983,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1490,
+   "memory": 157432736,
+   "result": {
+    "output": 35501,
+    "badge": "Looks the same",
+    "score": 100,
+    "width": 600,
+    "height": 1399,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 87,
+      "palette": 225,
+      "score": 236,
+      "pack": 692
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 100,
+       "size": 46420
+      },
+      {
+       "colours": 128,
+       "score": 100,
+       "size": 46420
+      },
+      {
+       "packed": 46420,
+       "oxipng": 35501
+      }
+     ],
+     "how": "256 colours"
+    }
+   }
+  },
+  {
+   "name": "Issue-195-dotnet.png",
+   "size": 4994802,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 19652,
+   "memory": 359227392,
+   "result": {
+    "output": 1955040,
+    "badge": "Looks the same",
+    "score": 86.61879247545501,
+    "width": 1400,
+    "height": 3328,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 391,
+      "palette": 1567,
+      "score": 4364,
+      "nudge": 3082,
+      "pack": 9805
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 77.61984480532081
+      },
+      {
+       "step": 4,
+       "score": 92.34267844663825
+      },
+      {
+       "step": 6,
+       "score": 90.81589051862854
+      },
+      {
+       "step": 8,
+       "score": 87.31409406244629
+      },
+      {
+       "step": 12,
+       "score": 77.82830538856676
+      },
+      {
+       "step": 10,
+       "score": 82.85795399699764
+      },
+      {
+       "step": 8,
+       "whole": 77.90588074158731
+      },
+      {
+       "step": 7,
+       "whole": 77.99637545630733
+      },
+      {
+       "step": 6,
+       "whole": 86.61879247545501
+      },
+      {
+       "packed": 2289799,
+       "oxipng": 1955040
+      }
+     ],
+     "how": "step 6"
+    }
+   }
+  },
+  {
+   "name": "Issue-280-dotnet.png",
+   "size": 824868,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 2408,
+   "memory": 52496896,
+   "result": {
+    "output": 346404,
+    "badge": "Looks the same",
+    "score": 87.7140281089907,
+    "width": 640,
+    "height": 513,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 74,
+      "palette": 448,
+      "score": 771,
+      "nudge": 84,
+      "pack": 944
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 82.10327809618033
+      },
+      {
+       "step": 4,
+       "score": 93.12670205418496
+      },
+      {
+       "step": 6,
+       "score": 90.63709811149685
+      },
+      {
+       "step": 8,
+       "score": 87.7140281089907
+      },
+      {
+       "step": 12,
+       "score": 80.640066131761
+      },
+      {
+       "step": 10,
+       "score": 84.77862139274232
+      },
+      {
+       "step": 8,
+       "whole": 87.7140281089907
+      },
+      {
+       "packed": 417897,
+       "oxipng": 346404
+      }
+     ],
+     "how": "step 8"
+    }
+   }
+  },
+  {
+   "name": "Issue-356-dotnet.png",
+   "size": 3461503,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 14314,
+   "memory": 231997392,
+   "result": {
+    "output": 1469847,
+    "badge": "Looks the same",
+    "score": 85.29650251178526,
+    "width": 1412,
+    "height": 2077,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 261,
+      "palette": 1792,
+      "score": 2121,
+      "nudge": 745,
+      "pack": 9141
+     },
+     "tried": [
+      {
+       "colours": 256,
+       "score": 68.81429874506067
+      },
+      {
+       "step": 4,
+       "score": 90.08942842059187
+      },
+      {
+       "step": 6,
+       "score": 85.53865297433856
+      },
+      {
+       "step": 8,
+       "score": 78.86553828086095
+      },
+      {
+       "step": 7,
+       "score": 75.90313195417146
+      },
+      {
+       "step": 6,
+       "whole": 85.29650251178526
+      },
+      {
+       "packed": 1761681,
+       "oxipng": 1469847
+      }
+     ],
+     "how": "step 6"
+    }
+   }
+  }
+ ]
+}

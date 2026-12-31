@@ -1,0 +1,1071 @@
+{
+ "measured": "2026-12-31T01:22:55.040Z",
+ "device": "Linux, 4 cores, chrome, 2 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 5.27,
+ "files": [
+  {
+   "name": "160F-2019.pdf",
+   "size": 328400,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 310,
+   "memory": 35924481,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This PDF is digitally signed, and any change would break the signature",
+    "detail": {
+     "time": {
+      "read": 192
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 76,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 173,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": true,
+      "pdfa": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "actual.pdf",
+   "size": 22094,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 349,
+   "memory": 51862441,
+   "result": {
+    "output": 20252,
+    "badge": "No change",
+    "reason": "There are no photos in this PDF to shrink",
+    "exactSize": 20252,
+    "detail": {
+     "time": {
+      "read": 159,
+      "find": 3,
+      "write": 47,
+      "structure": 51
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 8,
+      "bookmarks": 0,
+      "attachments": 2,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "attachment.pdf",
+   "size": 15299,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 231,
+   "memory": 51817192,
+   "result": {
+    "output": 14284,
+    "badge": "No change",
+    "reason": "There are no photos in this PDF to shrink",
+    "exactSize": 14284,
+    "detail": {
+     "time": {
+      "read": 92,
+      "find": 1,
+      "write": 25,
+      "structure": 53
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 1,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "basicapi.pdf",
+   "size": 105779,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 292,
+   "memory": 52964141,
+   "result": {
+    "output": 100203,
+    "badge": "No change",
+    "reason": "There are no photos in this PDF to shrink",
+    "exactSize": 100203,
+    "detail": {
+     "time": {
+      "read": 113,
+      "find": 3,
+      "write": 52,
+      "structure": 53
+     },
+     "facts": {
+      "pages": 3,
+      "formFields": 0,
+      "links": 5,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 3,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "warnings": 2,
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "bug1755507.pdf",
+   "size": 498287,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 660,
+   "memory": 54402933,
+   "result": {
+    "output": 495086,
+    "badge": "No change",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 495086,
+    "detail": {
+     "time": {
+      "read": 108,
+      "find": 5,
+      "write": 52,
+      "structure": 60
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "not found drawn on a page": 5,
+      "has its own colour mapping": 2
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "bug1997343.pdf",
+   "size": 189463,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1201,
+   "memory": 71890765,
+   "result": {
+    "output": 143587,
+    "badge": "Looks the same",
+    "score": 85.29826711616121,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 106,
+      "find": 11,
+      "write": 143,
+      "structure": 144,
+      "pictures": 153,
+      "render": 592
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 13,
+      "otherAnnotations": 0,
+      "tags": 202,
+      "bookmarks": 8,
+      "attachments": 19,
+      "signed": false,
+      "pdfa": "4"
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 0.5,
+     "dpi": [
+      5214
+     ],
+     "changed": 1,
+     "reducedPictures": 1,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 2.4989583333333334,
+     "putBack": 0,
+     "score": 85.29826711616121
+    },
+    "exactSize": 188340
+   }
+  },
+  {
+   "name": "firefox_logo.pdf",
+   "size": 234678,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 244,
+   "memory": 53413086,
+   "result": {
+    "output": 232774,
+    "badge": "No change",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 232774,
+    "detail": {
+     "time": {
+      "read": 90,
+      "find": 1,
+      "write": 42,
+      "structure": 50
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 2,
+      "tags": 0,
+      "bookmarks": 1,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "a mask": 1,
+      "has a mask": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "freeculture.pdf",
+   "size": 2598727,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 7080,
+   "memory": 112208866,
+   "result": {
+    "output": 2387377,
+    "badge": "No change",
+    "reason": "Already small: a smaller version would save too little to be worth any loss",
+    "exactSize": 2387377,
+    "detail": {
+     "time": {
+      "read": 241,
+      "find": 148,
+      "write": 535,
+      "structure": 337,
+      "pictures": 3843,
+      "render": 1880
+     },
+     "facts": {
+      "pages": 352,
+      "formFields": 0,
+      "links": 172,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 58,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "too small to matter": 1,
+      "a mask": 3,
+      "has a mask": 1
+     },
+     "pictures": 17,
+     "megapixels": 2.6,
+     "dpi": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150
+     ],
+     "changed": 16,
+     "reducedPictures": 0,
+     "entryFaults": 0,
+     "pagesChecked": 13,
+     "damage": 0.320019669377652,
+     "putBack": 0,
+     "score": 85.00099386065735
+    }
+   }
+  },
+  {
+   "name": "images.pdf",
+   "size": 1494439,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1792,
+   "memory": 264871812,
+   "result": {
+    "output": 1463731,
+    "badge": "No change",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 1463731,
+    "detail": {
+     "time": {
+      "read": 287,
+      "find": 2,
+      "write": 973,
+      "structure": 382
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "has a mask": 5,
+      "a mask": 5
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "issue12841_reduced.pdf",
+   "size": 5852805,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 587,
+   "memory": 80975608,
+   "result": {
+    "output": 5852622,
+    "badge": "No change",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 5852622,
+    "detail": {
+     "time": {
+      "read": 113,
+      "find": 9,
+      "write": 43,
+      "structure": 93
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "damaged": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "issue13931.pdf",
+   "size": 303176,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 599,
+   "memory": 112569661,
+   "result": {
+    "output": 301122,
+    "badge": "No change",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 301122,
+    "detail": {
+     "time": {
+      "read": 148,
+      "find": 2,
+      "write": 182,
+      "structure": 142
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "has a mask": 1,
+      "a mask": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "issue15096.pdf",
+   "size": 203730,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 337,
+   "memory": 52684020,
+   "result": {
+    "output": 97897,
+    "badge": "No change",
+    "reason": "There are no photos in this PDF to shrink",
+    "exactSize": 97897,
+    "detail": {
+     "time": {
+      "read": 133,
+      "find": 3,
+      "write": 73,
+      "structure": 73
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 11,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 1,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "issue16287.pdf",
+   "size": 76570,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 294,
+   "memory": 52130183,
+   "result": {
+    "output": 73267,
+    "badge": "No change",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 73267,
+    "detail": {
+     "time": {
+      "read": 97,
+      "find": 2,
+      "write": 36,
+      "structure": 73
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 15,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "not found drawn on a page": 4
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "issue1905.pdf",
+   "size": 918339,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 28252,
+   "memory": 236112117,
+   "result": {
+    "output": 865283,
+    "badge": "No change",
+    "reason": "Already small: a smaller version would save too little to be worth any loss",
+    "exactSize": 865283,
+    "detail": {
+     "time": {
+      "read": 149,
+      "find": 11,
+      "write": 689,
+      "structure": 280,
+      "pictures": 1427,
+      "render": 25611
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 1,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "has a mask": 6,
+      "a mask": 6
+     },
+     "pictures": 2,
+     "megapixels": 1.3,
+     "dpi": [
+      262,
+      107
+     ],
+     "changed": 2,
+     "reducedPictures": 0,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 1.124835466594045,
+     "putBack": 0,
+     "score": 85.06596978228383
+    }
+   }
+  },
+  {
+   "name": "issue19971.pdf",
+   "size": 1729186,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 8993,
+   "memory": 229412758,
+   "result": {
+    "output": 1144494,
+    "badge": "Looks the same",
+    "score": 85.23300576901669,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 97,
+      "find": 214,
+      "write": 496,
+      "structure": 259,
+      "pictures": 5609,
+      "render": 1790
+     },
+     "facts": {
+      "pages": 6,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "a mask": 4,
+      "has a mask": 4
+     },
+     "pictures": 4,
+     "megapixels": 8.9,
+     "dpi": [
+      504,
+      387,
+      120,
+      186
+     ],
+     "changed": 2,
+     "reducedPictures": 2,
+     "entryFaults": 0,
+     "pagesChecked": 2,
+     "damage": 0.8618797892720307,
+     "putBack": 0,
+     "score": 85.23300576901669
+    },
+    "exactSize": 1785141
+   }
+  },
+  {
+   "name": "issue7229.pdf",
+   "size": 1153154,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 94,
+   "memory": 18389122,
+   "failed": "This PDF could not be read: this.program: file (object 2 0, offset 9): expected 2 0 obj"
+  },
+  {
+   "name": "multiple-filters-length-zero.pdf",
+   "size": 18374,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 102,
+   "memory": 17254342,
+   "failed": "This PDF could not be read: this.program: file (object 6 0, offset 1006): expected endstream"
+  },
+  {
+   "name": "perf_codecs_jpeg_cmyk.pdf",
+   "size": 829883,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 182,
+   "memory": 55860821,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 830027,
+    "detail": {
+     "time": {
+      "read": 37,
+      "find": 1,
+      "write": 22,
+      "structure": 44
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "has its own colour mapping": 1
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "perf_codecs_jpeg_gray_progressive.pdf",
+   "size": 980840,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5546,
+   "memory": 274137048,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 980960,
+    "detail": {
+     "time": {
+      "read": 42,
+      "find": 4,
+      "write": 36,
+      "structure": 55,
+      "pictures": 5188
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 7.4,
+     "dpi": [
+      282,
+      282
+     ],
+     "changed": 0,
+     "reducedPictures": 0
+    }
+   }
+  },
+  {
+   "name": "perf_images_flate_predictor.pdf",
+   "size": 2175697,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4051,
+   "memory": 268503787,
+   "result": {
+    "output": 91599,
+    "badge": "Looks the same",
+    "score": 85.93264194547493,
+    "detail": {
+     "time": {
+      "read": 153,
+      "find": 434,
+      "write": 448,
+      "structure": 160,
+      "pictures": 1762,
+      "render": 773
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 2.9,
+     "dpi": [
+      176
+     ],
+     "changed": 1,
+     "reducedPictures": 0,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 0.42718535591766726,
+     "putBack": 0,
+     "score": 85.93264194547493
+    },
+    "exactSize": 2531817
+   }
+  },
+  {
+   "name": "perf_images_jpeg_large.pdf",
+   "size": 1431555,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5618,
+   "memory": 321136184,
+   "result": {
+    "output": 650511,
+    "badge": "Looks the same",
+    "score": 85.40165365598692,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 56,
+      "find": 3,
+      "write": 58,
+      "structure": 87,
+      "pictures": 4840,
+      "render": 472
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 11.6,
+     "dpi": [
+      353
+     ],
+     "changed": 1,
+     "reducedPictures": 1,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 0.26181809248141796,
+     "putBack": 0,
+     "score": 85.40165365598692
+    },
+    "exactSize": 1431697
+   }
+  },
+  {
+   "name": "perf_images_masks.pdf",
+   "size": 2480451,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 1551,
+   "memory": 124843087,
+   "result": {
+    "output": 2394347,
+    "badge": "No change",
+    "reason": "No smaller version passed the quality check",
+    "exactSize": 2394347,
+    "detail": {
+     "time": {
+      "read": 87,
+      "find": 2,
+      "write": 228,
+      "structure": 75,
+      "pictures": 1104
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "a mask": 2,
+      "has a mask": 3,
+      "has its own colour mapping": 2
+     },
+     "pictures": 1,
+     "megapixels": 0.4,
+     "dpi": [
+      142
+     ],
+     "changed": 0,
+     "reducedPictures": 0
+    }
+   }
+  },
+  {
+   "name": "perf_images_scan_gray.pdf",
+   "size": 1736302,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 6370,
+   "memory": 442486763,
+   "result": {
+    "output": 1583433,
+    "badge": "Looks the same",
+    "score": 85.34160279652383,
+    "detail": {
+     "time": {
+      "read": 86,
+      "find": 414,
+      "write": 1002,
+      "structure": 141,
+      "pictures": 4210,
+      "render": 463
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 8.4,
+     "dpi": [
+      300
+     ],
+     "changed": 1,
+     "reducedPictures": 0,
+     "entryFaults": 0,
+     "pagesChecked": 1,
+     "damage": 0.0738896333619211,
+     "putBack": 0,
+     "score": 85.34160279652383
+    },
+    "exactSize": 1754907
+   }
+  },
+  {
+   "name": "scan-bad.pdf",
+   "size": 29832,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 83,
+   "memory": 17265800,
+   "failed": "This PDF could not be read: this.program: file: can't find startxref"
+  },
+  {
+   "name": "signed_verified.pdf",
+   "size": 10252,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 87,
+   "memory": 34503844,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This PDF is digitally signed, and any change would break the signature",
+    "detail": {
+     "time": {
+      "read": 39
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 1,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": true,
+      "pdfa": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "tracemonkey_with_editable_annotations.pdf",
+   "size": 1212647,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 558,
+   "memory": 65694688,
+   "result": {
+    "output": 1104235,
+    "badge": "No change",
+    "reason": "Its pictures are of a kind this version leaves alone",
+    "exactSize": 1104235,
+    "detail": {
+     "time": {
+      "read": 72,
+      "find": 68,
+      "write": 254,
+      "structure": 115
+     },
+     "facts": {
+      "pages": 14,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 9,
+      "tags": 1,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {
+      "has a mask": 91,
+      "a mask": 91
+     },
+     "pictures": 0,
+     "megapixels": 0,
+     "dpi": []
+    }
+   }
+  },
+  {
+   "name": "encrypted-128.pdf",
+   "size": 1431888,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 94,
+   "memory": 18667856,
+   "failed": "This PDF could not be read: "
+  },
+  {
+   "name": "encrypted-256.pdf",
+   "size": 1432351,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 108,
+   "memory": 18668319,
+   "failed": "This PDF could not be read: "
+  },
+  {
+   "name": "encrypted-40.pdf",
+   "size": 1431887,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 89,
+   "memory": 18667855,
+   "failed": "This PDF could not be read: "
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "measured": "2026-12-30T15:39:37.426Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 11.77,
+ "files": [
+  {
+   "name": "animated.png",
+   "size": 382035,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 361,
+   "memory": 17235968,
+   "result": {
+    "output": 371521,
+    "badge": "No change",
+    "reason": "Animated PNGs are only shrunk without change",
+    "exactSize": 371521,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": true,
+     "time": {
+      "decode": 0,
+      "exact": 344
+     }
+    }
+   }
+  },
+  {
+   "name": "broken.jpg",
+   "size": 1183473,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 32,
+   "memory": 0,
+   "failed": "Damaged JPEG"
+  },
+  {
+   "name": "Canon-EOS-450D.jpg",
+   "size": 2797589,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 7921,
+   "memory": 267950080,
+   "result": {
+    "output": 974199,
+    "badge": "Looks the same",
+    "score": 87.34206175960313,
+    "width": 4272,
+    "height": 2848,
+    "detail": {
+     "sourceQuality": 97,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "decode": 643,
+      "search": 721,
+      "encode": 5100,
+      "check": 660
+     },
+     "tried": [
+      [
+       86,
+       84.67324302736425
+      ],
+      [
+       87,
+       85.06063949007643
+      ]
+     ],
+     "areas": 4,
+     "checked": [
+      84.55650164110949,
+      87.34206175960313
+     ],
+     "quality": 91
+    }
+   }
+  },
+  {
+   "name": "cmyk.jpg",
+   "size": 1443967,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 396,
+   "memory": 24510464,
+   "result": {
+    "output": 1336294,
+    "badge": "No change",
+    "reason": "CMYK photos can only be shrunk without change",
+    "exactSize": 1336294,
+    "detail": {
+     "sourceQuality": 90,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "exact": 357
+     }
+    }
+   }
+  },
+  {
+   "name": "DJI-Phantom-4-1.jpg",
+   "size": 5040733,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 14710,
+   "memory": 304507904,
+   "result": {
+    "output": 4232176,
+    "badge": "Looks the same",
+    "score": 87.67534799220235,
+    "width": 4000,
+    "height": 3000,
+    "detail": {
+     "sourceQuality": 91,
+     "trailing": 290109,
+     "pictures": 2,
+     "motionPhoto": false,
+     "time": {
+      "decode": 362,
+      "search": 4415,
+      "encode": 5514,
+      "check": 403,
+      "exact": 3542
+     },
+     "tried": [
+      [
+       86,
+       80.2917726628192
+      ],
+      [
+       94,
+       89.60519227643647
+      ],
+      [
+       87,
+       81.18464634478906
+      ],
+      [
+       93,
+       89.10285483139695
+      ],
+      [
+       88,
+       81.58951920149603
+      ],
+      [
+       92,
+       87.78807222927678
+      ]
+     ],
+     "areas": 4,
+     "checked": [
+      87.67534799220235
+     ],
+     "quality": 92
+    },
+    "exactSize": 4634445
+   }
+  },
+  {
+   "name": "grey.jpg",
+   "size": 517242,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 4066,
+   "memory": 120598528,
+   "result": {
+    "output": 401817,
+    "badge": "Looks the same",
+    "score": 87.56827267533752,
+    "width": 1600,
+    "height": 1200,
+    "detail": {
+     "sourceQuality": 92,
+     "trailing": 0,
+     "pictures": 1,
+     "motionPhoto": false,
+     "time": {
+      "decode": 60,
+      "search": 2614,
+      "encode": 467,
+      "check": 51,
+      "exact": 385
+     },
+     "tried": [
+      [
+       86,
+       81.14147089560996
+      ],
+      [
+       93,
+       90.18996919106385
+      ],
+      [
+       87,
+       81.8939971798429
+      ],
+      [
+       92,
+       88.89282077725827
+      ],
+      [
+       88,
+       82.89170863630905
+      ],
+      [
+       91,
+       87.36490911597905
+      ]
+     ],
+     "areas": 4,
+     "checked": [
+      87.56827267533752
+     ],
+     "quality": 91
+    },
+    "exactSize": 479982
+   }
+  },
+  {
+   "name": "ultra-hdr-style.jpg",
+   "size": 4163368,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 17320,
+   "memory": 268447744,
+   "result": {
+    "output": 3851402,
+    "badge": "No change",
+    "reason": "Already small: a smaller version would save too little to be worth any loss",
+    "exactSize": 3851402,
+    "detail": {
+     "sourceQuality": 93,
+     "trailing": 265424,
+     "pictures": 2,
+     "hdr": "gain map",
+     "motionPhoto": false,
+     "time": {
+      "decode": 460,
+      "search": 1741,
+      "encode": 10185,
+      "check": 1021,
+      "exact": 3168
+     },
+     "tried": [
+      [
+       86,
+       81.60561502396823
+      ],
+      [
+       92,
+       86.06284143985455
+      ],
+      [
+       91,
+       85.25207210257679
+      ]
+     ],
+     "areas": 4,
+     "checked": [
+      84.79902800664222,
+      89.32397754609018
+     ],
+     "quality": 95
+    }
+   }
+  }
+ ]
+}

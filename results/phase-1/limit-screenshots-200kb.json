@@ -1,0 +1,688 @@
+{
+ "measured": "2026-12-30T15:22:23.137Z",
+ "device": "Linux, 4 cores, chrome, 3 at once",
+ "options": {
+  "mode": "limit",
+  "limitBytes": 200000
+ },
+ "medianSaving": 79.34,
+ "files": [
+  {
+   "name": "Gallery-1_en-US.png",
+   "size": 2107942,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 16417,
+   "memory": 290361344,
+   "result": {
+    "output": 159880,
+    "badge": "High quality",
+    "score": 72.32193846611742,
+    "width": 553,
+    "height": 983,
+    "exactSize": 1504467,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 313,
+      "exact": 4746
+     },
+     "smallest": 159880,
+     "colours": 256,
+     "reducedFrom": "1080 x 1920"
+    }
+   }
+  },
+  {
+   "name": "Gallery-4_en-US.png",
+   "size": 625486,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 4529,
+   "memory": 239767552,
+   "result": {
+    "output": 122836,
+    "badge": "Looks the same",
+    "score": 90.55578308776208,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 257098,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 195,
+      "exact": 2955
+     },
+     "smallest": 122836,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "mastodon-android-1.png",
+   "size": 1359386,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 16333,
+   "memory": 292839680,
+   "result": {
+    "output": 188404,
+    "badge": "High quality",
+    "score": 80.89902710115784,
+    "width": 994,
+    "height": 1766,
+    "exactSize": 889504,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 246,
+      "exact": 7709
+     },
+     "smallest": 188404,
+     "colours": 64,
+     "reducedFrom": "1242 x 2208"
+    }
+   }
+  },
+  {
+   "name": "mastodon-android-2.png",
+   "size": 596966,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 7375,
+   "memory": 291397888,
+   "result": {
+    "output": 176050,
+    "badge": "High quality",
+    "score": 77.81627347199091,
+    "width": 1242,
+    "height": 2208,
+    "exactSize": 439546,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 199,
+      "exact": 4546
+     },
+     "smallest": 176050,
+     "colours": 64
+    }
+   }
+  },
+  {
+   "name": "mastodon-android-3.png",
+   "size": 1093884,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 13342,
+   "memory": 296575232,
+   "result": {
+    "output": 184036,
+    "badge": "High quality",
+    "score": 76.97827521162172,
+    "width": 795,
+    "height": 1413,
+    "exactSize": 864211,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 303,
+      "exact": 5315
+     },
+     "smallest": 184036,
+     "colours": 256,
+     "reducedFrom": "1242 x 2208"
+    }
+   }
+  },
+  {
+   "name": "mastodon-android-4.png",
+   "size": 1157087,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10462,
+   "memory": 295461120,
+   "result": {
+    "output": 179080,
+    "badge": "Visible quality loss",
+    "score": 61.61987078310693,
+    "width": 1242,
+    "height": 2208,
+    "exactSize": 902437,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 297,
+      "exact": 5697
+     },
+     "smallest": 179080,
+     "colours": 64
+    }
+   }
+  },
+  {
+   "name": "NewPipe-00.png",
+   "size": 611172,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 6643,
+   "memory": 231444480,
+   "result": {
+    "output": 199989,
+    "badge": "High quality",
+    "score": 76.03409278465155,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 545555,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 155,
+      "exact": 3580
+     },
+     "smallest": 223929,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "NewPipe-01.png",
+   "size": 550800,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 5733,
+   "memory": 246779904,
+   "result": {
+    "output": 193707,
+    "badge": "Visible quality loss",
+    "score": 65.1840036768863,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 492190,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 135,
+      "exact": 3254
+     },
+     "smallest": 193707,
+     "colours": 64
+    }
+   }
+  },
+  {
+   "name": "NewPipe-02.png",
+   "size": 770038,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 10204,
+   "memory": 248483840,
+   "result": {
+    "output": 159115,
+    "badge": "High quality",
+    "score": 77.05585059480296,
+    "width": 691,
+    "height": 1229,
+    "exactSize": 731357,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 190,
+      "exact": 3117
+     },
+     "smallest": 159115,
+     "colours": 256,
+     "reducedFrom": "1080 x 1920"
+    }
+   }
+  },
+  {
+   "name": "NewPipe-03.png",
+   "size": 268316,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 4199,
+   "memory": 225677312,
+   "result": {
+    "output": 116869,
+    "badge": "Looks the same",
+    "score": 86.48185114997098,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 240295,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 116,
+      "exact": 2531
+     },
+     "smallest": 116869,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "NewPipe-05.png",
+   "size": 444604,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 4318,
+   "memory": 229085184,
+   "result": {
+    "output": 161931,
+    "badge": "High quality",
+    "score": 77.50280209427567,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 404822,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 125,
+      "exact": 2475
+     },
+     "smallest": 161931,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "NewPipe-06.png",
+   "size": 505906,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 4043,
+   "memory": 230592512,
+   "result": {
+    "output": 180970,
+    "badge": "High quality",
+    "score": 73.38344756422894,
+    "width": 1080,
+    "height": 1920,
+    "exactSize": 465444,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 143,
+      "exact": 2165
+     },
+     "smallest": 180970,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "NewPipe-08.png",
+   "size": 749492,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 7963,
+   "memory": 254251008,
+   "result": {
+    "output": 191608,
+    "badge": "High quality",
+    "score": 73.64804728246699,
+    "width": 864,
+    "height": 1536,
+    "exactSize": 696519,
+    "detail": {
+     "bits": 8,
+     "colour": 2,
+     "animated": false,
+     "time": {
+      "decode": 167,
+      "exact": 2634
+     },
+     "smallest": 209260,
+     "colours": 256,
+     "reducedFrom": "1080 x 1920"
+    }
+   }
+  },
+  {
+   "name": "Omni-Notes-1.png",
+   "size": 954507,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 7723,
+   "memory": 297691744,
+   "result": {
+    "output": 192066,
+    "badge": "Visible quality loss",
+    "score": 57.878344191424766,
+    "width": 1126,
+    "height": 2436,
+    "exactSize": 781672,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 207,
+      "exact": 3350
+     },
+     "smallest": 217164,
+     "colours": 64
+    }
+   }
+  },
+  {
+   "name": "Omni-Notes-2.png",
+   "size": 416299,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 5146,
+   "memory": 275147360,
+   "result": {
+    "output": 146217,
+    "badge": "Looks the same",
+    "score": 87.12647644253205,
+    "width": 1126,
+    "height": 2436,
+    "exactSize": 332091,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 200,
+      "exact": 3351
+     },
+     "smallest": 146217,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "Omni-Notes-3.png",
+   "size": 2526040,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 18474,
+   "memory": 318073440,
+   "result": {
+    "output": 166810,
+    "badge": "Visible quality loss",
+    "score": 60.950474732853046,
+    "width": 577,
+    "height": 1247,
+    "exactSize": 2168433,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 344,
+      "exact": 3825
+     },
+     "smallest": 166810,
+     "colours": 64,
+     "reducedFrom": "1126 x 2436"
+    }
+   }
+  },
+  {
+   "name": "StreetComplete-1_quests.png",
+   "size": 1165553,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 14722,
+   "memory": 287519744,
+   "result": {
+    "output": 181007,
+    "badge": "Visible quality loss",
+    "score": 68.15036332576257,
+    "width": 691,
+    "height": 1536,
+    "exactSize": 983091,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 187,
+      "exact": 4273
+     },
+     "smallest": 181007,
+     "colours": 64,
+     "reducedFrom": "1080 x 2400"
+    }
+   }
+  },
+  {
+   "name": "StreetComplete-2_cycleway.png",
+   "size": 488799,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 5780,
+   "memory": 267138048,
+   "result": {
+    "output": 179333,
+    "badge": "Looks the same",
+    "score": 88.9599958634776,
+    "width": 1080,
+    "height": 2400,
+    "exactSize": 399602,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 103,
+      "exact": 4111
+     },
+     "smallest": 179333,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "StreetComplete-3_surface.png",
+   "size": 2565922,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 18746,
+   "memory": 296956928,
+   "result": {
+    "output": 162752,
+    "badge": "High quality",
+    "score": 74.82206253731418,
+    "width": 553,
+    "height": 1229,
+    "exactSize": 1683910,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 159,
+      "exact": 4162
+     },
+     "smallest": 162752,
+     "colours": 64,
+     "reducedFrom": "1080 x 2400"
+    }
+   }
+  },
+  {
+   "name": "StreetComplete-4_places.png",
+   "size": 364391,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 5242,
+   "memory": 267006976,
+   "result": {
+    "output": 143183,
+    "badge": "Looks the same",
+    "score": 88.32080004008033,
+    "width": 1080,
+    "height": 2400,
+    "exactSize": 303084,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 151,
+      "exact": 3671
+     },
+     "smallest": 143183,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "StreetComplete-7_parking.png",
+   "size": 482504,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 5270,
+   "memory": 267006976,
+   "result": {
+    "output": 163802,
+    "badge": "Looks the same",
+    "score": 88.98578979311301,
+    "width": 1080,
+    "height": 2400,
+    "exactSize": 402939,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 99,
+      "exact": 3874
+     },
+     "smallest": 163802,
+     "colours": 256
+    }
+   }
+  },
+  {
+   "name": "thunderbird-android-1.png",
+   "size": 1306295,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 24565,
+   "memory": 512114688,
+   "result": {
+    "output": 195665,
+    "badge": "High quality",
+    "score": 79.4785157593027,
+    "width": 1728,
+    "height": 3072,
+    "exactSize": 1153579,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 820,
+      "exact": 8606
+     },
+     "smallest": 225207,
+     "colours": 64,
+     "reducedFrom": "2160 x 3840"
+    }
+   }
+  },
+  {
+   "name": "thunderbird-android-4.png",
+   "size": 1299324,
+   "options": {
+    "mode": "limit",
+    "limitBytes": 200000
+   },
+   "ms": 22174,
+   "memory": 499924992,
+   "result": {
+    "output": 194014,
+    "badge": "High quality",
+    "score": 79.65721626587552,
+    "width": 1728,
+    "height": 3072,
+    "exactSize": 1123818,
+    "detail": {
+     "bits": 8,
+     "colour": 6,
+     "animated": false,
+     "time": {
+      "decode": 658,
+      "exact": 7700
+     },
+     "smallest": 223479,
+     "colours": 64,
+     "reducedFrom": "2160 x 3840"
+    }
+   }
+  }
+ ]
+}

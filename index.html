@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compress Zone test page</title>
+<link rel="stylesheet" href="/src/testpage/style.css">
+</head>
+<body>
+<main>
+  <h1>Compress Zone test page</h1>
+  <p>Pick files to see what this device hands over and how small they get. Files stay on this device. Nothing is uploaded.</p>
+  <section aria-label="Files">
+    <div class="pickers">
+      <label class="button">Pick photos or videos<input type="file" id="media" multiple accept="image/*,video/*"></label>
+      <label class="button plain">Pick any files<input type="file" id="any" multiple></label>
+    </div>
+    <p class="hint">On an iPhone, try the same item from Photos and from Files, because Photos may change it first.</p>
+  </section>
+  <section aria-label="Compression" id="controls" hidden>
+    <fieldset>
+      <legend>What to do</legend>
+      <label><input type="radio" name="mode" value="recommended" checked> Recommended</label>
+      <label><input type="radio" name="mode" value="exact"> No change</label>
+      <label><input type="radio" name="mode" value="limit"> Under a size limit of <input type="number" id="limit" min="1" value="200" inputmode="decimal" aria-label="Size limit"> <select id="unit" aria-label="Unit"><option value="1000">KB</option><option value="1000000">MB</option></select></label>
+    </fieldset>
+    <div class="actions">
+      <button id="run">Compress these files</button>
+      <button id="stop" class="plain" hidden>Stop</button>
+      <button id="export" class="plain">Save results</button>
+      <button id="outputs" class="plain" hidden>Save compressed files</button>
+      <button id="clear" class="plain">Clear all</button>
+    </div>
+  </section>
+  <p class="hint">“Save results” writes a file with each picture’s size, type, camera and date, whether it has a location (not where), and what happened to it, plus your browser, screen, processor cores, memory and video encoders. It holds no file names or pictures. This browser keeps the same list until you clear it, in case the page closes.</p>
+  <p id="status" role="status"></p>
+  <p id="earlier" hidden></p>
+  <ol id="files"></ol>
+  <details><summary>This device</summary><dl id="device"></dl><button id="stress" class="plain">Make large test files</button></details>
+  <p class="foot"><a href="./licences.txt" target="_blank" rel="noopener">Open source licences</a> · <a href="https://github.com/Tien-Lam/compress-zone/tree/%COMMIT%" target="_blank" rel="noopener">Source code of this version</a></p>
+</main>
+<script type="module" src="/src/testpage/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "compress-zone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/copy-assets.mjs && vite",
+    "build": "tsc --noEmit && node scripts/copy-assets.mjs && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "engines": "engines/jpegtran/build.sh && engines/pixels/build.sh",
+    "testfiles": "node scripts/fetch-testfiles.ts",
+    "measure": "node scripts/measure.ts",
+    "firefox": "node scripts/firefox.ts",
+    "page-test": "node scripts/page-test.ts",
+    "leak-test": "node scripts/leak-test.ts",
+    "licences": "node scripts/licences.ts"
+  },
+  "dependencies": {
+    "@jsquash/jpeg": "1.6.0",
+    "@jsquash/oxipng": "2.3.0",
+    "@neslinesli93/qpdf-wasm": "0.3.1",
+    "fflate": "0.8.4",
+    "mediabunny": "1.66.8",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "gifuct-js": "2.1.2",
+    "omggif": "1.0.10",
+    "pdf-lib": "1.17.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

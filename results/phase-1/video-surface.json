@@ -1,0 +1,602 @@
+{
+ "measured": "2026-12-31T00:30:44.965Z",
+ "device": "Surface, Windows, msedge, 1 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 15.99,
+ "files": [
+  {
+   "name": "flir-low-bitrate.mp4",
+   "size": 1420777,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 97296,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small: the new version was not going to be smaller",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 934925,
+     "seconds": 11.353333333333333,
+     "frames": 84,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 75.04291731407345,
+       "p10": 73.17425493383628,
+       "rate": 1863164
+      },
+      {
+       "quantizer": 31,
+       "average": 61.48830762661116,
+       "p10": 58.00175555872361,
+       "rate": 1017079
+      },
+      {
+       "quantizer": 27,
+       "average": 71.38063018338988,
+       "p10": 68.78545690724698,
+       "rate": 1486711
+      }
+     ],
+     "encodeSeconds": 6.018399999976158,
+     "stoppedAt": 1495144
+    }
+   }
+  },
+  {
+   "name": "iphone-1080p.mov",
+   "size": 13788683,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 61584,
+   "memory": 73007104,
+   "result": {
+    "output": 11584473,
+    "badge": "High quality",
+    "score": 82.14407584827178,
+    "p10": 78.1943856235298,
+    "width": 1920,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15491377,
+     "seconds": 7.065,
+     "frames": 212,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 70.8868023614171,
+       "p10": 62.053923512931746,
+       "rate": 5279099
+      },
+      {
+       "quantizer": 20,
+       "average": 82.19360434133321,
+       "p10": 78.33640821198327,
+       "rate": 13249387
+      },
+      {
+       "quantizer": 24,
+       "average": 72.5421390755548,
+       "p10": 64.64387331654676,
+       "rate": 5883044
+      }
+     ],
+     "encodeSeconds": 7.657100000023842,
+     "lost": [
+      "timed metadata",
+      "timed metadata"
+     ],
+     "checkedFrames": 30,
+     "finished": [
+      {
+       "quantizer": 20,
+       "average": 82.14407584827178,
+       "p10": 78.1943856235298,
+       "count": 30,
+       "size": 11584473
+      }
+     ],
+     "structure": [
+      "timed metadata tracks: 2 to 0"
+     ]
+    }
+   }
+  },
+  {
+   "name": "iphone-live-photo-h264.mov",
+   "size": 5350573,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 9178,
+   "memory": 52035584,
+   "result": {
+    "output": 3967512,
+    "badge": "High quality",
+    "score": 70.12848123990514,
+    "p10": 67.50818040459524,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15526633,
+     "seconds": 2.6333333333333333,
+     "frames": 64,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 74.37712877735912,
+       "p10": 72.09237588934585,
+       "rate": 12577716
+      },
+      {
+       "quantizer": 30,
+       "average": 58.673465926451726,
+       "p10": 54.298985926448005,
+       "rate": 6574852
+      },
+      {
+       "quantizer": 26,
+       "average": 70.12848123990514,
+       "p10": 67.50818040459524,
+       "rate": 10669904
+      }
+     ],
+     "encodeSeconds": 0.6765999999046326,
+     "lost": [
+      "timed metadata",
+      "timed metadata"
+     ],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "quantizer": 26,
+       "average": 70.12848123990514,
+       "p10": 67.50818040459524,
+       "count": 10,
+       "size": 3967512
+      }
+     ],
+     "structure": [
+      "timed metadata tracks: 2 to 0"
+     ]
+    }
+   }
+  },
+  {
+   "name": "iphone-live-photo-hevc.mov",
+   "size": 5217930,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 11675,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "detail": {
+     "sourceCodec": "hevc",
+     "sourceRate": 13974641,
+     "seconds": 2.8333333333333335,
+     "frames": 85,
+     "codecChanged": "HEVC to H.264",
+     "encoder": "avc1.640033, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 72.71861359289719,
+       "p10": 70.16826505191489,
+       "rate": 13415420
+      },
+      {
+       "quantizer": 27,
+       "average": 67.32962232986685,
+       "p10": 63.388525578350624,
+       "rate": 9349336
+      },
+      {
+       "quantizer": 26,
+       "average": 68.89553728587937,
+       "p10": 65.66280281829972,
+       "rate": 10495740
+      }
+     ],
+     "encodeSeconds": 1.1648999999761582,
+     "lost": [
+      "timed metadata",
+      "timed metadata",
+      "timed metadata"
+     ],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "quantizer": 25,
+       "average": 72.7053830031811,
+       "p10": 70.04270445378069,
+       "count": 10,
+       "size": 4913490
+      }
+     ],
+     "structure": [
+      "timed metadata tracks: 3 to 0",
+      "location lost",
+      "camera lost"
+     ]
+    }
+   }
+  },
+  {
+   "name": "nokia-6.1-1080p.mp4",
+   "size": 5549841,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 16863,
+   "memory": 52035584,
+   "result": {
+    "output": 3009170,
+    "badge": "High quality",
+    "score": 72.64509853240767,
+    "p10": 70.12944567275463,
+    "width": 1920,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 23066441,
+     "seconds": 1.763288888888889,
+     "frames": 52,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 72.64509853240767,
+       "p10": 70.12944567275463,
+       "rate": 13367420
+      },
+      {
+       "quantizer": 27,
+       "average": 66.48458612134681,
+       "p10": 62.738374627261294,
+       "rate": 9898984
+      },
+      {
+       "quantizer": 26,
+       "average": 68.40483823409993,
+       "p10": 64.35767754797715,
+       "rate": 10894179
+      }
+     ],
+     "encodeSeconds": 2.756399999976158,
+     "lost": [],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "quantizer": 25,
+       "average": 72.64509853240767,
+       "p10": 70.12944567275463,
+       "count": 10,
+       "size": 3009170
+      }
+     ],
+     "structure": [
+      "audio language: eng to und",
+      "location lost"
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1080p-a.mp4",
+   "size": 9566309,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 169534,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small: the new version was not going to be smaller",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 10672298,
+     "seconds": 7.040366666666666,
+     "frames": 211,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 74.17813252144359,
+       "p10": 68.62524928662913,
+       "rate": 13546508
+      },
+      {
+       "quantizer": 29,
+       "average": 61.38829482804144,
+       "p10": 53.13206640976887,
+       "rate": 7398269
+      },
+      {
+       "quantizer": 26,
+       "average": 70.38906449202926,
+       "p10": 63.05204988588166,
+       "rate": 11157296
+      }
+     ],
+     "encodeSeconds": 14.413200000047684,
+     "stoppedAt": 9903981
+    }
+   }
+  },
+  {
+   "name": "phone-1080p-portrait.mp4",
+   "size": 9574884,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 100127,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small: the new version was not going to be smaller",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8010273,
+     "seconds": 9.333333333333334,
+     "frames": 280,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 73.67828093667976,
+       "p10": 70.04922799527226,
+       "rate": 8446361
+      },
+      {
+       "quantizer": 29,
+       "average": 61.167088614453206,
+       "p10": 56.63282454356171,
+       "rate": 4344629
+      },
+      {
+       "quantizer": 26,
+       "average": 69.76662351015355,
+       "p10": 65.0234389530652,
+       "rate": 6797613
+      }
+     ],
+     "encodeSeconds": 3.8176999999284744,
+     "stoppedAt": 9556059
+    }
+   }
+  },
+  {
+   "name": "phone-1440x1080.mp4",
+   "size": 4327588,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 26593,
+   "memory": 52035584,
+   "result": {
+    "output": 2459902,
+    "badge": "High quality",
+    "score": 74.06948527715237,
+    "p10": 73.37551445179622,
+    "width": 1440,
+    "height": 1080,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 74.06948527715237,
+       "p10": 73.37551445179622,
+       "rate": 6718452
+      },
+      {
+       "quantizer": 29,
+       "average": 62.192746322589,
+       "p10": 60.2124495925395,
+       "rate": 3086200
+      },
+      {
+       "quantizer": 26,
+       "average": 69.99889734931047,
+       "p10": 68.94232454330943,
+       "rate": 5216980
+      }
+     ],
+     "encodeSeconds": 4.1045,
+     "lost": [],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "quantizer": 25,
+       "average": 74.06948527715237,
+       "p10": 73.37551445179622,
+       "count": 10,
+       "size": 2459902
+      }
+     ],
+     "structure": []
+    }
+   }
+  },
+  {
+   "name": "phone-720p-a.mp4",
+   "size": 1598332,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 66608,
+   "memory": 178487296,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small: the new version was not going to be smaller",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3337448,
+     "seconds": 3.635,
+     "frames": 109,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 62.182716146420525,
+       "p10": 61.909653064975686,
+       "rate": 4846116
+      },
+      {
+       "quantizer": 14,
+       "average": 85.46742587768946,
+       "p10": 85.28113068791438,
+       "rate": 21379896
+      },
+      {
+       "quantizer": 21,
+       "average": 75.32414922646379,
+       "p10": 75.0538474907856,
+       "rate": 8366496
+      },
+      {
+       "quantizer": 24,
+       "average": 64.72559776656183,
+       "p10": 64.29841596615496,
+       "rate": 5331316
+      }
+     ],
+     "encodeSeconds": 1.3452999999523163,
+     "stoppedAt": 3604063
+    }
+   }
+  },
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 78604,
+   "memory": 178487296,
+   "result": {
+    "output": 973942,
+    "badge": "High quality",
+    "score": 82.47329344531167,
+    "p10": 82.1384742490666,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8433231,
+     "seconds": 1.3,
+     "frames": 39,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 16.33439350560762,
+       "p10": 68.64047669555147,
+       "rate": 2317797
+      },
+      {
+       "quantizer": 11,
+       "average": 90.84987352441246,
+       "p10": 90.74541321700578,
+       "rate": 19719132
+      },
+      {
+       "quantizer": 15,
+       "average": 86.79323773190654,
+       "p10": 86.60524608055083,
+       "rate": 12382745
+      },
+      {
+       "quantizer": 20,
+       "average": 82.47329344531167,
+       "p10": 82.1384742490666,
+       "rate": 5976763
+      }
+     ],
+     "encodeSeconds": 2.644899999976158,
+     "lost": [],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "quantizer": 20,
+       "average": 82.47329344531167,
+       "p10": 82.1384742490666,
+       "count": 10,
+       "size": 973942
+      }
+     ],
+     "structure": [
+      "location lost"
+     ]
+    }
+   }
+  },
+  {
+   "name": "small-with-location.mov",
+   "size": 439391,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 10094,
+   "memory": 35188736,
+   "result": {
+    "output": 306038,
+    "badge": "High quality",
+    "score": 71.06768289952535,
+    "p10": 67.7544273535222,
+    "width": 568,
+    "height": 320,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 749810,
+     "seconds": 4.001666666666667,
+     "frames": 120,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 71.011101702518,
+       "p10": 67.32721738849665,
+       "rate": 531752
+      }
+     ],
+     "encodeSeconds": 2.6747000000476837,
+     "lost": [
+      "timed metadata",
+      "timed metadata"
+     ],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "quantizer": 25,
+       "average": 71.06768289952535,
+       "p10": 67.7544273535222,
+       "count": 10,
+       "size": 306038
+      }
+     ],
+     "structure": [
+      "timed metadata tracks: 2 to 0"
+     ]
+    }
+   }
+  }
+ ]
+}

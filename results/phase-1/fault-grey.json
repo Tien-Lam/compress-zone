@@ -1,0 +1,163 @@
+{
+ "measured": "2026-12-30T15:08:35.671Z",
+ "device": "Linux, 4 cores, chrome, 1 at once",
+ "options": {
+  "mode": "recommended",
+  "fault": "grey as colour"
+ },
+ "medianSaving": 37.96,
+ "files": [
+  {
+   "name": "photos-200dpi-10.pdf",
+   "size": 912084,
+   "options": {
+    "mode": "recommended",
+    "fault": "grey as colour"
+   },
+   "ms": 5653,
+   "memory": 262123166,
+   "result": {
+    "output": 565827,
+    "badge": "Looks the same",
+    "score": 85.89378641722122,
+    "detail": {
+     "time": {
+      "read": 174,
+      "find": 4,
+      "write": 78,
+      "structure": 152,
+      "pictures": 4268,
+      "render": 877
+     },
+     "facts": {
+      "pages": 2,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 2,
+     "megapixels": 5.4,
+     "dpi": [
+      200,
+      200
+     ],
+     "changed": 2,
+     "reducedPictures": 0,
+     "entryFaults": 2,
+     "pagesChecked": 2,
+     "damage": 0.27809234563203716,
+     "putBack": 0,
+     "score": 85.89378641722122
+    },
+    "exactSize": 912151
+   }
+  },
+  {
+   "name": "photos-220dpi-7.pdf",
+   "size": 799335,
+   "options": {
+    "mode": "recommended",
+    "fault": "grey as colour"
+   },
+   "ms": 5422,
+   "memory": 270833233,
+   "result": {
+    "output": 632544,
+    "badge": "Looks the same",
+    "score": 87.06343181105777,
+    "detail": {
+     "time": {
+      "read": 84,
+      "find": 3,
+      "write": 55,
+      "structure": 98,
+      "pictures": 4553,
+      "render": 568
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 3.1,
+     "dpi": [
+      220
+     ],
+     "changed": 1,
+     "reducedPictures": 0,
+     "entryFaults": 1,
+     "pagesChecked": 1,
+     "damage": 0.18276524450117831,
+     "putBack": 0,
+     "score": 87.06343181105777
+    },
+    "exactSize": 799413
+   }
+  },
+  {
+   "name": "photos-full-7.pdf",
+   "size": 5014323,
+   "options": {
+    "mode": "recommended",
+    "fault": "grey as colour"
+   },
+   "ms": 5884,
+   "memory": 318232120,
+   "result": {
+    "output": 567092,
+    "badge": "Looks the same",
+    "score": 85.93878323888892,
+    "reason": "Photos reduced to 200 DPI; less detail when zoomed or printed large",
+    "detail": {
+     "time": {
+      "read": 129,
+      "find": 13,
+      "write": 83,
+      "structure": 157,
+      "pictures": 4662,
+      "render": 763
+     },
+     "facts": {
+      "pages": 1,
+      "formFields": 0,
+      "links": 0,
+      "otherAnnotations": 0,
+      "tags": 0,
+      "bookmarks": 0,
+      "attachments": 0,
+      "signed": false,
+      "pdfa": ""
+     },
+     "skipped": {},
+     "pictures": 1,
+     "megapixels": 15.9,
+     "dpi": [
+      497
+     ],
+     "changed": 1,
+     "reducedPictures": 1,
+     "entryFaults": 1,
+     "pagesChecked": 1,
+     "damage": 0.8579783033843938,
+     "putBack": 0,
+     "score": 85.93878323888892
+    },
+    "exactSize": 5014402
+   }
+  }
+ ]
+}

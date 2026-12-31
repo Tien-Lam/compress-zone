@@ -1,0 +1,885 @@
+{
+ "repositories": {
+  "metadata-extractor-images": {
+   "repo": "drewnoakes/metadata-extractor-images",
+   "licence": "Free to use however you wish (repository README)",
+   "commit": "4d16baa6cd26d20be0df1a8617550df566c39bd1"
+  },
+  "pdf.js": {
+   "repo": "mozilla/pdf.js",
+   "licence": "Apache-2.0",
+   "commit": "f64d50377478ce0c3428dedb118fcdd92064bab0"
+  },
+  "NewPipe": {
+   "repo": "TeamNewPipe/NewPipe",
+   "licence": "GPL-3.0-or-later",
+   "commit": "b918ea48bbf4cadbdabd1ac93a726f671859760d"
+  },
+  "Omni-Notes": {
+   "repo": "federicoiosue/Omni-Notes",
+   "licence": "GPL-3.0",
+   "commit": "b4ab6a7263f78f89867d3f2c4b4e6fdc97fc50e2"
+  },
+  "StreetComplete": {
+   "repo": "streetcomplete/StreetComplete",
+   "licence": "GPL-3.0",
+   "commit": "41b0f4ade1ea8eb1e9cfcd3a67d36324efa6790a"
+  },
+  "mastodon-android": {
+   "repo": "mastodon/mastodon-android",
+   "licence": "GPL-3.0",
+   "commit": "4f503d66bb5a67cd34895325ca41b5e5c6eb03dd"
+  },
+  "thunderbird-android": {
+   "repo": "thunderbird/thunderbird-android",
+   "licence": "Apache-2.0",
+   "commit": "fb74f0127de26d34b8ce0ea5897ed500ec32c389"
+  },
+  "Gallery": {
+   "repo": "FossifyOrg/Gallery",
+   "licence": "GPL-3.0",
+   "commit": "72dd05f7da31f7a3817c33eb85abac54b7b3fca4"
+  },
+  "terminalizer": {
+   "repo": "faressoft/terminalizer",
+   "licence": "MIT",
+   "commit": "7b7da2913987f6d002b5c5555610788535a09979"
+  },
+  "Pillow": {
+   "repo": "python-pillow/Pillow",
+   "licence": "MIT-CMU",
+   "commit": "b9a0a0e88e20f894431b57faea5a694895b65d95"
+  },
+  "exif-samples": {
+   "repo": "ianare/exif-samples",
+   "licence": "CC-BY-SA-4.0",
+   "commit": "5332a9cf0220e9c6c93f88a187daa90808051e10"
+  },
+  "libultrahdr": {
+   "repo": "google/libultrahdr",
+   "licence": "Apache-2.0 or MIT",
+   "commit": "e9d95e2d6b3cb13dedf4e1a635420b1a94f461ff"
+  }
+ },
+ "files": [
+  {
+   "file": "photos/Apple-iPhone-4S.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Apple iPhone 4S.jpg",
+   "bytes": 4030142,
+   "sha256": "08809ff5bcc6e43fc1b6ddf776f48a05f9f7720e94c9f39d89024281c0818671"
+  },
+  {
+   "file": "photos/Apple-iPhone-5.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Apple iPhone 5.jpg",
+   "bytes": 2366947,
+   "sha256": "662e58cc178ebab64139d7cb6ef2fe7f23e2f18ccb96606f5f86827a653c53ba"
+  },
+  {
+   "file": "photos/Apple-iPhone-6.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Apple iPhone 6.jpg",
+   "bytes": 2590700,
+   "sha256": "b9b48cc85181b1d25c138ba84cdf9b38c03a1ef3d896f3aaf1f1199dc6e9e119"
+  },
+  {
+   "file": "photos/Apple-iPhone-6-plus.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Apple iPhone 6 plus.jpg",
+   "bytes": 3676072,
+   "sha256": "f52322efa4a3a2f07ede875bfb1d6fde67d860d206d0bc80281d7f1626843c89"
+  },
+  {
+   "file": "photos/Blackberry-Z10.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Blackberry Z10.jpg",
+   "bytes": 1477436,
+   "sha256": "ac9bca3d0959c0a6a2d57131012d571a07773c02edc2c61d3dd8a34d40de24a3"
+  },
+  {
+   "file": "photos/Google-Pixel-2.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Google Pixel 2.jpg",
+   "bytes": 4360452,
+   "sha256": "624dd02ad1550f2b504945ab0f85bbcfe4ab0a0778bb9a3ad3f1a6d636429370"
+  },
+  {
+   "file": "photos/HTC-One.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/HTC One.jpg",
+   "bytes": 1554290,
+   "sha256": "10f24e3c27b8001830506c5bbbb8e0bcece837e6c8613974919333672fddb699"
+  },
+  {
+   "file": "photos/HTC-One-M8.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/HTC One M8.jpg",
+   "bytes": 2978932,
+   "sha256": "18e7e9613ddcd96e9512ff185484858013430f01306b9963a70e0bf483482e92"
+  },
+  {
+   "file": "photos/LG-G3.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/LG G3.jpg",
+   "bytes": 5618721,
+   "sha256": "212955ad3f18f584cef2a5e6a4e40b9407058ca617e8554cd5e25bf813534eea"
+  },
+  {
+   "file": "photos/Nexus-4.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Nexus 4.jpg",
+   "bytes": 2822493,
+   "sha256": "9d346d96715e81a066bfef54185ec08022321229b657ff6f7c3ca072ab2687fb"
+  },
+  {
+   "file": "photos/Motorola-XT1068-Moto-G.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Motorola XT1068 (Moto G).jpg",
+   "bytes": 1914675,
+   "sha256": "f465af1bf1c05cbf634725af2cd4915eb8b158ac2f4266c9388b5eabae2e3fdf"
+  },
+  {
+   "file": "photos/Nokia-Lumia-1520.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Nokia Lumia 1520.jpg",
+   "bytes": 4837421,
+   "sha256": "e781106e6416d6b034fec2577065f119af457d3d4cebaab5c1db5a3d4e697de0"
+  },
+  {
+   "file": "photos/Nokia-Lumia-800.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Nokia Lumia 800.jpg",
+   "bytes": 1286767,
+   "sha256": "f78499a2114e595ef05857883818fb87f39605f5b69903d2533cbe724c600de9"
+  },
+  {
+   "file": "photos/Oppo-R7-Plus.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Oppo R7 Plus.jpg",
+   "bytes": 1914693,
+   "sha256": "aff8540e9e25da1271d0c7e627fae6713e1a5d31ca8208ca649a47c586cf0988"
+  },
+  {
+   "file": "photos/OnePlus8.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/OnePlus8.jpg",
+   "bytes": 5528597,
+   "sha256": "29b357ee401787509f76cba53bd172867a50e2ddd7f9b9a33be689627ce8c4b7"
+  },
+  {
+   "file": "photos/Samsung-GT-I9100-Galaxy-SII.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung GT-I9100 (Galaxy SII).jpg",
+   "bytes": 3308686,
+   "sha256": "99e47912666f284a5369c54e8e5e4d64fdd9a60475f4f3767e792c0fb77b971b"
+  },
+  {
+   "file": "photos/Samsung-GT-I9300-Galaxy-SIII.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung GT-I9300 (Galaxy SIII).jpg",
+   "bytes": 5211201,
+   "sha256": "1b5d900eac9eef5482d318e1e5e10b5f0fb97fabb90a35aceaf0b0b1c08b3561"
+  },
+  {
+   "file": "photos/Samsung-GT-I9505-Galaxy-S4.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung GT-I9505 (Galaxy S4).jpg",
+   "bytes": 1936020,
+   "sha256": "6ab77efd68f8e5e2744cec1113bdcd037749f65c87f8267c31588050facb5aea"
+  },
+  {
+   "file": "photos/Samsung-SM-N900A-Galaxy-Note-3.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-N900A (Galaxy Note 3).jpg",
+   "bytes": 3973471,
+   "sha256": "c32671438ca5bb71e71d352f31c41b7ce74cf2034c698e4e404e2285d7f0b99d"
+  },
+  {
+   "file": "photos/Samsung-SM-G850F-Galaxy-S5-Alpha.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-G850F (Galaxy S5 Alpha).jpg",
+   "bytes": 4360630,
+   "sha256": "6e2c320e3d9a504085493c4e228d0ed55ca0d09a08a06d822b120f48cf25cd2e"
+  },
+  {
+   "file": "photos/Samsung-SM-G900F-Galaxy-S5.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-G900F (Galaxy S5).jpg",
+   "bytes": 5013199,
+   "sha256": "7171c2292aac5d7325e4aa84f642cabdba287d0c8c6f486fe8a3b0726baf45cd"
+  },
+  {
+   "file": "photos/Samsung-SM-N910F-Galaxy-Note-4.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-N910F (Galaxy Note 4).jpg",
+   "bytes": 6478926,
+   "sha256": "2229d119259a72e8c909a089119d3df8be4e1d7a7460354773f57377195510d2"
+  },
+  {
+   "file": "photos/Samsung-SM-G935L-Galaxy-S7-Edge.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-G935L (Galaxy S7 Edge).jpg",
+   "bytes": 4167727,
+   "sha256": "33516b084ddb3fa7c4c40d55768b729d744fe580792335f5546a4e29cb4e71e6"
+  },
+  {
+   "file": "photos/Samsung-SM-G950F-Galaxy-S8.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-G950F (Galaxy S8).jpg",
+   "bytes": 22965268,
+   "sha256": "b5e3f4898ea149eabf42554944a2a0775e317414bac8aa0846fed2b4bf7ba89a"
+  },
+  {
+   "file": "photos/Samsung-SM-J327T1.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-J327T1.jpg",
+   "bytes": 945207,
+   "sha256": "286b9bbfdec932042afbe052250b3df1875fa0730f4a1db236f68deaf9a74940"
+  },
+  {
+   "file": "photos/Samsung-SM-N950F-Note-8.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Samsung SM-N950F (Note 8).jpg",
+   "bytes": 7380416,
+   "sha256": "bf03e79ab300e45c05088616446dc3ad984c7ef61d624d34c0b6a7c7ccd3a5d9"
+  },
+  {
+   "file": "photos/Sony-D5403-Xperia-Z2.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Sony D5403 (Xperia Z2).jpg",
+   "bytes": 3723140,
+   "sha256": "e97b916e07ff23a25e7c2cdae5cae8c969a5268e16be55ad992fb061f20f6017"
+  },
+  {
+   "file": "photos/Sony-D6603-Xperia-Z3.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Sony D6603 (Xperia Z3).jpg",
+   "bytes": 4946346,
+   "sha256": "73c92cdd3a4309c862b26a12b016ec1a6e90204d70d7521cf7fd7c5179756726"
+  },
+  {
+   "file": "photos/Sony-Ericsson-C905c.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Sony Ericsson C905c.jpg",
+   "bytes": 1625144,
+   "sha256": "7293398dd3f4ad12eb358873840b5c632bda458854c415e8c6d56a082ce78541"
+  },
+  {
+   "file": "photos/Sony-Ericsson-U10i.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Sony Ericsson U10i.jpg",
+   "bytes": 1522541,
+   "sha256": "a7504b3b9c8e3538792b6ee742223718e99e696d70ad334576e65340a9612798"
+  },
+  {
+   "file": "photos/iPhone-5s.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Issue 177.jpg",
+   "bytes": 1247708,
+   "sha256": "7b42de7e367b0a2d44972c30e18bf008d8c73687add5ca734cc7608eca743ac2"
+  },
+  {
+   "file": "photos/Samsung-SC-02C.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Issue 354 (Java).jpg",
+   "bytes": 3288225,
+   "sha256": "fb83d341772997f58913810ac8d6fb216a0f8d6b3095f52fc223f53f050c8886"
+  },
+  {
+   "file": "photos/Samsung-SM-G960F-Galaxy-S9.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Issue 313 (dotnet).jpg",
+   "bytes": 8950694,
+   "sha256": "1d815457d557396ac4364fa6a29596a3ac6f63124ecc0c0889a98e3832f8fadf"
+  },
+  {
+   "file": "photos/Samsung-SM-G965W-Galaxy-S9-plus.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Issue 525.jpg",
+   "bytes": 1348982,
+   "sha256": "53625773dfd13070304549ec09cbdff5997f6700d9cfe4803d4c1702deab027f"
+  },
+  {
+   "file": "photos/Sony-E5823-Xperia-Z5.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/User Comment Encoding.jpg",
+   "bytes": 2006177,
+   "sha256": "1a523f5b5e66728879b54f0794ec4a86b7b1e5e963e73a3d9d88d52fc317b47a"
+  },
+  {
+   "file": "photos/HMD_Nokia_8.3_5G.jpg",
+   "repo": "exif-samples",
+   "path": "jpg/mobile/HMD_Nokia_8.3_5G.jpg",
+   "bytes": 2190194,
+   "sha256": "9be023624ccd5846beeb5b02d9b571251ef5bd8ed820389a430d114029f58eda"
+  },
+  {
+   "file": "photos/HMD_Nokia_8.3_5G_hdr.jpg",
+   "repo": "exif-samples",
+   "path": "jpg/mobile/HMD_Nokia_8.3_5G_hdr.jpg",
+   "bytes": 5168013,
+   "sha256": "b150f64e631b0df0f70cdbb88ddcbb73c5536fcb840ace8d0e71f8d58d997bc1"
+  },
+  {
+   "file": "photos/iphone_hdr_YES.jpg",
+   "repo": "exif-samples",
+   "path": "jpg/hdr/iphone_hdr_YES.jpg",
+   "bytes": 1976579,
+   "sha256": "5125870f6f4a94a2329bc9f53482680772d3277399aed71c2f0636cb07870533"
+  },
+  {
+   "file": "screenshots/NewPipe-00.png",
+   "repo": "NewPipe",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/00.png",
+   "bytes": 611172,
+   "sha256": "36721581c3d53e88a42a20be9212cfffb97d8145c8f15940ed5b784e029c4cd1"
+  },
+  {
+   "file": "screenshots/NewPipe-01.png",
+   "repo": "NewPipe",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
+   "bytes": 550800,
+   "sha256": "779050b77e93495098040a5ec0d40e3e4511246ac912684196407a597b65c261"
+  },
+  {
+   "file": "screenshots/NewPipe-02.png",
+   "repo": "NewPipe",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+   "bytes": 770038,
+   "sha256": "656fb684c7888924ff5e3579733f4967e88ad72524f0f2050c0aa78aad4e70f5"
+  },
+  {
+   "file": "screenshots/NewPipe-03.png",
+   "repo": "NewPipe",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/03.png",
+   "bytes": 268316,
+   "sha256": "c9b49c62c68058218ec5b500acbf43e9c28b47db2434f1d2fa6539d81b8c2276"
+  },
+  {
+   "file": "screenshots/NewPipe-05.png",
+   "repo": "NewPipe",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/05.png",
+   "bytes": 444604,
+   "sha256": "e684133a5b8b09cabffe0c63822e254e8c32c0e981fa4e2824e02655c1d20694"
+  },
+  {
+   "file": "screenshots/NewPipe-06.png",
+   "repo": "NewPipe",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/06.png",
+   "bytes": 505906,
+   "sha256": "f40e3ee746e76c6015b165213702c6293a3913172570c7c8807e8914fb4841e2"
+  },
+  {
+   "file": "screenshots/NewPipe-08.png",
+   "repo": "NewPipe",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/08.png",
+   "bytes": 749492,
+   "sha256": "8d11033e6ea6c27e7c5db1f2daf30a0bf711a8b07b2538a19bd9a133bedf75eb"
+  },
+  {
+   "file": "screenshots/Omni-Notes-1.png",
+   "repo": "Omni-Notes",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+   "bytes": 954507,
+   "sha256": "cafa1d0d240176eeefa1a12dcbde533bdc4de0662bb9ca403baf98f8503765bf"
+  },
+  {
+   "file": "screenshots/Omni-Notes-2.png",
+   "repo": "Omni-Notes",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+   "bytes": 416299,
+   "sha256": "7309490785c5ddd7dd58a8eff733fa4b6f8045d7e84499365b19bcb371c620ac"
+  },
+  {
+   "file": "screenshots/Omni-Notes-3.png",
+   "repo": "Omni-Notes",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+   "bytes": 2526040,
+   "sha256": "fc59c6627ef7bbad318901d0430a23230670684e9ecb07366072e59cb47cd7f7"
+  },
+  {
+   "file": "screenshots/Omni-Notes-4.png",
+   "repo": "Omni-Notes",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+   "bytes": 325200,
+   "sha256": "1d51d2c3084d1194879b63be74362bb2959d4239a44bd35259acc4ea2df21481"
+  },
+  {
+   "file": "screenshots/StreetComplete-1_quests.png",
+   "repo": "StreetComplete",
+   "path": "metadata/en/images/phoneScreenshots/1_quests.png",
+   "bytes": 1165553,
+   "sha256": "8828ab112f4544fb2fc99cfb4dc1f32f978e1f2d275f29b6e5de8cbe01c0c745"
+  },
+  {
+   "file": "screenshots/StreetComplete-2_cycleway.png",
+   "repo": "StreetComplete",
+   "path": "metadata/en/images/phoneScreenshots/2_cycleway.png",
+   "bytes": 488799,
+   "sha256": "6830fd1db8201f5c2052d793225faaa81e1b0cd31e16c8af4a706d5385971e2c"
+  },
+  {
+   "file": "screenshots/StreetComplete-3_surface.png",
+   "repo": "StreetComplete",
+   "path": "metadata/en/images/phoneScreenshots/3_surface.png",
+   "bytes": 2565922,
+   "sha256": "644c43634671075c3cd7c7380e2d00c3767c3a6ba4aa96fae309c4f140046a9d"
+  },
+  {
+   "file": "screenshots/StreetComplete-4_places.png",
+   "repo": "StreetComplete",
+   "path": "metadata/en/images/phoneScreenshots/4_places.png",
+   "bytes": 364391,
+   "sha256": "cffe54f48c6c369958d4277ea451c53345a7b05a656a5565c216af0517caf89b"
+  },
+  {
+   "file": "screenshots/StreetComplete-7_parking.png",
+   "repo": "StreetComplete",
+   "path": "metadata/en/images/phoneScreenshots/7_parking.png",
+   "bytes": 482504,
+   "sha256": "74d55012dd7d3e1a400ef4db9f2b0f66c4743f24d05dbfa8ff03b12ed07079d1"
+  },
+  {
+   "file": "screenshots/mastodon-android-1.png",
+   "repo": "mastodon-android",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+   "bytes": 1359386,
+   "sha256": "cf3074dc0906b62fcb428cfa98fee3f78e9451e84bd7f50f64b89114460a1357"
+  },
+  {
+   "file": "screenshots/mastodon-android-2.png",
+   "repo": "mastodon-android",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+   "bytes": 596966,
+   "sha256": "696a76800a50e1a923c7a47aa43bf2a13633275f6003b30c6640499572da75ae"
+  },
+  {
+   "file": "screenshots/mastodon-android-3.png",
+   "repo": "mastodon-android",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+   "bytes": 1093884,
+   "sha256": "c15b38f59338a599afa660e253f039c57ffef00bcc44a52b53d59cb1d7ac7971"
+  },
+  {
+   "file": "screenshots/mastodon-android-4.png",
+   "repo": "mastodon-android",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+   "bytes": 1157087,
+   "sha256": "be52abb897f26f3881677b8cd4d0c0d7eaf44d4f421870eff06cc432f491d3c1"
+  },
+  {
+   "file": "screenshots/thunderbird-android-1.png",
+   "repo": "thunderbird-android",
+   "path": "app-metadata/com.fsck.k9/en-US/images/phoneScreenshots/1.png",
+   "bytes": 1306295,
+   "sha256": "c42cd8dfc63853f8990bbe7d7cfdd665b0283c0a4fe664d12b77832e04fcebbd"
+  },
+  {
+   "file": "screenshots/thunderbird-android-4.png",
+   "repo": "thunderbird-android",
+   "path": "app-metadata/com.fsck.k9/en-US/images/phoneScreenshots/4.png",
+   "bytes": 1299324,
+   "sha256": "b5d63cd33eed1545d39cf04377acc4265ad5dd77a0a4766b8eb52d8f593755ea"
+  },
+  {
+   "file": "screenshots/Gallery-1_en-US.png",
+   "repo": "Gallery",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
+   "bytes": 2107942,
+   "sha256": "cc7a997853eeb62269de1acbcdcf4721b3384e391c2f7cfd15f00b19359d7564"
+  },
+  {
+   "file": "screenshots/Gallery-4_en-US.png",
+   "repo": "Gallery",
+   "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/4_en-US.png",
+   "bytes": 625486,
+   "sha256": "dec1c38781dcd8e8d1892125859148b5354ba0694c35f739de5b871e8f992af9"
+  },
+  {
+   "file": "graphics/Issue-195-dotnet.png",
+   "repo": "metadata-extractor-images",
+   "path": "png/Issue 195 (dotnet).png",
+   "bytes": 4994802,
+   "sha256": "5e06630d08703eead8b689b30f878a990f8f7b27d10ca1e1730baa989ae0053a"
+  },
+  {
+   "file": "graphics/Issue-356-dotnet.png",
+   "repo": "metadata-extractor-images",
+   "path": "png/Issue 356 (dotnet).png",
+   "bytes": 3461503,
+   "sha256": "51bf97b659ab6ec1db0c58ba7a3d148a78f2c5b1ea620d0983b27e3cd713347b"
+  },
+  {
+   "file": "graphics/Issue-280-dotnet.png",
+   "repo": "metadata-extractor-images",
+   "path": "png/Issue 280 (dotnet).png",
+   "bytes": 824868,
+   "sha256": "a55ec505aec45189a512bbccac50ed73ccab0a0030d74b0b1244056e7c839986"
+  },
+  {
+   "file": "graphics/BlazRobar-Thinking-Head-Icon-Set.png",
+   "repo": "metadata-extractor-images",
+   "path": "png/BlazRobar Thinking Head Icon Set.png",
+   "bytes": 89983,
+   "sha256": "0534a2b86258a81d7b3ddcbad1600e67f6cda3655a6b3c1864711cb551f0d66f"
+  },
+  {
+   "file": "graphics/18288f761922f9b9b00e927eaeb9e707.png",
+   "repo": "metadata-extractor-images",
+   "path": "png/ImageTestSuite/18288f761922f9b9b00e927eaeb9e707.png",
+   "bytes": 522636,
+   "sha256": "3759b7cc16181a0f9fc327a6e758a2d71e0098a72204f9ad11cb51b803922e10"
+  },
+  {
+   "file": "graphics/0839d93f8e77e21acd0ac40a80b14b7b.png",
+   "repo": "metadata-extractor-images",
+   "path": "png/ImageTestSuite/0839d93f8e77e21acd0ac40a80b14b7b.png",
+   "bytes": 527417,
+   "sha256": "74cec415b5e1fe7e947c574a0805200b3291213b6d2666a73ee2e87a288e4485"
+  },
+  {
+   "file": "video/iphone-live-photo-h264.mov",
+   "repo": "metadata-extractor-images",
+   "path": "mov/Issue 234 dotnet.mov",
+   "bytes": 5350573,
+   "sha256": "66376238496b6e424133f428773ed95300efc27f593e261bbcbd592c8523cda8"
+  },
+  {
+   "file": "video/iphone-1080p.mov",
+   "repo": "metadata-extractor-images",
+   "path": "mov/Issue 264 dotnet.mov",
+   "bytes": 13788683,
+   "sha256": "1fbdec616e1295996d023ef0efd060b58987d76420dfd70043068d210c6c78ea"
+  },
+  {
+   "file": "video/iphone-live-photo-hevc.mov",
+   "repo": "metadata-extractor-images",
+   "path": "mov/apple-livephoto-quicktime.mov",
+   "bytes": 5217930,
+   "sha256": "dad4e44fd2daec4722f0a31f4443ed09999c1163b7eb419e2cbe9bd590a25864"
+  },
+  {
+   "file": "video/phone-1080p-a.mp4",
+   "repo": "metadata-extractor-images",
+   "path": "mp4/Issue 118 (dotnet).mp4",
+   "bytes": 9566309,
+   "sha256": "43ac2f676746f4ed10203d3511702acb4bfe09c229d0b35913e5733471e13c93"
+  },
+  {
+   "file": "video/phone-1080p-portrait.mp4",
+   "repo": "metadata-extractor-images",
+   "path": "mp4/Issue 269 (dotnet).mp4",
+   "bytes": 9574884,
+   "sha256": "e80afd47554630d83542de91652af0011ca9d044a1435c180c9960212e3de17c"
+  },
+  {
+   "file": "video/phone-1440x1080.mp4",
+   "repo": "metadata-extractor-images",
+   "path": "mp4/Issue 306.mp4",
+   "bytes": 4327588,
+   "sha256": "e3733ce9786a7d558c9e19e6030dc1372408878ad775c43e6dbfd44d3aebef68"
+  },
+  {
+   "file": "video/phone-720p-a.mp4",
+   "repo": "metadata-extractor-images",
+   "path": "mp4/Issue 515 (java).mp4",
+   "bytes": 1598332,
+   "sha256": "e3a214314d1c545b1b86fc8d06575d85923c992b806ac791d95c930aed1e44a7"
+  },
+  {
+   "file": "video/nokia-6.1-1080p.mp4",
+   "repo": "metadata-extractor-images",
+   "path": "mp4/Nokia 6.1.mp4",
+   "bytes": 5549841,
+   "sha256": "f2b8aa78afacbdd5bb724d415e5c1b80c808db81056f455c96f75f0d73c14e61"
+  },
+  {
+   "file": "video/phone-720p-b.mp4",
+   "repo": "metadata-extractor-images",
+   "path": "mp4/ftyp3gp5.mp4",
+   "bytes": 1372726,
+   "sha256": "6388853fa521e806df4d2253ebd429c76db2713d6d647135dc931fca43e48cb6"
+  },
+  {
+   "file": "video/flir-low-bitrate.mp4",
+   "repo": "metadata-extractor-images",
+   "path": "mp4/FLIR Thermal.mp4",
+   "bytes": 1420777,
+   "sha256": "4cc25b5157215ace84245440f669d47a6fcde8a1dc168d6a0e5bd54dd9a9d5da"
+  },
+  {
+   "file": "video/small-with-location.mov",
+   "repo": "metadata-extractor-images",
+   "path": "mov/with-gps.mov",
+   "bytes": 439391,
+   "sha256": "385b236e314933a9fd37881b75571ea8bcfaae4e86fc1e708fff526897dfa55c"
+  },
+  {
+   "file": "webp/webpvp8x.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/webpvp8x.webp",
+   "bytes": 1634530,
+   "sha256": "17117e3bd1828c724c3420a774188965e98fe75e97f80f0f1999a2824135857f"
+  },
+  {
+   "file": "webp/webpvp8l.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/webpvp8l.webp",
+   "bytes": 1205814,
+   "sha256": "1923e12df34392ad9a85bc22d6e93a6cd647facdb2c42855f0e9267abb04796e"
+  },
+  {
+   "file": "webp/webpvp8.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/webpvp8.webp",
+   "bytes": 273410,
+   "sha256": "e3f74dc8a45381577d5b81eea96c2cffcb8da373333c99ea081659b41c056674"
+  },
+  {
+   "file": "webp/Nikon-Coolpix-P7000.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/Nikon Coolpix P7000.webp",
+   "bytes": 474772,
+   "sha256": "755a63652695d7e190f375c9c0697cd37c9b601cd54405c704ec8efc200e67fc"
+  },
+  {
+   "file": "webp/Photo-1.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/Photo (1).webp",
+   "bytes": 176972,
+   "sha256": "0858d0afcb2921ded36b05586204f2459d965feb7db54cb083e3cfa059589dd9"
+  },
+  {
+   "file": "webp/Alpha-Lossless-1.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/Alpha Lossless (1).webp",
+   "bytes": 92312,
+   "sha256": "8ce2a4fb305a0f9639d5083a35c89ae0cc5f568d9e5a03df1f175fdc37080460"
+  },
+  {
+   "file": "webp/Alpha-Lossy-1.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/Alpha Lossy (1).webp",
+   "bytes": 23404,
+   "sha256": "a954bc006a5d2cec3ac1db2f2d065778e21ae17d5552ca253f6d3a911f6c3730"
+  },
+  {
+   "file": "webp/Animation-Lossy.webp",
+   "repo": "metadata-extractor-images",
+   "path": "webp/Animation Lossy.webp",
+   "bytes": 325108,
+   "sha256": "215cf7e6ccb7dfddf93bebe3dab738df99cb9ebccfc5156b5856dd0f2fefc897"
+  },
+  {
+   "file": "other/IMG_1034.heic",
+   "repo": "metadata-extractor-images",
+   "path": "heic/IMG_1034.heic",
+   "bytes": 1499892,
+   "sha256": "f40b97f76a281c56e90b502762ef66ff9d34ea61696c8350257b5dc6a8797e0d"
+  },
+  {
+   "file": "other/IMG_2928.HEIC",
+   "repo": "metadata-extractor-images",
+   "path": "heic/IMG_2928.HEIC",
+   "bytes": 6177768,
+   "sha256": "7d677d740f933c3aaeee03b1f03092bc6dea813960d1ba293758751774e2fb7b"
+  },
+  {
+   "file": "pdf/issue7229.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/issue7229.pdf",
+   "bytes": 1153154,
+   "sha256": "af26f8639f6a9f5be9b82fd9f071539b1dd61b4f7bd9a261d77b9d3394efca95"
+  },
+  {
+   "file": "pdf/multiple-filters-length-zero.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/multiple-filters-length-zero.pdf",
+   "bytes": 18374,
+   "sha256": "7988a74a1a2a383c42a80631ce196d1a895ce88fe9b16d0bf9fdab9c6d63542f"
+  },
+  {
+   "file": "pdf/scan-bad.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/scan-bad.pdf",
+   "bytes": 29832,
+   "sha256": "d40f31f182cf254ab134826d379875acacb1f7b48bf1a57bce2e30b38d16628e"
+  },
+  {
+   "file": "pdf/bug1755507.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/bug1755507.pdf",
+   "bytes": 498287,
+   "sha256": "27dbaa9de89b5fd7c948639152b38f4ef1baeb574d48a294c5afc92835b94f8c"
+  },
+  {
+   "file": "pdf/issue16287.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/issue16287.pdf",
+   "bytes": 76570,
+   "sha256": "b816ed55ac696e3345c978983b192e4921ddfcc1cbdb77918fe06d6ec303f377"
+  },
+  {
+   "file": "pdf/freeculture.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/freeculture.pdf",
+   "bytes": 2598727,
+   "sha256": "753441c619c529c8d0fc3e7e470f07c9547838fc7229bea8c1dcf854acee03b4"
+  },
+  {
+   "file": "pdf/issue13931.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/issue13931.pdf",
+   "bytes": 303176,
+   "sha256": "c8548f91ccb744c81c00778ca6b93912756c5b70c5324acbcc198ccdfc198298"
+  },
+  {
+   "file": "pdf/issue19971.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/issue19971.pdf",
+   "bytes": 1729186,
+   "sha256": "178c6207203151cf4036cd377d233e92a3cfb07e7787dd68bc2b2203d5ef3ce1"
+  },
+  {
+   "file": "pdf/issue1905.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/issue1905.pdf",
+   "bytes": 918339,
+   "sha256": "a75f3220b351d509e954ba30ea131e55a2c7530d96586eb0968a1d7d1d8b3c56"
+  },
+  {
+   "file": "pdf/perf_codecs_jpeg_gray_progressive.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/perf_codecs_jpeg_gray_progressive.pdf",
+   "bytes": 980840,
+   "sha256": "e40c5f2cd14e54a876e1120c6e51bbc69a1c315a151beb3978c94d09511055a8"
+  },
+  {
+   "file": "pdf/perf_images_jpeg_large.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/perf_images_jpeg_large.pdf",
+   "bytes": 1431555,
+   "sha256": "d525f5852cff16a1003f644bc9558e07e0002e0e7cddddc6503ca5033316c60a"
+  },
+  {
+   "file": "pdf/perf_codecs_jpeg_cmyk.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/perf_codecs_jpeg_cmyk.pdf",
+   "bytes": 829883,
+   "sha256": "d6bac90d35bd5bce1d6f43071ba1fcd56f19189c5c697e37cf40e9dce1f5a0be"
+  },
+  {
+   "file": "pdf/perf_images_masks.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/perf_images_masks.pdf",
+   "bytes": 2480451,
+   "sha256": "de033c2214617cea47e931fa4e6a7eb84e8a4e9ea61c961221df3f2bdcee74ef"
+  },
+  {
+   "file": "pdf/firefox_logo.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/firefox_logo.pdf",
+   "bytes": 234678,
+   "sha256": "1271675be69a80dac7d4b4a5bce63e5025d1763c810f1efe56ee96cad17f0a7f"
+  },
+  {
+   "file": "pdf/perf_images_scan_gray.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/perf_images_scan_gray.pdf",
+   "bytes": 1736302,
+   "sha256": "a2404eebb2dd6f7451009dc8034e0236c03db43d36c5f49f916d0a67257e39e8"
+  },
+  {
+   "file": "pdf/perf_images_flate_predictor.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/perf_images_flate_predictor.pdf",
+   "bytes": 2175697,
+   "sha256": "eeb2ff24205f17c0974769a720b6bcd49453ebca8f56d9acd0deba02ea2e76b1"
+  },
+  {
+   "file": "pdf/images.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/images.pdf",
+   "bytes": 1494439,
+   "sha256": "f7a44ca650d951cfea007440cda297dabbf2cf0c8f77a948a580cc0e99496725"
+  },
+  {
+   "file": "pdf/issue12841_reduced.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/issue12841_reduced.pdf",
+   "bytes": 5852805,
+   "sha256": "0edad3c5bafa7f778580d838385830610423845ae26d4a93c1ef15dd60b6edcb"
+  },
+  {
+   "file": "pdf/tracemonkey_with_editable_annotations.pdf",
+   "repo": "pdf.js",
+   "path": "test/pdfs/tracemonkey_with_editable_annotations.pdf",
+   "bytes": 1212647,
+   "sha256": "1c673d35678a8fde066ed70ada527a07f8674e4f6d8ef817ab97f742b1405d38"
+  },
+  {
+   "file": "photos-other/Canon-EOS-450D.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/Canon EOS 450D.jpg",
+   "bytes": 2797589,
+   "sha256": "29011caef548efdc895f34cb873f8efb209421b1fc8a7b6c4b058d381ebb98b9"
+  },
+  {
+   "file": "photos-other/DJI-Phantom-4-1.jpg",
+   "repo": "metadata-extractor-images",
+   "path": "jpg/DJI Phantom 4 (1).jpg",
+   "bytes": 5040733,
+   "sha256": "07136e9c9b7751ad7defb2e6af0d11bbf98dd9da3233b161dd592a6bd32c7ee0"
+  },
+  {
+   "file": "gif/terminalizer-demo.gif",
+   "repo": "terminalizer",
+   "path": "img/demo.gif",
+   "bytes": 1010491,
+   "sha256": "e89d08aad61d994dff8edfda61f5869cd8c79c092f97d0436a5bb0035c4943bb"
+  },
+  {
+   "file": "gif/terminalizer-install.gif",
+   "repo": "terminalizer",
+   "path": "img/install.gif",
+   "bytes": 234425,
+   "sha256": "f2c3b46a591a0e56b940b48ce0684a5433fa4a1f5ca2eff1cb58f8a18b65af8d"
+  },
+  {
+   "file": "gif/terminalizer-window.gif",
+   "repo": "terminalizer",
+   "path": "img/frames/window.gif",
+   "bytes": 359835,
+   "sha256": "95d378783bf84527084d3ed03a830424958a6ed8d95bf57fde1bf6fe8a2cb862"
+  },
+  {
+   "file": "gif/terminalizer-floating.gif",
+   "repo": "terminalizer",
+   "path": "img/frames/floating.gif",
+   "bytes": 263679,
+   "sha256": "581ca6def544fe6af1f68ff73ad5ec85319307e65665edddab63648d8c6e442a"
+  },
+  {
+   "file": "gif/iss634.gif",
+   "repo": "Pillow",
+   "path": "Tests/images/iss634.gif",
+   "bytes": 277517,
+   "sha256": "3ad971599fa36b013c0a6f4da76effbbda3cd98961bfe9bb2951c7930baaee76"
+  },
+  {
+   "file": "hdr/apple_gainmap_new.jpg",
+   "repo": "libultrahdr",
+   "path": "tests/data/apple_gainmap_new.jpg",
+   "bytes": 50824,
+   "sha256": "492a94bd0636bcf15b3f560c68142a7783936c1597e78b0d0461d8be7fddc078"
+  },
+  {
+   "file": "hdr/apple_gainmap_old.jpg",
+   "repo": "libultrahdr",
+   "path": "tests/data/apple_gainmap_old.jpg",
+   "bytes": 50742,
+   "sha256": "2e4310a0dd37a98678e057e25d936bbc4f936bb6fe17380c0ce99e58ecaa603b"
+  }
+ ]
+}

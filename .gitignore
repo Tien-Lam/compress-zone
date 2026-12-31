@@ -1,0 +1,7 @@
+node_modules/
+dist/
+engines/pixels/target/
+testfiles/large/
+results/tmp/
+public/pdfjs/
+scripts/.m.ts

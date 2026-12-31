@@ -1,0 +1,270 @@
+{
+ "measured": "2026-12-31T00:41:51.871Z",
+ "device": "Surface, Windows, msedge, 1 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 71.97,
+ "files": [
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 18734,
+   "memory": 178487296,
+   "result": {
+    "output": 379360,
+    "badge": "High quality",
+    "score": 70.91106350165833,
+    "p10": 70.41833993846397,
+    "width": 1280,
+    "height": 720,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8433231,
+     "seconds": 1.3,
+     "frames": 39,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 70.91106350165833,
+       "p10": 70.41833993846397,
+       "worst": 68.64047669555147,
+       "worstAt": 0.066,
+       "rate": 2317797
+      }
+     ],
+     "encodeSeconds": 0.9357000000476837,
+     "lost": [],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "quantizer": 25,
+       "average": 70.91106350165833,
+       "p10": 70.41833993846397,
+       "worst": 68.64047669555147,
+       "worstAt": 0.066,
+       "count": 10,
+       "size": 379360
+      }
+     ],
+     "structure": [
+      "location lost"
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen-recording-1.mp4",
+   "size": 7190285,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 110829,
+   "memory": 73007104,
+   "result": {
+    "output": 2044296,
+    "badge": "High quality",
+    "score": 74.81871560544195,
+    "p10": 67.6392357824619,
+    "width": 1080,
+    "height": 1920,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 4790327,
+     "seconds": 12,
+     "frames": 360,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 79.27363060016471,
+       "p10": 73.70617496054984,
+       "worst": 67.1587849406163,
+       "worstAt": 10.7,
+       "rate": 3376544
+      },
+      {
+       "quantizer": 35,
+       "average": 50.59698593871445,
+       "p10": 31.524252154912126,
+       "worst": 25.09797518185148,
+       "worstAt": 7,
+       "rate": 741473
+      },
+      {
+       "quantizer": 27,
+       "average": 74.76895049861339,
+       "p10": 66.60583021452173,
+       "worst": 60.26885861820181,
+       "worstAt": 10.7,
+       "rate": 2471551
+      }
+     ],
+     "encodeSeconds": 22.203300000071525,
+     "lost": [],
+     "checkedFrames": 30,
+     "finished": [
+      {
+       "quantizer": 27,
+       "average": 74.81871560544195,
+       "p10": 67.6392357824619,
+       "worst": 60.81175690004211,
+       "worstAt": 10.7,
+       "count": 30,
+       "size": 2044296
+      }
+     ],
+     "structure": [
+      "date changed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen-recording-2.mp4",
+   "size": 5910495,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 81686,
+   "memory": 73007104,
+   "result": {
+    "output": 2055117,
+    "badge": "High quality",
+    "score": 75.56861583034402,
+    "p10": 67.25721584593911,
+    "width": 1080,
+    "height": 1920,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3937000,
+     "seconds": 12,
+     "frames": 360,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 80.4481057216419,
+       "p10": 75.85810699699795,
+       "worst": 73.10193786387151,
+       "worstAt": 7.4,
+       "rate": 3922181
+      },
+      {
+       "quantizer": 38,
+       "average": 46.72372009608874,
+       "p10": 31.06135703445399,
+       "worst": 16.296364544629967,
+       "worstAt": 6.6,
+       "rate": 735247
+      },
+      {
+       "quantizer": 28,
+       "average": 75.3768907151681,
+       "p10": 67.09081030910747,
+       "worst": 64.61570099300374,
+       "worstAt": 6.6,
+       "rate": 2591509
+      }
+     ],
+     "encodeSeconds": 18.059799999952315,
+     "lost": [],
+     "checkedFrames": 30,
+     "finished": [
+      {
+       "quantizer": 28,
+       "average": 75.56861583034402,
+       "p10": 67.25721584593911,
+       "worst": 64.20297712915809,
+       "worstAt": 6.6,
+       "count": 30,
+       "size": 2055117
+      }
+     ],
+     "structure": [
+      "date changed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen-recording-3.mp4",
+   "size": 6887305,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 79280,
+   "memory": 73007104,
+   "result": {
+    "output": 783417,
+    "badge": "High quality",
+    "score": 76.31173546041101,
+    "p10": 70.33361570776344,
+    "width": 1080,
+    "height": 1920,
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 4588271,
+     "seconds": 12,
+     "frames": 360,
+     "encoder": "avc1.640028, fixed quality, hardware available",
+     "tried": [
+      {
+       "quantizer": 25,
+       "average": 83.74220090431535,
+       "p10": 81.34168417778542,
+       "worst": 79.02253960022942,
+       "worstAt": 7.3,
+       "rate": 1794261
+      },
+      {
+       "quantizer": 42,
+       "average": 42.4003945838748,
+       "p10": 28.184582991084906,
+       "worst": 24.11740380978916,
+       "worstAt": 7.3,
+       "rate": 456432
+      },
+      {
+       "quantizer": 29,
+       "average": 78.58461273024048,
+       "p10": 74.42853405573676,
+       "worst": 70.19376567283827,
+       "worstAt": 7.3,
+       "rate": 1124545
+      },
+      {
+       "quantizer": 31,
+       "average": 76.06454868228768,
+       "p10": 71.14188313819871,
+       "worst": 66.46378808026695,
+       "worstAt": 7.3,
+       "rate": 969091
+      }
+     ],
+     "encodeSeconds": 11.0185,
+     "lost": [],
+     "checkedFrames": 30,
+     "finished": [
+      {
+       "quantizer": 31,
+       "average": 76.31173546041101,
+       "p10": 70.33361570776344,
+       "worst": 66.22120550220065,
+       "worstAt": 7.3,
+       "count": 30,
+       "size": 783417
+      }
+     ],
+     "structure": [
+      "date changed"
+     ]
+    }
+   }
+  }
+ ]
+}

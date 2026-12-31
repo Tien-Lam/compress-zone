@@ -1,0 +1,508 @@
+{
+ "measured": "2026-12-30T14:33:07.413Z",
+ "device": "Linux, 4 cores, chrome, 2 at once",
+ "options": {
+  "mode": "recommended"
+ },
+ "medianSaving": 0,
+ "files": [
+  {
+   "name": "clip-vp9.webm",
+   "size": 2756216,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 16218,
+   "memory": 178487296,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small: the new version was not going to be smaller",
+    "detail": {
+     "sourceCodec": "vp9",
+     "sourceRate": 5449558,
+     "seconds": 4,
+     "frames": 120,
+     "encoder": "vp09.00.40.08, fixed quality, software only",
+     "tried": [
+      {
+       "quantizer": 33,
+       "average": 84.23483487423543,
+       "p10": 83.66914686907003,
+       "rate": 7805372
+      },
+      {
+       "quantizer": 37,
+       "average": 83.45018888829989,
+       "p10": 82.64120642239101,
+       "rate": 7160084
+      },
+      {
+       "quantizer": 51,
+       "average": 81.39015109088892,
+       "p10": 80.60686749000654,
+       "rate": 5763872
+      }
+     ],
+     "encodeSeconds": 1.8332999999998136,
+     "stoppedAt": 2560265
+    }
+   }
+  },
+  {
+   "name": "flir-low-bitrate.mp4",
+   "size": 1420777,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 9015,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 934925,
+     "seconds": 11.353333333333333,
+     "frames": 84,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 560954.832648267,
+       "average": 26.666285171911195,
+       "p10": 13.725985666907441,
+       "rate": 731845
+      },
+      {
+       "bitrate": 1402387.0816206706,
+       "average": 64.16673244658311,
+       "p10": 55.26431674832945,
+       "rate": 1786665
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "iphone-1080p.mov",
+   "size": 13788683,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 24156,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15491377,
+     "seconds": 7.065,
+     "frames": 212,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 9294825.987261139,
+       "average": 71.5248522193649,
+       "p10": 66.79773853079818,
+       "rate": 9196016
+      },
+      {
+       "bitrate": 16577920.636739904,
+       "average": 75.7263787481194,
+       "p10": 70.56665797599918,
+       "rate": 16476400
+      },
+      {
+       "bitrate": 23237064.968152836,
+       "average": 77.07152736430545,
+       "p10": 71.85759187694555,
+       "rate": 22650375
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "iphone-live-photo-h264.mov",
+   "size": 5350573,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 5405,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 15526633,
+     "seconds": 2.6333333333333333,
+     "frames": 64,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 9315979.746835453,
+       "average": 53.636886681571696,
+       "p10": 48.539350391028826,
+       "rate": 8453384
+      },
+      {
+       "bitrate": 23289949.367088623,
+       "average": 77.45795547027109,
+       "p10": 75.28726682936001,
+       "rate": 21049808
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nokia-6.1-1080p.mp4",
+   "size": 5549841,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 16682,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "Already small",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 23066441,
+     "seconds": 1.763288888888889,
+     "frames": 52,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 13839864.898926238,
+       "average": 60.264144506252,
+       "p10": 42.58952085718795,
+       "rate": 15243732
+      },
+      {
+       "bitrate": 34599662.24731566,
+       "average": 82.56979941467202,
+       "p10": 79.44966529553642,
+       "rate": 35300194
+      },
+      {
+       "bitrate": 32777861.575284228,
+       "average": 81.98787599638842,
+       "p10": 79.07804498325484,
+       "rate": 33720487
+      },
+      {
+       "bitrate": 29351352.361919183,
+       "average": 80.06702690903896,
+       "p10": 78.1768054912518,
+       "rate": 30411666
+      }
+     ],
+     "encodeSeconds": 2.5566000000000932,
+     "lost": [],
+     "checkedFrames": 10,
+     "finished": [
+      {
+       "bitrate": 30818919.980015144,
+       "average": 81.03550345148524,
+       "p10": 78.62513995125187,
+       "count": 10,
+       "size": 7078156
+      }
+     ],
+     "structure": [
+      "audio language: eng to und",
+      "location lost"
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1080p-a.mp4",
+   "size": 9566309,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 20851,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 10672298,
+     "seconds": 7.040366666666666,
+     "frames": 211,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 6403378.536155789,
+       "average": 39.23098437633734,
+       "p10": 4.510222643623312,
+       "rate": 6497176
+      },
+      {
+       "bitrate": 16008446.340389466,
+       "average": 71.90105686259982,
+       "p10": 62.53149424713569,
+       "rate": 16035200
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1080p-portrait.mp4",
+   "size": 9574884,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 15627,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8010273,
+     "seconds": 9.333333333333334,
+     "frames": 280,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 4806164.057142855,
+       "average": 46.27084234263384,
+       "p10": 26.819089217735375,
+       "rate": 4800413
+      },
+      {
+       "bitrate": 12015410.142857132,
+       "average": 72.97432009949567,
+       "p10": 65.54835983887727,
+       "rate": 11935299
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-1440x1080.mp4",
+   "size": 4327588,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 8062,
+   "memory": 52035584,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This device's encoder can't reach the quality mark for this clip. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 11884569,
+     "seconds": 2.88,
+     "frames": 72,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 7130741.666666659,
+       "average": 67.5471862937285,
+       "p10": 64.08378846413267,
+       "rate": 7156820
+      },
+      {
+       "bitrate": 16300060.028495898,
+       "average": 77.4151325185945,
+       "p10": 74.49373390834535,
+       "rate": 16471196
+      },
+      {
+       "bitrate": 17826854.166666683,
+       "average": 77.81013023844879,
+       "p10": 75.69581580200267,
+       "rate": 17897620
+      }
+     ],
+     "atLimit": true
+    }
+   }
+  },
+  {
+   "name": "phone-720p-a.mp4",
+   "size": 1598332,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 7274,
+   "memory": 178487296,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3337448,
+     "seconds": 3.635,
+     "frames": 109,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2002468.8858321884,
+       "average": 17.392850924545655,
+       "p10": 8.29645446339116,
+       "rate": 1955256
+      },
+      {
+       "bitrate": 5006172.214580469,
+       "average": 50.43782206284985,
+       "p10": 48.15066140536513,
+       "rate": 4931760
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "phone-720p-b.mp4",
+   "size": 1372726,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 11672,
+   "memory": 178487296,
+   "result": {
+    "badge": "Original kept",
+    "reason": "This device's encoder can't reach the quality mark for this clip. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 8433231,
+     "seconds": 1.3,
+     "frames": 39,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 5059938.461538457,
+       "average": 71.28091213497501,
+       "p10": 69.92581403835455,
+       "rate": 5041643
+      },
+      {
+       "bitrate": 9163112.594298452,
+       "average": 74.20886857325135,
+       "p10": 73.32615011990981,
+       "rate": 9118098
+      },
+      {
+       "bitrate": 12649846.15384614,
+       "average": 74.49141966086236,
+       "p10": 73.52312704662194,
+       "rate": 11898142
+      }
+     ],
+     "atLimit": true
+    }
+   }
+  },
+  {
+   "name": "screen-recording-1.mp4",
+   "size": 6930564,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 12116,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 4617062,
+     "seconds": 12,
+     "frames": 360,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2770237.200000001,
+       "average": 51.73688540606282,
+       "p10": 23.14032109152705,
+       "rate": 2383796
+      },
+      {
+       "bitrate": 6925593,
+       "average": 66.62193850866338,
+       "p10": 36.41403378277072,
+       "rate": 4483120
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen-recording-2.mp4",
+   "size": 5683946,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 11621,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3785967,
+     "seconds": 12,
+     "frames": 360,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2271580.4000000013,
+       "average": 53.65489319831227,
+       "p10": 21.64091527631807,
+       "rate": 2724663
+      },
+      {
+       "bitrate": 5678951.000000001,
+       "average": 66.89400057677013,
+       "p10": 40.61172223852202,
+       "rate": 3578397
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen-recording-3.mp4",
+   "size": 5722417,
+   "options": {
+    "mode": "recommended"
+   },
+   "ms": 12328,
+   "memory": 73007104,
+   "result": {
+    "badge": "Original kept",
+    "reason": "No smaller version passed the quality check. Try a size limit",
+    "detail": {
+     "sourceCodec": "avc",
+     "sourceRate": 3811561,
+     "seconds": 12,
+     "frames": 360,
+     "encoder": "avc1.640028, bitrate, software only",
+     "tried": [
+      {
+       "bitrate": 2286936.799999998,
+       "average": 61.502130764212666,
+       "p10": 45.84818451976615,
+       "rate": 2123775
+      },
+      {
+       "bitrate": 5717342.0000000065,
+       "average": 78.8891718898986,
+       "p10": 72.89056131712934,
+       "rate": 3044719
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
