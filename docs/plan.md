@@ -43,7 +43,7 @@ What this changes in the product:
 
 ### Other local tools, and where this one differs
 
-Privacy alone is not a difference, because several free tools already work locally. This table comes from the product reviews, which read each tool's own page or press coverage. Squoosh and sqz were run in phase 5, see [phase-5-results.md](phase-5-results.md). The others were not.
+Privacy alone is not a difference, because several free tools already work locally. This table comes from the product reviews, which read each tool's own page or press coverage. Squoosh, sqz, Nanofile, compress1mb and Vidshift were run in phase 5, see [phase-5-results.md](phase-5-results.md). The others were not.
 
 | Tool | Covers | Gap |
 |---|---|---|
@@ -388,7 +388,7 @@ Linux results are information only for video. Where the targets come from: photo
 
 ### Phase 5: public launch
 
-**Prepared, not launched.** See [phase-5-results.md](phase-5-results.md) and [launch.md](launch.md). Open: both phones, and the tools that could not be reached.
+**Prepared, not launched.** See [phase-5-results.md](phase-5-results.md) and [launch.md](launch.md). Open: both phones.
 
 - Landing pages, accessibility pass, Android share target, the ZIP offer for unsupported files, and the full comparison with other local tools, including compress1mb.
 - *Gate:* both phones pass a full manual run. Published claims match the comparison results.

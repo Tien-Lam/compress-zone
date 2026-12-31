@@ -2,39 +2,91 @@
 
 31 December 2026. This answers the phase 5 gate in [the plan](plan.md), section 8. The site is **not launched**. What is left, step by step, is in [launch.md](launch.md).
 
-**In short:** the pages, the accessibility pass and the ZIP offer are done, and the move to compress.zone is a small change. **Both parts of the gate are still open.** No real phone has been tried, and the hosted tools could not be reached from here.
+**In short:** the pages, the accessibility pass and the ZIP offer are done, the comparison with other tools is done, and the move to compress.zone is a small change. **One part of the gate is still open:** no real phone has been tried.
 
 ## The gate
 
 | Needed | State | Verdict |
 |---|---|---|
-| Both phones pass a full manual run | No phone has been tried | **Open** |
-| Published claims match the comparison results | Every number on the pages is read from `results/` when the site is built, and a test compares them with these documents. No page compares the app with another tool. compress1mb, Nanofile and Vidshift were not run | **Open** for those tools, met for the rest |
+| Both phones pass a full manual run | No phone has been tried. The list for phones was run on a MacBook in a window the size of a phone, see below | **Open** |
+| Published claims match the comparison results | Every number on the pages is read from `results/` when the site is built, and a test compares them with these documents. No page compares the app with another tool, or says it is the smallest, the best or the fastest | **Met** for the tools below |
 
 ## Comparison with other tools
 
-Twelve test files, six phone photos and six phone screenshots, went through each tool. A separate build of the quality score, used by none of the tools' runs, judged every result. By file: [`results/phase-5/compare.json`](../results/phase-5/compare.json). Made with `scripts/compare-tools.py`.
+The same public test files went through each tool, with the settings each tool starts with, unless the table says otherwise. A separate build of the quality score judged every result. By file: [`results/phase-5/compare.json`](../results/phase-5/compare.json). Made with `scripts/compare-tools.py`. Compress Zone's photo and screenshot numbers were measured on Linux, and the live app on the MacBook saved the same on all twelve.
+
+[Nanofile](https://nanofile.io/), [compress1mb](https://compress1mb.pages.dev/) and [Vidshift](https://vidshift.io/) were run on their own sites on 31 December 2026, on a MacBook Pro with Chrome 159. They may change at any time.
+
+### Six phone photos and six phone screenshots
 
 | | Photos: saved, middle | Photos: score, middle | Screenshots: saved, middle | Screenshots: score, middle |
 |---|---|---|---|---|
 | Compress Zone, Recommended | 38% | 86 | 52% | 90 |
 | [Squoosh](https://github.com/GoogleChromeLabs/squoosh), its defaults | 70% | 75 | 18% | 100 (no change) |
 | [sqz](https://joseprio.github.io/sqz/) 1.1.0, set to a score of 85 | 47% | 85 | 57%, of 5 | 88 |
+| Nanofile | 57% | 78 | 18% | 100 (no change) |
+| compress1mb, target 1 MB | 81% | fewer pixels in 5 of 6 | 52% | fewer pixels in 5 of 6 |
+| compress1mb, reduce by 50% | 56% | fewer pixels in 6 of 6 | 54% | fewer pixels in 6 of 6 |
 
 - **sqz makes smaller files than we do.** On all 11 files that it finished, its result was as small as ours or smaller, at about the score we also aim for. It took 76 to 177 seconds a file here, and ours took 2 to 11. It ran out of our 7 minutes on the twelfth. It was run from the command line, two files at once, so its times are rough.
-- **Squoosh aims at something else.** Its default for photos is a much smaller file with more visible change. For PNG we picked OxiPNG, which changes no pixel. It is made for choosing settings by eye, one picture at a time. Its photos came out without date, camera or location.
+- **Squoosh and Nanofile make photos much smaller, with more change.** Their screenshots have not one pixel changed, and are larger than ours.
+- **compress1mb aims at a size, not at a quality.** It reached the size by making most pictures smaller in pixels, which is a fair way to do that. Its scores are not in the table, because they compare a smaller picture with a shrunken original. They are in the results file.
+- **Private data:** photos from Squoosh, Nanofile and compress1mb came out without location, camera and date. Ours keep them unless "Remove location and camera data" is ticked.
 - **Some of our photos land above the mark.** Three of the six scored 87 or more where 85 is enough, and on those sqz saved 10 to 21 points more. That is room to improve, after the launch.
-- **So the pages do not say that the app is the smallest, the best or the fastest.** They could not.
 
-**Not run**
+### Two PDFs without large pictures
 
-| Tool | Why |
+| | 14 pages, 1.2 MB | 352 pages, 2.6 MB | Text can still be selected |
+|---|---|---|---|
+| Compress Zone | 12% | 8% | Yes |
+| Nanofile | 15% | 12% | Yes |
+| compress1mb, target 1 MB | 17% | 60% | No, pages become pictures |
+| compress1mb, reduce by 50% | 50% | 54% | No, pages become pictures |
+
+**Nanofile saved more than we did on both.** The page of compress1mb says that text may stop being selectable. Two files are too few to say more, and neither is a scan.
+
+### Two videos
+
+| | iPhone clip, 1080p | Phone clip, 720p |
+|---|---|---|
+| Compress Zone | 55%, score 71 | 78%, score 68 |
+| Vidshift, at the size it suggests | 52%, score 72 | 53%, score 78 |
+
+On the first clip they are about equal. On the second, ours is half the size and scores lower. Vidshift suggests half the original size, and ours looks for the smallest file that passes our check. Both kept every frame and the sound. Vidshift removed the location from the first clip and kept it in the second. Ours kept both.
+
+### One GIF
+
+Compress Zone saved 69% at a score of 87, in about 32 seconds. Nanofile saved 19% at 94, in about 4. The GIF page of compress1mb, set to 1 MB, kept the file as it was, because it was close to that size already.
+
+**No result, so nothing is claimed**
+
+| Tool | What happened |
 |---|---|
-| compress1mb, Nanofile, Vidshift | The network settings of this workspace do not allow their addresses. Tien has been asked how to go on. The terms of compress1mb, as read on 31 December 2026, do not forbid tests like this |
+| compress1mb for video, and for the GIF at 50% | It did not finish within 4 minutes on that MacBook. The cause is not known. That network blocks some advertising addresses, which may matter |
+| sqz for GIFs | Four of the five GIFs from the web were tried. Each time it reported that GIF cannot store partial transparency, and made no file |
 | FileFork | Its source could not be fetched here |
 | Pressly | Its source was fetched, but building it was not permitted here |
-| Any other PDF or video tool | None could be run, so PDF and video have **no comparison** with other tools in this phase. Phase 3 compares PDFs with Ghostscript |
-| sqz for GIFs | Four of the five GIFs were tried. Each time it reported that GIF cannot store partial transparency, and made no file |
+
+## The list for phones, at the size of a phone
+
+On the MacBook, Chrome was set to the size of a Pixel 7, and Safari's engine to that of an iPhone 15. **This is neither a phone nor a simulator.** It shows the layout and the steps, not the memory, the video chip or the share menu of a phone.
+
+| Step | Chrome | Safari's engine |
+|---|---|---|
+| Photos, a screenshot, a GIF, a PDF and a video together | All done except the GIF, refused as too large for a phone | The video stopped with "This device's video support stopped working" |
+| Save a result | Works | Works |
+| Limit of 200 KB on a photo, then Compare | 172 KB, opens | 172 KB, opens |
+| Remove location and camera data | Both gone. The date stays | Both gone. The date stays |
+| Work without a connection, report a problem | Work | No result |
+| Share to another app, lock the phone, screen reader | Not tried | Not tried |
+
+No page errors, and no request to another address. The video in Safari's engine is put down to that test browser, which is not Safari. That is a guess until a real iPhone is tried.
+
+Three things came out of it and the comparison:
+
+- **Videos filmed upright were described on their side,** as 1280 x 720. They now say 720 x 1280, and so do photos that are stored turned.
+- **Large GIFs were cut short on slower computers.** The search for a smaller file stopped after 30 seconds, so one GIF saved 17% here and 69% on the MacBook. It may now take 90 seconds. Over the 12 test GIFs the middle saving went from 28% to **31%**, and the slowest took 59 seconds on 4 cores ([`gif.json`](../results/phase-5/gif.json)). The other eleven gained at most a little.
+- **That GIF is still refused on phones.** It has 75 million pixels in all its frames and needed 449 MB. The list for phones now asks for a short one.
 
 ## What was built
 
@@ -65,5 +117,5 @@ An independent review made 19 points. Besides the one above, the main ones were:
 
 ## Where this differs from the plan
 
-- **The GIF page starts on Recommended,** not on "Under a size limit". The plan expected a saving of 8%, and it is 28%.
+- **The GIF page starts on Recommended,** not on "Under a size limit". The plan expected a saving of 8%, and it is 31%.
 - **GitHub Pages stays the host for now,** because moving the domain there needs no new account. [launch.md](launch.md) says what that costs.

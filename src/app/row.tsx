@@ -4,7 +4,7 @@ import type { Mode } from '../engines/types.ts';
 import { settings } from '../settings.ts';
 import { tellKnobs } from '../testpage/knobs.ts';
 import { canShare, firefox, once, phone, save, share } from './device.ts';
-import { familyOf, isVideo, notes } from './plan.ts';
+import { familyOf, isVideo, notes, seen } from './plan.ts';
 import { remove, resultFile, stop, type Item } from './queue.ts';
 import { size, text } from './text.ts';
 
@@ -28,7 +28,7 @@ export function Row({ item, mode, cleaning, retry, compare, open }: { item: Item
     <Picture item={item} />
     <div class="what">
       <h2 title={file.name} ref={name} tabIndex={-1}>{file.name}</h2>
-      <p class="facts">{[size(file.size), f && TYPE[f.kind], f?.width && `${f.width} x ${f.height}`, f && !isVideo(f.kind) && (f.frames ?? 0) > 1 && text.frames(f.frames!), f?.duration && isVideo(f.kind) && text.length(f.duration)].filter(Boolean).join(', ')}{kept && <span class="place">{text.hasLocation}</span>}</p>
+      <p class="facts">{[size(file.size), f && TYPE[f.kind], f?.width && seen(f), f && !isVideo(f.kind) && (f.frames ?? 0) > 1 && text.frames(f.frames!), f?.duration && isVideo(f.kind) && text.length(f.duration)].filter(Boolean).join(', ')}{kept && <span class="place">{text.hasLocation}</span>}</p>
       {status === 'looking' && <p>{text.looking}</p>}
       {status === 'refused' && <p class="problem">{item.why}</p>}
       {status === 'refused' && item.zip && <p class="line">{item.zip === 'trying' ? text.zip.trying : item.zip === 'useless' ? text.zip.useless : <>{text.zip.offer(file.size, item.zip.size)}{cleaning && ` ${text.zip.keepsData}`}</>}</p>}
@@ -72,7 +72,7 @@ function Result({ item }: { item: Item }) {
   const lines = [
     limit && (r.missed ? (r.output ? text.over(after, limit) : text.overKept(limit)) + ' ' + (kept || text.tipOver[family]) : r.output && text.fits(after, limit)),
     r.reason && !r.missed && `${r.reason}.`, r.badge === 'Original kept' && !limit && !d.cannot && !(isVideo(f!.kind) && o!.options.mode === 'exact') && f!.kind !== 'png' && !(pdf && !d.pictures) && text.tipSmaller,
-    d.converted && text.converted, r.output && r.badge !== 'No change' && d.codecChanged && text.codecChanged, d.reducedFrom && text.reduced(d.reducedFrom, `${r.width} x ${r.height}`), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
+    d.converted && text.converted, r.output && r.badge !== 'No change' && d.codecChanged && text.codecChanged, d.reducedFrom && text.reduced(seen(f!, d.reducedFrom), seen(f!, `${r.width} x ${r.height}`)), d.fewerFrames, d.leftOut?.length && text.leftOut(d.leftOut),
     pdf && r.output && !!d.repacked?.fonts && text.fontParts, pdf && r.output && o!.options.password && text.stillLocked,
     after > file.size && text.grew, o!.options.removePrivate && (pdf ? text.removedPdf : text.removed), d.attachmentsKept && text.attachmentsKept,
   ].filter(Boolean);

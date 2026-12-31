@@ -11,7 +11,8 @@ export type Kind = 'jpeg' | 'png' | 'gif' | 'webp' | 'heic' | 'pdf' | 'mp4' | 'm
 export interface Facts {
   name: string; size: number; claimed: string; kind: Kind;
   width?: number; height?: number; codec?: string; hdr?: string; location?: boolean; camera?: string; date?: string;
-  duration?: number; tracks?: Track[]; frames?: number; animated?: boolean; motionPhoto?: boolean; notes: string[]; error?: string;
+  /** Shown on its side compared with how it is stored, so width and height change places for the person. */
+  turned?: boolean; duration?: number; tracks?: Track[]; frames?: number; animated?: boolean; motionPhoto?: boolean; notes: string[]; error?: string;
   /** The page could not start its own code to look at the file. */
   notLoaded?: boolean;
 }
@@ -41,7 +42,7 @@ export async function inspect(file: File): Promise<Facts> {
       const m = await readMovie(src);
       if (!m) throw new Error('No movie header found: the file is damaged or incomplete');
       const v = m.tracks.find((t) => t.kind === 'video');
-      Object.assign(f, { width: v?.width, height: v?.height, codec: v?.codec, hdr: v?.hdr, duration: m.duration, frames: v?.samples, tracks: m.tracks, location: m.location, camera: camera(m.make, m.model),
+      Object.assign(f, { width: v?.width, height: v?.height, turned: v?.rotation === 90 || v?.rotation === 270, codec: v?.codec, hdr: v?.hdr, duration: m.duration, frames: v?.samples, tracks: m.tracks, location: m.location, camera: camera(m.make, m.model),
         date: m.date ?? (m.created ? new Date((m.created - 2082844800) * 1000).toISOString() : undefined) });
     } else if (kind === 'webm' || kind === 'mkv') {
       const m = await readWebm(src), v = m.tracks.find((t) => t.kind === 'video');
@@ -50,7 +51,7 @@ export async function inspect(file: File): Promise<Facts> {
       const b = await src.read(0, src.size);
       if (kind === 'jpeg') {
         const j = parseJpeg(b);
-        Object.assign(f, { width: j.width, height: j.height, codec: `JPEG, ${['', 'grey', '', 'colour', 'CMYK'][j.components]}, quality about ${j.quality}${j.progressive ? ', progressive' : ''}`,
+        Object.assign(f, { width: j.width, height: j.height, turned: (j.exif?.orientation ?? 1) > 4, codec: `JPEG, ${['', 'grey', '', 'colour', 'CMYK'][j.components]}, quality about ${j.quality}${j.progressive ? ', progressive' : ''}`,
           hdr: j.hdr, location: j.location, camera: camera(j.exif?.make, j.exif?.model), date: j.exif?.date });
         if (j.pictures > 1) f.notes.push(`${j.pictures} pictures in one file`);
         f.motionPhoto = j.motionPhoto; if (j.motionPhoto) f.notes.push('Motion photo');

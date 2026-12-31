@@ -27,7 +27,7 @@ export async function compressFile(file: File, options: Options, began: number, 
   if (!load) throw new Error(kind === 'unknown' ? 'This is not a kind of file this page knows' : 'Not supported yet');
   if (options.mode === 'limit' && !(options.limitBytes! > 0)) throw new Error('The size limit is missing');
   const limit = options.mode === 'limit' ? options.limitBytes! : Infinity;
-  const ms = limitMs ?? (kind === 'pdf' ? settings.pdf.limitMs : options.mode === 'limit' ? settings.sizeLimit.limitMs : options.mode === 'custom' ? settings.custom.limitMs : settings.image.hardLimitMs);
+  const ms = limitMs ?? (kind === 'pdf' ? settings.pdf.limitMs : options.mode === 'limit' ? settings.sizeLimit.limitMs : kind === 'gif' ? settings.gif.limitMs : options.mode === 'custom' ? settings.custom.limitMs : settings.image.hardLimitMs);
   let bytes = new Uint8Array(media ? new ArrayBuffer(0) : await file.arrayBuffer()), cleaned: { bytes: Uint8Array<ArrayBuffer>; leftOut: string[]; attachments?: boolean } | undefined;
   // A video is far too large to hold, so its engine leaves the data out while it writes, and a copy without it is made only when the engine gives nothing back.
   if (options.removePrivate && !media) {

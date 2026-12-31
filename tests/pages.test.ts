@@ -8,7 +8,7 @@ import { fill, pages } from '../src/pages/pages.ts';
 const read = (f: string) => readFileSync(join(import.meta.dirname, '..', f), 'utf8'), html = read('index.html');
 describe('the public pages', () => {
   it('agree with the results documents', () => {
-    expect(measured).toMatchObject({ photo: { count: 37, middle: 38 }, png: { count: 24, middle: 51 }, gif: { count: 12, middle: 28, own: 7 }, webp: { count: 16, middle: 12, kept: 4, own: 9 }, pdf: { count: 60, middle: 14, tenOrMore: 36 }, mac: { count: 11, smaller: 7, middleSmaller: 58 }, surface: { count: 11, smaller: 6, middleSmaller: 37 }, linux: { smaller: 4 }, photo100: { count: 37, fitted: 37, visible: 37 }, gifHalf: { fitted: 12, visible: 6 }, gifVideo: { count: 7, smaller: 7 }, macHalf: { fitted: 11 } });
+    expect(measured).toMatchObject({ photo: { count: 37, middle: 38 }, png: { count: 24, middle: 51 }, gif: { count: 12, middle: 31, own: 7 }, webp: { count: 16, middle: 12, kept: 4, own: 9 }, pdf: { count: 60, middle: 14, tenOrMore: 36 }, mac: { count: 11, smaller: 7, middleSmaller: 58 }, surface: { count: 11, smaller: 6, middleSmaller: 37 }, linux: { smaller: 4 }, photo100: { count: 37, fitted: 37, visible: 37 }, gifHalf: { fitted: 12, visible: 6 }, gifVideo: { count: 7, smaller: 7 }, macHalf: { fitted: 11 } });
   });
   it('take every percentage from the measurements, never from a typed number', () => expect(read('src/pages/pages.ts').replace('at least 10%', '').match(/\d\s*(%|percent)/g)).toBeNull());
   it('never promise more than was tested, and name no other tool', () => { for (const p of pages) expect(`${p.title} ${p.description} ${p.body}`).not.toMatch(/lossless|without losing|best|fastest|better than|#1|compress1mb|squoosh|smallpdf|ilovepdf|adobe|tinypng|nanofile|sqz/i); });

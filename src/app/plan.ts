@@ -45,6 +45,8 @@ export function notes(f: Facts, mode: Mode, firefox = false): string[] {
   return out;
 }
 
+/** A size in pixels the way the picture is seen, not the way it is stored. */
+export const seen = (f: Facts, size = `${f.width} x ${f.height}`) => (f.turned ? size.split(' x ').reverse().join(' x ') : size);
 /** holiday.JPG becomes holiday-smaller.JPG, so it never replaces the original. */
 export function resultName(name: string, ending?: string): string { const m = /^(.+?)(\.[^.]{1,5})?$/s.exec(name); return m ? `${m[1]}-smaller${ending ?? m[2] ?? ''}` : name; }
 /** Two files with one name would overwrite each other in a ZIP. */

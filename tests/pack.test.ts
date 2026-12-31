@@ -2,8 +2,9 @@ import { unzipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { packFile } from '../src/core/pack.ts';
 import type { Facts } from '../src/core/inspect.ts';
-import { zippable } from '../src/app/plan.ts';
+import { seen, zippable } from '../src/app/plan.ts';
 
+describe('the size shown', () => { it('is the one people see, also for clips and photos kept on their side', () => { const f = { width: 1280, height: 720, turned: true } as Facts; expect([seen(f), seen(f, '1280 x 720'), seen({ ...f, turned: false })]).toEqual(['720 x 1280', '720 x 1280', '1280 x 720']); }); });
 describe('a ZIP for types without an engine', () => {
   it('holds the file unchanged, across several reads', async () => {
     const data = new Uint8Array(9_000_001).map((_, i) => (i % 97) ^ (i >> 13)), zip = (await packFile(new Blob([data]), 'a/b.csv', Date.UTC(2020, 1)))!, files = unzipSync(new Uint8Array(await zip.arrayBuffer()));
