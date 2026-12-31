@@ -9,9 +9,9 @@ Compress Zone (compress.zone): a web app that compresses files on your own devic
 - [Phase 5 results](docs/phase-5-results.md): preparing the launch, and the comparison with other tools
 - [Launching at compress.zone](docs/launch.md): what is left to do, step by step
 
-The app is at https://tien-lam.github.io/compress-zone/. It handles JPEG, PNG, WebP, GIF, PDF, MP4, MOV and WebM, works offline, and never sends your files anywhere. It is an early version, and search engines are asked not to list it.
+The app is at https://compress.zone/. It handles JPEG, PNG, WebP, GIF, PDF, MP4, MOV and WebM, works offline, and never sends your files anywhere. It is an early version, and search engines are asked not to list it.
 
-The test page, which shows every measurement, is at https://tien-lam.github.io/compress-zone/test/. Both are published by `.github/workflows/pages.yml`.
+The test page, which shows every measurement, is at https://compress.zone/test/. Both are published by `.github/workflows/pages.yml`.
 
 ## Run it
 

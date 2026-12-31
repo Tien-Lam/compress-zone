@@ -90,7 +90,7 @@ Three things came out of it and the comparison:
 
 ## What was built
 
-- **A page for each type:** [PDF](https://tien-lam.github.io/compress-zone/compress-pdf/), video, images, JPEG, PNG, GIF and WebP. Each is the working tool with that type chosen, and can be read without scripts. It says how much was saved in tests, the weak results too, and what the app cannot do.
+- **A page for each type:** [PDF](https://compress.zone/compress-pdf/), video, images, JPEG, PNG, GIF and WebP. Each is the working tool with that type chosen, and can be read without scripts. It says how much was saved in tests, the weak results too, and what the app cannot do.
 - **Unsupported files:** the app packs them in the background and offers a ZIP only if it saves at least 5%, with the real size. The ZIP is unpacked again and compared with the file. HEIC and MKV files usually save nothing, and the app says that.
 - **Android's share menu:** built and tested, but **switched off**. See below.
 - **`site.json`** holds the address and whether search engines may list the site.
