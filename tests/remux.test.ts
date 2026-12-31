@@ -59,10 +59,10 @@ describe('data hidden inside the pictures', () => {
   it('refuses tables that claim more than the file holds', async () => {
     for (const type of ['stts', 'stsz', 'stco', 'stsc']) { const b = new Uint8Array(readFileSync(small)), at = Buffer.from(b).indexOf(type); b.fill(255, at + (type === 'stsz' ? 12 : 8), at + (type === 'stsz' ? 16 : 12)); await expect(readLayout(fromBytes(b)), type).rejects.toThrow('damaged'); }
   });
-  it('reads a video that has a few stray bytes at its end', async () => { const b = new Uint8Array(Buffer.concat([readFileSync(small), Buffer.from('\x7f\x00\x00\x00TRAILERS')])); expect((await readMovie(fromBytes(b)))!.tracks.length).toBeGreaterThan(1); await readLayout(fromBytes(b)); });
+  it('reads a video that has a few stray bytes at its end', async () => { const b = new Uint8Array(Buffer.concat([readFileSync(small), Buffer.from('\x7f\x00\x00\x00TRAILERS')])); expect((await readMovie(fromBytes(b)))!.tracks.length).toBeGreaterThan(1); const l = (await readLayout(fromBytes(b)))!; expect(l.stray).toBe(12); expect(Buffer.from(again(b, l)).subarray(-8).toString()).toBe('TRAILERS'); expect(Buffer.from(again(b, l, { clean: true })).includes('TRAILERS')).toBe(false); });
   it('blanks what cameras write into JPEG and MPEG-4 pictures', () => {
     const j = Uint8Array.from([255, 0xd8, 255, 0xe0, 0, 7, 0x4a, 0x46, 0x49, 0x46, 0, 255, 0xe1, 0, 8, 1, 2, 3, 4, 5, 6, 255, 0xda, 0, 2, 9, 9, 255, 0xd9]), was = j.slice(); scrubJpeg(j);
     expect([...j.subarray(15, 21)]).toEqual([0, 0, 0, 0, 0, 0]); j.set(was.subarray(15, 21), 15); expect(j).toEqual(was);
-    const m = Uint8Array.from([0, 0, 1, 0xb2, 65, 66, 67, 0, 0, 1, 0xb6, 65]); scrubMarked(m); expect([...m]).toEqual([0, 0, 1, 0xb2, 32, 32, 32, 0, 0, 1, 0xb6, 65]);
+    const m = Uint8Array.from([0, 0, 1, 0xb2, 65, 66, 67, 0, 0, 1, 0xb2, 71, 0, 0, 1, 0xb6, 65]); scrubMarked(m); expect([...m]).toEqual([0, 0, 1, 0xb2, 32, 32, 32, 0, 0, 1, 0xb2, 32, 0, 0, 1, 0xb6, 65]);
   });
 });

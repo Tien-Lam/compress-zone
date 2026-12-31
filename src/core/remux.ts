@@ -9,7 +9,7 @@ export interface Chunk { at: number; length: number; /** Seconds from the start 
 export interface Part { id: number; kind: string; codec: string; box: Box; scale: number; chunks: Chunk[]; bytes: number; samples: number; sizeOf(i: number): number;
   /** For the picture track: when each frame is shown, in the track's own units, in the order shown, and how long the last one stays. */
   shown: number[]; last: number }
-export interface Layout { moov: Uint8Array; ftyp?: Uint8Array; parts: Part[]; /** Whole boxes from the end of the file that are neither pictures nor sound. */ rest: Uint8Array[] }
+export interface Layout { moov: Uint8Array; ftyp?: Uint8Array; parts: Part[]; /** Whole boxes from the end of the file that are neither pictures nor sound. */ rest: Uint8Array[]; /** How many bytes follow the last whole box. Some cameras keep data of their own there. They are the last piece of `rest`. */ stray: number }
 /** A new picture track. `entry` describes it to players. Samples are in the order they were made. */
 export interface Picture { id: number; entry: Uint8Array; sizes: number[]; keys: number[]; /** For each sample, which frame it is, counted in the order shown. */ frames: number[]; /** How many samples each chunk holds. */ counts: number[]; width: number; height: number; wasWidth: number; wasHeight: number }
 export interface Changes { drop?: Set<number>; /** Leaves out places, cameras, names and everything else that is not needed to play the file. */ clean?: boolean; /** The date for a cleaned file whose own header has none, in seconds since 1904. */ date?: number }
@@ -31,7 +31,7 @@ function soundSize(b: Uint8Array, entry: Box, said: number): number {
   const version = u16(b, entry.at + 8), channels = u16(b, entry.at + 16), bits = u16(b, entry.at + 18), known = ['sowt', 'twos', 'lpcm', 'raw ', 'NONE', 'in24', 'in32', 'fl32', 'fl64', 'alaw', 'ulaw', 'ipcm', 'fpcm'].includes(entry.type);
   // Older QuickTime counts single moments of sound, also where they are packed in groups: so many moments take so many bytes.
   if (version === 1 && (known || said <= 4)) { const moments = u32(b, entry.at + 28), size = u32(b, entry.at + 36); if (moments && size) return size / moments; }
-  if (version === 2 && known) return u32(b, entry.at + 56);
+  if (version === 2 && known) return u32(b, entry.at + 56) || said;
   if (known) return (channels * (entry.type === 'alaw' || entry.type === 'ulaw' ? 8 : entry.type === 'in24' ? 24 : ['in32', 'fl32'].includes(entry.type) ? 32 : entry.type === 'fl64' ? 64 : bits)) / 8 || said;
   if (said <= 4) throw new Error('its sound is stored in an unusual way');
   return said;
@@ -50,7 +50,7 @@ function part(b: Uint8Array, trak: Box, most: number): Part {
   const samples = u32(b, (stsz ?? stz2)!.at + 8), said = stsz ? u32(b, stsz.at + 4) : 0, fixed = said && handler === 'soun' ? soundSize(b, entry, said) : said, bits = stz2 ? b[stz2.at + 7] : 0;
   // A damaged or hostile file can claim billions of entries that it does not hold.
   const fits = (x: Box | undefined, bitsEach: number, head = 8) => !x || (u32(b, x.at + head - 4) * bitsEach) / 8 <= x.end - x.at - head;
-  if (!(fits(stts, 64) && fits(ctts, 64) && fits(stsc, 96) && fits(stco, stco.type === 'co64' ? 64 : 32) && (said || fits(stsz, 32, 12)) && fits(stz2, bits, 12) && samples * fixed <= most && (!stz2 || [4, 8, 16].includes(bits)))) throw new Error('its index is damaged');
+  if (!(fits(stts, 64) && fits(ctts, 64) && fits(stsc, 96) && fits(stco, stco.type === 'co64' ? 64 : 32) && (fixed || fits(stsz, 32, 12)) && fits(stz2, bits, 12) && samples * fixed <= most && (!stz2 || [4, 8, 16].includes(bits)))) throw new Error('its index is damaged');
   const sizeOf = (i: number) => (fixed ? fixed : stsz ? u32(b, stsz.at + 12 + i * 4) : bits === 16 ? u16(b, stz2!.at + 12 + i * 2) : bits === 8 ? b[stz2!.at + 12 + i] : (b[stz2!.at + 12 + (i >> 1)] >> (i & 1 ? 0 : 4)) & 15);
   const chunks: Chunk[] = [], wide = stco.type === 'co64', count = u32(b, stco.at + 4), rules = u32(b, stsc.at + 4), rule = (i: number, k: number) => u32(b, stsc.at + 8 + i * 12 + k * 4);
   // How long each run of samples lasts, walked along with the chunks.
@@ -83,6 +83,7 @@ export async function readLayout(src: Source): Promise<Layout | undefined> {
     else if (!['mdat', 'free', 'skip', 'wide', 'pdin'].includes(type)) { if (type === 'meta' || size > 64e6) throw new Error('it holds extra data that points into the file'); rest.push(await src.read(at, size)); }
     at += size;
   }
+  const stray = src.size - at; if (stray > 64e6) throw new Error('a large piece of other data follows the video'); if (stray) rest.push(await src.read(at, stray));
   if (!moov) throw new Error('it has no index'); const top = [...boxes(moov, 0, moov.length)][0]; if (!top) throw new Error('its index is damaged');
   if (child(moov, top, 'mvex')) return; if (child(moov, top, 'cmov')) throw new Error('its index is packed');
   // Items found through positions in the file would point to the wrong place afterwards.
@@ -91,7 +92,7 @@ export async function readLayout(src: Source): Promise<Layout | undefined> {
   // Many tables can point at the same few bytes. An honest file does not hold more than its own size.
   if (parts.reduce((n, p) => n + p.bytes, 0) > src.size) throw new Error('its index is damaged');
   for (const p of parts) for (const c of p.chunks) if (c.at + c.length > src.size) throw new Error('it is cut short');
-  return { moov, ftyp, parts, rest };
+  return { moov, ftyp, parts, rest, stray };
 }
 
 /** Timed text that a picture or sound track names as its chapters. */
@@ -125,7 +126,10 @@ export function scrubJpeg(d: Uint8Array) {
   }
 }
 /** MPEG-4 and MPEG-2 pictures: a marked stretch that holds whatever the software wanted to say. */
-export function scrubMarked(d: Uint8Array) { for (let i = 0; i + 4 <= d.length; i++) if (!d[i] && !d[i + 1] && d[i + 2] === 1 && d[i + 3] === 0xb2) for (i += 4; i < d.length && !(!d[i] && !d[i + 1] && d[i + 2] === 1) && !(i + 3 <= d.length && !d[i] && !d[i + 1] && !d[i + 2]); i++) d[i] = 0x20; }
+export function scrubMarked(d: Uint8Array) {
+  const mark = (i: number) => !d[i] && !d[i + 1] && (d[i + 2] === 1 || (i + 2 < d.length && !d[i + 2]));
+  for (let i = 0; i + 4 <= d.length;) { if (d[i] || d[i + 1] || d[i + 2] !== 1 || d[i + 3] !== 0xb2) { i++; continue; } for (i += 4; i < d.length && !mark(i); i++) d[i] = 0x20; }
+}
 /** How many bytes give the length of each piece of a picture, for the two formats that `scrub` knows. */
 function unitLength(l: Layout, p: Part): { hevc: boolean; bytes: number } | undefined {
   const stsd = path(l.moov, p.box, 'mdia', 'minf', 'stbl', 'stsd'), e = stsd && [...boxes(l.moov, stsd.at + 8, stsd.end)][0]; if (!e) return;
@@ -161,7 +165,7 @@ function index(l: Layout, places: Map<number, number[]>, base: number, wide: boo
   const plainEntries = (c: Box) => { const copy = b.slice(c.at, c.end); for (const e of boxes(copy, 8, copy.length)) {
     copy.fill(0, e.at + 42, e.at + 74);
     // HEVC may keep a note from the software here too: lists of units, each with its type and length.
-    for (const x of boxes(copy, e.at + 78, e.end)) if (x.type === 'hvcC') for (let i = x.at + 23, n = copy[x.at + 22]; n > 0 && i + 3 <= x.end; n--) { const type = copy[i] & 63; let units = u16(copy, i + 1); for (i += 3; units > 0 && i + 2 <= x.end; units--) { const size = u16(copy, i); if (type === 39 || type === 40) copy.fill(0x55, Math.min(x.end, i + 4), Math.min(x.end, i + 2 + size)); i += 2 + size; } }
+    for (const x of boxes(copy, e.at + 78, e.end)) if (x.type === 'esds') scrubMarked(copy.subarray(x.at, x.end)); else if (x.type === 'hvcC') for (let i = x.at + 23, n = copy[x.at + 22]; n > 0 && i + 3 <= x.end; n--) { const type = copy[i] & 63; let units = u16(copy, i + 1); for (i += 3; units > 0 && i + 2 <= x.end; units--) { const size = u16(copy, i); if (type === 39 || type === 40) copy.fill(0x55, Math.min(x.end, i + 4), Math.min(x.end, i + 2 + size)); i += 2 + size; } }
   } return box('stsd', copy); };
   const track = (x: Box) => {
     const p = l.parts.find((q) => q.box.at === x.at)!; if (drop.has(p.id)) return; const mine = picture?.id === p.id ? picture : undefined;

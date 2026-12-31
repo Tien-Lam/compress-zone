@@ -242,10 +242,10 @@ async function squeeze(clip: Clip, job: Job, open: M.Input[], asked = job.option
       let now = await measure();
       // Close to the lowest quality allowed, fewer pixels often look clearly better. The next size down is tried, and kept only if it does.
       while (now.average < floor + S.clearlyFine && step < small.length) {
-        const was = { shape, chosen, sections, step }; sections = sections.map((s) => ({ ...s, picks: [], areas: [], originals: [] })); shape = reduced(small[step++]);
+        const was = { shape, chosen, sections, step }, before = { codec: full.codec, changed: detail.codecChanged, encoder: detail.encoder }; sections = sections.map((s) => ({ ...s, picks: [], areas: [], originals: [] })); shape = reduced(small[step++]);
         const next = (await setUp()) ? await measure() : undefined, better = next && (now.average < floor - 2 || next.average >= now.average + 4), drop = better ? was.sections : sections;
         for (const s of drop) for (const o of s.originals) release(o.data.length);
-        if (!better) { ({ shape, chosen, sections, step } = was); if (!next && now.average < floor - 2) step = small.length; break; } now = next;
+        if (!better) { ({ shape, chosen, sections, step } = was); full.codec = before.codec; detail.codecChanged = before.changed; detail.encoder = before.encoder; if (!next && now.average < floor - 2) step = small.length; break; } now = next;
       }
       if (now.average >= floor - 2 || (step >= small.length && now.average >= floor - 6)) {
         let rate = now.rate, bestRate = 0;

@@ -58,4 +58,4 @@ After those runs, two things were changed that were not measured there again: wh
 - **Largest file:** 4 GB on a computer, 500 MB on a phone.
 - **"No change" saves nothing on video.** It can still remove the location.
 - **Under a tight limit** the first tenth of a second can look worse than the rest, because the device's encoder starts slowly.
-- **"Remove location"** refuses a file whose picture format it cannot look into.
+- **"Remove location"** leaves out subtitles, timecodes and measurements, because they can hold a location, and lists them. It refuses a file whose picture format it cannot look into.

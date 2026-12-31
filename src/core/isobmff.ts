@@ -6,7 +6,7 @@ export interface Track {
   /** Set when only part of the stored picture is meant to be seen. */
   shown?: { x: number; y: number; width: number; height: number };
 }
-export interface Movie { brand: string; duration: number; created: number; tracks: Track[]; location: boolean; chapters?: boolean; /** The pictures are spread over many small parts, as live streams and some recorders write them. */ fragmented?: boolean; model?: string; make?: string; date?: string }
+export interface Movie { brand: string; duration: number; created: number; tracks: Track[]; location: boolean; chapters?: boolean; /** The pictures are spread over many small parts, as live streams and some recorders write them. */ fragmented?: boolean; /** Something that is not a part of the video follows it. */ stray?: boolean; model?: string; make?: string; date?: string }
 export interface Box { type: string; at: number; end: number }
 
 export function* boxes(b: Uint8Array, at: number, end: number): Generator<Box> {
@@ -40,7 +40,7 @@ export async function readMovie(src: Source): Promise<Movie | undefined> {
     if (size === 0) size = src.size - at;
     if (size < 8) return found;
     // Some software leaves a few bytes of its own at the end, which are no part of the video.
-    if (at + size > src.size) { if (found && !['mdat', 'moov', 'moof'].includes(type)) return found; throw new Error('The file is cut short'); }
+    if (at + size > src.size) { if (found && !['mdat', 'moov', 'moof'].includes(type)) return { ...found, stray: true }; throw new Error('The file is cut short'); }
     if (type === 'moov' && size > 400e6) throw new Error('The index of this file is far too large');
     if (type === 'ftyp') brand = ascii(await src.read(at + 8, 4), 0, 4).trim();
     if (type === 'moov') { const b = await src.read(at, size); try { found = movie(b, brand); } catch { throw new Error('The index of this file is damaged'); } }
