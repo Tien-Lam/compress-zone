@@ -25,7 +25,7 @@ function site() {
   return new Promise<{ url: string; changed: Map<string, string>; asked: string[]; off(): Promise<void> }>((ok) => s.listen(0, () => ok({ url: `http://localhost:${(s.address() as { port: number }).port}/`, changed, asked, off: () => new Promise((done) => { s.close(() => done()); s.closeAllConnections(); }) })));
 }
 const browser = await pw[which].launch(); let bad = 0;
-const ok = (what: string, good: unknown, more: unknown = '') => { if (!good) bad++; console.log(`${good ? 'ok ' : 'BAD'} ${what}${good || more === '' ? '' : `: ${String(more).slice(0, 400)}`}`); };
+const ok = (what: string, good: unknown, more: unknown = '') => { if (!good) bad++; console.log(`${good ? 'ok ' : 'BAD'} ${what}${good || more === '' ? '' : `: ${String(more).slice(0, 1500)}`}`); };
 const open = async (url: string, size = { width: 1200, height: 900 }) => {
   const c = await browser.newContext({ viewport: size, acceptDownloads: true }), p = await c.newPage(); p.setDefaultTimeout(30_000); p.errors = []; p.on('pageerror', (e: Error) => p.errors.push(e.message)); p.sent = [];
   c.on('request', (q: any) => { const u = new URL(q.url()); if (!['blob:', 'data:'].includes(u.protocol) && u.origin !== new URL(url).origin || q.method() !== 'GET' || q.postData()) p.sent.push(`${q.method()} ${q.url()}`); });
@@ -35,6 +35,8 @@ const add = async (p: any, files: string[]) => { await p.setInputFiles('#pick', 
 const run = async (p: any) => { await p.click('#start'); await p.waitForFunction(() => !document.querySelector('[data-status=working],[data-status=waiting]') && document.querySelector('[data-status=done],[data-status=failed]'), undefined, { timeout: 90_000 }); };
 const row = (p: any, name: string) => p.locator('.row', { hasText: name }), badge = async (p: any, name: string) => row(p, name).locator('.badge').textContent();
 const got = async (p: any, click: () => Promise<void>) => { const [d] = await Promise.all([p.waitForEvent('download'), click()]), to = join(tmp, `${Math.random()}-${d.suggestedFilename()}`); await d.saveAs(to); return { name: d.suggestedFilename() as string, data: new Uint8Array(readFileSync(to)) }; };
+/** The technical details from the app's own problem report. */
+const said = async (p: any) => { await p.getByRole('button', { name: 'Report a problem' }).click(); const t = await p.locator('.report textarea').inputValue(); await p.keyboard.press('Escape'); await p.waitForSelector('dialog', { state: 'detached' }); return (t as string).split('\n').slice(4).join('\n'); };
 const facts = (d: Uint8Array) => inspect(new File([d as Uint8Array<ArrayBuffer>], 'x'));
 const part = async (name: string, f: () => Promise<void>) => { try { await f(); } catch (e) { ok(name, false, (e as Error).message); } };
 
@@ -73,13 +75,13 @@ await Promise.all([
     await p.check('#private'); ok('results made before ticking the box say so', /Compress it again to remove/.test(await row(p, 'Apple-iPhone-6').textContent())); await p.uncheck('#private');
     await p.locator('#start').focus(); await p.keyboard.press('Enter'); await p.waitForSelector('[data-status=working]'); await row(p, 'Apple-iPhone-6').getByRole('button', { name: /^Stop/ }).focus(); await p.waitForSelector('.row:first-child[data-status=done]', { timeout: 60_000 }); await p.waitForTimeout(100); await p.keyboard.press('Enter'); ok('Enter on a Stop button that has just gone does not remove the file', (await p.locator('.row').count()) === 2); await p.waitForFunction(() => !document.querySelector('[data-status=working],[data-status=waiting]'), undefined, { timeout: 60_000 });
     await p.click('input[value=custom]'); await p.selectOption('#knob-photo-longSide', { label: '1024 pixels' }); await run(p); ok('settings by hand are used', /Reduced from 3264 x 2448 to 1024 x 768/.test(await row(p, 'Apple-iPhone-6').textContent()), await row(p, 'Apple-iPhone-6').textContent());
-    for (const zoom of [100, 200]) { await p.evaluate((z: number) => { document.documentElement.style.fontSize = `${z}%`; }, zoom); const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(`fits 320 pixels at ${zoom}% text size`, wide <= 0, `${wide} too wide: ${await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth).map((e) => `${e.tagName}.${e.className}#${e.id}`).join(' '))}`); }
+    for (const zoom of [100, 200]) { await p.evaluate((z: number) => { document.documentElement.style.fontSize = `${z}%`; }, zoom); const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(`fits 320 pixels at ${zoom}% text size`, wide <= 0, `${wide} too wide: ${await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'visible' && e.clientWidth).map((e) => `${e.tagName}.${e.className}#${e.id} ${Math.round(e.getBoundingClientRect().right)} ${e.scrollWidth}/${e.clientWidth}`).join(' '))}`); }
     ok('no errors on the page', !p.errors.length, p.errors.join()); await s.off();
   }),
   part('without a connection', async () => {
     const s = await site(), p = await open(s.url); await p.locator('#offline button').click(); await p.waitForFunction(() => document.querySelector('#offline')!.textContent === 'Works offline'); await s.off();
-    await p.reload(); ok('the app opens with the network gone', await p.isVisible('h1')); await add(p, [photo, shot, webp, gif]); await run(p); ok('and compresses every type', (await p.locator('[data-status=done]').count()) === 4, await p.locator('.rows').textContent());
-    await p.click('input[value=limit]'); await run(p); ok('under a limit as well', (await p.locator('[data-status=done]').count()) === 4, await p.locator('.rows').textContent()); await p.click('input[value=exact]'); await run(p); ok('and without change', (await p.locator('[data-status=done]').count()) === 4, await p.locator('.rows').textContent());
+    await p.reload(); ok('the app opens with the network gone', await p.isVisible('h1')); await add(p, [photo, shot, webp, gif]); await run(p); ok('and compresses every type', (await p.locator('[data-status=done]').count()) === 4, await said(p));
+    await p.click('input[value=limit]'); await run(p); ok('under a limit as well', (await p.locator('[data-status=done]').count()) === 4, await p.locator('.rows').textContent()); await p.click('input[value=exact]'); await run(p); ok('and without change', (await p.locator('[data-status=done]').count()) === 4, await said(p));
   }),
   part('engines that are missing, and new versions', async () => {
     const s = await site(), p = await open(s.url); await p.waitForFunction(() => navigator.serviceWorker.controller); await add(p, [gif]);

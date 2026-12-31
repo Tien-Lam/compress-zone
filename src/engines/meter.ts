@@ -24,7 +24,7 @@ export const unwatch = (m: WebAssembly.Memory[]) => { sample(); for (const x of 
 const compiled = new Map<string, Promise<WebAssembly.Module>>();
 export function compile(url: string): Promise<WebAssembly.Module> {
   let m = compiled.get(url);
-  if (!m) { m = loaded(fetch(own(url)).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); })).then((b) => WebAssembly.compile(b)); compiled.set(url, m); }
+  if (!m) { m = loaded(fetch(own(url)).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); }), url.split('/').pop()).then((b) => WebAssembly.compile(b)); compiled.set(url, m); }
   return m;
 }
 

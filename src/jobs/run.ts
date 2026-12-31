@@ -4,7 +4,7 @@ import type { Options, Result } from '../engines/types.ts';
 import { settings } from '../settings.ts';
 import workerUrl from './worker.ts?worker&url';
 
-export interface Outcome { name: string; size: number; options: Options; ms: number; memory: number; result?: Omit<Result, 'output'> & { output?: Blob }; failed?: string; stopped?: boolean; notLoaded?: boolean }
+export interface Outcome { name: string; size: number; options: Options; ms: number; memory: number; result?: Omit<Result, 'output'> & { output?: Blob }; failed?: string; stopped?: boolean; notLoaded?: boolean; /** Which part, for a problem report. */ what?: string }
 
 const notLoaded = new NotLoaded().message;
 /** What browsers say when a part of the page could not be fetched: offline, or the page was published again while open. */
@@ -21,7 +21,7 @@ export function runJob(file: File, options: Options, onProgress: (t: string) => 
       clearTimeout(silence); silence = setTimeout(tooLong, settings.hardStop.silenceMs);
       if (data.started) started = true;
       else if (data.progress) onProgress(data.progress);
-      else end({ ms: Math.round(data.ms), memory: data.memory, result: data.done, ...(data.failed && (data.failed === notLoaded || loading.test(data.failed)) ? { failed: notLoaded, notLoaded: true } : { failed: data.failed }) });
+      else end({ ms: Math.round(data.ms), memory: data.memory, result: data.done, ...(data.failed && (data.failed === notLoaded || loading.test(data.failed)) ? { failed: notLoaded, notLoaded: true, what: data.what ?? data.failed } : { failed: data.failed }) });
     };
     // A worker that never started was not loaded. One that started and then died without a word most likely ran out of memory.
     w.onerror = (e) => end(started ? { failed: e.message || 'The engine stopped, probably because it ran out of memory' } : { failed: notLoaded, notLoaded: true });

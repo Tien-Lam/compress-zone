@@ -7,8 +7,8 @@ export const asset = (path: string) => own(import.meta.env.BASE_URL + path + (EN
 declare const ENGINE_VERSIONS: Record<string, string>;
 
 /** Part of the app could not be fetched. That says nothing about the file being worked on, so no engine may treat it as a reason. */
-export class NotLoaded extends Error { constructor() { super('Could not load the compressor. Check your connection and reload the page'); } }
-export const loaded = <T>(p: Promise<T>): Promise<T> => p.catch(() => { throw new NotLoaded(); });
+export class NotLoaded extends Error { constructor(what = '') { super('Could not load the compressor. Check your connection and reload the page'); this.what = what; } readonly what: string; }
+export const loaded = <T>(p: Promise<T>, what = 'part'): Promise<T> => p.catch((e) => { throw new NotLoaded(`${what}: ${(e as Error)?.message ?? e}`); });
 
 const wrappers = new Map<string, string>();
 /**
